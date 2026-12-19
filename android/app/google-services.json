@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "117362381735",
+    "project_id": "ajiriwa-push-notifications",
+    "storage_bucket": "ajiriwa-push-notifications.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:117362381735:android:92d48c80df12e0e4fc9c82",
+        "android_client_info": {
+          "package_name": "net.ajiriwa.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "117362381735-evf4vv30ll8spgm0dc7mcft59atk31n3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDuTOiMP37QQEXE9u2mX5qmQ6ShTm0P9rI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "117362381735-evf4vv30ll8spgm0dc7mcft59atk31n3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -110,9 +110,9 @@ class ApiClient {
   }
 
   /// Make a DELETE request
-  Future<dynamic> delete(String path) async {
+  Future<dynamic> delete(String path, {dynamic data}) async {
     try {
-      final response = await dio.delete(path);
+      final response = await dio.delete(path, data: data);
       return _handleResponse(response);
     } on DioException catch (e) {
       throw _handleError(e);
