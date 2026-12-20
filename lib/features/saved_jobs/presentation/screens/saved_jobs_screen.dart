@@ -5,6 +5,7 @@ import 'package:shimmer/shimmer.dart';
 
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/navigation/app_router.dart';
+import '../../../../core/widgets/empty_state.dart';
 import '../../../jobs/presentation/bloc/bloc.dart';
 import '../../../jobs/presentation/screens/apply_screen.dart';
 import '../../presentation/bloc/saved_jobs_bloc.dart';
@@ -301,40 +302,12 @@ class SavedJobsScreen extends StatelessWidget {
   }
 
   Widget _buildEmptyState(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.bookmark_border,
-            size: 64,
-            color: Colors.grey.shade400,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            'No saved jobs yet',
-            style: TextStyle(
-              fontSize: 18,
-              color: Colors.grey.shade600,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Jobs you save will appear here',
-            style: TextStyle(
-              color: Colors.grey.shade600,
-            ),
-          ),
-          const SizedBox(height: 24),
-          ElevatedButton(
-            onPressed: () {
-              // Navigate to jobs screen
-              context.pushNamed(AppRouter.jobs);
-            },
-            child: const Text('Browse Jobs'),
-          ),
-        ],
-      ),
+    return EmptyState(
+      icon: Icons.bookmark_border,
+      title: 'No saved jobs yet',
+      message: 'Tap the bookmark on any job to keep it here for later.',
+      actionLabel: 'Browse Jobs',
+      onAction: () => context.goNamed(AppRouter.jobs),
     );
   }
 
