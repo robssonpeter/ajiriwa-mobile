@@ -1,5 +1,7 @@
 import '../../domain/entities/auto_apply_status.dart';
 
+bool _flag(dynamic value) => value == true || value == 1;
+
 List<String> _strings(dynamic value) =>
     value is List ? value.map((e) => e.toString()).toList() : <String>[];
 
@@ -12,16 +14,32 @@ class AutoApplyConfigModel extends AutoApplyConfig {
     required super.applyToRemoteOnly,
     required super.preferredJobTitles,
     required super.preferredLocations,
+    required super.preferredIndustries,
+    required super.excludedCompanies,
+    required super.keywords,
+    required super.excludedKeywords,
+    required super.coverLetterInstructions,
+    required super.optimizeCv,
+    required super.sendFollowUp,
+    required super.followUpDays,
   });
 
   factory AutoApplyConfigModel.fromJson(Map<String, dynamic> json) {
     return AutoApplyConfigModel(
-      enabled: json['enabled'] == true || json['enabled'] == 1,
+      enabled: _flag(json['enabled']),
       maxApplicationsPerDay: (json['max_applications_per_day'] as num?)?.toInt() ?? 5,
       minMatchPercentage: (json['min_match_percentage'] as num?)?.toInt() ?? 50,
-      applyToRemoteOnly: json['apply_to_remote_only'] == true || json['apply_to_remote_only'] == 1,
+      applyToRemoteOnly: _flag(json['apply_to_remote_only']),
       preferredJobTitles: _strings(json['preferred_job_titles']),
       preferredLocations: _strings(json['preferred_locations']),
+      preferredIndustries: _strings(json['preferred_industries']),
+      excludedCompanies: _strings(json['excluded_companies']),
+      keywords: _strings(json['keywords']),
+      excludedKeywords: _strings(json['excluded_keywords']),
+      coverLetterInstructions: json['cover_letter_instructions'] as String? ?? '',
+      optimizeCv: _flag(json['optimize_cv']),
+      sendFollowUp: _flag(json['send_follow_up']),
+      followUpDays: (json['follow_up_days'] as num?)?.toInt() ?? 7,
     );
   }
 }
@@ -31,6 +49,8 @@ class AutoApplyStatusModel extends AutoApplyStatus {
   const AutoApplyStatusModel({
     required super.config,
     required super.canAutoApply,
+    required super.canOptimizeCv,
+    required super.setupCompleted,
     required super.stats,
     required super.recent,
   });
@@ -42,6 +62,8 @@ class AutoApplyStatusModel extends AutoApplyStatus {
     return AutoApplyStatusModel(
       config: AutoApplyConfigModel.fromJson(json['settings'] as Map<String, dynamic>),
       canAutoApply: json['can_auto_apply'] == true,
+      canOptimizeCv: json['can_optimize_cv'] == true,
+      setupCompleted: json['setup_completed'] == true,
       stats: AutoApplyStats(
         appliedToday: (stats['applied_today'] as num?)?.toInt() ?? 0,
         appliedLast7Days: (stats['applied_last_7_days'] as num?)?.toInt() ?? 0,

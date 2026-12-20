@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import '../../domain/entities/auto_apply_status.dart';
+
 abstract class AutoApplyEvent extends Equatable {
   const AutoApplyEvent();
   @override
@@ -8,31 +10,12 @@ abstract class AutoApplyEvent extends Equatable {
 
 class LoadAutoApplyEvent extends AutoApplyEvent {}
 
-/// Partial settings update: only the fields passed are changed.
+/// Partial settings update: only the fields set on [patch] are changed.
 class UpdateAutoApplySettingsEvent extends AutoApplyEvent {
-  final bool? enabled;
-  final int? maxApplicationsPerDay;
-  final int? minMatchPercentage;
-  final bool? applyToRemoteOnly;
-  final List<String>? preferredJobTitles;
-  final List<String>? preferredLocations;
+  final AutoApplyPatch patch;
 
-  const UpdateAutoApplySettingsEvent({
-    this.enabled,
-    this.maxApplicationsPerDay,
-    this.minMatchPercentage,
-    this.applyToRemoteOnly,
-    this.preferredJobTitles,
-    this.preferredLocations,
-  });
+  const UpdateAutoApplySettingsEvent(this.patch);
 
   @override
-  List<Object?> get props => [
-        enabled,
-        maxApplicationsPerDay,
-        minMatchPercentage,
-        applyToRemoteOnly,
-        preferredJobTitles,
-        preferredLocations,
-      ];
+  List<Object?> get props => [patch];
 }

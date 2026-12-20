@@ -6,13 +6,6 @@ import '../entities/auto_apply_status.dart';
 abstract class AutoApplyRepository {
   Future<Either<Failure, AutoApplyStatus>> getStatus();
 
-  /// Partial update: only the arguments passed are changed.
-  Future<Either<Failure, AutoApplyConfig>> updateSettings({
-    bool? enabled,
-    int? maxApplicationsPerDay,
-    int? minMatchPercentage,
-    bool? applyToRemoteOnly,
-    List<String>? preferredJobTitles,
-    List<String>? preferredLocations,
-  });
+  /// Partial update: only the fields set on [patch] are changed.
+  Future<Either<Failure, AutoApplyConfig>> updateSettings(AutoApplyPatch patch);
 }

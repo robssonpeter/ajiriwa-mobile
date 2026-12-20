@@ -28,27 +28,12 @@ class AutoApplyRepositoryImpl implements AutoApplyRepository {
   }
 
   @override
-  Future<Either<Failure, AutoApplyConfig>> updateSettings({
-    bool? enabled,
-    int? maxApplicationsPerDay,
-    int? minMatchPercentage,
-    bool? applyToRemoteOnly,
-    List<String>? preferredJobTitles,
-    List<String>? preferredLocations,
-  }) async {
+  Future<Either<Failure, AutoApplyConfig>> updateSettings(AutoApplyPatch patch) async {
     if (!await networkInfo.isConnected) {
       return const Left(NetworkFailure('No internet connection'));
     }
     try {
-      final config = await dataSource.updateSettings({
-        if (enabled != null) 'enabled': enabled,
-        if (maxApplicationsPerDay != null) 'max_applications_per_day': maxApplicationsPerDay,
-        if (minMatchPercentage != null) 'min_match_percentage': minMatchPercentage,
-        if (applyToRemoteOnly != null) 'apply_to_remote_only': applyToRemoteOnly,
-        if (preferredJobTitles != null) 'preferred_job_titles': preferredJobTitles,
-        if (preferredLocations != null) 'preferred_locations': preferredLocations,
-      });
-      return Right(config);
+      return Right(await dataSource.updateSettings(patch.toJson()));
     } on AuthException {
       // The API answers 403 when the plan doesn't include Auto-Apply.
       return const Left(ServerFailure('Auto-Apply is not available on your current plan.'));

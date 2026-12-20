@@ -6,6 +6,7 @@ import '../../../../core/di/injection_container.dart';
 import '../../../../core/navigation/app_router.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/entities/auto_apply_status.dart';
+import '../../domain/entities/match_style.dart';
 import '../bloc/auto_apply_bloc.dart';
 import '../bloc/auto_apply_event.dart';
 import '../bloc/auto_apply_state.dart';
@@ -62,7 +63,7 @@ class _AutoApplyView extends StatelessWidget {
                 const SizedBox(height: 12),
                 _StatsRow(stats: loaded.status.stats),
                 const SizedBox(height: 12),
-                _SettingsCard(config: loaded.status.config, saving: loaded.saving),
+                _SettingsCard(status: loaded.status, saving: loaded.saving),
                 const SizedBox(height: 20),
                 Text('Recently applied', style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 8),
@@ -94,6 +95,24 @@ class _StatusCard extends StatelessWidget {
 
   const _StatusCard({required this.status, required this.saving});
 
+  Future<void> _toggle(BuildContext context, bool value) async {
+    final bloc = context.read<AutoApplyBloc>();
+
+    // First activation goes through the short setup (roles + match style), like the web.
+    if (value && !status.setupCompleted) {
+      final patch = await showModalBottomSheet<AutoApplyPatch>(
+        context: context,
+        isScrollControlled: true,
+        showDragHandle: true,
+        builder: (_) => _ActivationSheet(initial: status.config),
+      );
+      if (patch != null) bloc.add(UpdateAutoApplySettingsEvent(patch));
+      return;
+    }
+
+    bloc.add(UpdateAutoApplySettingsEvent(AutoApplyPatch(enabled: value)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final config = status.config;
@@ -112,19 +131,7 @@ class _StatusCard extends StatelessWidget {
                 ),
                 Switch(
                   value: config.enabled,
-                  onChanged: locked || saving
-                      ? null
-                      : (value) {
-                          if (value && config.preferredJobTitles.isEmpty) {
-                            ScaffoldMessenger.of(context)
-                              ..hideCurrentSnackBar()
-                              ..showSnackBar(const SnackBar(
-                                content: Text('Add at least one job title below so we know what to look for.'),
-                              ));
-                            return;
-                          }
-                          context.read<AutoApplyBloc>().add(UpdateAutoApplySettingsEvent(enabled: value));
-                        },
+                  onChanged: locked || saving ? null : (value) => _toggle(context, value),
                 ),
               ],
             ),
@@ -133,7 +140,7 @@ class _StatusCard extends StatelessWidget {
               locked
                   ? "Auto-Apply isn't available on your current plan."
                   : config.enabled
-                      ? "On. We apply to jobs that match your settings, up to ${config.maxApplicationsPerDay} a day."
+                      ? 'On. We apply to jobs that match your preferences, up to ${config.maxApplicationsPerDay} a day.'
                       : 'Off. Turn it on and we apply to matching jobs for you.',
               style: TextStyle(color: Colors.grey.shade600),
             ),
@@ -188,14 +195,16 @@ class _Stat extends StatelessWidget {
 }
 
 class _SettingsCard extends StatelessWidget {
-  final AutoApplyConfig config;
+  final AutoApplyStatus status;
   final bool saving;
 
-  const _SettingsCard({required this.config, required this.saving});
+  const _SettingsCard({required this.status, required this.saving});
 
   @override
   Widget build(BuildContext context) {
+    final config = status.config;
     final bloc = context.read<AutoApplyBloc>();
+    void save(AutoApplyPatch patch) => bloc.add(UpdateAutoApplySettingsEvent(patch));
 
     return Card(
       child: Padding(
@@ -203,45 +212,268 @@ class _SettingsCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Settings', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            const _SectionTitle('Match style'),
+            const SizedBox(height: 4),
+            Text(
+              'How closely should a job match your profile before we apply?',
+              style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+            ),
+            const SizedBox(height: 10),
+            _MatchStylePicker(
+              selected: config.matchStyle,
+              onChanged: (style) => save(AutoApplyPatch(matchStyle: style)),
+            ),
+            const SizedBox(height: 24),
+            const _SectionTitle('Job preferences'),
             const SizedBox(height: 12),
             _ChipEditor(
               title: 'Job titles',
               hint: 'e.g. Accountant',
+              help: 'Leave empty to apply to all.',
               values: config.preferredJobTitles,
-              onChanged: (v) => bloc.add(UpdateAutoApplySettingsEvent(preferredJobTitles: v)),
+              onChanged: (v) => save(AutoApplyPatch(preferredJobTitles: v)),
             ),
             const SizedBox(height: 16),
             _ChipEditor(
               title: 'Locations',
               hint: 'e.g. Dar es Salaam',
+              help: 'Leave empty to apply to all locations.',
               values: config.preferredLocations,
-              onChanged: (v) => bloc.add(UpdateAutoApplySettingsEvent(preferredLocations: v)),
+              onChanged: (v) => save(AutoApplyPatch(preferredLocations: v)),
             ),
             const SizedBox(height: 16),
-            _SliderTile(
-              label: 'Applications per day',
-              value: config.maxApplicationsPerDay,
-              min: 1,
-              max: 20,
-              suffix: '',
-              onCommit: (v) => bloc.add(UpdateAutoApplySettingsEvent(maxApplicationsPerDay: v)),
-            ),
-            _SliderTile(
-              label: 'Minimum match',
-              value: config.minMatchPercentage,
-              min: 30,
-              max: 100,
-              suffix: '%',
-              onCommit: (v) => bloc.add(UpdateAutoApplySettingsEvent(minMatchPercentage: v)),
+            _ChipEditor(
+              title: 'Industries',
+              hint: 'e.g. Technology',
+              help: 'Leave empty to apply to all industries.',
+              values: config.preferredIndustries,
+              onChanged: (v) => save(AutoApplyPatch(preferredIndustries: v)),
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: const Text('Remote jobs only'),
               value: config.applyToRemoteOnly,
-              onChanged: saving
-                  ? null
-                  : (v) => bloc.add(UpdateAutoApplySettingsEvent(applyToRemoteOnly: v)),
+              onChanged: saving ? null : (v) => save(AutoApplyPatch(applyToRemoteOnly: v)),
+            ),
+            Theme(
+              data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+              child: ExpansionTile(
+                tilePadding: EdgeInsets.zero,
+                childrenPadding: EdgeInsets.zero,
+                title: const Text('Filters', style: TextStyle(fontWeight: FontWeight.w600)),
+                subtitle: const Text('Companies and keywords to include or skip'),
+                children: [
+                  const SizedBox(height: 8),
+                  _ChipEditor(
+                    title: 'Excluded companies',
+                    hint: 'e.g. Acme Corp',
+                    help: 'We skip jobs from these companies.',
+                    values: config.excludedCompanies,
+                    onChanged: (v) => save(AutoApplyPatch(excludedCompanies: v)),
+                  ),
+                  const SizedBox(height: 16),
+                  _ChipEditor(
+                    title: 'Keywords to include',
+                    hint: 'e.g. senior',
+                    help: 'Only apply to jobs whose description contains these words.',
+                    values: config.keywords,
+                    onChanged: (v) => save(AutoApplyPatch(keywords: v)),
+                  ),
+                  const SizedBox(height: 16),
+                  _ChipEditor(
+                    title: 'Keywords to exclude',
+                    hint: 'e.g. internship',
+                    help: 'Skip jobs whose description contains these words.',
+                    values: config.excludedKeywords,
+                    onChanged: (v) => save(AutoApplyPatch(excludedKeywords: v)),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            const _SectionTitle('Applications'),
+            const SizedBox(height: 8),
+            _SliderTile(
+              label: 'Maximum per day',
+              value: config.maxApplicationsPerDay,
+              min: 1,
+              max: 20,
+              suffix: '',
+              onCommit: (v) => save(AutoApplyPatch(maxApplicationsPerDay: v)),
+            ),
+            if (status.canOptimizeCv)
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('Tailor my CV for each job'),
+                subtitle: const Text("AI adjusts your CV's wording to each job before applying."),
+                value: config.optimizeCv,
+                onChanged: saving ? null : (v) => save(AutoApplyPatch(optimizeCv: v)),
+              ),
+            _TextSetting(
+              label: 'Cover letter instructions',
+              hint: 'Tone, style, or points to emphasise',
+              value: config.coverLetterInstructions,
+              maxLength: 1000,
+              onSave: (v) => save(AutoApplyPatch(coverLetterInstructions: v)),
+            ),
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Send a follow-up'),
+              value: config.sendFollowUp,
+              onChanged: saving ? null : (v) => save(AutoApplyPatch(sendFollowUp: v)),
+            ),
+            if (config.sendFollowUp)
+              _SliderTile(
+                label: 'Follow up after',
+                value: config.followUpDays,
+                min: 1,
+                max: 30,
+                suffix: ' days',
+                onCommit: (v) => save(AutoApplyPatch(followUpDays: v)),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  final String text;
+
+  const _SectionTitle(this.text);
+
+  @override
+  Widget build(BuildContext context) =>
+      Text(text, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16));
+}
+
+/// The three named match levels. Raw percentages are never shown.
+class _MatchStylePicker extends StatelessWidget {
+  final MatchStyle selected;
+  final ValueChanged<MatchStyle> onChanged;
+
+  const _MatchStylePicker({required this.selected, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        for (final style in MatchStyle.values)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: style == selected ? null : () => onChanged(style),
+              child: Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(
+                    color: style == selected ? AppTheme.primaryColor : Colors.grey.shade300,
+                    width: 2,
+                  ),
+                  color: style == selected ? AppTheme.primaryColor.withValues(alpha: 0.06) : null,
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      style == selected ? Icons.radio_button_checked : Icons.radio_button_off,
+                      color: style == selected ? AppTheme.primaryColor : Colors.grey,
+                      size: 20,
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Text(style.label, style: const TextStyle(fontWeight: FontWeight.w600)),
+                              if (style.recommended) ...[
+                                const SizedBox(width: 8),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                  decoration: BoxDecoration(
+                                    color: AppTheme.primaryColor,
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: const Text(
+                                    'RECOMMENDED',
+                                    style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                          const SizedBox(height: 2),
+                          Text(style.description, style: TextStyle(color: Colors.grey.shade600, fontSize: 13)),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// First-time activation: roles and match style, saved together with the switch turning on.
+class _ActivationSheet extends StatefulWidget {
+  final AutoApplyConfig initial;
+
+  const _ActivationSheet({required this.initial});
+
+  @override
+  State<_ActivationSheet> createState() => _ActivationSheetState();
+}
+
+class _ActivationSheetState extends State<_ActivationSheet> {
+  late List<String> _titles = List.of(widget.initial.preferredJobTitles);
+  late MatchStyle _style = widget.initial.matchStyle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.of(context).viewInsets.bottom),
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('Activate Auto-Apply', style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 4),
+            Text(
+              'Two quick questions and you are done. You can change these any time.',
+              style: TextStyle(color: Colors.grey.shade600),
+            ),
+            const SizedBox(height: 20),
+            _ChipEditor(
+              title: 'What kind of roles are you looking for?',
+              hint: 'e.g. Accountant',
+              help: "We'll prioritise jobs with titles like these. Leave empty to apply to all.",
+              values: _titles,
+              onChanged: (v) => setState(() => _titles = v),
+            ),
+            const SizedBox(height: 20),
+            const Text('How closely should jobs match before we apply?'),
+            const SizedBox(height: 10),
+            _MatchStylePicker(selected: _style, onChanged: (s) => setState(() => _style = s)),
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton(
+                onPressed: () => Navigator.pop(
+                  context,
+                  AutoApplyPatch(enabled: true, preferredJobTitles: _titles, matchStyle: _style),
+                ),
+                child: const Text('Activate'),
+              ),
             ),
           ],
         ),
@@ -305,15 +537,90 @@ class _SliderTileState extends State<_SliderTile> {
   }
 }
 
+/// A multi-line text preference with an explicit Save button (shown only once edited).
+class _TextSetting extends StatefulWidget {
+  final String label;
+  final String hint;
+  final String value;
+  final int maxLength;
+  final ValueChanged<String> onSave;
+
+  const _TextSetting({
+    required this.label,
+    required this.hint,
+    required this.value,
+    required this.maxLength,
+    required this.onSave,
+  });
+
+  @override
+  State<_TextSetting> createState() => _TextSettingState();
+}
+
+class _TextSettingState extends State<_TextSetting> {
+  late final TextEditingController _controller = TextEditingController(text: widget.value);
+
+  @override
+  void didUpdateWidget(_TextSetting old) {
+    super.didUpdateWidget(old);
+    // Pick up a saved value from the server, but never overwrite what's being typed.
+    if (old.value != widget.value && _controller.text == old.value) _controller.text = widget.value;
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final dirty = _controller.text.trim() != widget.value.trim();
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(widget.label),
+          const SizedBox(height: 6),
+          TextField(
+            controller: _controller,
+            minLines: 2,
+            maxLines: 5,
+            maxLength: widget.maxLength,
+            textCapitalization: TextCapitalization.sentences,
+            decoration: InputDecoration(hintText: widget.hint, border: const OutlineInputBorder()),
+            onChanged: (_) => setState(() {}),
+          ),
+          if (dirty)
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: () {
+                  FocusScope.of(context).unfocus();
+                  widget.onSave(_controller.text.trim());
+                },
+                child: const Text('Save'),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
 class _ChipEditor extends StatelessWidget {
   final String title;
   final String hint;
+  final String? help;
   final List<String> values;
   final ValueChanged<List<String>> onChanged;
 
   const _ChipEditor({
     required this.title,
     required this.hint,
+    this.help,
     required this.values,
     required this.onChanged,
   });
@@ -323,7 +630,7 @@ class _ChipEditor extends StatelessWidget {
     final added = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('Add ${title.toLowerCase()}'),
+        title: Text(title),
         content: TextField(
           controller: controller,
           autofocus: true,
@@ -337,6 +644,7 @@ class _ChipEditor extends StatelessWidget {
         ],
       ),
     );
+    controller.dispose();
     final value = added?.trim();
     if (value == null || value.isEmpty) return;
     if (values.any((e) => e.toLowerCase() == value.toLowerCase())) return;
@@ -366,6 +674,10 @@ class _ChipEditor extends StatelessWidget {
             ),
           ],
         ),
+        if (help != null) ...[
+          const SizedBox(height: 4),
+          Text(help!, style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
+        ],
       ],
     );
   }

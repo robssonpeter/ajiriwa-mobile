@@ -32,17 +32,14 @@ class AutoApplyBloc extends Bloc<AutoApplyEvent, AutoApplyState> {
     if (current is! AutoApplyLoaded) return;
 
     emit(AutoApplyLoaded(current.status, saving: true));
-    final result = await repository.updateSettings(
-      enabled: event.enabled,
-      maxApplicationsPerDay: event.maxApplicationsPerDay,
-      minMatchPercentage: event.minMatchPercentage,
-      applyToRemoteOnly: event.applyToRemoteOnly,
-      preferredJobTitles: event.preferredJobTitles,
-      preferredLocations: event.preferredLocations,
-    );
+    final result = await repository.updateSettings(event.patch);
     result.fold(
       (failure) => emit(AutoApplyLoaded(current.status, error: failure.message)),
-      (AutoApplyConfig config) => emit(AutoApplyLoaded(current.status.copyWith(config: config))),
+      (AutoApplyConfig config) => emit(AutoApplyLoaded(current.status.copyWith(
+        config: config,
+        // The server counts a save with real preferences as completed setup.
+        setupCompleted: current.status.setupCompleted || event.patch.hasPreferences,
+      ))),
     );
   }
 }
