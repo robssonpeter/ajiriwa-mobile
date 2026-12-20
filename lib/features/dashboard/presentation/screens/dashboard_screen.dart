@@ -5,6 +5,7 @@ import 'package:shimmer/shimmer.dart';
 
 import '../../../../core/navigation/app_router.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/widgets/company_logo.dart';
 import '../../../auth/domain/entities/user.dart';
 import '../../../auth/presentation/bloc/bloc.dart';
 import '../../domain/entities/dashboard.dart';
@@ -106,10 +107,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Text(
+                      Text(
                         'Recommended for You',
-                        style: TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.bold),
+                        style: Theme.of(context).textTheme.titleMedium,
                       ),
                       TextButton(
                         onPressed: () => context.goNamed('jobs'),
@@ -134,10 +134,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 children: [
                   Row(
                     children: [
-                      const Text(
+                      Text(
                         'Applications',
-                        style: TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.bold),
+                        style: Theme.of(context).textTheme.titleMedium,
                       ),
                       if (dashboard.totalApplicationsCount > 0) ...[
                         const SizedBox(width: 8),
@@ -220,16 +219,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       _getGreeting(),
                       style: TextStyle(
                         fontSize: 13,
-                        color: Colors.grey.shade500,
-                        fontWeight: FontWeight.w500,
+                        color: Colors.grey.shade600,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                     Text(
                       firstName,
                       style: const TextStyle(
                         fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.black87,
+                        fontWeight: FontWeight.w800,
+                        color: AppTheme.darkGray,
                       ),
                     ),
                   ],
@@ -359,13 +358,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   Widget _buildAvatar(User user) {
-    if (user.photoUrl != null && user.photoUrl!.isNotEmpty) {
-      return CircleAvatar(
-        radius: 24,
-        backgroundImage: NetworkImage(user.photoUrl!),
-        backgroundColor: AppTheme.primaryColor.withOpacity(0.1),
-      );
-    }
     final initials = user.name
         .trim()
         .split(' ')
@@ -373,16 +365,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
         .take(2)
         .map((p) => p[0].toUpperCase())
         .join();
+    final hasPhoto = user.photoUrl != null && user.photoUrl!.isNotEmpty;
+
     return CircleAvatar(
-      radius: 24,
+      radius: 26,
       backgroundColor: AppTheme.primaryColor,
+      // The photo is drawn over the initials, so a photo that fails to load falls back to them.
+      foregroundImage: hasPhoto ? NetworkImage(user.photoUrl!) : null,
+      onForegroundImageError: hasPhoto ? (_, __) {} : null,
       child: Text(
         initials,
-        style: const TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.bold,
-          fontSize: 16,
-        ),
+        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 18),
       ),
     );
   }
@@ -492,7 +485,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
 
     return SizedBox(
-      height: 196,
+      height: 184,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -515,20 +508,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
         }
       },
       child: Container(
-        width: 220,
+        width: 250,
         margin: const EdgeInsets.only(right: 12),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.grey.shade100),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.03),
-              blurRadius: 8,
-              offset: const Offset(0, 3),
-            ),
-          ],
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AppTheme.border),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -547,9 +533,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 13,
-                color: Colors.black87,
+                fontWeight: FontWeight.w700,
+                fontSize: 15,
+                height: 1.25,
+                color: AppTheme.darkGray,
               ),
             ),
             const SizedBox(height: 4),
@@ -557,21 +544,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
               job.company.name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 11, color: Colors.grey.shade500),
+              style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
             ),
             const Spacer(),
             Row(
               children: [
                 Icon(Icons.location_on_outlined,
-                    size: 12, color: Colors.grey.shade400),
-                const SizedBox(width: 2),
+                    size: 14, color: Colors.grey.shade500),
+                const SizedBox(width: 3),
                 Expanded(
                   child: Text(
                     job.location,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style:
-                        TextStyle(fontSize: 11, color: Colors.grey.shade500),
+                        TextStyle(fontSize: 12, color: Colors.grey.shade600),
                   ),
                 ),
               ],
@@ -581,9 +568,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Text(
                 salary,
                 style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: AppTheme.primaryColor,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: AppTheme.primaryDarkColor,
                 ),
               ),
             ],
@@ -681,7 +668,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: Colors.grey.shade100),
+          border: Border.all(color: AppTheme.border),
         ),
         child: Row(
           children: [
@@ -704,7 +691,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   Text(
                     application.job?.title ?? 'Job no longer available',
                     style: const TextStyle(
-                        fontWeight: FontWeight.bold, fontSize: 14),
+                        fontWeight: FontWeight.w700, fontSize: 15),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -712,13 +699,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   Text(
                     application.job?.company.name ?? '',
                     style: TextStyle(
-                        fontSize: 12, color: Colors.grey.shade500),
+                        fontSize: 13, color: Colors.grey.shade600),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     _formatDate(application.appliedAt),
                     style: TextStyle(
-                        fontSize: 11, color: Colors.grey.shade400),
+                        fontSize: 12, color: Colors.grey.shade500),
                   ),
                 ],
               ),
@@ -734,8 +721,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
               child: Text(
                 statusText,
                 style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.bold,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
                   color: statusColor,
                 ),
               ),
@@ -857,40 +844,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   // ─────────────────────────────────────────────
 
   Widget _buildCompanyLogo(Company company, {double size = 40}) {
-    final logoUrl = company.effectiveLogoUrl;
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.grey.shade100),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(10),
-        child: logoUrl != null
-            ? Image.network(
-                logoUrl,
-                fit: BoxFit.contain,
-                errorBuilder: (_, __, ___) =>
-                    _buildLogoPlaceholder(company.name),
-              )
-            : _buildLogoPlaceholder(company.name),
-      ),
-    );
-  }
-
-  Widget _buildLogoPlaceholder(String name) {
-    return Center(
-      child: Text(
-        name.isNotEmpty ? name[0].toUpperCase() : '?',
-        style: TextStyle(
-          color: Colors.grey.shade400,
-          fontWeight: FontWeight.bold,
-          fontSize: 16,
-        ),
-      ),
-    );
+    return CompanyLogo(url: company.effectiveLogoUrl, name: company.name, size: size);
   }
 
   Widget _buildBadge(String text, Color color) {

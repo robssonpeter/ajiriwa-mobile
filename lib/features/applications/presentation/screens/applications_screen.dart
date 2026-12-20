@@ -248,7 +248,7 @@ class ApplicationsScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        status,
+        status == 'Drafted' ? 'Draft' : status,
         style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w700),
       ),
     );

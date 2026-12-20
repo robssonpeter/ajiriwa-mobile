@@ -5,6 +5,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/navigation/app_router.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../../../auth/domain/entities/user.dart';
 import '../../../auth/presentation/bloc/bloc.dart';
 
@@ -29,7 +30,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
               actions: [
                 IconButton(
                   icon: const Icon(Icons.settings),
-                  onPressed: () => context.goNamed(AppRouter.notificationSettings),
+                  onPressed: () =>
+                      context.goNamed(AppRouter.notificationSettings),
                 ),
               ],
             ),
@@ -40,34 +42,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 children: [
                   _buildProfileHeader(context, user),
                   const SizedBox(height: 24),
-
-                  if (user.candidates != null && user.candidates!.length > 1) ...[
+                  if (user.candidates != null &&
+                      user.candidates!.length > 1) ...[
                     _buildSectionHeader('Switch Profile'),
                     const SizedBox(height: 16),
                     _buildProfileSwitcher(context, user),
                     const SizedBox(height: 24),
                   ],
-
                   _buildSectionHeader('My Resume'),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
                   _buildResumeCard(context),
                   const SizedBox(height: 24),
-
+                  _buildSectionHeader('Job Search'),
+                  const SizedBox(height: 12),
+                  _buildJobSearchCard(context),
+                  const SizedBox(height: 24),
                   _buildSectionHeader('Account'),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
                   _buildAccountOptions(context),
                   const SizedBox(height: 24),
-
-                  _buildSectionHeader('Auto-Apply'),
-                  const SizedBox(height: 16),
-                  _buildAutoApplyCard(context),
-                  const SizedBox(height: 24),
-
                   _buildSectionHeader('Support'),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
                   _buildSupportOptions(context),
                   const SizedBox(height: 32),
-
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton.icon(
@@ -98,75 +95,102 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildProfileHeader(BuildContext context, User user) {
-    return Column(
-      children: [
-        Center(
-          child: Stack(
-            children: [
-              CircleAvatar(
-                radius: 50,
-                backgroundColor: Colors.grey.shade200,
-                backgroundImage: user.photoUrl != null &&
-                        !user.photoUrl!.contains('ui-avatars.com')
-                    ? NetworkImage(user.photoUrl!)
-                    : null,
-                child: user.photoUrl == null ||
-                        user.photoUrl!.contains('ui-avatars.com')
-                    ? Text(
-                        user.name.isNotEmpty ? user.name[0].toUpperCase() : '?',
-                        style: const TextStyle(
-                          fontSize: 30,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      )
-                    : null,
-              ),
-              Positioned(
-                bottom: 0,
-                right: 0,
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.primary,
-                    shape: BoxShape.circle,
-                  ),
-                  child: IconButton(
-                    icon: const Icon(Icons.camera_alt, color: Colors.white, size: 20),
-                    onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Photo upload coming soon')),
-                      );
-                    },
-                  ),
-                ),
-              ),
-            ],
+    final hasPhoto = user.photoUrl != null &&
+        user.photoUrl!.isNotEmpty &&
+        !user.photoUrl!.contains('ui-avatars.com');
+    final headline = user.headline?.trim();
+
+    return SizedBox(
+      width: double.infinity,
+      child: Column(
+        children: [
+          CircleAvatar(
+            radius: 48,
+            backgroundColor: AppTheme.primaryColor,
+            // The photo sits over the initial, so a photo that fails to load falls back to it.
+            foregroundImage: hasPhoto ? NetworkImage(user.photoUrl!) : null,
+            onForegroundImageError: hasPhoto ? (_, __) {} : null,
+            child: Text(
+              user.name.isNotEmpty ? user.name[0].toUpperCase() : '?',
+              style: const TextStyle(
+                  fontSize: 34,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white),
+            ),
           ),
-        ),
-        const SizedBox(height: 16),
-        Text(
-          user.name,
-          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          user.headline ?? user.role ?? 'Ajiriwa User',
-          style: const TextStyle(fontSize: 16, color: Colors.grey),
-        ),
-        const SizedBox(height: 4),
-        Text(user.email, style: TextStyle(color: Colors.grey.shade600)),
-        const SizedBox(height: 16),
-        OutlinedButton(
-          onPressed: () => context.goNamed(AppRouter.resumeEditPersonal),
-          child: const Text('Edit Profile'),
-        ),
-      ],
+          const SizedBox(height: 14),
+          Text(
+            user.name,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
+                color: AppTheme.darkGray),
+          ),
+          if (headline != null && headline.isNotEmpty) ...[
+            const SizedBox(height: 2),
+            Text(
+              headline,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                  fontSize: 15,
+                  color: Colors.grey.shade700,
+                  fontWeight: FontWeight.w600),
+            ),
+          ],
+          const SizedBox(height: 2),
+          Text(user.email, style: TextStyle(color: Colors.grey.shade600)),
+          const SizedBox(height: 16),
+          OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
+            icon: const Icon(Icons.edit_outlined, size: 18),
+            label: const Text('Edit Profile'),
+            onPressed: () => context.goNamed(AppRouter.resumeEditPersonal),
+          ),
+        ],
+      ),
     );
   }
 
   Widget _buildSectionHeader(String title) {
-    return Text(
-      title,
-      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+    return Text(title, style: Theme.of(context).textTheme.titleMedium);
+  }
+
+  /// A menu row with the icon in a tinted tile.
+  Widget _menuTile({
+    required IconData icon,
+    required String title,
+    String? subtitle,
+    required VoidCallback onTap,
+  }) {
+    return ListTile(
+      leading: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: AppTheme.primaryColor.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Icon(icon, size: 22, color: AppTheme.primaryDarkColor),
+      ),
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+      subtitle: subtitle == null ? null : Text(subtitle),
+      trailing: Icon(Icons.chevron_right, color: Colors.grey.shade400),
+      onTap: onTap,
+    );
+  }
+
+  Widget _menuCard(List<Widget> tiles) {
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          for (var i = 0; i < tiles.length; i++) ...[
+            if (i > 0) const Divider(indent: 72),
+            tiles[i],
+          ],
+        ],
+      ),
     );
   }
 
@@ -201,10 +225,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               candidate['label'] ?? 'CV #${candidate['id']}',
               style: TextStyle(
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                color: isSelected ? Theme.of(context).colorScheme.primary : null,
+                color:
+                    isSelected ? Theme.of(context).colorScheme.primary : null,
               ),
             ),
-            subtitle: candidate['title'] != null ? Text(candidate['title']) : null,
+            subtitle:
+                candidate['title'] != null ? Text(candidate['title']) : null,
             trailing: isSelected
                 ? Icon(Icons.check_circle,
                     color: Theme.of(context).colorScheme.primary)
@@ -221,110 +247,80 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildResumeCard(BuildContext context) {
-    return Card(
-      child: Column(
-        children: [
-          ListTile(
-            leading: const Icon(Icons.description),
-            title: const Text('View Resume'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.goNamed(AppRouter.resumeView),
-          ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.edit),
-            title: const Text('Edit Resume'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.goNamed(AppRouter.resumeEdit),
-          ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.upload_file),
-            title: const Text('Upload Documents'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.goNamed(AppRouter.resumeEditAwards),
-          ),
-        ],
+    return _menuCard([
+      _menuTile(
+        icon: Icons.description_outlined,
+        title: 'View Resume',
+        onTap: () => context.goNamed(AppRouter.resumeView),
       ),
-    );
+      _menuTile(
+        icon: Icons.edit_outlined,
+        title: 'Edit Resume',
+        onTap: () => context.goNamed(AppRouter.resumeEdit),
+      ),
+      _menuTile(
+        icon: Icons.upload_file_outlined,
+        title: 'Upload Documents',
+        onTap: () => context.goNamed(AppRouter.resumeEditAwards),
+      ),
+    ]);
+  }
+
+  Widget _buildJobSearchCard(BuildContext context) {
+    return _menuCard([
+      _menuTile(
+        icon: Icons.auto_awesome_outlined,
+        title: 'Auto-Apply',
+        subtitle: 'Apply to matching jobs automatically',
+        onTap: () => context.pushNamed(AppRouter.autoApply),
+      ),
+      _menuTile(
+        icon: Icons.notifications_active_outlined,
+        title: 'Job Alerts',
+        subtitle: 'Get notified about matching jobs',
+        onTap: () => context.pushNamed(AppRouter.jobAlerts),
+      ),
+    ]);
   }
 
   Widget _buildAccountOptions(BuildContext context) {
-    return Card(
-      child: Column(
-        children: [
-          ListTile(
-            leading: const Icon(Icons.person),
-            title: const Text('Personal Information'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.goNamed(AppRouter.resumeEditPersonal),
-          ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.lock),
-            title: const Text('Change Password'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.goNamed(AppRouter.changePassword),
-          ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.notifications),
-            title: const Text('Notification Settings'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.goNamed(AppRouter.notificationSettings),
-          ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.notifications_active),
-            title: const Text('Job Alerts'),
-            subtitle: const Text('Get notified about matching jobs'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => context.pushNamed(AppRouter.jobAlerts),
-          ),
-        ],
+    return _menuCard([
+      _menuTile(
+        icon: Icons.person_outline,
+        title: 'Personal Information',
+        onTap: () => context.goNamed(AppRouter.resumeEditPersonal),
       ),
-    );
-  }
-
-  Widget _buildAutoApplyCard(BuildContext context) {
-    return Card(
-      child: ListTile(
-        leading: const Icon(Icons.auto_awesome),
-        title: const Text('Auto-Apply'),
-        subtitle: const Text('Apply to matching jobs automatically'),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () => context.pushNamed(AppRouter.autoApply),
+      _menuTile(
+        icon: Icons.lock_outline,
+        title: 'Change Password',
+        onTap: () => context.goNamed(AppRouter.changePassword),
       ),
-    );
+      _menuTile(
+        icon: Icons.notifications_none,
+        title: 'Notification Settings',
+        onTap: () => context.goNamed(AppRouter.notificationSettings),
+      ),
+    ]);
   }
 
   Widget _buildSupportOptions(BuildContext context) {
-    return Card(
-      child: Column(
-        children: [
-          ListTile(
-            leading: const Icon(Icons.help),
-            title: const Text('Help Center'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => _launchUrl('https://ajiriwa.net/help'),
-          ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.message),
-            title: const Text('Contact Support'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => _launchUrl('mailto:support@ajiriwa.net'),
-          ),
-          const Divider(),
-          ListTile(
-            leading: const Icon(Icons.info),
-            title: const Text('About Ajiriwa'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () => _showAboutDialog(context),
-          ),
-        ],
+    return _menuCard([
+      _menuTile(
+        icon: Icons.help_outline,
+        title: 'Help Center',
+        onTap: () => _launchUrl('https://ajiriwa.net/help'),
       ),
-    );
+      _menuTile(
+        icon: Icons.mail_outline,
+        title: 'Contact Support',
+        onTap: () => _launchUrl('mailto:support@ajiriwa.net'),
+      ),
+      _menuTile(
+        icon: Icons.info_outline,
+        title: 'About Ajiriwa',
+        onTap: () => _showAboutDialog(context),
+      ),
+    ]);
   }
 
   Future<void> _launchUrl(String url) async {
