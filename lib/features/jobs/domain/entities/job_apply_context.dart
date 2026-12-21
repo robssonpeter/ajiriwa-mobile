@@ -22,6 +22,10 @@ class JobApplyContext extends Equatable {
   /// Remembered application information (if any)
   final Map<String, dynamic>? remembered;
 
+  /// Whether an application has actually been submitted. A saved draft does not count, so the
+  /// apply form stays open for it (servers that predate the draft fix still report it as applied).
+  bool get hasSubmitted => applied && !(application?.isDraft ?? false);
+
   /// Constructor
   const JobApplyContext({
     required this.job,
@@ -107,6 +111,26 @@ class JobApplication extends Equatable {
 
   /// Application date
   final String appliedAt;
+
+  /// The status in words (the API sends the number).
+  String get statusLabel {
+    const labels = {
+      '0': 'Drafted',
+      '1': 'Applied',
+      '2': 'Rejected',
+      '3': 'Shortlisted',
+      '4': 'To be interviewed',
+      '5': 'Interviewed',
+      '6': 'Selected',
+    };
+    return labels[status.trim()] ?? status;
+  }
+
+  /// A saved draft: work in progress, not a submitted application.
+  bool get isDraft {
+    final value = status.trim().toLowerCase();
+    return value == '0' || value == 'draft' || value == 'drafted';
+  }
 
   /// Constructor
   const JobApplication({
