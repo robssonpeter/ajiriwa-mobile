@@ -121,8 +121,11 @@ class AppRouter {
   static const int savedJobsTabIndex = 3;
   static const int profileTabIndex = 4;
 
+  /// The app's single router. Built once so push-notification taps can navigate it.
+  static final GoRouter router = _buildRouter();
+
   /// Create the GoRouter configuration
-  static GoRouter get router => GoRouter(
+  static GoRouter _buildRouter() => GoRouter(
         initialLocation: dashboardPath,
         routes: [
           // Main scaffold with bottom navigation

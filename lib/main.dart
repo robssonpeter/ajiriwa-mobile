@@ -12,6 +12,7 @@ import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
 import 'core/di/injection_container.dart' as di;
 import 'core/utils/app_logger.dart';
 import 'core/navigation/app_router.dart';
+import 'core/push/push_service.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/bloc/bloc.dart';
 import 'features/dashboard/presentation/bloc/bloc.dart';
@@ -61,6 +62,9 @@ void main() {
     // Initialize dependencies
     await di.init();
 
+    // Push notifications (no-op on platforms without Firebase config)
+    await di.sl<PushService>().init(onOpenPath: AppRouter.router.go);
+
     // Run the app in the same zone as the Flutter binding initialization
     runApp(const AjiriwaApp());
   }, (error, stackTrace) {
@@ -90,7 +94,14 @@ class AjiriwaApp extends StatelessWidget {
           create: (context) => di.sl<CvOptimizationBloc>(),
         ),
       ],
-      child: MaterialApp.router(
+      child: BlocListener<AuthBloc, AuthState>(
+        listenWhen: (previous, current) => current is Authenticated,
+        listener: (context, state) {
+          final push = di.sl<PushService>();
+          push.registerDevice();
+          push.openPending();
+        },
+        child: MaterialApp.router(
         title: 'Ajiriwa',
         theme: AppTheme.lightTheme(),
         darkTheme: AppTheme.darkTheme(),
@@ -104,6 +115,7 @@ class AjiriwaApp extends StatelessWidget {
           FlutterQuillLocalizations.delegate,
         ],
         supportedLocales: const [Locale('en')],
+        ),
       ),
     );
   }

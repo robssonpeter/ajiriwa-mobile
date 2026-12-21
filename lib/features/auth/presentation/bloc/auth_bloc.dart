@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/network/api_client.dart';
+import '../../../../../core/push/push_service.dart';
 import '../../domain/repositories/auth_repository.dart';
 import 'auth_event.dart';
 import 'auth_state.dart';
@@ -12,10 +13,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   /// Auth repository
   final AuthRepository authRepository;
 
+  /// Push service, used to drop this device's push token on logout
+  final PushService? pushService;
+
   StreamSubscription<void>? _unauthorizedSubscription;
 
   /// Constructor
-  AuthBloc({required this.authRepository}) : super(AuthInitial()) {
+  AuthBloc({required this.authRepository, this.pushService}) : super(AuthInitial()) {
     on<CheckAuthStatusEvent>(_onCheckAuthStatus);
     on<LoginEvent>(_onLogin);
     on<RegisterEvent>(_onRegister);
@@ -140,6 +144,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     Emitter<AuthState> emit,
   ) async {
     emit(AuthLoading());
+    // Must run while the API token is still valid
+    await pushService?.unregisterDevice();
     final result = await authRepository.logout();
     result.fold(
       (failure) => emit(AuthError(failure.toString())),

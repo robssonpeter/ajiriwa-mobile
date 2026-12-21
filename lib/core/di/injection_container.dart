@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 
+import '../push/push_service.dart';
 import '../utils/app_logger.dart';
 
 import '../../features/auth/data/datasources/auth_data_source.dart';
@@ -63,7 +64,7 @@ Future<void> init() async {
   // Features - Auth
   // Bloc
   sl.registerFactory(
-    () => AuthBloc(authRepository: sl()),
+    () => AuthBloc(authRepository: sl(), pushService: sl()),
   );
 
   // Repositories
@@ -239,6 +240,8 @@ Future<void> init() async {
       secureStorage: sl(),
     ),
   );
+
+  sl.registerLazySingleton(() => PushService(apiClient: sl()));
 
   // External
   sl.registerLazySingleton(() => Dio());
