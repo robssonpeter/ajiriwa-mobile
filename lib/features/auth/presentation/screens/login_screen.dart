@@ -191,15 +191,15 @@ class _LoginScreenState extends State<LoginScreen> {
                 // Or divider
                 Row(
                   children: [
-                    Expanded(child: Divider(color: Colors.grey.shade400)),
+                    Expanded(child: Divider(color: Theme.of(context).colorScheme.onSurfaceVariant)),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Text(
                         'OR',
-                        style: TextStyle(color: Colors.grey.shade600),
+                        style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                       ),
                     ),
-                    Expanded(child: Divider(color: Colors.grey.shade400)),
+                    Expanded(child: Divider(color: Theme.of(context).colorScheme.onSurfaceVariant)),
                   ],
                 ),
                 const SizedBox(height: 24),
@@ -251,7 +251,7 @@ class _LoginScreenState extends State<LoginScreen> {
           'Sign in to find and apply for jobs',
           style: TextStyle(
             fontSize: 16,
-            color: Colors.grey.shade600,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
       ],
@@ -270,8 +270,8 @@ class _LoginScreenState extends State<LoginScreen> {
               ? null
               : () => context.read<AuthBloc>().add(LoginWithGoogleEvent()),
           style: OutlinedButton.styleFrom(
-            foregroundColor: AppTheme.darkGray,
-            side: BorderSide(color: Colors.grey.shade300),
+            foregroundColor: Theme.of(context).colorScheme.onSurface,
+            side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
           ),
         ),
         if (Platform.isIOS) ...[
@@ -283,8 +283,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 ? null
                 : () => context.read<AuthBloc>().add(LoginWithAppleEvent()),
             style: OutlinedButton.styleFrom(
-              foregroundColor: AppTheme.darkGray,
-              side: BorderSide(color: Colors.grey.shade300),
+              foregroundColor: Theme.of(context).colorScheme.onSurface,
+              side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
             ),
           ),
         ],

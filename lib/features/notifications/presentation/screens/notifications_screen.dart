@@ -172,7 +172,7 @@ class _NotificationTile extends StatelessWidget {
                   color: AppTheme.primaryColor.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(_icon, size: 22, color: AppTheme.primaryDarkColor),
+                child: Icon(_icon, size: 22, color: Theme.of(context).colorScheme.secondary),
               ),
               const SizedBox(width: 12),
               Expanded(

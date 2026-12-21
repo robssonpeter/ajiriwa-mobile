@@ -66,7 +66,7 @@ class _ResumeEditReferenceScreenState extends State<ResumeEditReferenceScreen> {
                     Container(
                       margin: const EdgeInsets.only(top: 12, bottom: 4),
                       width: 40, height: 4,
-                      decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2)),
+                      decoration: BoxDecoration(color: Theme.of(context).colorScheme.outlineVariant, borderRadius: BorderRadius.circular(2)),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -222,7 +222,7 @@ class _ResumeEditReferenceScreenState extends State<ResumeEditReferenceScreen> {
     final primary = Theme.of(context).colorScheme.primary;
 
     return Scaffold(
-      backgroundColor: Colors.grey.shade50,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text('Profile Builder'),
         leading: IconButton(
@@ -312,12 +312,12 @@ class _ResumeEditReferenceScreenState extends State<ResumeEditReferenceScreen> {
                       ResumeSectionCard(
                         child: Column(
                           children: [
-                            Icon(Icons.people_outline, size: 48, color: Colors.grey.shade400),
+                            Icon(Icons.people_outline, size: 48, color: Theme.of(context).colorScheme.onSurfaceVariant),
                             const SizedBox(height: 12),
-                            Text('No referees added yet', style: TextStyle(color: Colors.grey.shade600, fontWeight: FontWeight.w500)),
+                            Text('No referees added yet', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w500)),
                             const SizedBox(height: 4),
                             Text('Add professional references who can vouch for your work',
-                                style: TextStyle(color: Colors.grey.shade400, fontSize: 12), textAlign: TextAlign.center),
+                                style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12), textAlign: TextAlign.center),
                             const SizedBox(height: 16),
                             OutlinedButton.icon(
                               onPressed: () => _showReferenceSheet(context),
@@ -357,22 +357,22 @@ class _ResumeEditReferenceScreenState extends State<ResumeEditReferenceScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(ref.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-                                    Text('${ref.position} · ${ref.company}', style: TextStyle(color: Colors.grey.shade700, fontSize: 12)),
+                                    Text('${ref.position} · ${ref.company}', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12)),
                                     if (ref.relationship != null && ref.relationship!.isNotEmpty)
-                                      Text(ref.relationship!, style: TextStyle(color: Colors.grey.shade500, fontSize: 11)),
+                                      Text(ref.relationship!, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 11)),
                                     const SizedBox(height: 4),
                                     Row(
                                       children: [
                                         if (ref.email != null && ref.email!.isNotEmpty) ...[
-                                          Icon(Icons.email_outlined, size: 12, color: Colors.grey.shade400),
+                                          Icon(Icons.email_outlined, size: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
                                           const SizedBox(width: 3),
-                                          Flexible(child: Text(ref.email!, style: TextStyle(color: Colors.grey.shade500, fontSize: 11), overflow: TextOverflow.ellipsis)),
+                                          Flexible(child: Text(ref.email!, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 11), overflow: TextOverflow.ellipsis)),
                                         ],
                                         if (ref.phone != null && ref.phone!.isNotEmpty) ...[
                                           const SizedBox(width: 8),
-                                          Icon(Icons.phone_outlined, size: 12, color: Colors.grey.shade400),
+                                          Icon(Icons.phone_outlined, size: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
                                           const SizedBox(width: 3),
-                                          Text(ref.phone!, style: TextStyle(color: Colors.grey.shade500, fontSize: 11)),
+                                          Text(ref.phone!, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 11)),
                                         ],
                                       ],
                                     ),

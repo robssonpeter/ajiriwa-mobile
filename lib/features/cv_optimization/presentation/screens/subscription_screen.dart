@@ -25,7 +25,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFB),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
@@ -136,11 +136,11 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
         border: isPopular
             ? Border.all(color: AppTheme.primaryColor, width: 2)
-            : Border.all(color: const Color(0xFFE5E7EB)),
+            : Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: isPopular
@@ -200,14 +200,14 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                       children: [
                         if (hasOffer)
                           Text('KES ${plan.price.toStringAsFixed(0)}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                   fontSize: 13,
-                                  color: Color(0xFF9CA3AF),
+                                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                                   decoration: TextDecoration.lineThrough)),
                         Text('KES ${price.toStringAsFixed(0)}',
                             style: const TextStyle(
                                 fontSize: 22, fontWeight: FontWeight.w800, color: AppTheme.primaryColor)),
-                        const Text('/month', style: TextStyle(fontSize: 11, color: Color(0xFF6B7280))),
+                        Text('/month', style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant)),
                       ],
                     ),
                   ],
@@ -217,7 +217,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF0FDF4),
+                      color: AppTheme.primaryColor.withValues(alpha: 0.08),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Row(
@@ -233,7 +233,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                 ],
                 if (plan.features.isNotEmpty) ...[
                   const SizedBox(height: 16),
-                  const Divider(color: Color(0xFFE5E7EB)),
+                  Divider(color: Theme.of(context).colorScheme.outlineVariant),
                   const SizedBox(height: 12),
                   ...plan.features.take(6).map((f) => Padding(
                         padding: const EdgeInsets.only(bottom: 8),
@@ -243,7 +243,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(f,
-                                  style: const TextStyle(fontSize: 13, color: Color(0xFF374151))),
+                                  style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurface)),
                             ),
                           ],
                         ),
@@ -281,7 +281,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
           children: [
             const Icon(Icons.error_outline_rounded, size: 48, color: Colors.red),
             const SizedBox(height: 16),
-            Text(message, textAlign: TextAlign.center, style: const TextStyle(color: Color(0xFF6B7280))),
+            Text(message, textAlign: TextAlign.center, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
             const SizedBox(height: 16),
             ElevatedButton(
               onPressed: () => context.read<CvOptimizationBloc>().add(const LoadSubscriptionPlans()),
@@ -296,18 +296,18 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 
   Widget _buildSkeleton() {
     return Shimmer.fromColors(
-      baseColor: const Color(0xFFE5E7EB),
-      highlightColor: const Color(0xFFF9FAFB),
+      baseColor: Theme.of(context).colorScheme.outlineVariant,
+      highlightColor: Theme.of(context).colorScheme.surface,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            Container(height: 180, decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16))),
+            Container(height: 180, decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(16))),
             const SizedBox(height: 16),
             ...List.generate(3, (_) => Container(
               margin: const EdgeInsets.only(bottom: 16),
               height: 260,
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(16)),
             )),
           ],
         ),
@@ -391,7 +391,7 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
                 textAlign: TextAlign.center),
             const SizedBox(height: 8),
             Text(message,
-                style: const TextStyle(fontSize: 13, color: Color(0xFF6B7280)),
+                style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
                 textAlign: TextAlign.center),
           ],
         ),
@@ -444,7 +444,7 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
           actions: [
             if (!_isLoading)
               IconButton(
-                icon: const Icon(Icons.refresh_rounded, color: Color(0xFF6B7280)),
+                icon: Icon(Icons.refresh_rounded, color: Theme.of(context).colorScheme.onSurfaceVariant),
                 onPressed: () => _controller.reload(),
               ),
           ],
@@ -453,13 +453,13 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
           children: [
             WebViewWidget(controller: _controller),
             if (_isLoading)
-              const Center(
+              Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CircularProgressIndicator(color: AppTheme.primaryColor),
                     SizedBox(height: 16),
-                    Text('Loading secure payment...', style: TextStyle(color: Color(0xFF6B7280))),
+                    Text('Loading secure payment...', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
                   ],
                 ),
               ),

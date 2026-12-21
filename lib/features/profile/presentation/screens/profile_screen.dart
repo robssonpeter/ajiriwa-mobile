@@ -124,10 +124,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           Text(
             user.name,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w800,
-                color: AppTheme.darkGray),
+                color: Theme.of(context).colorScheme.onSurface),
           ),
           if (headline != null && headline.isNotEmpty) ...[
             const SizedBox(height: 2),
@@ -136,12 +136,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               textAlign: TextAlign.center,
               style: TextStyle(
                   fontSize: 15,
-                  color: Colors.grey.shade700,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                   fontWeight: FontWeight.w600),
             ),
           ],
           const SizedBox(height: 2),
-          Text(user.email, style: TextStyle(color: Colors.grey.shade600)),
+          Text(user.email, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
           const SizedBox(height: 16),
           OutlinedButton.icon(
             style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
@@ -173,11 +173,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
           color: AppTheme.primaryColor.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(10),
         ),
-        child: Icon(icon, size: 22, color: AppTheme.primaryDarkColor),
+        child: Icon(icon, size: 22, color: Theme.of(context).colorScheme.secondary),
       ),
       title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
       subtitle: subtitle == null ? null : Text(subtitle),
-      trailing: Icon(Icons.chevron_right, color: Colors.grey.shade400),
+      trailing: Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.onSurfaceVariant),
       onTap: onTap,
     );
   }
@@ -201,7 +201,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: Colors.grey.shade200),
+        side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
       ),
       child: ListView.separated(
         shrinkWrap: true,
@@ -215,12 +215,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
             leading: CircleAvatar(
               backgroundColor: isSelected
                   ? Theme.of(context).colorScheme.primary.withOpacity(0.1)
-                  : Colors.grey.shade100,
+                  : Theme.of(context).colorScheme.surfaceContainerHighest,
               child: Icon(
                 Icons.person,
                 color: isSelected
                     ? Theme.of(context).colorScheme.primary
-                    : Colors.grey,
+                    : Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
             title: Text(
@@ -412,8 +412,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _buildProfileSkeleton() {
     return Shimmer.fromColors(
-      baseColor: Colors.grey.shade200,
-      highlightColor: Colors.grey.shade50,
+      baseColor: Theme.of(context).colorScheme.outlineVariant,
+      highlightColor: Theme.of(context).colorScheme.surface,
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -423,8 +423,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Container(
                     width: 80,
                     height: 80,
-                    decoration: const BoxDecoration(
-                        color: Colors.white, shape: BoxShape.circle)),
+                    decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.surface, shape: BoxShape.circle)),
                 const SizedBox(width: 16),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -433,14 +433,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         width: 180,
                         height: 20,
                         decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                             borderRadius: BorderRadius.circular(4))),
                     const SizedBox(height: 8),
                     Container(
                         width: 140,
                         height: 14,
                         decoration: BoxDecoration(
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                             borderRadius: BorderRadius.circular(4))),
                   ],
                 ),
@@ -456,14 +456,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       width: 100,
                       height: 18,
                       decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: Theme.of(context).colorScheme.surface,
                           borderRadius: BorderRadius.circular(4))),
                   const SizedBox(height: 16),
                   Container(
                       width: double.infinity,
                       height: 70,
                       decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: Theme.of(context).colorScheme.surface,
                           borderRadius: BorderRadius.circular(12))),
                   const SizedBox(height: 24),
                 ],

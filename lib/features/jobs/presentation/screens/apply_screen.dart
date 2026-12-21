@@ -241,7 +241,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
                     _jobDetails?.company.name ?? 'Company Name',
                     style: TextStyle(
                       fontSize: 16,
-                      color: Colors.grey.shade600,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ],
@@ -313,11 +313,11 @@ class _ApplyScreenState extends State<ApplyScreen> {
             ),
           ),
           const SizedBox(height: 8),
-          const Text(
+          Text(
             'Select certificates to attach to your application:',
             style: TextStyle(
               fontSize: 14,
-              color: Colors.grey,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 8),
@@ -354,13 +354,13 @@ class _ApplyScreenState extends State<ApplyScreen> {
         if (state is ApplySubmitting)
           Positioned.fill(
             child: Container(
-              color: Colors.black54, // Semi-transparent overlay
-              child: const Center(
+              color: Theme.of(context).colorScheme.onSurfaceVariant, // Semi-transparent overlay
+              child: Center(
                 child: SizedBox(
                   width: 150,
                   height: 150,
                   child: Card(
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -404,7 +404,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
             const SizedBox(height: 12),
             Text(
               'Your application for ${_jobDetails?.title ?? "the job"} has been submitted.',
-              style: const TextStyle(fontSize: 16, color: Colors.grey),
+              style: TextStyle(fontSize: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 40),
@@ -469,7 +469,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
             const SizedBox(height: 12),
             Text(
               'You have already submitted an application for ${_jobDetails?.title ?? "this job"}.',
-              style: const TextStyle(fontSize: 16, color: Colors.grey),
+              style: TextStyle(fontSize: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
               textAlign: TextAlign.center,
             ),
             if (application != null) ...[
@@ -550,7 +550,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
             const SizedBox(height: 12),
             Text(
               message,
-              style: const TextStyle(fontSize: 16, color: Colors.grey),
+              style: TextStyle(fontSize: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 40),
@@ -617,7 +617,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
       height: height,
       width: width ?? double.infinity,
       decoration: BoxDecoration(
-        color: Colors.grey.shade300,
+        color: Theme.of(context).colorScheme.outlineVariant,
         borderRadius: BorderRadius.circular(isCard ? 8.0 : 4.0),
       ),
     );
@@ -648,7 +648,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
                 question.description!,
                 style: TextStyle(
                   fontSize: 14,
-                  color: Colors.grey.shade600,
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
             ],

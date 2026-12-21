@@ -74,7 +74,7 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                     Container(
                       margin: const EdgeInsets.only(top: 12, bottom: 4),
                       width: 40, height: 4,
-                      decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2)),
+                      decoration: BoxDecoration(color: Theme.of(context).colorScheme.outlineVariant, borderRadius: BorderRadius.circular(2)),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -198,14 +198,14 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                               const SizedBox(height: 8),
                               Row(
                                 children: [
-                                  Icon(Icons.attach_file, size: 20, color: Colors.grey.shade600),
+                                  Icon(Icons.attach_file, size: 20, color: Theme.of(context).colorScheme.onSurfaceVariant),
                                   const SizedBox(width: 8),
                                   Text(
                                     'Attachment (Optional)',
                                     style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600,
-                                      color: Colors.grey.shade700,
+                                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                                     ),
                                   ),
                                 ],
@@ -216,9 +216,9 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                                   padding: const EdgeInsets.all(8),
                                   margin: const EdgeInsets.only(bottom: 8),
                                   decoration: BoxDecoration(
-                                    color: Colors.blue.shade50,
+                                    color: Colors.blue.withValues(alpha: 0.1),
                                     borderRadius: BorderRadius.circular(8),
-                                    border: Border.all(color: Colors.blue.shade100),
+                                    border: Border.all(color: Colors.blue.withValues(alpha: 0.18)),
                                   ),
                                   child: Row(
                                     children: [
@@ -343,7 +343,7 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
     final primary = Theme.of(context).colorScheme.primary;
 
     return Scaffold(
-      backgroundColor: Colors.grey.shade50,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text('Profile Builder'),
         leading: IconButton(
@@ -437,13 +437,13 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                       ResumeSectionCard(
                         child: Column(
                           children: [
-                            Icon(Icons.workspace_premium_outlined, size: 48, color: Colors.grey.shade400),
+                            Icon(Icons.workspace_premium_outlined, size: 48, color: Theme.of(context).colorScheme.onSurfaceVariant),
                             const SizedBox(height: 12),
                             Text('No certifications added yet',
-                                style: TextStyle(color: Colors.grey.shade600, fontWeight: FontWeight.w500)),
+                                style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w500)),
                             const SizedBox(height: 4),
                             Text('Add your professional certifications and awards',
-                                style: TextStyle(color: Colors.grey.shade400, fontSize: 12), textAlign: TextAlign.center),
+                                style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12), textAlign: TextAlign.center),
                             const SizedBox(height: 16),
                             OutlinedButton.icon(
                               onPressed: () => _showAwardSheet(context),
@@ -494,13 +494,13 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(award.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-                                      Text(award.issuer, style: TextStyle(color: Colors.grey.shade700, fontSize: 13)),
+                                      Text(award.issuer, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 13)),
                                       if (dateStr.isNotEmpty)
                                         Row(
                                           children: [
-                                            Icon(Icons.calendar_today_outlined, size: 12, color: Colors.grey.shade400),
+                                            Icon(Icons.calendar_today_outlined, size: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
                                             const SizedBox(width: 4),
-                                            Text(dateStr, style: TextStyle(color: Colors.grey.shade500, fontSize: 12)),
+                                            Text(dateStr, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12)),
                                           ],
                                         ),
                                       if (award.industry != null && award.industry!.isNotEmpty)

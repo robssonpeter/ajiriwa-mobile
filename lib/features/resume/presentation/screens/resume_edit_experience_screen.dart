@@ -98,9 +98,9 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                   ),
                 ],
               ),
-              const Text(
+              Text(
                 'Choose a refined description for your role.',
-                style: TextStyle(color: Colors.grey),
+                style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
               const SizedBox(height: 20),
               Expanded(
@@ -179,7 +179,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                       Container(
                         margin: const EdgeInsets.only(top: 12, bottom: 4),
                         width: 40, height: 4,
-                        decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2)),
+                        decoration: BoxDecoration(color: Theme.of(context).colorScheme.outlineVariant, borderRadius: BorderRadius.circular(2)),
                       ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -411,7 +411,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
     final primary = Theme.of(context).colorScheme.primary;
 
     return Scaffold(
-      backgroundColor: Colors.grey.shade50,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text('Profile Builder'),
         leading: IconButton(
@@ -506,13 +506,13 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                       ResumeSectionCard(
                         child: Column(
                           children: [
-                            Icon(Icons.work_off_outlined, size: 48, color: Colors.grey.shade400),
+                            Icon(Icons.work_off_outlined, size: 48, color: Theme.of(context).colorScheme.onSurfaceVariant),
                             const SizedBox(height: 12),
                             Text('No work experience added yet',
-                                style: TextStyle(color: Colors.grey.shade600, fontWeight: FontWeight.w500)),
+                                style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w500)),
                             const SizedBox(height: 4),
                             Text('Tap the button below to add your first experience',
-                                style: TextStyle(color: Colors.grey.shade400, fontSize: 12), textAlign: TextAlign.center),
+                                style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12), textAlign: TextAlign.center),
                             const SizedBox(height: 16),
                             OutlinedButton.icon(
                               onPressed: () => _showExperienceSheet(context),
@@ -567,7 +567,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Text(exp.jobTitle, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
-                                          Text(exp.company, style: TextStyle(color: Colors.grey.shade700, fontSize: 13)),
+                                          Text(exp.company, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 13)),
                                         ],
                                       ),
                                     ),
@@ -586,14 +586,14 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                                 const SizedBox(height: 8),
                                 Row(
                                   children: [
-                                    Icon(Icons.calendar_today_outlined, size: 13, color: Colors.grey.shade500),
+                                    Icon(Icons.calendar_today_outlined, size: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
                                     const SizedBox(width: 4),
-                                    Text('$startStr – $endStr', style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
+                                    Text('$startStr – $endStr', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12)),
                                     if (countryName.isNotEmpty) ...[
                                       const SizedBox(width: 12),
-                                      Icon(Icons.location_on_outlined, size: 13, color: Colors.grey.shade500),
+                                      Icon(Icons.location_on_outlined, size: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
                                       const SizedBox(width: 4),
-                                      Text(countryName, style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
+                                      Text(countryName, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12)),
                                     ],
                                   ],
                                 ),

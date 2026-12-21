@@ -184,7 +184,7 @@ class ApplicationsScreen extends StatelessWidget {
                       application.companyName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: Colors.grey.shade600),
+                      style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                     ),
                     const SizedBox(height: 10),
                     Row(
@@ -196,7 +196,7 @@ class ApplicationsScreen extends StatelessWidget {
                             when,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+                            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12),
                           ),
                         ),
                       ],
@@ -204,7 +204,7 @@ class ApplicationsScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(Icons.chevron_right, color: Colors.grey.shade400),
+              Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.onSurfaceVariant),
             ],
           ),
         ),
@@ -217,7 +217,7 @@ class ApplicationsScreen extends StatelessWidget {
     final Color color;
     switch (status) {
       case 'Drafted':
-        color = Colors.grey.shade700;
+        color = Theme.of(context).colorScheme.onSurfaceVariant;
         break;
       case 'Applied':
         color = Colors.blue.shade700;
@@ -235,10 +235,10 @@ class ApplicationsScreen extends StatelessWidget {
         color = Colors.deepPurple.shade600;
         break;
       case 'Selected':
-        color = AppTheme.primaryDarkColor;
+        color = Theme.of(context).colorScheme.secondary;
         break;
       default:
-        color = Colors.grey.shade700;
+        color = Theme.of(context).colorScheme.onSurfaceVariant;
     }
 
     return Container(
@@ -288,20 +288,20 @@ class ApplicationsScreen extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(), // Disable scrolling
       shrinkWrap: true, // Ensure the ListView takes only the space it needs
       itemCount: 5, // Show 5 skeleton cards
-      itemBuilder: (context, index) => _buildSkeletonApplicationCard(),
+      itemBuilder: (context, index) => _buildSkeletonApplicationCard(context),
     );
   }
 
   /// Build a skeleton loading UI for a single application card
-  Widget _buildSkeletonApplicationCard() {
+  Widget _buildSkeletonApplicationCard(BuildContext context) {
     return Card(
       margin: const EdgeInsets.only(bottom: 16.0),
       child: Container(
         width: double.infinity,
         height: 150, // Adjusted height for application card
         child: Shimmer.fromColors(
-          baseColor: Colors.grey.shade400,
-          highlightColor: Colors.grey.shade50,
+          baseColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+          highlightColor: Theme.of(context).colorScheme.surface,
           child: Padding(
             padding: const EdgeInsets.all(16.0),
             child: Column(
@@ -318,13 +318,13 @@ class ApplicationsScreen extends StatelessWidget {
                           Container(
                             width: double.infinity,
                             height: 16,
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                           ),
                           const SizedBox(height: 8),
                           Container(
                             width: 150,
                             height: 12,
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                           ),
                         ],
                       ),
@@ -334,7 +334,7 @@ class ApplicationsScreen extends StatelessWidget {
                       width: 80,
                       height: 24,
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(16),
                       ),
                     ),
@@ -349,7 +349,7 @@ class ApplicationsScreen extends StatelessWidget {
                       child: Container(
                         width: double.infinity,
                         height: 12,
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -358,7 +358,7 @@ class ApplicationsScreen extends StatelessWidget {
                       width: 100,
                       height: 24,
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),

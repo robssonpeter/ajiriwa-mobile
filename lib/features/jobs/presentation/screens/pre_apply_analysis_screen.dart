@@ -95,7 +95,7 @@ class _PreApplyAnalysisView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.analytics_outlined, size: 72, color: Colors.grey.shade400),
+            Icon(Icons.analytics_outlined, size: 72, color: Theme.of(context).colorScheme.onSurfaceVariant),
             const SizedBox(height: 16),
             Text(
               'No analysis yet for this job',
@@ -106,7 +106,7 @@ class _PreApplyAnalysisView extends StatelessWidget {
             Text(
               'Go to the apply form, fill in your cover letter and screening answers, then tap "Analyze My Application" to get AI-powered feedback.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey.shade600),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 24),
             OutlinedButton(
@@ -144,7 +144,7 @@ class _PreApplyAnalysisView extends StatelessWidget {
                   ? 'Pre-application analysis is a premium feature. Upgrade your plan to access it.'
                   : state.message,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey.shade600),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 24),
             if (state.isSubscriptionRequired)
@@ -329,7 +329,7 @@ class _AnalyzingView extends StatelessWidget {
             Text(
               'Our AI is reviewing your profile and application against the job requirements.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey.shade600),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
           ],
         ),
@@ -358,7 +358,7 @@ class _ScoreCard extends StatelessWidget {
                 children: [
                   CircularProgressIndicator(
                     value: analysis.score / 100,
-                    backgroundColor: Colors.grey.shade200,
+                    backgroundColor: Theme.of(context).colorScheme.outlineVariant,
                     valueColor: AlwaysStoppedAnimation<Color>(color),
                     strokeWidth: 8,
                   ),
@@ -385,7 +385,7 @@ class _ScoreCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     'Ranking: ${analysis.rankingScore}/10',
-                    style: TextStyle(color: Colors.grey.shade600),
+                    style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                   ),
                   const SizedBox(height: 4),
                   Text(
@@ -467,7 +467,7 @@ class _KeywordChip extends StatelessWidget {
   Widget build(BuildContext context) {
     return Chip(
       label: Text(keyword, style: const TextStyle(fontSize: 12)),
-      backgroundColor: matched ? Colors.green.shade50 : Colors.red.shade50,
+      backgroundColor: matched ? Colors.green.withValues(alpha: 0.1) : Colors.red.withValues(alpha: 0.1),
       side: BorderSide(
         color: matched ? Colors.green.shade300 : Colors.red.shade300,
       ),

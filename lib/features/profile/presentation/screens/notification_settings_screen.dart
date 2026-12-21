@@ -123,7 +123,7 @@ class _NotificationSettingsScreenState
                       Text(
                         'Choose which updates are sent to your phone. Everything still appears in your notifications list.',
                         style: TextStyle(
-                            fontSize: 15, color: Colors.grey.shade600),
+                            fontSize: 15, color: Theme.of(context).colorScheme.onSurfaceVariant),
                       ),
                       const SizedBox(height: 16),
                       Card(
@@ -194,7 +194,7 @@ class _NotificationSettingsScreenState
           color: AppTheme.primaryColor.withValues(alpha: 0.1),
           borderRadius: BorderRadius.circular(10),
         ),
-        child: Icon(icon, size: 22, color: AppTheme.primaryDarkColor),
+        child: Icon(icon, size: 22, color: Theme.of(context).colorScheme.secondary),
       ),
       title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
       subtitle: Text(subtitle),

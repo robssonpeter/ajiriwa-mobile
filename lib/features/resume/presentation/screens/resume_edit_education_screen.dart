@@ -99,9 +99,9 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                   ),
                 ],
               ),
-              const Text(
+              Text(
                 'Choose a refined description for your education.',
-                style: TextStyle(color: Colors.grey),
+                style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
               const SizedBox(height: 20),
               Expanded(
@@ -174,7 +174,7 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                     Container(
                       margin: const EdgeInsets.only(top: 12, bottom: 4),
                       width: 40, height: 4,
-                      decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2)),
+                      decoration: BoxDecoration(color: Theme.of(context).colorScheme.outlineVariant, borderRadius: BorderRadius.circular(2)),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -402,7 +402,7 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
     final primary = Theme.of(context).colorScheme.primary;
 
     return Scaffold(
-      backgroundColor: Colors.grey.shade50,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text('Profile Builder'),
         leading: IconButton(
@@ -495,12 +495,12 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                       ResumeSectionCard(
                         child: Column(
                           children: [
-                            Icon(Icons.school_outlined, size: 48, color: Colors.grey.shade400),
+                            Icon(Icons.school_outlined, size: 48, color: Theme.of(context).colorScheme.onSurfaceVariant),
                             const SizedBox(height: 12),
-                            Text('No education added yet', style: TextStyle(color: Colors.grey.shade600, fontWeight: FontWeight.w500)),
+                            Text('No education added yet', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w500)),
                             const SizedBox(height: 4),
                             Text('Tap the button below to add your qualifications',
-                                style: TextStyle(color: Colors.grey.shade400, fontSize: 12), textAlign: TextAlign.center),
+                                style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12), textAlign: TextAlign.center),
                             const SizedBox(height: 16),
                             OutlinedButton.icon(
                               onPressed: () => _showEducationSheet(context),
@@ -539,15 +539,15 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(edu.degree, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
-                                      Text(edu.institution, style: TextStyle(color: Colors.grey.shade700, fontSize: 13)),
+                                      Text(edu.institution, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 13)),
                                       if (edu.fieldOfStudy != null && edu.fieldOfStudy!.isNotEmpty)
-                                        Text(edu.fieldOfStudy!, style: TextStyle(color: Colors.grey.shade500, fontSize: 12)),
+                                        Text(edu.fieldOfStudy!, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12)),
                                       const SizedBox(height: 4),
                                       Row(
                                         children: [
-                                          Icon(Icons.calendar_today_outlined, size: 12, color: Colors.grey.shade400),
+                                          Icon(Icons.calendar_today_outlined, size: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
                                           const SizedBox(width: 4),
-                                          Text('${edu.startDate} – $endStr', style: TextStyle(color: Colors.grey.shade500, fontSize: 12)),
+                                          Text('${edu.startDate} – $endStr', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12)),
                                         ],
                                       ),
                                     ],

@@ -68,9 +68,9 @@ class JobViewScreen extends StatelessWidget {
                 // Show the apply button at the bottom of the screen when job details are loaded
                 bottomNavigationBar: jobState is JobLoaded
                     ? DecoratedBox(
-                        decoration: const BoxDecoration(
-                          color: Colors.white,
-                          border: Border(top: BorderSide(color: AppTheme.border)),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.surface,
+                          border: Border(top: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
                         ),
                         child: SafeArea(
                           top: false,
@@ -148,8 +148,8 @@ class JobViewScreen extends StatelessWidget {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16.0),
       child: Shimmer.fromColors(
-        baseColor: Colors.grey.shade400,
-        highlightColor: Colors.grey.shade50,
+        baseColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+        highlightColor: Theme.of(context).colorScheme.surface,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -170,14 +170,14 @@ class JobViewScreen extends StatelessWidget {
                       Container(
                         width: 200,
                         height: 20,
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                       ),
                       const SizedBox(height: 4),
                       // Location placeholder
                       Container(
                         width: 150,
                         height: 16,
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                       ),
                     ],
                   ),
@@ -194,11 +194,11 @@ class JobViewScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     // Job type row
-                    _buildSkeletonDetailRow(),
+                    _buildSkeletonDetailRow(context),
                     // Deadline row
-                    _buildSkeletonDetailRow(),
+                    _buildSkeletonDetailRow(context),
                     // Salary row (optional)
-                    _buildSkeletonDetailRow(),
+                    _buildSkeletonDetailRow(context),
                   ],
                 ),
               ),
@@ -210,7 +210,7 @@ class JobViewScreen extends StatelessWidget {
             Container(
               width: 150,
               height: 24,
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.surface,
             ),
             const SizedBox(height: 8),
 
@@ -219,7 +219,7 @@ class JobViewScreen extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(16.0),
               decoration: BoxDecoration(
-                color: Colors.grey.shade50,
+                color: Theme.of(context).colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(8.0),
               ),
               child: Column(
@@ -229,19 +229,19 @@ class JobViewScreen extends StatelessWidget {
                   Container(
                     width: double.infinity,
                     height: 16,
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                   ),
                   const SizedBox(height: 8),
                   Container(
                     width: double.infinity,
                     height: 16,
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                   ),
                   const SizedBox(height: 8),
                   Container(
                     width: MediaQuery.of(context).size.width * 0.7,
                     height: 16,
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                   ),
                   const SizedBox(height: 24),
 
@@ -249,13 +249,13 @@ class JobViewScreen extends StatelessWidget {
                   Container(
                     width: double.infinity,
                     height: 16,
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                   ),
                   const SizedBox(height: 8),
                   Container(
                     width: double.infinity,
                     height: 16,
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                   ),
                   const SizedBox(height: 24),
 
@@ -267,15 +267,15 @@ class JobViewScreen extends StatelessWidget {
                         width: 8,
                         height: 8,
                         margin: const EdgeInsets.only(top: 4, right: 8),
-                        decoration: const BoxDecoration(
-                          color: Colors.white,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.surface,
                           shape: BoxShape.circle,
                         ),
                       ),
                       Expanded(
                         child: Container(
                           height: 16,
-                          color: Colors.white,
+                          color: Theme.of(context).colorScheme.surface,
                         ),
                       ),
                     ],
@@ -288,15 +288,15 @@ class JobViewScreen extends StatelessWidget {
                         width: 8,
                         height: 8,
                         margin: const EdgeInsets.only(top: 4, right: 8),
-                        decoration: const BoxDecoration(
-                          color: Colors.white,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.surface,
                           shape: BoxShape.circle,
                         ),
                       ),
                       Expanded(
                         child: Container(
                           height: 16,
-                          color: Colors.white,
+                          color: Theme.of(context).colorScheme.surface,
                         ),
                       ),
                     ],
@@ -309,15 +309,15 @@ class JobViewScreen extends StatelessWidget {
                         width: 8,
                         height: 8,
                         margin: const EdgeInsets.only(top: 4, right: 8),
-                        decoration: const BoxDecoration(
-                          color: Colors.white,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.surface,
                           shape: BoxShape.circle,
                         ),
                       ),
                       Expanded(
                         child: Container(
                           height: 16,
-                          color: Colors.white,
+                          color: Theme.of(context).colorScheme.surface,
                         ),
                       ),
                     ],
@@ -328,13 +328,13 @@ class JobViewScreen extends StatelessWidget {
                   Container(
                     width: double.infinity,
                     height: 16,
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                   ),
                   const SizedBox(height: 8),
                   Container(
                     width: MediaQuery.of(context).size.width * 0.5,
                     height: 16,
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                   ),
                 ],
               ),
@@ -347,7 +347,7 @@ class JobViewScreen extends StatelessWidget {
   }
 
   /// Build skeleton detail row for job details card
-  Widget _buildSkeletonDetailRow() {
+  Widget _buildSkeletonDetailRow(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 12.0),
       child: Row(
@@ -357,14 +357,14 @@ class JobViewScreen extends StatelessWidget {
           Container(
             width: 100,
             height: 16,
-            color: Colors.white,
+            color: Theme.of(context).colorScheme.surface,
           ),
           const SizedBox(width: 16),
           // Value placeholder
           Expanded(
             child: Container(
               height: 16,
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.surface,
             ),
           ),
         ],
@@ -405,7 +405,7 @@ class JobViewScreen extends StatelessWidget {
                             const SizedBox(height: 4),
                             Text(
                               jobDetails.company.name,
-                              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.grey.shade700),
+                              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurfaceVariant),
                             ),
                           ],
                         ),
@@ -417,11 +417,11 @@ class JobViewScreen extends StatelessWidget {
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      _buildFactChip(Icons.location_on_outlined, jobDetails.location),
-                      _buildFactChip(Icons.work_outline, jobDetails.type.name),
+                      _buildFactChip(context, Icons.location_on_outlined, jobDetails.location),
+                      _buildFactChip(context, Icons.work_outline, jobDetails.type.name),
                       if (jobDetails.deadline.isNotEmpty)
-                        _buildFactChip(Icons.event_outlined, 'Closes ${_prettyDate(jobDetails.deadline)}'),
-                      if (salary != null) _buildFactChip(Icons.payments_outlined, salary),
+                        _buildFactChip(context, Icons.event_outlined, 'Closes ${_prettyDate(jobDetails.deadline)}'),
+                      if (salary != null) _buildFactChip(context, Icons.payments_outlined, salary),
                     ],
                   ),
                 ],
@@ -466,7 +466,7 @@ class JobViewScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildFactChip(IconData icon, String text) {
+  Widget _buildFactChip(BuildContext context, IconData icon, String text) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
@@ -476,12 +476,12 @@ class JobViewScreen extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 16, color: AppTheme.primaryDarkColor),
+          Icon(icon, size: 16, color: Theme.of(context).colorScheme.secondary),
           const SizedBox(width: 6),
           Flexible(
             child: Text(
               text,
-              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppTheme.darkGray),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface),
             ),
           ),
         ],
@@ -750,7 +750,7 @@ class JobViewScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16.0),
               decoration: BoxDecoration(
-                color: Colors.grey.shade100,
+                color: Theme.of(context).colorScheme.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(8.0),
               ),
               constraints: BoxConstraints(
@@ -818,7 +818,7 @@ class JobViewScreen extends StatelessWidget {
           onPressed: null, // Disabled
           style: ElevatedButton.styleFrom(
             padding: const EdgeInsets.symmetric(vertical: 16.0),
-            backgroundColor: Colors.grey.shade300,
+            backgroundColor: Theme.of(context).colorScheme.outlineVariant,
           ),
           child: const Text(
             'Error: Invalid Job ID',

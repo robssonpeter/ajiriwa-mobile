@@ -34,7 +34,7 @@ class EmptyState extends StatelessWidget {
                 color: AppTheme.primaryColor.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 40, color: AppTheme.primaryDarkColor),
+              child: Icon(icon, size: 40, color: Theme.of(context).colorScheme.secondary),
             ),
             const SizedBox(height: 20),
             Text(
@@ -47,7 +47,7 @@ class EmptyState extends StatelessWidget {
               Text(
                 message!,
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.grey.shade600, height: 1.4),
+                style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.4),
               ),
             ],
             if (actionLabel != null && onAction != null) ...[

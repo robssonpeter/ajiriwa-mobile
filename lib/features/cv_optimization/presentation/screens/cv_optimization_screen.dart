@@ -72,7 +72,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFB),
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
@@ -87,12 +87,12 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF1A1A2E))),
             if (widget.jobTitle != null)
               Text(widget.jobTitle!,
-                  style: const TextStyle(fontSize: 11, color: Color(0xFF6B7280), fontWeight: FontWeight.w400)),
+                  style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w400)),
           ],
         ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh_rounded, color: Color(0xFF6B7280)),
+            icon: Icon(Icons.refresh_rounded, color: Theme.of(context).colorScheme.onSurfaceVariant),
             onPressed: _loadOptimizations,
           ),
         ],
@@ -282,7 +282,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(14),
         boxShadow: [
           BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 8, offset: const Offset(0, 2)),
@@ -316,7 +316,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
                             overflow: TextOverflow.ellipsis),
                       if (opt.companyName != null)
                         Text(opt.companyName!,
-                            style: const TextStyle(fontSize: 11, color: Color(0xFF6B7280))),
+                            style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant)),
                     ],
                   ),
                 ),
@@ -331,7 +331,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
               children: [
                 Text(
                   _formatDate(opt.createdAt),
-                  style: const TextStyle(fontSize: 11, color: Color(0xFF9CA3AF)),
+                  style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant),
                 ),
                 const Spacer(),
                 if (opt.isCompleted) ...[
@@ -383,7 +383,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
         label = 'Failed';
         break;
       default:
-        color = Colors.grey;
+        color = Theme.of(context).colorScheme.onSurfaceVariant;
         label = status;
     }
     return Container(
@@ -403,12 +403,12 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('AI is optimizing your CV...', style: TextStyle(fontSize: 11, color: Color(0xFF6B7280))),
+          Text('AI is optimizing your CV...', style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant)),
           const SizedBox(height: 6),
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
             child: LinearProgressIndicator(
-              backgroundColor: const Color(0xFFE5E7EB),
+              backgroundColor: Theme.of(context).colorScheme.outlineVariant,
               valueColor: AlwaysStoppedAnimation<Color>(AppTheme.primaryColor),
               minHeight: 6,
             ),
@@ -496,7 +496,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
                   ? 'Optimize your CV for this job to increase your chances of getting hired.'
                   : 'Browse jobs and optimize your CV for specific positions.',
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 13, color: Color(0xFF6B7280), height: 1.5),
+              style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.5),
             ),
             const SizedBox(height: 24),
             OutlinedButton.icon(
@@ -523,18 +523,18 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
 
   Widget _buildSkeleton() {
     return Shimmer.fromColors(
-      baseColor: const Color(0xFFE5E7EB),
-      highlightColor: const Color(0xFFF9FAFB),
+      baseColor: Theme.of(context).colorScheme.outlineVariant,
+      highlightColor: Theme.of(context).colorScheme.surface,
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            Container(height: 160, decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16))),
+            Container(height: 160, decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(16))),
             const SizedBox(height: 16),
             ...List.generate(3, (_) => Container(
               margin: const EdgeInsets.only(bottom: 12),
               height: 100,
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
+              decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(14)),
             )),
           ],
         ),
@@ -575,8 +575,8 @@ class _PdfWebViewScreen extends StatelessWidget {
             const Text('Your optimized CV is ready!',
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
             const SizedBox(height: 8),
-            const Text('Tap below to open the PDF',
-                style: TextStyle(fontSize: 13, color: Color(0xFF6B7280))),
+            Text('Tap below to open the PDF',
+                style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant)),
             const SizedBox(height: 24),
             ElevatedButton.icon(
               onPressed: () async {

@@ -116,7 +116,7 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
           if (!didPop) _goBack();
         },
         child: Scaffold(
-          backgroundColor: Colors.grey.shade50,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           appBar: AppBar(
             title: const Text('Profile Builder'),
             leading: IconButton(

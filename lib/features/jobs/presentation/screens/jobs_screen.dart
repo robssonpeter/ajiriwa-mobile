@@ -380,7 +380,7 @@ class _JobsScreenState extends State<JobsScreen> {
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(14),
       side: BorderSide(
-        color: isSponsored ? primary.withValues(alpha: 0.6) : Colors.grey.shade200,
+        color: isSponsored ? primary.withValues(alpha: 0.6) : Theme.of(context).colorScheme.outlineVariant,
         width: isSponsored ? 1.5 : 1,
       ),
     );
@@ -433,7 +433,7 @@ class _JobsScreenState extends State<JobsScreen> {
                           job.companyName ?? 'Unknown Company',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(color: Colors.grey.shade600, fontSize: 14),
+                          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 14),
                         ),
                       ],
                     ),
@@ -445,13 +445,13 @@ class _JobsScreenState extends State<JobsScreen> {
 
                       if (isLoading) {
                         return Shimmer.fromColors(
-                          baseColor: Colors.grey.shade300,
-                          highlightColor: Colors.grey.shade100,
+                          baseColor: Theme.of(context).colorScheme.outlineVariant,
+                          highlightColor: Theme.of(context).colorScheme.surface,
                           child: IconButton(
                             visualDensity: VisualDensity.compact,
                             icon: Icon(
                               job.isSaved ? Icons.bookmark : Icons.bookmark_border,
-                              color: Colors.grey.shade400,
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
                             ),
                             onPressed: null,
                           ),
@@ -462,7 +462,7 @@ class _JobsScreenState extends State<JobsScreen> {
                         tooltip: job.isSaved ? 'Remove from saved' : 'Save job',
                         icon: Icon(
                           job.isSaved ? Icons.bookmark : Icons.bookmark_border,
-                          color: job.isSaved ? primary : Colors.grey.shade600,
+                          color: job.isSaved ? primary : Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                         onPressed: () {
                           context.read<JobsBloc>().add(
@@ -830,12 +830,12 @@ class _JobsScreenState extends State<JobsScreen> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 16, color: color ?? Colors.grey.shade600),
+        Icon(icon, size: 16, color: color ?? Theme.of(context).colorScheme.onSurfaceVariant),
         const SizedBox(width: 4),
         Flexible(
           child: Text(
             text,
-            style: TextStyle(color: color ?? Colors.grey.shade600),
+            style: TextStyle(color: color ?? Theme.of(context).colorScheme.onSurfaceVariant),
             overflow: TextOverflow.ellipsis,
           ),
         ),
@@ -851,8 +851,8 @@ class _JobsScreenState extends State<JobsScreen> {
         width: double.infinity,
         height: 210, // Increased height to prevent overflow
         child: Shimmer.fromColors(
-          baseColor: Colors.grey.shade400, // Darker base color for more contrast
-          highlightColor: Colors.grey.shade50, // Lighter highlight color for more contrast
+          baseColor: Theme.of(context).colorScheme.surfaceContainerHighest, // Darker base color for more contrast
+          highlightColor: Theme.of(context).colorScheme.surface, // Lighter highlight color for more contrast
           child: Padding(
             padding: const EdgeInsets.all(16.0),
             child: SingleChildScrollView(
@@ -867,7 +867,7 @@ class _JobsScreenState extends State<JobsScreen> {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(8.0),
                       ),
                     ),
@@ -881,13 +881,13 @@ class _JobsScreenState extends State<JobsScreen> {
                           Container(
                             width: double.infinity,
                             height: 16,
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                           ),
                           const SizedBox(height: 8),
                           Container(
                             width: 150,
                             height: 12,
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                           ),
                         ],
                       ),
@@ -897,8 +897,8 @@ class _JobsScreenState extends State<JobsScreen> {
                     Container(
                       width: 24,
                       height: 24,
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.surface,
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -910,7 +910,7 @@ class _JobsScreenState extends State<JobsScreen> {
                 Container(
                   width: double.infinity,
                   height: 12,
-                  color: Colors.white,
+                  color: Theme.of(context).colorScheme.surface,
                 ),
                 const SizedBox(height: 8),
 
@@ -920,13 +920,13 @@ class _JobsScreenState extends State<JobsScreen> {
                     Container(
                       width: 80,
                       height: 12,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                     const SizedBox(width: 16),
                     Container(
                       width: 100,
                       height: 12,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                   ],
                 ),
@@ -937,7 +937,7 @@ class _JobsScreenState extends State<JobsScreen> {
                   width: double.infinity,
                   height: 36,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                     borderRadius: BorderRadius.circular(4.0),
                   ),
                 ),

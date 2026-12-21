@@ -133,9 +133,9 @@ class _CvSuccessScreenState extends State<CvSuccessScreen>
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: Colors.orange.shade50,
+                    color: Colors.orange.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.orange.shade200),
+                    border: Border.all(color: Colors.orange.withValues(alpha: 0.35)),
                   ),
                   child: Row(
                     children: [

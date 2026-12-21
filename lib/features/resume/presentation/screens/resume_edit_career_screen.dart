@@ -117,9 +117,9 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                   ),
                 ],
               ),
-              const Text(
+              Text(
                 'Tap the option you like. You can edit it afterwards.',
-                style: TextStyle(color: Colors.grey),
+                style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
               const SizedBox(height: 16),
               Expanded(
@@ -164,10 +164,10 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                                     ),
                                     child: Text(
                                       'Option ${index + 1}',
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w800,
-                                        color: AppTheme.primaryDarkColor,
+                                        color: Theme.of(context).colorScheme.secondary,
                                       ),
                                     ),
                                   ),
@@ -189,15 +189,15 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                                     needsAnswers
                                         ? 'Personalise this'
                                         : 'Use this',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontWeight: FontWeight.w800,
-                                      color: AppTheme.primaryDarkColor,
+                                      color: Theme.of(context).colorScheme.secondary,
                                     ),
                                   ),
                                   const SizedBox(width: 4),
-                                  const Icon(Icons.arrow_forward,
+                                  Icon(Icons.arrow_forward,
                                       size: 18,
-                                      color: AppTheme.primaryDarkColor),
+                                      color: Theme.of(context).colorScheme.secondary),
                                 ],
                               ),
                             ],
@@ -298,7 +298,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
         if (!didPop) _goBack();
       },
       child: Scaffold(
-        backgroundColor: Colors.grey.shade50,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
           title: const Text('Profile Builder'),
           leading: IconButton(
@@ -395,7 +395,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                                     'Write a compelling summary that highlights your skills, experience, and career goals.',
                                     style: TextStyle(
                                       fontSize: 12,
-                                      color: Colors.grey.shade600,
+                                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                                     ),
                                   ),
                                 ),
@@ -430,12 +430,12 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8),
                                   borderSide:
-                                      BorderSide(color: Colors.grey.shade300),
+                                      BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
                                 ),
                                 enabledBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8),
                                   borderSide:
-                                      BorderSide(color: Colors.grey.shade300),
+                                      BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
                                 ),
                                 focusedBorder: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8),
@@ -443,7 +443,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                                       BorderSide(color: primary, width: 2),
                                 ),
                                 filled: true,
-                                fillColor: Colors.white,
+                                fillColor: Theme.of(context).colorScheme.surface,
                               ),
                               style: const TextStyle(fontSize: 14),
                             ),

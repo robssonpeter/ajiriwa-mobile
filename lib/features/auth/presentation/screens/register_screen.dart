@@ -364,13 +364,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 const TextSpan(text: 'By creating an account you agree to our '),
                 TextSpan(
                   text: 'Terms',
-                  style: const TextStyle(color: AppTheme.primaryDarkColor, fontWeight: FontWeight.w700),
+                  style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontWeight: FontWeight.w700),
                   recognizer: _link('https://www.ajiriwa.net/terms-of-service'),
                 ),
                 const TextSpan(text: ' and '),
                 TextSpan(
                   text: 'Privacy Policy',
-                  style: const TextStyle(color: AppTheme.primaryDarkColor, fontWeight: FontWeight.w700),
+                  style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontWeight: FontWeight.w700),
                   recognizer: _link('https://www.ajiriwa.net/privacy-policy'),
                 ),
                 const TextSpan(text: '.'),

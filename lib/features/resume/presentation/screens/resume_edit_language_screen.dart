@@ -67,7 +67,7 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
                     Container(
                       margin: const EdgeInsets.only(top: 12, bottom: 4),
                       width: 40, height: 4,
-                      decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2)),
+                      decoration: BoxDecoration(color: Theme.of(context).colorScheme.outlineVariant, borderRadius: BorderRadius.circular(2)),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -238,7 +238,7 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
     final primary = Theme.of(context).colorScheme.primary;
 
     return Scaffold(
-      backgroundColor: Colors.grey.shade50,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text('Profile Builder'),
         leading: IconButton(
@@ -340,9 +340,9 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
                       ResumeSectionCard(
                         child: Column(
                           children: [
-                            Icon(Icons.language_outlined, size: 48, color: Colors.grey.shade400),
+                            Icon(Icons.language_outlined, size: 48, color: Theme.of(context).colorScheme.onSurfaceVariant),
                             const SizedBox(height: 12),
-                            Text('No languages added yet', style: TextStyle(color: Colors.grey.shade600, fontWeight: FontWeight.w500)),
+                            Text('No languages added yet', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w500)),
                             const SizedBox(height: 16),
                             OutlinedButton.icon(
                               onPressed: () => _showLanguageSheet(context),
@@ -383,7 +383,7 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
                                       children: [
                                         Text(lang.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
                                         if (lang.level != null)
-                                          Text(lang.level!, style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
+                                          Text(lang.level!, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12)),
                                       ],
                                     ),
                                   ),
@@ -434,7 +434,7 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
   Widget _buildMiniSkill(String label, int value, Color primary) {
     return Column(
       children: [
-        Text(label, style: TextStyle(fontSize: 10, color: Colors.grey.shade500)),
+        Text(label, style: TextStyle(fontSize: 10, color: Theme.of(context).colorScheme.onSurfaceVariant)),
         const SizedBox(height: 4),
         _buildProficiencyBar(value, primary),
         const SizedBox(height: 2),

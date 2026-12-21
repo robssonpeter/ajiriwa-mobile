@@ -148,7 +148,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                         const SizedBox(height: 4),
                         Text(
                           applicationDetails.job.company.name,
-                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.grey.shade700),
+                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurfaceVariant),
                         ),
                       ],
                     ),
@@ -193,7 +193,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                     'Application ID: ${applicationDetails.id}',
                     style: TextStyle(
                       fontSize: 14,
-                      color: Colors.grey.shade600,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -201,7 +201,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                     'Applied on: ${applicationDetails.applicationDateTime} (${applicationDetails.timeAgo})',
                     style: TextStyle(
                       fontSize: 14,
-                      color: Colors.grey.shade600,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ],
@@ -323,7 +323,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                                 Text(
                                   '${applicationDetails.applicationDateTime} (${applicationDetails.timeAgo})',
                                   style: TextStyle(
-                                    color: Colors.grey.shade600,
+                                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                                     fontSize: 14,
                                   ),
                                 ),
@@ -488,7 +488,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
             ] else ...[
               Text(
                 'Get AI-powered tips, likely interview questions, and smart questions to ask the interviewer.',
-                style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+                style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 13),
               ),
               const SizedBox(height: 12),
               if (scheduleId != null)
@@ -518,7 +518,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
       padding: const EdgeInsets.only(bottom: 6),
       child: Row(
         children: [
-          Icon(icon, size: 16, color: Colors.grey.shade600),
+          Icon(icon, size: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
           const SizedBox(width: 8),
           Expanded(child: Text(text, style: const TextStyle(fontSize: 14))),
         ],
@@ -635,7 +635,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
         break;
       default:
         iconData = Icons.help;
-        color = Colors.grey;
+        color = Theme.of(context).colorScheme.onSurfaceVariant;
     }
 
     return Icon(
@@ -659,7 +659,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
       case 6: // Interviewed
         return Colors.green;
       default:
-        return Colors.grey;
+        return Theme.of(context).colorScheme.onSurfaceVariant;
     }
   }
 
@@ -787,8 +787,8 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16.0),
       child: Shimmer.fromColors(
-        baseColor: Colors.grey.shade400,
-        highlightColor: Colors.grey.shade50,
+        baseColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+        highlightColor: Theme.of(context).colorScheme.surface,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -796,7 +796,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
             Container(
               width: 250,
               height: 24,
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.surface,
             ),
             const SizedBox(height: 8),
 
@@ -817,14 +817,14 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                       Container(
                         width: 150,
                         height: 18,
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                       ),
                       const SizedBox(height: 4),
                       // Location placeholder
                       Container(
                         width: 120,
                         height: 16,
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                       ),
                     ],
                   ),
@@ -846,7 +846,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                     Container(
                       width: 150,
                       height: 18,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                     const SizedBox(height: 8),
                     // Status row placeholder
@@ -856,8 +856,8 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                         Container(
                           width: 24,
                           height: 24,
-                          decoration: const BoxDecoration(
-                            color: Colors.white,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.surface,
                             shape: BoxShape.circle,
                           ),
                         ),
@@ -866,7 +866,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                         Container(
                           width: 80,
                           height: 16,
-                          color: Colors.white,
+                          color: Theme.of(context).colorScheme.surface,
                         ),
                       ],
                     ),
@@ -875,14 +875,14 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                     Container(
                       width: 200,
                       height: 14,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                     const SizedBox(height: 8),
                     // Applied date placeholder
                     Container(
                       width: 250,
                       height: 14,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                   ],
                 ),
@@ -903,7 +903,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                     Container(
                       width: 120,
                       height: 18,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                     const SizedBox(height: 8),
                     // Cover letter content placeholder
@@ -913,25 +913,25 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                           Container(
                             width: double.infinity,
                             height: 14,
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                           ),
                           const SizedBox(height: 8),
                           Container(
                             width: double.infinity,
                             height: 14,
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                           ),
                           const SizedBox(height: 8),
                           Container(
                             width: double.infinity,
                             height: 14,
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                           ),
                           const SizedBox(height: 8),
                           Container(
                             width: 200,
                             height: 14,
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                           ),
                         ],
                       ),
@@ -955,7 +955,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                     Container(
                       width: 180,
                       height: 18,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                     const SizedBox(height: 8),
                     // Document items placeholder
@@ -967,27 +967,27 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                           leading: Container(
                             width: 24,
                             height: 24,
-                            decoration: const BoxDecoration(
-                              color: Colors.white,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.surface,
                               shape: BoxShape.circle,
                             ),
                           ),
                           title: Container(
                             width: double.infinity,
                             height: 16,
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                           ),
                           subtitle: Container(
                             width: 150,
                             height: 12,
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                             margin: const EdgeInsets.only(top: 4),
                           ),
                           trailing: Container(
                             width: 24,
                             height: 24,
-                            decoration: const BoxDecoration(
-                              color: Colors.white,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).colorScheme.surface,
                               shape: BoxShape.circle,
                             ),
                           ),
@@ -1013,7 +1013,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                     Container(
                       width: 150,
                       height: 18,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                     const SizedBox(height: 8),
                     // Status history items placeholder
@@ -1030,8 +1030,8 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                                 width: 12,
                                 height: 12,
                                 margin: const EdgeInsets.only(top: 5, right: 8),
-                                decoration: const BoxDecoration(
-                                  color: Colors.white,
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).colorScheme.surface,
                                   shape: BoxShape.circle,
                                 ),
                               ),
@@ -1042,19 +1042,19 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                                     Container(
                                       width: 100,
                                       height: 16,
-                                      color: Colors.white,
+                                      color: Theme.of(context).colorScheme.surface,
                                     ),
                                     const SizedBox(height: 4),
                                     Container(
                                       width: 200,
                                       height: 14,
-                                      color: Colors.white,
+                                      color: Theme.of(context).colorScheme.surface,
                                     ),
                                     const SizedBox(height: 4),
                                     Container(
                                       width: double.infinity,
                                       height: 14,
-                                      color: Colors.white,
+                                      color: Theme.of(context).colorScheme.surface,
                                     ),
                                   ],
                                 ),
@@ -1083,26 +1083,26 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                     Container(
                       width: 150,
                       height: 18,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                     const SizedBox(height: 8),
                     // Employer notes content placeholder
                     Container(
                       width: double.infinity,
                       height: 14,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                     const SizedBox(height: 8),
                     Container(
                       width: double.infinity,
                       height: 14,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                     const SizedBox(height: 8),
                     Container(
                       width: 200,
                       height: 14,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                   ],
                 ),
@@ -1115,7 +1115,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
               width: double.infinity,
               height: 56,
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Theme.of(context).colorScheme.surface,
                 borderRadius: BorderRadius.circular(4.0),
               ),
             ),

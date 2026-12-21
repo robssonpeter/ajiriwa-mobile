@@ -136,7 +136,7 @@ class _ChoiceCard extends StatelessWidget {
                   color: AppTheme.primaryColor.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(icon, color: AppTheme.primaryDarkColor, size: 28),
+                child: Icon(icon, color: Theme.of(context).colorScheme.secondary, size: 28),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -163,7 +163,7 @@ class _ChoiceCard extends StatelessWidget {
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
-                          color: recommended ? AppTheme.primaryDarkColor : scheme.onSurfaceVariant,
+                          color: recommended ? Theme.of(context).colorScheme.secondary : scheme.onSurfaceVariant,
                         ),
                       ),
                     ),

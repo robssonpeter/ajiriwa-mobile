@@ -55,7 +55,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         builder: (context, authState) {
           if (authState is Authenticated) {
             return Scaffold(
-              backgroundColor: Colors.grey.shade50,
+              backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               body: SafeArea(
                 child: BlocBuilder<DashboardBloc, DashboardState>(
                   builder: (context, state) {
@@ -144,7 +144,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           padding: const EdgeInsets.symmetric(
                               horizontal: 8, vertical: 2),
                           decoration: BoxDecoration(
-                            color: Colors.grey.shade100,
+                            color: Theme.of(context).colorScheme.surfaceContainerHighest,
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Text(
@@ -152,7 +152,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
-                              color: Colors.grey.shade600,
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
                             ),
                           ),
                         ),
@@ -219,16 +219,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       _getGreeting(),
                       style: TextStyle(
                         fontSize: 13,
-                        color: Colors.grey.shade600,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     Text(
                       firstName,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
-                        color: AppTheme.darkGray,
+                        color: Theme.of(context).colorScheme.onSurface,
                       ),
                     ),
                   ],
@@ -246,7 +246,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   clipBehavior: Clip.none,
                   children: [
                     Icon(Icons.notifications_none_rounded,
-                        size: 26, color: Colors.grey.shade600),
+                        size: 26, color: Theme.of(context).colorScheme.onSurfaceVariant),
                     if (dashboard.unreadNotificationsCount > 0)
                       Positioned(
                         top: -4,
@@ -344,7 +344,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               height: 4,
               child: LinearProgressIndicator(
                 value: pc.percentage / 100,
-                backgroundColor: Colors.grey.shade200,
+                backgroundColor: Theme.of(context).colorScheme.outlineVariant,
                 valueColor: const AlwaysStoppedAnimation<Color>(Colors.orange),
               ),
             ),
@@ -354,7 +354,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             'Profile ${pc.percentage}% complete — tap to finish',
             style: TextStyle(
               fontSize: 12,
-              color: Colors.grey.shade500,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
         ],
@@ -412,11 +412,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       leading: CircleAvatar(
                         backgroundColor: isSelected
                             ? AppTheme.primaryColor.withOpacity(0.1)
-                            : Colors.grey.shade100,
+                            : Theme.of(context).colorScheme.surfaceContainerHighest,
                         child: Icon(Icons.person,
                             color: isSelected
                                 ? AppTheme.primaryColor
-                                : Colors.grey),
+                                : Theme.of(context).colorScheme.onSurfaceVariant),
                       ),
                       title: Text(
                         candidate['label'] ?? 'CV #${candidate['id']}',
@@ -463,25 +463,25 @@ class _DashboardScreenState extends State<DashboardScreen> {
           width: double.infinity,
           padding: const EdgeInsets.all(32),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: Theme.of(context).colorScheme.surface,
             borderRadius: BorderRadius.circular(16),
           ),
           child: Column(
             children: [
               Icon(Icons.work_off_outlined,
-                  size: 40, color: Colors.grey.shade300),
+                  size: 40, color: Theme.of(context).colorScheme.outlineVariant),
               const SizedBox(height: 12),
               Text(
                 'No recommendations yet',
                 style: TextStyle(
-                    color: Colors.grey.shade500,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                     fontWeight: FontWeight.w500),
               ),
               const SizedBox(height: 4),
               Text(
                 'Complete your profile to get matches',
                 style:
-                    TextStyle(fontSize: 12, color: Colors.grey.shade400),
+                    TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
             ],
           ),
@@ -517,9 +517,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
         margin: const EdgeInsets.only(right: 12),
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppTheme.border),
+          border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -537,11 +537,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
               job.title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w700,
                 fontSize: 15,
                 height: 1.25,
-                color: AppTheme.darkGray,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
             const SizedBox(height: 4),
@@ -549,13 +549,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
               job.company.name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+              style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
             const Spacer(),
             Row(
               children: [
                 Icon(Icons.location_on_outlined,
-                    size: 14, color: Colors.grey.shade500),
+                    size: 14, color: Theme.of(context).colorScheme.onSurfaceVariant),
                 const SizedBox(width: 3),
                 Expanded(
                   child: Text(
@@ -563,7 +563,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style:
-                        TextStyle(fontSize: 12, color: Colors.grey.shade600),
+                        TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
                   ),
                 ),
               ],
@@ -572,10 +572,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
               const SizedBox(height: 4),
               Text(
                 salary,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
-                  color: AppTheme.primaryDarkColor,
+                  color: Theme.of(context).colorScheme.secondary,
                 ),
               ),
             ],
@@ -617,26 +617,26 @@ class _DashboardScreenState extends State<DashboardScreen> {
       width: double.infinity,
       padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 24),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.grey.shade100),
+        border: Border.all(color: Theme.of(context).colorScheme.surfaceContainerHighest),
       ),
       child: Column(
         children: [
-          Icon(Icons.send_outlined, size: 36, color: Colors.grey.shade300),
+          Icon(Icons.send_outlined, size: 36, color: Theme.of(context).colorScheme.outlineVariant),
           const SizedBox(height: 12),
           Text(
             'No applications yet',
             style: TextStyle(
               fontWeight: FontWeight.w600,
-              color: Colors.grey.shade600,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 4),
           Text(
             'Start applying to jobs above to track your progress here.',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 12, color: Colors.grey.shade400),
+            style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
         ],
       ),
@@ -671,9 +671,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppTheme.border),
+          border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         ),
         child: Row(
           children: [
@@ -683,10 +683,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     width: 44,
                     height: 44,
                     decoration: BoxDecoration(
-                      color: Colors.grey.shade100,
+                      color: Theme.of(context).colorScheme.surfaceContainerHighest,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Icon(Icons.work_outline, color: Colors.grey),
+                    child: Icon(Icons.work_outline, color: Theme.of(context).colorScheme.onSurfaceVariant),
                   ),
             const SizedBox(width: 12),
             Expanded(
@@ -704,13 +704,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   Text(
                     application.job?.company.name ?? '',
                     style: TextStyle(
-                        fontSize: 13, color: Colors.grey.shade600),
+                        fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     _formatDate(application.appliedAt),
                     style: TextStyle(
-                        fontSize: 12, color: Colors.grey.shade500),
+                        fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
                   ),
                 ],
               ),
@@ -749,12 +749,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.wifi_off_rounded, size: 64, color: Colors.grey.shade300),
+            Icon(Icons.wifi_off_rounded, size: 64, color: Theme.of(context).colorScheme.outlineVariant),
             const SizedBox(height: 16),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey.shade600),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 24),
             ElevatedButton.icon(
@@ -775,8 +775,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Widget _buildSkeleton() {
     return Shimmer.fromColors(
-      baseColor: Colors.grey.shade200,
-      highlightColor: Colors.grey.shade50,
+      baseColor: Theme.of(context).colorScheme.outlineVariant,
+      highlightColor: Theme.of(context).colorScheme.surface,
       child: SingleChildScrollView(
         physics: const NeverScrollableScrollPhysics(),
         padding: const EdgeInsets.all(16),
@@ -838,7 +838,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       width: width ?? double.infinity,
       height: height ?? 80,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         borderRadius: BorderRadius.circular(borderRadius),
       ),
     );
@@ -910,7 +910,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       case 4:
         return Colors.green;
       default:
-        return Colors.grey;
+        return Theme.of(context).colorScheme.onSurfaceVariant;
     }
   }
 }

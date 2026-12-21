@@ -69,7 +69,7 @@ class ApplyButton extends StatelessWidget {
         },
         style: ElevatedButton.styleFrom(
           padding: const EdgeInsets.symmetric(vertical: 16.0),
-          backgroundColor: Colors.blue.shade100,
+          backgroundColor: Colors.blue.withValues(alpha: 0.18),
         ),
         child: const Text(
           'View Application',
@@ -88,11 +88,11 @@ class ApplyButton extends StatelessWidget {
         onPressed: null, // Disabled
         style: ElevatedButton.styleFrom(
           padding: const EdgeInsets.symmetric(vertical: 16.0),
-          backgroundColor: Colors.grey.shade300,
+          backgroundColor: Theme.of(context).colorScheme.outlineVariant,
         ),
-        child: const Text(
+        child: Text(
           'Closed',
-          style: TextStyle(fontSize: 18, color: Colors.grey),
+          style: TextStyle(fontSize: 18, color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
       ),
     );
@@ -159,7 +159,7 @@ class ApplyButton extends StatelessWidget {
               ),
               child: Text(
                 'Complete Profile to Apply',
-                style: TextStyle(fontSize: 18, color: Colors.grey.shade800),
+                style: TextStyle(fontSize: 18, color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
             ),
           ),
@@ -168,7 +168,7 @@ class ApplyButton extends StatelessWidget {
             'Your profile is $percentage% complete',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: Colors.grey.shade600,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
               fontSize: 12,
             ),
           ),
