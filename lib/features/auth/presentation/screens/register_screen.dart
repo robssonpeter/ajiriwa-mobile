@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'dart:io' show Platform;
 
 import '../../../../core/navigation/app_router.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../bloc/bloc.dart';
 
 /// Register screen - allows users to create a new account
@@ -95,7 +96,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         decoration: const InputDecoration(
                           labelText: 'Full Name',
                           hintText: 'Enter your full name',
-                          prefixIcon: Icon(Icons.person),
+                          prefixIcon: Icon(Icons.person_outline),
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
@@ -113,7 +114,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         decoration: const InputDecoration(
                           labelText: 'Email',
                           hintText: 'Enter your email',
-                          prefixIcon: Icon(Icons.email),
+                          prefixIcon: Icon(Icons.email_outlined),
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
@@ -134,12 +135,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         decoration: InputDecoration(
                           labelText: 'Password',
                           hintText: 'Enter your password',
-                          prefixIcon: const Icon(Icons.lock),
+                          prefixIcon: const Icon(Icons.lock_outline),
                           suffixIcon: IconButton(
                             icon: Icon(
                               _isPasswordVisible
-                                  ? Icons.visibility
-                                  : Icons.visibility_off,
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
                             ),
                             onPressed: () {
                               setState(() {
@@ -171,8 +172,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           suffixIcon: IconButton(
                             icon: Icon(
                               _isConfirmPasswordVisible
-                                  ? Icons.visibility
-                                  : Icons.visibility_off,
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
                             ),
                             onPressed: () {
                               setState(() {
@@ -321,8 +322,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
         const Text(
           'Join Ajiriwa',
           style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
+            fontSize: 26,
+            fontWeight: FontWeight.w800,
           ),
         ),
         const SizedBox(height: 8),
@@ -347,7 +348,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           label: const Text('Continue with Google'),
           onPressed: () => context.read<AuthBloc>().add(LoginWithGoogleEvent()),
           style: OutlinedButton.styleFrom(
-            padding: const EdgeInsets.symmetric(vertical: 14),
+            foregroundColor: AppTheme.darkGray,
             side: BorderSide(color: Colors.grey.shade300),
           ),
         ),
@@ -358,7 +359,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             label: const Text('Continue with Apple'),
             onPressed: () => context.read<AuthBloc>().add(LoginWithAppleEvent()),
             style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(vertical: 14),
+              foregroundColor: AppTheme.darkGray,
               side: BorderSide(color: Colors.grey.shade300),
             ),
           ),

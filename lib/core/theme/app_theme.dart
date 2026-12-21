@@ -187,6 +187,18 @@ class AppTheme {
         ),
         trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
       ),
+      checkboxTheme: CheckboxThemeData(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
+        side: const BorderSide(color: lightGray, width: 1.5),
+        fillColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? primaryColor : Colors.transparent,
+        ),
+      ),
+      radioTheme: RadioThemeData(
+        fillColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? primaryColor : lightGray,
+        ),
+      ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(color: primaryColor),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,

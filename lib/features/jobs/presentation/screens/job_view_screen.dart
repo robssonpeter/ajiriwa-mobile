@@ -6,6 +6,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:html/dom.dart' as dom;
 import '../../../../core/navigation/app_router.dart';
+import '../../../../core/widgets/company_logo.dart';
 import '../../../../core/theme/app_theme.dart';
 
 import '../../../../core/di/injection_container.dart';
@@ -61,36 +62,39 @@ class JobViewScreen extends StatelessWidget {
                 body: _buildBody(context, jobState),
                 // Show the apply button at the bottom of the screen when job details are loaded
                 bottomNavigationBar: jobState is JobLoaded
-                    ? Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            _buildApplyButtonWithValidation(context, jobState.jobDetails),
-                            const SizedBox(height: 8),
-                            SizedBox(
-                              width: double.infinity,
-                              child: OutlinedButton.icon(
-                                onPressed: () => context.push(
-                                  AppRouter.cvOptimizationPath,
-                                  extra: {
-                                    'jobId': jobState.jobDetails.id,
-                                    'jobTitle': jobState.jobDetails.title,
-                                    'companyName': jobState.jobDetails.company.name,
-                                  },
+                    ? DecoratedBox(
+                        decoration: const BoxDecoration(
+                          color: Colors.white,
+                          border: Border(top: BorderSide(color: AppTheme.border)),
+                        ),
+                        child: SafeArea(
+                          top: false,
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                _buildApplyButtonWithValidation(context, jobState.jobDetails),
+                                const SizedBox(height: 8),
+                                OutlinedButton.icon(
+                                  onPressed: () => context.push(
+                                    AppRouter.cvOptimizationPath,
+                                    extra: {
+                                      'jobId': jobState.jobDetails.id,
+                                      'jobTitle': jobState.jobDetails.title,
+                                      'companyName': jobState.jobDetails.company.name,
+                                    },
+                                  ),
+                                  icon: const Icon(Icons.auto_fix_high_rounded, size: 18),
+                                  label: const Text('Optimize CV for this Job'),
+                                  style: OutlinedButton.styleFrom(
+                                    minimumSize: const Size(double.infinity, 46),
+                                    textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                                  ),
                                 ),
-                                icon: const Icon(Icons.auto_fix_high_rounded, size: 18),
-                                label: const Text('Optimize CV for this Job'),
-                                style: OutlinedButton.styleFrom(
-                                  foregroundColor: AppTheme.primaryColor,
-                                  side: const BorderSide(color: AppTheme.primaryColor),
-                                  padding: const EdgeInsets.symmetric(vertical: 12),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                  textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
-                                ),
-                              ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
                       )
                     : null,
@@ -364,158 +368,115 @@ class JobViewScreen extends StatelessWidget {
   }
 
   Widget _buildJobDetails(BuildContext context, JobDetails jobDetails) {
+    final salary = (jobDetails.minSalary != null || jobDetails.maxSalary != null)
+        ? _formatSalary(jobDetails.minSalary, jobDetails.maxSalary)
+        : null;
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16.0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Job title
-          /*Text(
-            jobDetails.title,
-            style: const TextStyle(
-              fontSize: 28, // Increased from 24
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 8),*/
-
-          // Company name and location
-          Row(
-            children: [
-              _buildCompanyLogo(jobDetails.company),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      jobDetails.company.name,
-                      style: const TextStyle(
-                        fontSize: 20, // Increased from 16
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text(
-                      jobDetails.location,
-                      style: TextStyle(
-                        fontSize: 16, // Added font size
-                        color: Colors.grey.shade600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),/**/
-            ],
-          ),
-          const SizedBox(height: 16),
-
-          // Job details card
+          // Title, company and key facts
           Card(
             child: Padding(
-              padding: const EdgeInsets.all(16.0),
+              padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  //_buildDetailRow('Location', jobDetails.location),
-                  _buildDetailRow('Job Type', jobDetails.type.name),
-                  _buildDetailRow('Deadline', jobDetails.deadline),
-                  //_buildDetailRow('Deadline', jobDetails.applyMethod),
-                  if (jobDetails.minSalary != null || jobDetails.maxSalary != null)
-                    _buildDetailRow(
-                      'Salary',
-                      _formatSalary(jobDetails.minSalary, jobDetails.maxSalary),
-                    ),
-                  //_buildDetailRow('Required Education', jobDetails.requiredEducation ?? 'Not specified'),
-                  //_buildDetailRow('Skills', jobDetails.skills),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildCompanyLogo(jobDetails.company),
+                      const SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              jobDetails.title,
+                              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.25),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              jobDetails.company.name,
+                              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.grey.shade700),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      _buildFactChip(Icons.location_on_outlined, jobDetails.location),
+                      _buildFactChip(Icons.work_outline, jobDetails.type.name),
+                      if (jobDetails.deadline.isNotEmpty)
+                        _buildFactChip(Icons.event_outlined, 'Closes ${_prettyDate(jobDetails.deadline)}'),
+                      if (salary != null) _buildFactChip(Icons.payments_outlined, salary),
+                    ],
+                  ),
                 ],
               ),
             ),
           ),
-          //const SizedBox(height: 16),
+          const SizedBox(height: 20),
 
-          // Job description
-          const Text(
-            'Job Description',
-            style: TextStyle(
-              fontSize: 24, // Increased from 18
-              fontWeight: FontWeight.bold,
+          Text('About this job', style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 10),
+
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Html(
+                data: jobDetails.description,
+                onLinkTap: (String? url, Map<String, String> attributes, dom.Element? element) {
+                  if (url != null) {
+                    _launchUrl(url);
+                  }
+                },
+                style: {
+                  "body": Style(
+                    fontSize: FontSize(16.0),
+                    lineHeight: LineHeight(1.5),
+                    margin: Margins.zero,
+                    padding: HtmlPaddings.zero,
+                  ),
+                  "h1": Style(fontSize: FontSize(22.0), fontWeight: FontWeight.w800),
+                  "h2": Style(fontSize: FontSize(19.0), fontWeight: FontWeight.w800),
+                  "h3": Style(fontSize: FontSize(17.0), fontWeight: FontWeight.w700),
+                  "p": Style(margin: Margins.only(bottom: 14), fontSize: FontSize(16.0)),
+                  "ul": Style(margin: Margins.only(bottom: 14)),
+                  "li": Style(margin: Margins.only(bottom: 8), fontSize: FontSize(16.0)),
+                },
+              ),
             ),
           ),
-          const SizedBox(height: 8),
-
-          // Use flutter_html to render HTML content
-          Container(
-            padding: const EdgeInsets.all(16.0),
-            decoration: BoxDecoration(
-              color: Colors.grey.shade100,
-              borderRadius: BorderRadius.circular(8.0),
-            ),
-            child: Html(
-              data: jobDetails.description,
-              onLinkTap: (String? url, Map<String, String> attributes, dom.Element? element) {
-                if (url != null) {
-                  _launchUrl(url);
-                }
-              },
-              style: {
-                "body": Style(
-                  fontSize: FontSize(18.0), // 1.5x from 14.0
-                  margin: Margins.zero,
-                  padding: HtmlPaddings.zero,
-                ),
-                "h1": Style(
-                  fontSize: FontSize(25.0), // 1.5x from 20.0
-                  fontWeight: FontWeight.bold,
-                ),
-                "h2": Style(
-                  fontSize: FontSize(23.0), // 1.5x from 18.0
-                  fontWeight: FontWeight.bold,
-                ),
-                "p": Style(
-                  margin: Margins.only(bottom: 20), // Increased for better spacing
-                  fontSize: FontSize(18.0), // 1.5x from 14.0
-                ),
-                "ul": Style(
-                  margin: Margins.only(bottom: 20), // Increased for better spacing
-                ),
-                "li": Style(
-                  margin: Margins.only(bottom: 10), // Increased for better spacing
-                  fontSize: FontSize(18.0), // 1.5x from 14.0
-                ),
-              },
-            ),
-          ),
-          const SizedBox(height: 24),
-
-          // Padding at the bottom to ensure content isn't hidden behind the fixed apply button
           const SizedBox(height: 16),
         ],
       ),
     );
   }
 
-  Widget _buildDetailRow(String label, String value) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12.0), // Increased padding
+  Widget _buildFactChip(IconData icon, String text) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: AppTheme.primaryColor.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(20),
+      ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          SizedBox(
-            width: 140, // Increased width for labels
+          Icon(icon, size: 16, color: AppTheme.primaryDarkColor),
+          const SizedBox(width: 6),
+          Flexible(
             child: Text(
-              '$label:',
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                fontSize: 16.0, // Increased font size
-              ),
-            ),
-          ),
-          Expanded(
-            child: Text(
-              value,
-              style: const TextStyle(
-                fontSize: 16.0, // Increased font size
-              ),
+              text,
+              style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppTheme.darkGray),
             ),
           ),
         ],
@@ -523,46 +484,31 @@ class JobViewScreen extends StatelessWidget {
     );
   }
 
+  /// 2027-01-15 -> 15 Jan 2027; anything unparseable is shown as given.
+  String _prettyDate(String value) {
+    final date = DateTime.tryParse(value);
+    if (date == null) return value;
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return '${date.day} ${months[date.month - 1]} ${date.year}';
+  }
+
+  String _money(int amount) =>
+      amount.toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (m) => ',');
+
   String _formatSalary(int? minSalary, int? maxSalary) {
     if (minSalary != null && maxSalary != null) {
-      return '$minSalary - $maxSalary';
+      return '${_money(minSalary)} – ${_money(maxSalary)}';
     } else if (minSalary != null) {
-      return 'From $minSalary';
+      return 'From ${_money(minSalary)}';
     } else if (maxSalary != null) {
-      return 'Up to $maxSalary';
+      return 'Up to ${_money(maxSalary)}';
     } else {
       return 'Not specified';
     }
   }
 
   Widget _buildCompanyLogo(CompanyDetails company) {
-    final logoUrl = company.logoUrl ?? company.logo;
-
-    if (logoUrl == null) {
-      // Display a placeholder if no logo URL is available
-      return CircleAvatar(
-        backgroundColor: Colors.grey.shade200,
-        radius: 24,
-        child: Text(
-          company.name.isNotEmpty ? company.name[0].toUpperCase() : '?',
-          style: const TextStyle(
-            color: Colors.grey,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      );
-    } else {
-      // Display the company logo
-      return CircleAvatar(
-        backgroundColor: Colors.white,
-        radius: 24,
-        backgroundImage: NetworkImage(logoUrl),
-        onBackgroundImageError: (exception, stackTrace) {
-          // Handle image loading errors
-          appLogger.d('Error loading company logo: $exception');
-        },
-      );
-    }
+    return CompanyLogo(url: company.logoUrl ?? company.logo, name: company.name, size: 56);
   }
 
   /// Launches a URL in an in-app webview
