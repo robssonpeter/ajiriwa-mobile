@@ -1,3 +1,4 @@
+import 'cv_optimization_event.dart';
 import 'package:equatable/equatable.dart';
 import '../../domain/entities/cv_optimization.dart';
 import '../../domain/entities/subscription_plan.dart';
@@ -55,6 +56,17 @@ class CvOptimizationError extends CvOptimizationState {
   const CvOptimizationError(this.message, {this.optimizations = const []});
   @override
   List<Object?> get props => [message, optimizations];
+}
+
+/// Creating an optimization was refused because the plan does not include it. Carries the
+/// request so it can be repeated once the user has paid.
+class CvOptimizationLocked extends CvOptimizationState {
+  final String message;
+  final CreateOptimization retry;
+  final List<CvOptimization> optimizations;
+  const CvOptimizationLocked(this.message, {required this.retry, this.optimizations = const []});
+  @override
+  List<Object?> get props => [message, retry, optimizations];
 }
 
 // Subscription & Payment states

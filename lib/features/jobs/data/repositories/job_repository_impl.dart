@@ -335,6 +335,8 @@ class JobRepositoryImpl implements JobRepository {
           candidateId: candidateId,
         );
         return Right(response);
+      } on FeatureLockedException catch (e) {
+        return Left(FeatureLockedFailure(e.message));
       } on ServerException catch (e) {
         return Left(ServerFailure(e.message));
       } catch (e) {

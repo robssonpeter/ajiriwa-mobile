@@ -409,13 +409,13 @@ class JobDataSourceImpl implements JobDataSource {
       return response as Map<String, dynamic>;
     } catch (e, stackTrace) {
       appLogger.e('Generate Cover Letter Data Source Error', error: e, stackTrace: stackTrace);
-      if (e is ServerException) {
+      if (e is ServerException || e is FeatureLockedException) {
         throw e;
       } else if (e is AuthException) {
-        // 403 means the plan does not include it; 401 means the session ended.
+        // A 403 that is not a plan gate, or a 401 (the session ended).
         throw ServerException(
           e.message == 'Forbidden'
-              ? "AI cover letters aren't included in your current plan."
+              ? "You don't have permission to do that."
               : 'Your session has expired. Please sign in again.',
         );
       } else {

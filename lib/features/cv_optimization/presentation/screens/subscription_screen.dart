@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import '../../../../core/di/injection_container.dart';
+import '../../../../core/utils/money.dart';
+import '../../../payments/data/payments_api.dart';
+import '../../../payments/presentation/payment_sheet.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -70,6 +74,24 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
         },
       ),
     );
+  }
+
+  /// Choose how to pay (M-Pesa, card or other mobile money) and pay for the plan.
+  Future<void> _pay(SubscriptionPlan plan) async {
+    final api = sl<PaymentsApi>();
+    final paid = await showPaymentSheet(
+      context,
+      title: 'Subscribe to ${plan.name}',
+      subtitle: 'Billed monthly',
+      amount: plan.effectivePrice,
+      allowBalance: false,
+      start: (method, phone) => api.payPlan(plan.id, method, phone: phone),
+    );
+    if (!paid || !mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('${plan.name} is now active on your account.')),
+    );
+    Navigator.of(context).pop();
   }
 
   Widget _buildPlansList(BuildContext context, List<SubscriptionPlan> plans) {
@@ -199,12 +221,12 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         if (hasOffer)
-                          Text('KES ${plan.price.toStringAsFixed(0)}',
+                          Text(formatTzs(plan.price),
                               style: TextStyle(
                                   fontSize: 13,
                                   color: Theme.of(context).colorScheme.onSurfaceVariant,
                                   decoration: TextDecoration.lineThrough)),
-                        Text('KES ${price.toStringAsFixed(0)}',
+                        Text(formatTzs(price),
                             style: const TextStyle(
                                 fontSize: 22, fontWeight: FontWeight.w800, color: AppTheme.primaryColor)),
                         Text('/month', style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant)),
@@ -212,7 +234,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     ),
                   ],
                 ),
-                if (plan.yearlyPrice != null) ...[
+                if (plan.yearlyPrice != null && plan.yearlyPrice! > 0) ...[
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -225,7 +247,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                       children: [
                         const Icon(Icons.savings_rounded, size: 14, color: AppTheme.primaryColor),
                         const SizedBox(width: 6),
-                        Text('KES ${plan.yearlyPrice!.toStringAsFixed(0)}/year — Save more!',
+                        Text('${formatTzs(plan.yearlyPrice!)}/year — Save more!',
                             style: const TextStyle(fontSize: 12, color: AppTheme.primaryColor, fontWeight: FontWeight.w600)),
                       ],
                     ),
@@ -253,7 +275,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    onPressed: () => context.read<CvOptimizationBloc>().add(InitiatePayment(plan.id)),
+                    onPressed: () => _pay(plan),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: isPopular ? AppTheme.primaryColor : const Color(0xFF1A1A2E),
                       foregroundColor: Colors.white,

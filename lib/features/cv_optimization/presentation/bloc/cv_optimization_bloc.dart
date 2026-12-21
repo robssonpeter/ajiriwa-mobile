@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/error/exceptions.dart';
 import '../../domain/repositories/cv_optimization_repository.dart';
 import 'cv_optimization_event.dart';
 import 'cv_optimization_state.dart';
@@ -25,7 +26,7 @@ class CvOptimizationBloc extends Bloc<CvOptimizationEvent, CvOptimizationState> 
       final optimizations = await repository.getOptimizations();
       emit(CvOptimizationsLoaded(optimizations));
     } catch (e) {
-      emit(CvOptimizationError(e.toString()));
+      emit(CvOptimizationError(_readable(e)));
     }
   }
 
@@ -36,7 +37,7 @@ class CvOptimizationBloc extends Bloc<CvOptimizationEvent, CvOptimizationState> 
       final optimizations = await repository.getOptimizationsForJob(event.jobId);
       emit(CvOptimizationsLoaded(optimizations));
     } catch (e) {
-      emit(CvOptimizationError(e.toString()));
+      emit(CvOptimizationError(_readable(e)));
     }
   }
 
@@ -53,8 +54,10 @@ class CvOptimizationBloc extends Bloc<CvOptimizationEvent, CvOptimizationState> 
         refinementInstruction: event.refinementInstruction,
       );
       emit(CvOptimizationCreated(optimization));
+    } on FeatureLockedException catch (e) {
+      emit(CvOptimizationLocked(e.message, retry: event, optimizations: List.from(current)));
     } catch (e) {
-      emit(CvOptimizationError(e.toString(), optimizations: List.from(current)));
+      emit(CvOptimizationError(_readable(e), optimizations: List.from(current)));
     }
   }
 
@@ -64,7 +67,7 @@ class CvOptimizationBloc extends Bloc<CvOptimizationEvent, CvOptimizationState> 
       final optimization = await repository.generatePdf(event.optimizationId);
       emit(CvOptimizationPdfGenerating(optimization));
     } catch (e) {
-      emit(CvOptimizationError(e.toString()));
+      emit(CvOptimizationError(_readable(e)));
     }
   }
 
@@ -77,7 +80,7 @@ class CvOptimizationBloc extends Bloc<CvOptimizationEvent, CvOptimizationState> 
         emit(CvOptimizationPdfReady(optimization));
       }
     } catch (e) {
-      emit(CvOptimizationError(e.toString()));
+      emit(CvOptimizationError(_readable(e)));
     }
   }
 
@@ -87,7 +90,7 @@ class CvOptimizationBloc extends Bloc<CvOptimizationEvent, CvOptimizationState> 
       await repository.deleteOptimization(event.optimizationId);
       emit(CvOptimizationDeleted());
     } catch (e) {
-      emit(CvOptimizationError(e.toString()));
+      emit(CvOptimizationError(_readable(e)));
     }
   }
 
@@ -98,7 +101,7 @@ class CvOptimizationBloc extends Bloc<CvOptimizationEvent, CvOptimizationState> 
       final plans = await repository.getSubscriptionPlans();
       emit(SubscriptionPlansLoaded(plans));
     } catch (e) {
-      emit(PaymentError(e.toString()));
+      emit(PaymentError(_readable(e)));
     }
   }
 
@@ -119,7 +122,7 @@ class CvOptimizationBloc extends Bloc<CvOptimizationEvent, CvOptimizationState> 
           '';
       emit(PaymentInitiated(paymentUrl: url, trackingId: trackingId));
     } catch (e) {
-      emit(PaymentError(e.toString()));
+      emit(PaymentError(_readable(e)));
     }
   }
 
@@ -133,7 +136,15 @@ class CvOptimizationBloc extends Bloc<CvOptimizationEvent, CvOptimizationState> 
         isCompleted: statusDesc == 'Completed',
       ));
     } catch (e) {
-      emit(PaymentError(e.toString()));
+      emit(PaymentError(_readable(e)));
     }
+  }
+
+  /// A message a person can read, instead of `Instance of 'AuthException'`.
+  String _readable(Object e) {
+    if (e is ServerException) return e.message;
+    if (e is NetworkException) return e.message;
+    if (e is AuthException) return 'Please sign in again to continue.';
+    return 'Something went wrong. Please try again.';
   }
 }

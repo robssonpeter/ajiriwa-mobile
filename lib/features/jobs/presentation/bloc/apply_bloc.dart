@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../core/error/failures.dart';
 import '../../../../../core/utils/app_logger.dart';
 import '../../domain/repositories/job_repository.dart';
 import 'apply_event.dart';
@@ -40,7 +41,9 @@ class ApplyBloc extends Bloc<ApplyEvent, ApplyState> {
       candidateId: event.candidateId,
     );
     result.fold(
-      (failure) => emit(CoverLetterGenerationFailure(failure.toString())),
+      (failure) => failure is FeatureLockedFailure
+          ? emit(CoverLetterLocked(failure.message, event))
+          : emit(CoverLetterGenerationFailure(failure.toString())),
       (response) {
         final content = response['content'] as String? ?? '';
         final status = response['status'] as String? ?? 'new';

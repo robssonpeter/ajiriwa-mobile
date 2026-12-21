@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../core/navigation/app_router.dart';
+import '../../../payments/presentation/unlock_feature.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection_container.dart';
@@ -131,6 +134,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
               backgroundColor: Colors.green,
             ),
           );
+        } else if (state is CoverLetterLocked) {
+          _offerCoverLetterUnlock(state);
         } else if (state is CoverLetterGenerationFailure) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -153,6 +158,20 @@ class _ApplyScreenState extends State<ApplyScreen> {
         );
       },
     );
+  }
+
+  /// AI cover letters are not in the user's plan: offer a one-off purchase (or the plans) and,
+  /// once paid, generate the letter they asked for.
+  Future<void> _offerCoverLetterUnlock(CoverLetterLocked locked) async {
+    final bloc = context.read<ApplyBloc>();
+    final unlocked = await offerFeatureUnlock(
+      context,
+      featureKey: 'cover_letter_assistance',
+      featureName: 'AI cover letters',
+      jobId: locked.retry.jobId,
+      onSeePlans: () => context.pushNamed(AppRouter.subscription),
+    );
+    if (unlocked) bloc.add(locked.retry);
   }
 
   void _restoreFormData(ApplyFailure state) {

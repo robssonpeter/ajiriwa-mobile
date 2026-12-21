@@ -1,3 +1,4 @@
+import 'apply_event.dart';
 import 'package:equatable/equatable.dart';
 
 import '../../domain/entities/job_apply_context.dart';
@@ -187,6 +188,22 @@ class CoverLetterGenerationSuccess extends ApplyState {
 
   @override
   List<Object?> get props => [content, status];
+}
+
+/// State when the plan does not include AI cover letters. Carries the request so it can be
+/// repeated once the user has paid.
+class CoverLetterLocked extends ApplyState {
+  /// Why it is locked
+  final String message;
+
+  /// The request to repeat after payment
+  final CoverLetterGenerated retry;
+
+  /// Constructor
+  const CoverLetterLocked(this.message, this.retry);
+
+  @override
+  List<Object?> get props => [message, retry];
 }
 
 /// State when AI cover letter generation fails

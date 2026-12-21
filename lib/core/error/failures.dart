@@ -86,3 +86,20 @@ class AuthFailure extends Failure {
   @override
   String toString() => '${_message ?? 'Authentication error'}';
 }
+
+/// The user's plan does not include the feature they asked for.
+class FeatureLockedFailure extends Failure {
+  final String _message;
+
+  /// Constructor
+  const FeatureLockedFailure([this._message = "This isn't included in your current plan."]) : super(const []);
+
+  @override
+  String get message => _message;
+
+  @override
+  List<dynamic> get props => [_message];
+
+  @override
+  String toString() => _message;
+}

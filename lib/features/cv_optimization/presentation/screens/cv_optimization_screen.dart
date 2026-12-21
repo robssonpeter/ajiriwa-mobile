@@ -6,6 +6,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../auth/presentation/bloc/auth_state.dart';
 import '../../domain/entities/cv_optimization.dart';
+import '../../../payments/presentation/unlock_feature.dart';
 import '../bloc/cv_optimization_bloc.dart';
 import '../bloc/cv_optimization_event.dart';
 import '../bloc/cv_optimization_state.dart';
@@ -44,6 +45,29 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
     } else {
       context.read<CvOptimizationBloc>().add(const LoadOptimizations());
     }
+  }
+
+  void _openPlans() {
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => BlocProvider.value(
+        value: context.read<CvOptimizationBloc>(),
+        child: const SubscriptionScreen(),
+      ),
+    ));
+  }
+
+  /// The plan does not include optimizing a CV: offer a one-off purchase or the plans, and run
+  /// the optimization the user asked for as soon as they have paid.
+  Future<void> _offerUnlock(CvOptimizationLocked locked) async {
+    final bloc = context.read<CvOptimizationBloc>();
+    final unlocked = await offerFeatureUnlock(
+      context,
+      featureKey: 'allow_cv_optimizations',
+      featureName: 'CV optimization',
+      jobId: locked.retry.jobId,
+      onSeePlans: _openPlans,
+    );
+    if (unlocked) bloc.add(locked.retry);
   }
 
   void _startPolling(int optimizationId) {
@@ -121,6 +145,8 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
             _loadOptimizations();
           } else if (state is CvOptimizationDeleted) {
             _loadOptimizations();
+          } else if (state is CvOptimizationLocked) {
+            _offerUnlock(state);
           } else if (state is CvOptimizationError) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(state.message), backgroundColor: Colors.red),
@@ -136,7 +162,9 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
                   ? state.optimizations
                   : state is CvOptimizationError
                       ? state.optimizations
-                      : <CvOptimization>[];
+                      : state is CvOptimizationLocked
+                          ? state.optimizations
+                          : <CvOptimization>[];
 
           final isActionLoading = state is CvOptimizationActionLoading;
 
@@ -500,12 +528,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
             ),
             const SizedBox(height: 24),
             OutlinedButton.icon(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => BlocProvider.value(
-                  value: context.read<CvOptimizationBloc>(),
-                  child: const SubscriptionScreen(),
-                )),
-              ),
+              onPressed: _openPlans,
               icon: const Icon(Icons.workspace_premium_rounded, size: 18),
               label: const Text('View Subscription Plans'),
               style: OutlinedButton.styleFrom(
