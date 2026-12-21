@@ -71,6 +71,11 @@ class _JobsScreenState extends State<JobsScreen> {
         title: const Text('Browse Jobs'),
         actions: [
           IconButton(
+            icon: const Icon(Icons.notifications_none),
+            tooltip: 'Job alerts',
+            onPressed: _openJobAlerts,
+          ),
+          IconButton(
             icon: Icon(
               _showFilters ? Icons.filter_list_off : Icons.filter_list,
             ),
@@ -107,6 +112,24 @@ class _JobsScreenState extends State<JobsScreen> {
                 context.read<JobsBloc>().add(LoadJobsEvent(query: value));
               },
             ),
+          ),
+
+          // After a search, the natural next step: be told when more of these appear.
+          ValueListenableBuilder<TextEditingValue>(
+            valueListenable: _searchController,
+            builder: (context, value, _) => value.text.trim().isEmpty
+                ? const SizedBox.shrink()
+                : Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        onPressed: _openJobAlerts,
+                        icon: const Icon(Icons.notifications_active_outlined, size: 18),
+                        label: const Text('Alert me to jobs like these'),
+                      ),
+                    ),
+                  ),
           ),
 
           // Filters section
@@ -818,6 +841,17 @@ class _JobsScreenState extends State<JobsScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  /// Opens Job Alerts; with something typed in the search, a new alert starts from it.
+  void _openJobAlerts() {
+    final keywords = _searchController.text.trim();
+    context.pushNamed(
+      AppRouter.jobAlerts,
+      extra: keywords.isEmpty && (_location?.isEmpty ?? true)
+          ? null
+          : {'keywords': keywords, 'location': _location},
     );
   }
 

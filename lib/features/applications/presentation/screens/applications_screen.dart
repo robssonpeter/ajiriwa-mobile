@@ -232,6 +232,10 @@ class ApplicationsScreen extends StatelessWidget {
                     Row(
                       children: [
                         _buildStatusChip(context, application.applicationStatus),
+                        if (application.autoApplied) ...[
+                          const SizedBox(width: 6),
+                          _buildAutoTag(context),
+                        ],
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
@@ -262,6 +266,19 @@ class ApplicationsScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  /// Marks applications Auto-Apply sent, so people can tell them from their own.
+  Widget _buildAutoTag(BuildContext context) {
+    final color = Theme.of(context).colorScheme.secondary;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        border: Border.all(color: color.withValues(alpha: 0.5)),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text('Auto', style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w700)),
     );
   }
 

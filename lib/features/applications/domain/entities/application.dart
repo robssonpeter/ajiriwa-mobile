@@ -34,6 +34,9 @@ class Application extends Equatable {
   /// Whether the job still accepts applications; null when the server does not say.
   final bool? jobOpen;
 
+  /// Sent by Auto-Apply rather than by the user.
+  final bool autoApplied;
+
   /// A saved draft rather than a submitted application.
   bool get isDraft => applicationStatus == 'Drafted';
 
@@ -50,6 +53,7 @@ class Application extends Equatable {
     this.deadline,
     this.jobSlug,
     this.jobOpen,
+    this.autoApplied = false,
   });
 
   @override
@@ -65,5 +69,6 @@ class Application extends Equatable {
     deadline,
     jobSlug,
     jobOpen,
+    autoApplied,
   ];
 }
