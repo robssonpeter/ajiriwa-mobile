@@ -13,6 +13,7 @@ import '../../features/notifications/data/datasources/notification_data_source.d
 import '../../features/notifications/data/repositories/notification_repository_impl.dart';
 import '../../features/notifications/domain/repositories/notification_repository.dart';
 import '../../features/notifications/presentation/bloc/notifications_bloc.dart';
+import '../../features/profile/data/notification_preferences_api.dart';
 import '../push/push_service.dart';
 import '../utils/app_logger.dart';
 
@@ -271,6 +272,7 @@ Future<void> init() async {
   );
 
   sl.registerLazySingleton(() => PushService(apiClient: sl()));
+  sl.registerLazySingleton(() => NotificationPreferencesApi(apiClient: sl()));
 
   // External
   sl.registerLazySingleton(() => Dio());
