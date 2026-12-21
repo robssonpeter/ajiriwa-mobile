@@ -152,7 +152,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
           ),
           body: _buildBody(context, state),
           // Only show bottom bar if not already sent
-          bottomNavigationBar: _applicationSent || (state is ApplyContextLoaded && state.applyContext.applied) 
+          bottomNavigationBar: _applicationSent || (state is ApplyContextLoaded && state.applyContext.hasSubmitted) 
               ? null 
               : _buildBottomBar(context, state),
         );
@@ -215,7 +215,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
     }
 
     // Check if user has already applied for this job
-    if (state is ApplyContextLoaded && state.applyContext.applied) {
+    if (state is ApplyContextLoaded && state.applyContext.hasSubmitted) {
       return _buildAlreadyAppliedScreen(context, state.applyContext.application);
     }
 
@@ -499,7 +499,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Status: ${application.status}',
+                'Status: ${application.statusLabel}',
                 style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
