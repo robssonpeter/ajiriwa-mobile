@@ -6,6 +6,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:html/dom.dart' as dom;
 import '../../../../core/navigation/app_router.dart';
+import '../../../../core/utils/deadline.dart';
 import '../../../../core/widgets/company_logo.dart';
 import '../../../../core/theme/app_theme.dart';
 
@@ -25,10 +26,14 @@ class JobViewScreen extends StatelessWidget {
   /// Job slug
   final String slug;
 
+  /// Start the apply flow as soon as the job has loaded (used to continue a draft application).
+  final bool startApply;
+
   /// Constructor
   const JobViewScreen({
     Key? key,
     required this.slug,
+    this.startApply = false,
   }) : super(key: key);
 
   @override
@@ -43,70 +48,86 @@ class JobViewScreen extends StatelessWidget {
   Widget _buildScreen(BuildContext context) {
     return BlocProvider<ApplyBloc>(
       create: (_) => sl<ApplyBloc>(),
-      child: BlocBuilder<JobBloc, JobState>(
-        builder: (context, jobState) {
-          return BlocConsumer<ApplyBloc, ApplyState>(
-            listener: (context, applyState) {
-              // Handle apply state changes
-              if (applyState is ApplyFlowRequired) {
-                _handleApplyFlow(context, applyState);
-              } else if (applyState is ApplyFailure) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('Error: ${applyState.message}'),
-                    backgroundColor: Colors.red,
+      child: _StartApplyWhenLoaded(
+        enabled: startApply,
+        child: BlocBuilder<JobBloc, JobState>(
+          builder: (context, jobState) {
+            return BlocConsumer<ApplyBloc, ApplyState>(
+              listener: (context, applyState) {
+                // Handle apply state changes
+                if (applyState is ApplyFlowRequired) {
+                  _handleApplyFlow(context, applyState);
+                } else if (applyState is ApplyFailure) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Error: ${applyState.message}'),
+                      backgroundColor: Colors.red,
+                    ),
+                  );
+                }
+              },
+              builder: (context, applyState) {
+                return Scaffold(
+                  appBar: AppBar(
+                    title: const Text('Job Details'),
                   ),
-                );
-              }
-            },
-            builder: (context, applyState) {
-              return Scaffold(
-                appBar: AppBar(
-                  title: const Text('Job Details'),
-                ),
-                body: _buildBody(context, jobState),
-                // Show the apply button at the bottom of the screen when job details are loaded
-                bottomNavigationBar: jobState is JobLoaded
-                    ? DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surface,
-                          border: Border(top: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
-                        ),
-                        child: SafeArea(
-                          top: false,
-                          child: Padding(
-                            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                _buildApplyButtonWithValidation(context, jobState.jobDetails),
-                                const SizedBox(height: 8),
-                                OutlinedButton.icon(
-                                  onPressed: () => context.push(
-                                    AppRouter.cvOptimizationPath,
-                                    extra: {
-                                      'jobId': jobState.jobDetails.id,
-                                      'jobTitle': jobState.jobDetails.title,
-                                      'companyName': jobState.jobDetails.company.name,
-                                    },
+                  body: _buildBody(context, jobState),
+                  // Show the apply button at the bottom of the screen when job details are loaded
+                  bottomNavigationBar: jobState is JobLoaded
+                      ? DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.surface,
+                            border: Border(
+                                top: BorderSide(
+                                    color: Theme.of(context)
+                                        .colorScheme
+                                        .outlineVariant)),
+                          ),
+                          child: SafeArea(
+                            top: false,
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  _buildApplyButtonWithValidation(
+                                      context, jobState.jobDetails),
+                                  const SizedBox(height: 8),
+                                  OutlinedButton.icon(
+                                    onPressed: () => context.push(
+                                      AppRouter.cvOptimizationPath,
+                                      extra: {
+                                        'jobId': jobState.jobDetails.id,
+                                        'jobTitle': jobState.jobDetails.title,
+                                        'companyName':
+                                            jobState.jobDetails.company.name,
+                                      },
+                                    ),
+                                    icon: const Icon(
+                                        Icons.auto_fix_high_rounded,
+                                        size: 18),
+                                    label:
+                                        const Text('Optimize CV for this Job'),
+                                    style: OutlinedButton.styleFrom(
+                                      minimumSize:
+                                          const Size(double.infinity, 46),
+                                      textStyle: const TextStyle(
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 14),
+                                    ),
                                   ),
-                                  icon: const Icon(Icons.auto_fix_high_rounded, size: 18),
-                                  label: const Text('Optimize CV for this Job'),
-                                  style: OutlinedButton.styleFrom(
-                                    minimumSize: const Size(double.infinity, 46),
-                                    textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
-                                  ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                      )
-                    : null,
-              );
-            },
-          );
-        },
+                        )
+                      : null,
+                );
+              },
+            );
+          },
+        ),
       ),
     );
   }
@@ -373,9 +394,10 @@ class JobViewScreen extends StatelessWidget {
   }
 
   Widget _buildJobDetails(BuildContext context, JobDetails jobDetails) {
-    final salary = (jobDetails.minSalary != null || jobDetails.maxSalary != null)
-        ? _formatSalary(jobDetails.minSalary, jobDetails.maxSalary)
-        : null;
+    final salary =
+        (jobDetails.minSalary != null || jobDetails.maxSalary != null)
+            ? _formatSalary(jobDetails.minSalary, jobDetails.maxSalary)
+            : null;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16.0),
@@ -400,12 +422,20 @@ class JobViewScreen extends StatelessWidget {
                           children: [
                             Text(
                               jobDetails.title,
-                              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.25),
+                              style: const TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w800,
+                                  height: 1.25),
                             ),
                             const SizedBox(height: 4),
                             Text(
                               jobDetails.company.name,
-                              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                              style: TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w600,
+                                  color: Theme.of(context)
+                                      .colorScheme
+                                      .onSurfaceVariant),
                             ),
                           ],
                         ),
@@ -417,11 +447,16 @@ class JobViewScreen extends StatelessWidget {
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      _buildFactChip(context, Icons.location_on_outlined, jobDetails.location),
-                      _buildFactChip(context, Icons.work_outline, jobDetails.type.name),
+                      _buildFactChip(context, Icons.location_on_outlined,
+                          jobDetails.location),
+                      _buildFactChip(
+                          context, Icons.work_outline, jobDetails.type.name),
                       if (jobDetails.deadline.isNotEmpty)
-                        _buildFactChip(context, Icons.event_outlined, 'Closes ${_prettyDate(jobDetails.deadline)}'),
-                      if (salary != null) _buildFactChip(context, Icons.payments_outlined, salary),
+                        _buildFactChip(context, Icons.event_outlined,
+                            'Closes ${_prettyDate(jobDetails.deadline)}'),
+                      if (salary != null)
+                        _buildFactChip(
+                            context, Icons.payments_outlined, salary),
                     ],
                   ),
                 ],
@@ -430,7 +465,8 @@ class JobViewScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
 
-          Text('About this job', style: Theme.of(context).textTheme.titleMedium),
+          Text('About this job',
+              style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 10),
 
           Card(
@@ -438,7 +474,8 @@ class JobViewScreen extends StatelessWidget {
               padding: const EdgeInsets.all(16.0),
               child: Html(
                 data: jobDetails.description,
-                onLinkTap: (String? url, Map<String, String> attributes, dom.Element? element) {
+                onLinkTap: (String? url, Map<String, String> attributes,
+                    dom.Element? element) {
                   if (url != null) {
                     _launchUrl(url);
                   }
@@ -450,12 +487,19 @@ class JobViewScreen extends StatelessWidget {
                     margin: Margins.zero,
                     padding: HtmlPaddings.zero,
                   ),
-                  "h1": Style(fontSize: FontSize(22.0), fontWeight: FontWeight.w800),
-                  "h2": Style(fontSize: FontSize(19.0), fontWeight: FontWeight.w800),
-                  "h3": Style(fontSize: FontSize(17.0), fontWeight: FontWeight.w700),
-                  "p": Style(margin: Margins.only(bottom: 14), fontSize: FontSize(16.0)),
+                  "h1": Style(
+                      fontSize: FontSize(22.0), fontWeight: FontWeight.w800),
+                  "h2": Style(
+                      fontSize: FontSize(19.0), fontWeight: FontWeight.w800),
+                  "h3": Style(
+                      fontSize: FontSize(17.0), fontWeight: FontWeight.w700),
+                  "p": Style(
+                      margin: Margins.only(bottom: 14),
+                      fontSize: FontSize(16.0)),
                   "ul": Style(margin: Margins.only(bottom: 14)),
-                  "li": Style(margin: Margins.only(bottom: 8), fontSize: FontSize(16.0)),
+                  "li": Style(
+                      margin: Margins.only(bottom: 8),
+                      fontSize: FontSize(16.0)),
                 },
               ),
             ),
@@ -481,7 +525,10 @@ class JobViewScreen extends StatelessWidget {
           Flexible(
             child: Text(
               text,
-              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface),
+              style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: Theme.of(context).colorScheme.onSurface),
             ),
           ),
         ],
@@ -493,12 +540,26 @@ class JobViewScreen extends StatelessWidget {
   String _prettyDate(String value) {
     final date = DateTime.tryParse(value);
     if (date == null) return value;
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec'
+    ];
     return '${date.day} ${months[date.month - 1]} ${date.year}';
   }
 
-  String _money(int amount) =>
-      amount.toString().replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (m) => ',');
+  String _money(int amount) => amount
+      .toString()
+      .replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (m) => ',');
 
   String _formatSalary(int? minSalary, int? maxSalary) {
     if (minSalary != null && maxSalary != null) {
@@ -513,7 +574,8 @@ class JobViewScreen extends StatelessWidget {
   }
 
   Widget _buildCompanyLogo(CompanyDetails company) {
-    return CompanyLogo(url: company.logoUrl ?? company.logo, name: company.name, size: 56);
+    return CompanyLogo(
+        url: company.logoUrl ?? company.logo, name: company.name, size: 56);
   }
 
   /// Launches a URL in an in-app webview
@@ -589,7 +651,8 @@ class JobViewScreen extends StatelessWidget {
   }
 
   /// Show Ajiriwa in-app application flow
-  void _showAjiriwaApplyFlow(BuildContext context, int jobId, JobScreening? screening) {
+  void _showAjiriwaApplyFlow(
+      BuildContext context, int jobId, JobScreening? screening) {
     // We don't need to check if screening is null anymore
     // The screening questions will be loaded in the ApplyScreen if needed
 
@@ -668,7 +731,8 @@ class JobViewScreen extends StatelessWidget {
 
     // Record external click before opening URL
     appLogger.d('Recording external click');
-    applyBloc.add(ApplyExternalClickRecorded(jobId, candidateId: selectedCandidateId));
+    applyBloc.add(
+        ApplyExternalClickRecorded(jobId, candidateId: selectedCandidateId));
 
     // Record apply intent and navigate directly to WebViewScreen
     appLogger.d('Recording apply intent');
@@ -682,7 +746,8 @@ class JobViewScreen extends StatelessWidget {
 
     // Navigate to WebViewScreen with jobId
     // We'll pass the applicationId as null for now, and the WebViewScreen will handle it
-    appLogger.d('Navigating to WebViewScreen with URL: ${jobDetails.applicationUrl!}');
+    appLogger.d(
+        'Navigating to WebViewScreen with URL: ${jobDetails.applicationUrl!}');
     try {
       Navigator.of(context).push(
         MaterialPageRoute(
@@ -754,12 +819,14 @@ class JobViewScreen extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8.0),
               ),
               constraints: BoxConstraints(
-                maxHeight: MediaQuery.of(context).size.height * 0.5, // Limit height to 50% of screen
+                maxHeight: MediaQuery.of(context).size.height *
+                    0.5, // Limit height to 50% of screen
               ),
               child: SingleChildScrollView(
                 child: Html(
                   data: jobDetails.description,
-                  onLinkTap: (String? url, Map<String, String> attributes, dom.Element? element) {
+                  onLinkTap: (String? url, Map<String, String> attributes,
+                      dom.Element? element) {
                     if (url != null) {
                       _launchUrl(url);
                     }
@@ -807,7 +874,8 @@ class JobViewScreen extends StatelessWidget {
   }
 
   /// Build apply button with validation
-  Widget _buildApplyButtonWithValidation(BuildContext context, JobDetails jobDetails) {
+  Widget _buildApplyButtonWithValidation(
+      BuildContext context, JobDetails jobDetails) {
     // Validate job details
     if (jobDetails.id <= 0) {
       // Invalid job ID, show error button
@@ -907,7 +975,8 @@ class JobViewScreen extends StatelessWidget {
                 final currentState = jobBloc.state;
                 if (currentState is JobLoaded) {
                   // Reload job details to update the applied status
-                  jobBloc.add(LoadJobDetailsEvent(currentState.jobDetails.slug));
+                  jobBloc
+                      .add(LoadJobDetailsEvent(currentState.jobDetails.slug));
                 }
               }
             },
@@ -939,4 +1008,36 @@ class _RunOnceState extends State<_RunOnce> {
 
   @override
   Widget build(BuildContext context) => widget.child;
+}
+
+/// Once the job has loaded, starts the same flow the Apply Now button starts. Used when the
+/// screen is opened to continue a draft application.
+class _StartApplyWhenLoaded extends StatefulWidget {
+  final bool enabled;
+  final Widget child;
+
+  const _StartApplyWhenLoaded({required this.enabled, required this.child});
+
+  @override
+  State<_StartApplyWhenLoaded> createState() => _StartApplyWhenLoadedState();
+}
+
+class _StartApplyWhenLoadedState extends State<_StartApplyWhenLoaded> {
+  bool _started = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocListener<JobBloc, JobState>(
+      listenWhen: (_, state) =>
+          widget.enabled && !_started && state is JobLoaded,
+      listener: (context, state) {
+        _started = true;
+        final job = (state as JobLoaded).jobDetails;
+        // A closed job cannot be applied to; the screen shows it as Closed.
+        if (job.expired || isDeadlinePassed(job.deadline) || job.id <= 0) return;
+        context.read<ApplyBloc>().add(ApplyEligibilityRequested(job.id));
+      },
+      child: widget.child,
+    );
+  }
 }

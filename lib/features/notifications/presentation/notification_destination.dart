@@ -16,6 +16,11 @@ class NotificationDestination {
       }.contains(path);
 
   static String? resolve(AppNotification n) {
+    // A reminder to finish a draft links to the apply page (/apply/<slug>): open the job and
+    // start applying right away.
+    final apply = RegExp(r'/apply/([^/?#]+)').firstMatch(n.actionUrl ?? '');
+    if (apply != null) return '/job/${apply.group(1)}?apply=1';
+
     // The most specific target wins: the application itself, then the job, then the link.
     final applicationId = n.applicationId;
     if (applicationId != null) return '/application/$applicationId';

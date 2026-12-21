@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_html/flutter_html.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/di/injection_container.dart';
+import '../../../../core/utils/deadline.dart';
 import '../../../../core/widgets/company_logo.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../jobs/domain/entities/job_details.dart';
@@ -73,10 +75,75 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
               title: const Text('Application Details'),
             ),
             body: _buildContent(context, state),
+            bottomNavigationBar: _buildDraftBar(context, state),
           );
         },
       ),
     );
+  }
+
+  /// Bottom bar for a draft: finish applying while the job is open, or explain that it has closed.
+  Widget? _buildDraftBar(BuildContext context, ApplicationDetailsState state) {
+    if (state is! ApplicationDetailsLoaded) return null;
+    final details = state.applicationDetails;
+    final isDraft = details.applicationStatus == 'Drafted' || details.status == 0;
+    if (!isDraft) return null;
+
+    final scheme = Theme.of(context).colorScheme;
+    final job = details.job;
+    final slug = job.slug;
+
+    final Widget content;
+    if (job.expired || isDeadlinePassed(job.deadline)) {
+      content = Row(
+        children: [
+          Icon(Icons.lock_clock_outlined, color: scheme.onSurfaceVariant),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              'This job has closed, so this draft can no longer be submitted.',
+              style: TextStyle(color: scheme.onSurfaceVariant, height: 1.35),
+            ),
+          ),
+        ],
+      );
+    } else if (slug == null || slug.isEmpty) {
+      return null;
+    } else {
+      content = Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ElevatedButton.icon(
+            icon: const Icon(Icons.edit_note),
+            label: const Text('Continue application'),
+            onPressed: () => context.push('/job/$slug?apply=1'),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            _closesText(job.deadline),
+            style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
+          ),
+        ],
+      );
+    }
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: scheme.surface,
+        border: Border(top: BorderSide(color: scheme.outlineVariant)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 12), child: content),
+      ),
+    );
+  }
+
+  String _closesText(String deadline) {
+    final date = DateTime.tryParse(deadline);
+    if (date == null) return 'Finish and submit before the job closes.';
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return 'Open until ${date.day} ${months[date.month - 1]} ${date.year}';
   }
 
   Widget _buildContent(BuildContext context, ApplicationDetailsState state) {

@@ -347,7 +347,10 @@ class AppRouter {
               // Provide the JobBloc to the JobViewScreen
               return BlocProvider(
                 create: (context) => di.sl<JobBloc>(),
-                child: JobViewScreen(slug: slug),
+                child: JobViewScreen(
+                  slug: slug,
+                  startApply: state.uri.queryParameters['apply'] == '1',
+                ),
               );
             },
           ),

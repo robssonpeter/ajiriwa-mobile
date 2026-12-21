@@ -195,6 +195,7 @@ class ApplicationJobModel extends ApplicationJob {
   /// Constructor
   const ApplicationJobModel({
     required super.id,
+    super.slug,
     required super.title,
     required super.jobType,
     required super.deadline,
@@ -215,6 +216,7 @@ class ApplicationJobModel extends ApplicationJob {
   factory ApplicationJobModel.fromJson(Map<String, dynamic> json) {
     return ApplicationJobModel(
       id: _i(json['id']),
+      slug: json['slug']?.toString(),
       title: _s(json['title'], 'Job no longer available'),
       jobType: _i(json['job_type']),
       deadline: _s(json['deadline']),

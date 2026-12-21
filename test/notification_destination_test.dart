@@ -22,6 +22,13 @@ void main() {
       );
     });
 
+    test('a reminder to finish a draft opens the job and starts applying', () {
+      expect(
+        NotificationDestination.resolve(_n(applicationId: 9059, url: '/apply/system-developer-voom')),
+        '/job/system-developer-voom?apply=1',
+      );
+    });
+
     test('a job slug opens the job', () {
       expect(NotificationDestination.resolve(_n(jobSlug: 'accountant-xyz')), '/job/accountant-xyz');
     });
