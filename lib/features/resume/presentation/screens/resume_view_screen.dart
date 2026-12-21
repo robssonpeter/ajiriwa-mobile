@@ -769,7 +769,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         children: [
           Icon(Icons.description_outlined, size: 36, color: primary.withOpacity(0.3)),
           const SizedBox(height: 4),
-          Text('Preview', style: TextStyle(fontSize: 10, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+          Text('Preview', style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
         ],
       ),
     );

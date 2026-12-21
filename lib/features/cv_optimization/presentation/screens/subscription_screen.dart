@@ -34,11 +34,11 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
+          icon: const Icon(Icons.arrow_back, size: 24),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: const Text('Subscription Plans',
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF1A1A2E))),
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF1F2937))),
       ),
       body: BlocConsumer<CvOptimizationBloc, CvOptimizationState>(
         listener: (context, state) {
@@ -120,7 +120,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF1A1A2E), Color(0xFF16213E)],
+          colors: [Color(0xFF1F2937), Color(0xFF111827)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -188,7 +188,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
               ),
               child: const Text('MOST POPULAR',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1)),
+                  style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1)),
             ),
           Padding(
             padding: const EdgeInsets.all(20),
@@ -202,7 +202,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(plan.name,
-                              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Color(0xFF1A1A2E))),
+                              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Color(0xFF1F2937))),
                           if (plan.offerName != null)
                             Container(
                               margin: const EdgeInsets.only(top: 4),
@@ -212,7 +212,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(plan.offerName!,
-                                  style: const TextStyle(color: Colors.orange, fontSize: 11, fontWeight: FontWeight.w600)),
+                                  style: const TextStyle(color: Colors.orange, fontSize: 12, fontWeight: FontWeight.w600)),
                             ),
                         ],
                       ),
@@ -229,7 +229,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                         Text(formatTzs(price),
                             style: const TextStyle(
                                 fontSize: 22, fontWeight: FontWeight.w800, color: AppTheme.primaryColor)),
-                        Text('/month', style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+                        Text('/month', style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
                       ],
                     ),
                   ],
@@ -277,7 +277,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                   child: ElevatedButton(
                     onPressed: () => _pay(plan),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: isPopular ? AppTheme.primaryColor : const Color(0xFF1A1A2E),
+                      backgroundColor: isPopular ? AppTheme.primaryDeep : const Color(0xFF1F2937),
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
@@ -462,7 +462,7 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
             onPressed: () => _confirmExit(context),
           ),
           title: const Text('Secure Payment',
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Color(0xFF1A1A2E))),
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Color(0xFF1F2937))),
           actions: [
             if (!_isLoading)
               IconButton(

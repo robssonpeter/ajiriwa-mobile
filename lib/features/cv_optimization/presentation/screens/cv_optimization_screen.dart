@@ -102,7 +102,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
+          icon: const Icon(Icons.arrow_back, size: 24),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Column(
@@ -112,7 +112,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF1A1A2E))),
             if (widget.jobTitle != null)
               Text(widget.jobTitle!,
-                  style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w400)),
+                  style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w400)),
           ],
         ),
         actions: [
@@ -331,7 +331,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
                   ),
                   child: Text('v${opt.version}',
                       style: TextStyle(
-                          color: Theme.of(context).colorScheme.secondary, fontSize: 11, fontWeight: FontWeight.w700)),
+                          color: Theme.of(context).colorScheme.secondary, fontSize: 12, fontWeight: FontWeight.w700)),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -345,7 +345,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
                             overflow: TextOverflow.ellipsis),
                       if (opt.companyName != null)
                         Text(opt.companyName!,
-                            style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+                            style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
                     ],
                   ),
                 ),
@@ -360,7 +360,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
               children: [
                 Text(
                   _formatDate(opt.createdAt),
-                  style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
                 ),
                 const Spacer(),
                 if (opt.isCompleted) ...[
@@ -422,7 +422,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(label,
-          style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w600)),
+          style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w600)),
     );
   }
 
@@ -432,7 +432,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('AI is optimizing your CV...', style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+          Text('AI is optimizing your CV...', style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
           const SizedBox(height: 6),
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
@@ -517,7 +517,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
               child: const Icon(Icons.auto_fix_high_rounded, size: 48, color: AppTheme.primaryColor),
             ),
             const SizedBox(height: 20),
-            const Text('No Optimizations Yet',
+            const Text('No optimizations yet',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Color(0xFF1A1A2E))),
             const SizedBox(height: 8),
             Text(

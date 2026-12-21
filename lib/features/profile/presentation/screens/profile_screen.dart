@@ -71,7 +71,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     width: double.infinity,
                     child: OutlinedButton.icon(
                       icon: const Icon(Icons.logout),
-                      label: const Text('Logout'),
+                      label: const Text('Log out'),
                       onPressed: () => _showLogoutConfirmationDialog(context),
                     ),
                   ),
@@ -479,7 +479,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Logout'),
+        title: const Text('Log out'),
         content: const Text('Are you sure you want to logout?'),
         actions: [
           TextButton(
@@ -494,7 +494,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 context.goNamed(AppRouter.login);
               });
             },
-            child: const Text('Logout'),
+            child: const Text('Log out'),
           ),
         ],
       ),

@@ -262,20 +262,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         top: -4,
                         right: -4,
                         child: Container(
-                          padding: const EdgeInsets.all(2),
+                          padding: const EdgeInsets.all(3),
                           decoration: const BoxDecoration(
                             color: Colors.red,
                             shape: BoxShape.circle,
                           ),
                           constraints: const BoxConstraints(
-                              minWidth: 16, minHeight: 16),
+                              minWidth: 20, minHeight: 20),
                           child: Text(
                             dashboard.unreadNotificationsCount > 9
                                 ? '9+'
                                 : '${dashboard.unreadNotificationsCount}',
                             style: const TextStyle(
                               color: Colors.white,
-                              fontSize: 9,
+                              fontSize: 12,
                               fontWeight: FontWeight.bold,
                             ),
                             textAlign: TextAlign.center,
@@ -872,7 +872,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       child: Text(
         text,
         style: TextStyle(
-          fontSize: 10,
+          fontSize: 12,
           fontWeight: FontWeight.bold,
           color: color,
         ),

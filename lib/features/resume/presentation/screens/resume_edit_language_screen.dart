@@ -436,11 +436,11 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
   Widget _buildMiniSkill(String label, int value, Color primary) {
     return Column(
       children: [
-        Text(label, style: TextStyle(fontSize: 10, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+        Text(label, style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
         const SizedBox(height: 4),
         _buildProficiencyBar(value, primary),
         const SizedBox(height: 2),
-        Text('$value/5', style: TextStyle(fontSize: 10, color: primary, fontWeight: FontWeight.w600)),
+        Text('$value/5', style: TextStyle(fontSize: 12, color: primary, fontWeight: FontWeight.w600)),
       ],
     );
   }

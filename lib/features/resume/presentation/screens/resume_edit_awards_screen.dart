@@ -508,7 +508,7 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                                             color: primary.withOpacity(0.08),
                                             borderRadius: BorderRadius.circular(20),
                                           ),
-                                          child: Text(award.industry!, style: TextStyle(color: primary, fontSize: 11)),
+                                          child: Text(award.industry!, style: TextStyle(color: primary, fontSize: 12)),
                                         ),
                                     ],
                                   ),
