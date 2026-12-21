@@ -32,10 +32,14 @@ class ResumeEditNavigationWidget extends StatelessWidget {
   /// The current screen route name
   final String currentScreen;
 
+  /// Asked before leaving for another section; return false to stay (e.g. unsaved changes).
+  final Future<bool> Function()? beforeNavigate;
+
   /// Constructor
   const ResumeEditNavigationWidget({
     Key? key,
     required this.currentScreen,
+    this.beforeNavigate,
   }) : super(key: key);
 
   @override
@@ -122,11 +126,11 @@ class ResumeEditNavigationWidget extends StatelessWidget {
                     trailing: isActive
                         ? Icon(Icons.check_circle, color: primary, size: 18)
                         : const Icon(Icons.chevron_right, size: 18),
-                    onTap: () {
+                    onTap: () async {
                       Navigator.pop(ctx);
-                      if (section.routeName != currentScreen) {
-                        context.goNamed(section.routeName);
-                      }
+                      if (section.routeName == currentScreen) return;
+                      if (beforeNavigate != null && !await beforeNavigate!()) return;
+                      if (context.mounted) context.goNamed(section.routeName);
                     },
                   );
                 },

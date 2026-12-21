@@ -1,3 +1,4 @@
+import '../../../../core/widgets/unsaved_changes_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -44,6 +45,7 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      enableDrag: false, // dragging would skip the unsaved-changes prompt
       backgroundColor: Colors.transparent,
       builder: (ctx) => BlocProvider.value(
         value: resumeBloc,
@@ -84,8 +86,8 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
                     Flexible(
                       child: SingleChildScrollView(
                         padding: const EdgeInsets.all(16),
-                        child: Form(
-                          key: formKey,
+                        child: GuardedForm(
+                          formKey: formKey,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
