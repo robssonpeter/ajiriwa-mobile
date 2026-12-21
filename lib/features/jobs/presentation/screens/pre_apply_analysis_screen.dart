@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection_container.dart';
+import '../../../../core/navigation/app_router.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../payments/presentation/upgrade_access.dart';
 import '../../domain/entities/pre_apply_analysis.dart';
@@ -148,7 +149,7 @@ class _PreApplyAnalysisView extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               state.isSubscriptionRequired
-                  ? "Pre-application analysis isn't included in your current plan."
+                  ? "Pre-application analysis isn't switched on for your account."
                   : state.message,
               textAlign: TextAlign.center,
               style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
@@ -170,136 +171,108 @@ class _PreApplyAnalysisView extends StatelessWidget {
   }
 
   Widget _buildResults(BuildContext context, PreApplyAnalysis analysis) {
+    final reasoning = analysis.shortlistReasoning.trim();
+    final summary = analysis.screeningSummary.trim();
+    final improvements = [...analysis.cons, ...analysis.improvementTips];
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Score card
+          // One score, one sentence
           _ScoreCard(analysis: analysis),
-          const SizedBox(height: 16),
-
-          // Shortlist likelihood
-          _InfoCard(
-            icon: Icons.flag_outlined,
-            title: 'Shortlist Likelihood',
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _LikelihoodBadge(analysis.shortlistLikelihood),
-                const SizedBox(height: 8),
-                Text(analysis.shortlistReasoning),
-              ],
+          if (reasoning.isNotEmpty || (summary.isNotEmpty && summary != reasoning)) ...[
+            const SizedBox(height: 12),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: Text(reasoning.isNotEmpty ? reasoning : summary, style: const TextStyle(height: 1.4)),
             ),
-          ),
+          ],
           const SizedBox(height: 16),
 
-          // Summary
-          _InfoCard(
-            icon: Icons.summarize_outlined,
-            title: 'Summary',
-            child: Text(analysis.screeningSummary),
-          ),
-          const SizedBox(height: 16),
-
-          // Improvement tips
-          if (analysis.improvementTips.isNotEmpty)
+          // Strengths
+          if (analysis.pros.isNotEmpty) ...[
             _InfoCard(
-              icon: Icons.lightbulb_outline,
-              title: 'Improvement Tips',
+              icon: Icons.thumb_up_outlined,
+              title: 'Strengths',
               child: Column(
-                children: analysis.improvementTips
-                    .map((tip) => _BulletPoint(tip, color: AppTheme.primaryColor))
-                    .toList(),
+                children: analysis.pros.map((p) => _BulletPoint(p, color: Colors.green.shade700)).toList(),
               ),
             ),
-          const SizedBox(height: 16),
+            const SizedBox(height: 16),
+          ],
 
-          // Matched keywords
-          if (analysis.matchedKeywords.isNotEmpty)
+          // What to improve, each with a way to act on it
+          if (improvements.isNotEmpty) ...[
+            _InfoCard(
+              icon: Icons.build_circle_outlined,
+              title: 'To improve',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ...improvements.map((t) {
+                    final isCoverLetter = t.toLowerCase().contains('cover letter');
+                    return _BulletPoint(
+                      t,
+                      color: AppTheme.warningText,
+                      actionLabel: isCoverLetter ? 'Write it for me' : null,
+                      onAction: isCoverLetter ? () => Navigator.of(context).pop(PreApplyAction.writeCoverLetter) : null,
+                    );
+                  }),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
+
+          // Keywords
+          if (analysis.matchedKeywords.isNotEmpty) ...[
             _InfoCard(
               icon: Icons.check_circle_outline,
               title: 'Matched Keywords',
               child: Wrap(
                 spacing: 8,
                 runSpacing: 4,
-                children: analysis.matchedKeywords
-                    .map((kw) => _KeywordChip(kw, matched: true))
-                    .toList(),
+                children: analysis.matchedKeywords.map((kw) => _KeywordChip(kw, matched: true)).toList(),
               ),
             ),
-          const SizedBox(height: 16),
-
-          // Missing keywords
-          if (analysis.missingKeywords.isNotEmpty)
+            const SizedBox(height: 16),
+          ],
+          if (analysis.missingKeywords.isNotEmpty) ...[
             _InfoCard(
               icon: Icons.highlight_off,
               title: 'Missing Keywords',
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                children: analysis.missingKeywords
-                    .map((kw) => _KeywordChip(kw, matched: false))
-                    .toList(),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: analysis.missingKeywords.map((kw) => _KeywordChip(kw, matched: false)).toList(),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    'Only add skills you really have.',
+                    style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  ),
+                  const SizedBox(height: 4),
+                  TextButton(
+                    onPressed: () => context.pushNamed(AppRouter.resumeEditSkills),
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: Alignment.centerLeft),
+                    child: const Text('Add skills I have'),
+                  ),
+                ],
               ),
             ),
-          const SizedBox(height: 16),
-
-          // Strengths & weaknesses
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (analysis.pros.isNotEmpty)
-                Expanded(
-                  child: _InfoCard(
-                    icon: Icons.thumb_up_outlined,
-                    title: 'Strengths',
-                    child: Column(
-                      children: analysis.pros
-                          .map((p) => _BulletPoint(p, color: Colors.green))
-                          .toList(),
-                    ),
-                  ),
-                ),
-              if (analysis.pros.isNotEmpty && analysis.cons.isNotEmpty)
-                const SizedBox(width: 12),
-              if (analysis.cons.isNotEmpty)
-                Expanded(
-                  child: _InfoCard(
-                    icon: Icons.thumb_down_outlined,
-                    title: 'Weaknesses',
-                    child: Column(
-                      children: analysis.cons
-                          .map((c) => _BulletPoint(c, color: Colors.red))
-                          .toList(),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-          const SizedBox(height: 24),
-
-          // Re-analyze button
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton.icon(
-              onPressed: () => context.read<PreApplyBloc>().add(
-                    RunAnalysisEvent(jobSlug: jobSlug),
-                  ),
-              icon: const Icon(Icons.refresh),
-              label: const Text('Re-analyze'),
-            ),
-          ),
+            const SizedBox(height: 16),
+          ],
           const SizedBox(height: 8),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
-              onPressed: () => context.pop(),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppTheme.primaryDeep,
-                foregroundColor: Colors.white,
-              ),
-              child: const Text('Back to Application'),
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('Improve my application'),
             ),
           ),
         ],
@@ -307,6 +280,9 @@ class _PreApplyAnalysisView extends StatelessWidget {
     );
   }
 }
+
+/// What the analysis screen asks the apply form to do when it closes.
+enum PreApplyAction { writeCoverLetter }
 
 class _AnalyzingView extends StatelessWidget {
   const _AnalyzingView();
@@ -381,19 +357,14 @@ class _ScoreCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Application Score',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  Text('${analysis.score}/100',
+                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 4),
                   Text(
-                    'Ranking: ${analysis.rankingScore}/10',
-                    style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    'Recommendation: ${analysis.recommendation}',
+                    'Shortlist chance: ${analysis.shortlistLikelihood}',
                     style: TextStyle(
                       color: textColor,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ],
@@ -441,7 +412,9 @@ class _InfoCard extends StatelessWidget {
 class _BulletPoint extends StatelessWidget {
   final String text;
   final Color color;
-  const _BulletPoint(this.text, {required this.color});
+  final String? actionLabel;
+  final VoidCallback? onAction;
+  const _BulletPoint(this.text, {required this.color, this.actionLabel, this.onAction});
 
   @override
   Widget build(BuildContext context) {
@@ -452,7 +425,20 @@ class _BulletPoint extends StatelessWidget {
         children: [
           Icon(Icons.circle, size: 8, color: color),
           const SizedBox(width: 8),
-          Expanded(child: Text(text, style: const TextStyle(fontSize: 13))),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(text, style: const TextStyle(fontSize: 14, height: 1.35)),
+                if (actionLabel != null && onAction != null)
+                  TextButton(
+                    onPressed: onAction,
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 36), alignment: Alignment.centerLeft),
+                    child: Text(actionLabel!),
+                  ),
+              ],
+            ),
+          ),
         ],
       ),
     );
@@ -475,38 +461,6 @@ class _KeywordChip extends StatelessWidget {
       padding: EdgeInsets.zero,
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       visualDensity: VisualDensity.compact,
-    );
-  }
-}
-
-class _LikelihoodBadge extends StatelessWidget {
-  final String likelihood;
-  const _LikelihoodBadge(this.likelihood);
-
-  @override
-  Widget build(BuildContext context) {
-    Color color;
-    switch (likelihood.toLowerCase()) {
-      case 'high':
-        color = Colors.green;
-        break;
-      case 'medium':
-        color = AppTheme.warningText;
-        break;
-      default:
-        color = Colors.red;
-    }
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: color.withOpacity(0.3)),
-      ),
-      child: Text(
-        likelihood,
-        style: TextStyle(color: color, fontWeight: FontWeight.bold),
-      ),
     );
   }
 }

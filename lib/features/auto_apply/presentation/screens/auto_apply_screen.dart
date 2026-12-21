@@ -62,13 +62,38 @@ class _AutoApplyView extends StatelessWidget {
               children: [
                 _StatusCard(status: loaded.status, saving: loaded.saving),
                 const SizedBox(height: 12),
-                _StatsRow(stats: loaded.status.stats),
-                const SizedBox(height: 12),
-                _SettingsCard(status: loaded.status, saving: loaded.saving),
-                const SizedBox(height: 20),
-                Text('Recently applied', style: Theme.of(context).textTheme.titleMedium),
-                const SizedBox(height: 8),
-                if (loaded.status.recent.isEmpty)
+                if (!loaded.status.canAutoApply && !loaded.status.config.enabled) ...[
+                  // Not available for this account: nothing to set up, so keep the preferences
+                  // folded away and read-only rather than inviting minutes of typing that will
+                  // never run.
+                  Card(
+                    child: ExpansionTile(
+                      shape: const Border(),
+                      collapsedShape: const Border(),
+                      leading: const Icon(Icons.lock_outline_rounded),
+                      title: const Text('Preferences'),
+                      subtitle: const Text('You can set these once Auto-Apply is on for your account.'),
+                      children: [
+                        IgnorePointer(
+                          child: Opacity(
+                            opacity: 0.5,
+                            child: _SettingsCard(status: loaded.status, saving: true),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ] else ...[
+                  _StatsRow(stats: loaded.status.stats),
+                  const SizedBox(height: 12),
+                  _SettingsCard(status: loaded.status, saving: loaded.saving),
+                  const SizedBox(height: 20),
+                  Text('Recently applied', style: Theme.of(context).textTheme.titleMedium),
+                  const SizedBox(height: 8),
+                ],
+                if (!loaded.status.canAutoApply && !loaded.status.config.enabled)
+                  const SizedBox.shrink()
+                else if (loaded.status.recent.isEmpty)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 24),
                     child: Text(
@@ -127,6 +152,10 @@ class _StatusCard extends StatelessWidget {
           children: [
             Row(
               children: [
+                if (locked) ...[
+                  const Icon(Icons.lock_outline_rounded, size: 20),
+                  const SizedBox(width: 8),
+                ],
                 const Expanded(
                   child: Text('Auto-Apply', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                 ),
@@ -139,7 +168,7 @@ class _StatusCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               locked
-                  ? "Auto-Apply isn't available on your current plan."
+                  ? "This isn't switched on for your account."
                   : config.enabled
                       ? 'On. We apply to jobs that match your preferences, up to ${config.maxApplicationsPerDay} a day.'
                       : 'Off. Turn it on and we apply to matching jobs for you.',

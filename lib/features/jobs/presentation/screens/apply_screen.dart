@@ -940,7 +940,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
       }
     }
 
-    Navigator.push(
+    Navigator.push<PreApplyAction>(
       context,
       MaterialPageRoute(
         builder: (_) => PreApplyAnalysisScreen(
@@ -953,7 +953,10 @@ class _ApplyScreenState extends State<ApplyScreen> {
           runNow: true,
         ),
       ),
-    );
+    ).then((action) {
+      // "Write it for me" on a weakness in the analysis comes back here.
+      if (action == PreApplyAction.writeCoverLetter && mounted) _generateAiCoverLetter(this.context);
+    });
   }
 
   void _submitApplication(BuildContext context) {

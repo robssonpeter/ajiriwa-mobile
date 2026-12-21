@@ -59,7 +59,12 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
 
   /// The plan does not include optimizing a CV: offer a one-off purchase or the plans, and run
   /// the optimization the user asked for as soon as they have paid.
+  /// Set once the server has said this account cannot optimize CVs, so the button can show a
+  /// lock instead of looking like it will work.
+  bool _lockedSeen = false;
+
   Future<void> _offerUnlock(CvOptimizationLocked locked) async {
+    setState(() => _lockedSeen = true);
     final bloc = context.read<CvOptimizationBloc>();
     final unlocked = await offerFeatureUnlock(
       context,
@@ -293,7 +298,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
                 ));
             _refinementController.clear();
           },
-          icon: const Icon(Icons.auto_fix_high_rounded, size: 18),
+          icon: Icon(_lockedSeen ? Icons.lock_outline_rounded : Icons.auto_fix_high_rounded, size: 18),
           label: const Text('Optimize My CV for this Job'),
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.white,
