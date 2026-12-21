@@ -74,6 +74,7 @@ class AuthDataSourceImpl implements AuthDataSource {
   Future<UserModel> register({
     required String name,
     required String email,
+    required String phone,
     required String password,
   }) async {
     try {
@@ -82,6 +83,7 @@ class AuthDataSourceImpl implements AuthDataSource {
         data: {
           'name': name,
           'email': email,
+          'phone': phone,
           'password': password,
           'password_confirmation': password,
         },

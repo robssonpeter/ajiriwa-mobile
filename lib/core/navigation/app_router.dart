@@ -124,6 +124,10 @@ class AppRouter {
   static const int savedJobsTabIndex = 3;
   static const int profileTabIndex = 4;
 
+  /// Set when the user taps "I'll do this later" on the CV step, so the router stops sending
+  /// an incomplete profile back to onboarding for the rest of the session.
+  static bool onboardingSkipped = false;
+
   /// The app's single router. Built once so push-notification taps can navigate it.
   static final GoRouter router = _buildRouter();
 
@@ -453,6 +457,7 @@ class AppRouter {
           final isAuthenticated = authState is Authenticated;
 
           // Unauthenticated → login
+          if (!isAuthenticated) onboardingSkipped = false;
           if (!isAuthenticated && !isGoingToLogin && !isGoingToRegister && !isGoingToForgotPassword) {
             return loginPath;
           }
@@ -460,7 +465,7 @@ class AppRouter {
           // Authenticated on auth screens → redirect away
           if (authState is Authenticated && (isGoingToLogin || isGoingToRegister)) {
             final completion = authState.user.candidateDetails?['profile_completion'] as int? ?? 0;
-            return completion <= 10 ? onboardingChoicePath : dashboardPath;
+            return completion <= 10 && !onboardingSkipped ? onboardingChoicePath : dashboardPath;
           }
 
           // Authenticated, heading to main app — check if onboarding is needed
@@ -468,6 +473,7 @@ class AppRouter {
             final completion = authState.user.candidateDetails?['profile_completion'] as int? ?? 0;
             // Profile completion of 10 is the default set on register — user hasn't set up yet
             if (completion <= 10 &&
+                !onboardingSkipped &&
                 !isGoingToLogin &&
                 !isGoingToRegister &&
                 !isGoingToForgotPassword) {

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/navigation/app_router.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../../../core/widgets/step_progress.dart';
 
 class CvSuccessScreen extends StatefulWidget {
   final int profileCompletion;
@@ -37,7 +39,7 @@ class _CvSuccessScreenState extends State<CvSuccessScreen>
   }
 
   Color get _completionColor {
-    if (widget.profileCompletion >= 80) return Colors.green;
+    if (widget.profileCompletion >= 80) return AppTheme.primaryColor;
     if (widget.profileCompletion >= 50) return Colors.orange;
     return Colors.red.shade400;
   }
@@ -53,30 +55,31 @@ class _CvSuccessScreenState extends State<CvSuccessScreen>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 24),
+              const StepProgress(current: 2),
+              const SizedBox(height: 32),
               // Success icon
               Center(
                 child: Container(
                   width: 80,
                   height: 80,
                   decoration: BoxDecoration(
-                    color: Colors.green.shade50,
+                    color: AppTheme.primaryColor.withValues(alpha: 0.12),
                     shape: BoxShape.circle,
                   ),
                   child: const Icon(Icons.check_circle_rounded,
-                      color: Colors.green, size: 56),
+                      color: AppTheme.primaryColor, size: 56),
                 ),
               ),
               const SizedBox(height: 24),
               Text(
-                'Profile set up!',
+                "You're all set",
                 style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
               Text(
-                'Your CV has been analysed and your profile has been filled in.',
-                style: theme.textTheme.bodyLarge?.copyWith(color: Colors.grey.shade600),
+                'We read your CV and filled in your profile. Take a quick look, then start finding jobs.',
+                style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 40),
@@ -95,7 +98,7 @@ class _CvSuccessScreenState extends State<CvSuccessScreen>
                           CircularProgressIndicator(
                             value: _progressAnim.value,
                             strokeWidth: 12,
-                            backgroundColor: Colors.grey.shade200,
+                            backgroundColor: theme.colorScheme.outlineVariant,
                             color: _completionColor,
                           ),
                           Center(
@@ -112,7 +115,7 @@ class _CvSuccessScreenState extends State<CvSuccessScreen>
                                 Text(
                                   'complete',
                                   style: theme.textTheme.bodySmall?.copyWith(
-                                    color: Colors.grey.shade500,
+                                    color: theme.colorScheme.onSurfaceVariant,
                                   ),
                                 ),
                               ],
