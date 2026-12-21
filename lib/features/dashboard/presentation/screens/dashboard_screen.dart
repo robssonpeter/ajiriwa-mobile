@@ -317,10 +317,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
             const SizedBox(width: 6),
             Text(
               selected?['label'] ?? 'Default CV',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: AppTheme.primaryColor,
+                color: Theme.of(context).colorScheme.secondary,
               ),
             ),
             const SizedBox(width: 4),
@@ -374,7 +374,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
     return CircleAvatar(
       radius: 26,
-      backgroundColor: AppTheme.primaryColor,
+      backgroundColor: AppTheme.primaryDeep,
       // The photo is drawn over the initials, so a photo that fails to load falls back to them.
       foregroundImage: hasPhoto ? NetworkImage(user.photoUrl!) : null,
       onForegroundImageError: hasPhoto ? (_, __) {} : null,

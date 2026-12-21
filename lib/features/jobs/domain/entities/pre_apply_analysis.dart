@@ -38,6 +38,13 @@ class PreApplyAnalysis extends Equatable {
     return const Color(0xFFEF4444); // red
   }
 
+  /// The same tones, darkened to be readable as text on white.
+  Color get scoreTextColor {
+    if (score >= 75) return const Color(0xFF047857);
+    if (score >= 50) return const Color(0xFFB45309);
+    return const Color(0xFFB91C1C);
+  }
+
   @override
   List<Object?> get props => [
         id, score, screeningSummary, matchedKeywords, missingKeywords,

@@ -108,7 +108,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         children: [
           CircleAvatar(
             radius: 48,
-            backgroundColor: AppTheme.primaryColor,
+            backgroundColor: AppTheme.primaryDeep,
             // The photo sits over the initial, so a photo that fails to load falls back to it.
             foregroundImage: hasPhoto ? NetworkImage(user.photoUrl!) : null,
             onForegroundImageError: hasPhoto ? (_, __) {} : null,

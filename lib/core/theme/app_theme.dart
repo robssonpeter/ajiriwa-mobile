@@ -9,6 +9,12 @@ class AppTheme {
   // Brand Colors
   static const Color primaryColor = Color(0xFF10B981); // Emerald Green
   static const Color primaryDarkColor = Color(0xFF059669); // Dark variant
+  /// For button fills and green text on light surfaces: white on it is 5.5:1 (the brand green
+  /// is only 2.5:1). The brand green stays for icons, progress and the active-tab pill.
+  static const Color primaryDeep = Color(0xFF047857);
+  /// Amber and red for text on light surfaces (the brighter tones are kept for rings and icons).
+  static const Color warningText = Color(0xFFB45309);
+  static const Color dangerText = Color(0xFFB91C1C);
   static const Color white = Color(0xFFFFFFFF);
   static const Color lightGray = Color(0xFF6B7280);
   static const Color darkGray = Color(0xFF374151);
@@ -50,10 +56,10 @@ class AppTheme {
       primary: primaryColor,
       onPrimary: white,
       primaryContainer: primaryColor.withValues(alpha: dark ? 0.2 : 0.1),
-      onPrimaryContainer: dark ? _darkAccent : primaryDarkColor,
+      onPrimaryContainer: dark ? _darkAccent : primaryDeep,
       // `secondary` doubles as the accent for green text and icons: the brand green is too dark
       // to read on the dark surfaces, so it is lighter there.
-      secondary: dark ? _darkAccent : primaryDarkColor,
+      secondary: dark ? _darkAccent : primaryDeep,
       onSecondary: dark ? const Color(0xFF04130D) : white,
       error: dark ? Colors.red.shade300 : Colors.red.shade700,
       onError: dark ? const Color(0xFF1A0505) : white,
@@ -114,7 +120,7 @@ class AppTheme {
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: primaryColor,
+          backgroundColor: primaryDeep,
           foregroundColor: white,
           disabledBackgroundColor: scheme.outlineVariant,
           disabledForegroundColor: scheme.onSurfaceVariant,
@@ -134,6 +140,10 @@ class AppTheme {
           textStyle: textTheme.labelLarge?.copyWith(fontSize: 16),
           padding: const EdgeInsets.symmetric(horizontal: spacingMedium, vertical: spacing),
         ),
+      ),
+      floatingActionButtonTheme: const FloatingActionButtonThemeData(
+        backgroundColor: primaryDeep,
+        foregroundColor: white,
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(

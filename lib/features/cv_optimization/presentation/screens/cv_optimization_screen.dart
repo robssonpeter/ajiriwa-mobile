@@ -131,7 +131,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text('Optimization started! This may take ~30 seconds.'),
-                backgroundColor: AppTheme.primaryColor,
+                backgroundColor: AppTheme.primaryDeep,
               ),
             );
             _loadOptimizations();
@@ -140,7 +140,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
                 content: Text('PDF is ready to download!'),
-                backgroundColor: AppTheme.primaryColor,
+                backgroundColor: AppTheme.primaryDeep,
               ),
             );
             _loadOptimizations();
@@ -269,12 +269,12 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
       children: [
         TextField(
           controller: _refinementController,
-          style: const TextStyle(color: Colors.white, fontSize: 13),
+          style: const TextStyle(color: Color(0xFF1F2937), fontSize: 14),
           decoration: InputDecoration(
             hintText: 'Optional: Add refinement instructions...',
-            hintStyle: TextStyle(color: Colors.white.withOpacity(0.6), fontSize: 13),
+            hintStyle: const TextStyle(color: Color(0xFF6B7280), fontSize: 14),
             filled: true,
-            fillColor: Colors.white.withOpacity(0.15),
+            fillColor: Colors.white,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide: BorderSide.none,
@@ -297,7 +297,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
           label: const Text('Optimize My CV for this Job'),
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.white,
-            foregroundColor: AppTheme.primaryColor,
+            foregroundColor: AppTheme.primaryDeep,
             padding: const EdgeInsets.symmetric(vertical: 14),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
             textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
@@ -330,8 +330,8 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text('v${opt.version}',
-                      style: const TextStyle(
-                          color: AppTheme.primaryColor, fontSize: 11, fontWeight: FontWeight.w700)),
+                      style: TextStyle(
+                          color: Theme.of(context).colorScheme.secondary, fontSize: 11, fontWeight: FontWeight.w700)),
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -600,7 +600,7 @@ class _PdfWebViewScreen extends StatelessWidget {
               icon: const Icon(Icons.open_in_browser_rounded),
               label: const Text('Open PDF'),
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppTheme.primaryColor,
+                backgroundColor: AppTheme.primaryDeep,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),

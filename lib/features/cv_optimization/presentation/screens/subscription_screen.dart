@@ -180,7 +180,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
               width: double.infinity,
               padding: const EdgeInsets.symmetric(vertical: 6),
               decoration: const BoxDecoration(
-                color: AppTheme.primaryColor,
+                color: AppTheme.primaryDeep,
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(14),
                   topRight: Radius.circular(14),
@@ -248,7 +248,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                         const Icon(Icons.savings_rounded, size: 14, color: AppTheme.primaryColor),
                         const SizedBox(width: 6),
                         Text('${formatTzs(plan.yearlyPrice!)}/year — Save more!',
-                            style: const TextStyle(fontSize: 12, color: AppTheme.primaryColor, fontWeight: FontWeight.w600)),
+                            style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.secondary, fontWeight: FontWeight.w600)),
                       ],
                     ),
                   ),
@@ -307,7 +307,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             const SizedBox(height: 16),
             ElevatedButton(
               onPressed: () => context.read<CvOptimizationBloc>().add(const LoadSubscriptionPlans()),
-              style: ElevatedButton.styleFrom(backgroundColor: AppTheme.primaryColor, foregroundColor: Colors.white),
+              style: ElevatedButton.styleFrom(backgroundColor: AppTheme.primaryDeep, foregroundColor: Colors.white),
               child: const Text('Retry'),
             ),
           ],
@@ -427,7 +427,7 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
                 Navigator.of(context).pop();
               },
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppTheme.primaryColor,
+                backgroundColor: AppTheme.primaryDeep,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
