@@ -240,7 +240,7 @@ class _PaymentSheetState extends State<_PaymentSheet> {
                 const SizedBox(height: 8),
                 Text(
                   formatTzs(widget.amount),
-                  style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: AppTheme.primaryColor),
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: Theme.of(context).colorScheme.secondary),
                 ),
                 const SizedBox(height: 16),
                 ..._body(context),

@@ -393,7 +393,7 @@ class _JobsScreenState extends State<JobsScreen> {
                       const SizedBox(width: 4),
                       Text(
                         'Sponsored',
-                        style: TextStyle(color: primary, fontWeight: FontWeight.w700, fontSize: 12),
+                        style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontWeight: FontWeight.w700, fontSize: 12),
                       ),
                     ],
                   ),

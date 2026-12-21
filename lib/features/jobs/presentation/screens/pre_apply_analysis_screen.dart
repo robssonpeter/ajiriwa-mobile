@@ -296,7 +296,7 @@ class _PreApplyAnalysisView extends StatelessWidget {
             child: ElevatedButton(
               onPressed: () => context.pop(),
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppTheme.primaryColor,
+                backgroundColor: AppTheme.primaryDeep,
                 foregroundColor: Colors.white,
               ),
               child: const Text('Back to Application'),
@@ -345,6 +345,7 @@ class _ScoreCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = analysis.scoreColor;
+    final textColor = analysis.scoreTextColor;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -368,7 +369,7 @@ class _ScoreCard extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
-                        color: color,
+                        color: textColor,
                       ),
                     ),
                   ),
@@ -391,7 +392,7 @@ class _ScoreCard extends StatelessWidget {
                   Text(
                     'Recommendation: ${analysis.recommendation}',
                     style: TextStyle(
-                      color: color,
+                      color: textColor,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -490,7 +491,7 @@ class _LikelihoodBadge extends StatelessWidget {
         color = Colors.green;
         break;
       case 'medium':
-        color = Colors.amber.shade700;
+        color = AppTheme.warningText;
         break;
       default:
         color = Colors.red;

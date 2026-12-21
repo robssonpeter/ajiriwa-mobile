@@ -89,7 +89,7 @@ class _JobAlertsView extends StatelessWidget {
             onPressed: () => _showAlertForm(context, null),
             icon: const Icon(Icons.add),
             label: const Text('New Alert'),
-            backgroundColor: AppTheme.primaryColor,
+            backgroundColor: AppTheme.primaryDeep,
           );
         },
       ),
@@ -357,7 +357,7 @@ class _AlertFormState extends State<_AlertForm> {
             ElevatedButton(
               onPressed: _submit,
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppTheme.primaryColor,
+                backgroundColor: AppTheme.primaryDeep,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),

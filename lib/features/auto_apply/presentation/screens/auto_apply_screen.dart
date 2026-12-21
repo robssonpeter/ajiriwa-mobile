@@ -398,7 +398,7 @@ class _MatchStylePicker extends StatelessWidget {
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                   decoration: BoxDecoration(
-                                    color: AppTheme.primaryColor,
+                                    color: AppTheme.primaryDeep,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   child: const Text(
