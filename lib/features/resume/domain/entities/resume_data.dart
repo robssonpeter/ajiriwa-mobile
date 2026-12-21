@@ -17,6 +17,9 @@ class ResumeData extends Equatable {
   /// Selected candidate ID
   final int selectedCandidateId;
 
+  /// CV templates the user can choose from (name, slug, thumbnail, price, owned)
+  final List<Map<String, dynamic>> templates;
+
   /// Constructor
   const ResumeData({
     required this.template,
@@ -24,6 +27,7 @@ class ResumeData extends Equatable {
     required this.sections,
     required this.candidateOptions,
     required this.selectedCandidateId,
+    this.templates = const [],
   });
 
   @override
@@ -33,5 +37,6 @@ class ResumeData extends Equatable {
         sections,
         candidateOptions,
         selectedCandidateId,
+        templates,
       ];
 }

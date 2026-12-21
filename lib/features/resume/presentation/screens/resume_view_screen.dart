@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../../domain/utils/template_thumbnail.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -367,21 +368,19 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
     _loadResumeUrl(templateKey: _currentTemplateKey);
   }
 
-  static const String _baseUrl = 'https://www.ajiriwa.net';
-
   void _setDefaultTemplates() {
     setState(() {
       _templates = [
-        {'key': 'material',   'name': 'Material',   'thumbnail': '$_baseUrl/storage/thumbnails/material.webp',   'owned': true},
-        {'key': 'stockholm',  'name': 'Stockholm',  'thumbnail': '$_baseUrl/storage/thumbnails/stockholm.webp',  'owned': true},
-        {'key': 'stylish',    'name': 'Stylish',    'thumbnail': '$_baseUrl/storage/thumbnails/stylish.webp',    'owned': true},
-        {'key': 'toronto',    'name': 'Toronto',    'thumbnail': '$_baseUrl/storage/thumbnails/toronto.webp',    'owned': true},
-        {'key': 'executive',  'name': 'Executive',  'thumbnail': '$_baseUrl/storage/thumbnails/executive.webp',  'owned': true},
-        {'key': 'modern',     'name': 'Modern',     'thumbnail': '$_baseUrl/storage/thumbnails/modern.webp',     'owned': true},
-        {'key': 'minimalist', 'name': 'Minimalist', 'thumbnail': '$_baseUrl/storage/thumbnails/minimalist.webp', 'owned': true},
-        {'key': 'elegant',    'name': 'Elegant',    'thumbnail': '$_baseUrl/storage/thumbnails/elegant.webp',    'owned': true},
-        {'key': 'nordic',     'name': 'Nordic',     'thumbnail': '$_baseUrl/storage/thumbnails/nordic.webp',     'owned': true},
-        {'key': 'atelier',    'name': 'Atelier',    'thumbnail': '$_baseUrl/storage/thumbnails/atelier.webp',    'owned': true},
+        {'key': 'material',   'name': 'Material',   'thumbnail': resolveTemplateThumbnail(null, 'material'),   'owned': true},
+        {'key': 'stockholm',  'name': 'Stockholm',  'thumbnail': resolveTemplateThumbnail(null, 'stockholm'),  'owned': true},
+        {'key': 'stylish',    'name': 'Stylish',    'thumbnail': resolveTemplateThumbnail(null, 'stylish'),    'owned': true},
+        {'key': 'toronto',    'name': 'Toronto',    'thumbnail': resolveTemplateThumbnail(null, 'toronto'),    'owned': true},
+        {'key': 'executive',  'name': 'Executive',  'thumbnail': resolveTemplateThumbnail(null, 'executive'),  'owned': true},
+        {'key': 'modern',     'name': 'Modern',     'thumbnail': resolveTemplateThumbnail(null, 'modern'),     'owned': true},
+        {'key': 'minimalist', 'name': 'Minimalist', 'thumbnail': resolveTemplateThumbnail(null, 'minimalist'), 'owned': true},
+        {'key': 'elegant',    'name': 'Elegant',    'thumbnail': resolveTemplateThumbnail(null, 'elegant'),    'owned': true},
+        {'key': 'nordic',     'name': 'Nordic',     'thumbnail': resolveTemplateThumbnail(null, 'nordic'),     'owned': true},
+        {'key': 'atelier',    'name': 'Atelier',    'thumbnail': resolveTemplateThumbnail(null, 'atelier'),    'owned': true},
       ];
     });
   }
@@ -398,35 +397,21 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
             });
           }
 
-          final rawData = state.resumeData as dynamic;
-          if (rawData is Map && rawData.containsKey('templates')) {
-            final templatesData = rawData['templates'] as List<dynamic>;
-            if (templatesData.isNotEmpty) {
-              setState(() {
-                _templates = templatesData.map<Map<String, dynamic>>((template) {
-                  // Resolve thumbnail: prefix relative paths with base URL
-                  String thumb = template['thumbnail'] as String? ?? '';
-                  if (thumb.isNotEmpty && !thumb.startsWith('http')) {
-                    // Check if it starts with storage/
-                    if (thumb.startsWith('storage/')) {
-                      thumb = 'https://www.ajiriwa.net/$thumb';
-                    } else {
-                      thumb = 'https://www.ajiriwa.net/storage/$thumb';
-                    }
-                  }
-                  return {
-                    'key': template['slug'] as String,
-                    'name': template['name'] as String,
-                    'thumbnail': thumb,
-                    'price': template['price'],
-                    'currency': template['currency'],
-                    'owned': template['owned'] as bool? ?? true,
-                  };
-                }).toList();
-              });
-            } else {
-              _setDefaultTemplates();
-            }
+          final templatesData = state.resumeData.templates;
+          if (templatesData.isNotEmpty) {
+            setState(() {
+              _templates = templatesData.map<Map<String, dynamic>>((template) {
+                final slug = template['slug']?.toString() ?? '';
+                return {
+                  'key': slug,
+                  'name': template['name']?.toString() ?? slug,
+                  'thumbnail': resolveTemplateThumbnail(template['thumbnail']?.toString(), slug),
+                  'price': template['price'],
+                  'currency': template['currency'],
+                  'owned': template['owned'] as bool? ?? true,
+                };
+              }).toList();
+            });
           } else {
             _setDefaultTemplates();
           }
