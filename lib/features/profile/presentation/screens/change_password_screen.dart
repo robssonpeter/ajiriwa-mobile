@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/navigation/app_router.dart';
+import '../../../../core/widgets/unsaved_changes_guard.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../auth/presentation/bloc/auth_event.dart';
 import '../../../auth/presentation/bloc/auth_state.dart';
@@ -24,6 +25,17 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   bool _obscureOldPassword = true;
   bool _obscureNewPassword = true;
   bool _obscureConfirmPassword = true;
+
+  bool get _dirty =>
+      _oldPasswordController.text.isNotEmpty ||
+      _newPasswordController.text.isNotEmpty ||
+      _confirmPasswordController.text.isNotEmpty;
+
+  Future<void> _leave() async {
+    if (!_dirty || await confirmDiscardChanges(context)) {
+      if (mounted) context.goNamed(AppRouter.profile);
+    }
+  }
 
   @override
   void dispose() {
@@ -54,12 +66,17 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
           );
         }
       },
-      child: Scaffold(
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) _leave();
+        },
+        child: Scaffold(
         appBar: AppBar(
           title: const Text('Change Password'),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
-            onPressed: () => context.goNamed(AppRouter.profile),
+            onPressed: _leave,
           ),
         ),
         body: BlocBuilder<AuthBloc, AuthState>(
@@ -175,6 +192,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
               ),
             );
           },
+        ),
         ),
       ),
     );

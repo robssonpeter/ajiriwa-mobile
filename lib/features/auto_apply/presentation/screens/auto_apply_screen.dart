@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/navigation/app_router.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/widgets/unsaved_changes_guard.dart';
 import '../../domain/entities/auto_apply_status.dart';
 import '../../domain/entities/match_style.dart';
 import '../bloc/auto_apply_bloc.dart';
@@ -577,7 +578,14 @@ class _TextSettingState extends State<_TextSetting> {
   Widget build(BuildContext context) {
     final dirty = _controller.text.trim() != widget.value.trim();
 
-    return Padding(
+    // An edit that was never saved is lost on leaving the screen, so ask first.
+    return PopScope(
+      canPop: !dirty,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        if (await confirmDiscardChanges(context) && context.mounted) Navigator.of(context).pop();
+      },
+      child: Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -606,6 +614,7 @@ class _TextSettingState extends State<_TextSetting> {
             ),
         ],
       ),
+    ),
     );
   }
 }
