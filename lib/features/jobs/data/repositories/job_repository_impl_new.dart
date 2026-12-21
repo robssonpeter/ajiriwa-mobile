@@ -116,7 +116,7 @@ class JobRepositoryImpl implements JobRepository {
   Future<Either<Failure, JobApplyResponse>> applyForJob({
     required int jobId,
     required List<Map<String, dynamic>> screeningAnswers,
-    required int resumeId,
+    required int? resumeId,
     String? coverLetter,
     List<Map<String, dynamic>>? attachments,
     int? candidateId,

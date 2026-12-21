@@ -25,6 +25,18 @@ class Application extends Equatable {
 
   final int applicationId;
 
+  /// The job's closing date (`YYYY-MM-DD`), when the server sends it.
+  final String? deadline;
+
+  /// The job's slug, used to continue a draft.
+  final String? jobSlug;
+
+  /// Whether the job still accepts applications; null when the server does not say.
+  final bool? jobOpen;
+
+  /// A saved draft rather than a submitted application.
+  bool get isDraft => applicationStatus == 'Drafted';
+
   /// Constructor
   const Application({
     required this.jobTitle,
@@ -35,6 +47,9 @@ class Application extends Equatable {
     required this.timeAgo,
     required this.companyName,
     required this.applicationId,
+    this.deadline,
+    this.jobSlug,
+    this.jobOpen,
   });
 
   @override
@@ -46,6 +61,9 @@ class Application extends Equatable {
     currentStatus,
     timeAgo,
     companyName,
-    applicationId
+    applicationId,
+    deadline,
+    jobSlug,
+    jobOpen,
   ];
 }

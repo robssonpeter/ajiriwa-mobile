@@ -23,6 +23,9 @@ class Dashboard extends Equatable {
   /// Total applications count (all time)
   final int totalApplicationsCount;
 
+  /// Drafts whose jobs are still open, i.e. applications the user could finish.
+  final int openDraftCount;
+
   /// Unread notifications count
   final int unreadNotificationsCount;
 
@@ -35,6 +38,7 @@ class Dashboard extends Equatable {
     required this.jobMatchCount,
     required this.autoAppliedCount,
     required this.totalApplicationsCount,
+    this.openDraftCount = 0,
     required this.unreadNotificationsCount,
   });
 
@@ -47,6 +51,7 @@ class Dashboard extends Equatable {
         jobMatchCount,
         autoAppliedCount,
         totalApplicationsCount,
+        openDraftCount,
         unreadNotificationsCount,
       ];
 }

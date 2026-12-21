@@ -25,6 +25,10 @@ class ApplicationModel {
 
   final int applicationId;
 
+  final String? deadline;
+  final String? jobSlug;
+  final bool? jobOpen;
+
   /// Constructor
   const ApplicationModel({
     required this.jobTitle,
@@ -35,6 +39,9 @@ class ApplicationModel {
     required this.timeAgo,
     required this.companyName,
     required this.applicationId,
+    this.deadline,
+    this.jobSlug,
+    this.jobOpen,
   });
 
   /// Create an ApplicationModel from JSON
@@ -47,7 +54,10 @@ class ApplicationModel {
       currentStatus: json['current_status'] as String,
       timeAgo: json['time_ago'] as String,
       companyName: json['company_name'] as String? ?? '',
-      applicationId: json['application_id']
+      applicationId: json['application_id'],
+      deadline: json['deadline'] as String?,
+      jobSlug: json['job_slug'] as String?,
+      jobOpen: json['job_open'] as bool?,
     );
   }
 
@@ -62,6 +72,9 @@ class ApplicationModel {
       timeAgo: timeAgo,
       companyName: companyName,
       applicationId: applicationId,
+      deadline: deadline,
+      jobSlug: jobSlug,
+      jobOpen: jobOpen,
     );
   }
 }

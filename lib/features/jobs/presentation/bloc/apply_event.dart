@@ -63,7 +63,7 @@ class ApplySubmitted extends ApplyEvent {
   final List<Map<String, dynamic>> screeningAnswers;
 
   /// Resume ID
-  final int resumeId;
+  final int? resumeId;
 
   /// Cover letter
   final String? coverLetter;

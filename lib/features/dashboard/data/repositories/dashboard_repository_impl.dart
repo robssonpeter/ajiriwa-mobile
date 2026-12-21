@@ -95,6 +95,7 @@ class DashboardRepositoryImpl implements DashboardRepository {
           jobMatchCount: dashboardModel.jobMatchCount,
           autoAppliedCount: dashboardModel.autoAppliedCount,
           totalApplicationsCount: dashboardModel.totalApplicationsCount,
+          openDraftCount: dashboardModel.openDraftCount,
           unreadNotificationsCount: dashboardModel.unreadNotificationsCount,
         );
         return Right(dashboard);

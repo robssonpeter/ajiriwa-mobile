@@ -11,6 +11,10 @@ import '../../domain/entities/job_details.dart';
 import '../../domain/entities/job_screening.dart';
 import '../bloc/bloc.dart';
 import '../../../../core/utils/app_logger.dart';
+import '../../../auth/presentation/bloc/auth_bloc.dart';
+import '../../../auth/presentation/bloc/auth_event.dart';
+import '../../../auth/presentation/bloc/auth_state.dart';
+import '../widgets/apply_cv_card.dart';
 import 'pre_apply_analysis_screen.dart';
 
 /// Apply screen - allows users to apply for a job
@@ -51,6 +55,9 @@ class _ApplyScreenState extends State<ApplyScreen> {
   // Job details from apply context
   JobDetails? _jobDetails;
   Candidate? _candidate;
+
+  /// Whether the cover letter has any text (drives the Write-for-me button).
+  final ValueNotifier<bool> _hasCoverLetter = ValueNotifier(false);
 
   // State to track if the application was successfully sent (Requirement 2)
   bool _applicationSent = false;
@@ -93,6 +100,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
 
   @override
   void dispose() {
+    _hasCoverLetter.dispose();
     super.dispose();
   }
 
@@ -267,6 +275,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
               ),
             ),
           ),
+          const SizedBox(height: 12),
+          _buildCvCard(context),
           const SizedBox(height: 16),
 
           // Screening questions (if any)
@@ -291,7 +301,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text(
-                'Cover Letter',
+                'Cover Letter (required)',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -304,28 +314,49 @@ class _ApplyScreenState extends State<ApplyScreen> {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               else
-                TextButton.icon(
-                  onPressed: () => _generateAiCoverLetter(context),
-                  icon: const Icon(Icons.auto_awesome, size: 18),
-                  label: Text(
-                    (_editorKey.currentState?.getPlainText() ?? '').isEmpty
-                        ? 'Write for me'
-                        : 'Refine with AI',
-                  ),
-                  style: TextButton.styleFrom(
-                    foregroundColor: Theme.of(context).colorScheme.secondary,
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  ),
+                ValueListenableBuilder<bool>(
+                  valueListenable: _hasCoverLetter,
+                  builder: (_, hasText, __) => hasText
+                      ? TextButton.icon(
+                          onPressed: () => _generateAiCoverLetter(context),
+                          icon: const Icon(Icons.auto_awesome, size: 18),
+                          label: const Text('Refine with AI'),
+                          style: TextButton.styleFrom(
+                            foregroundColor: Theme.of(context).colorScheme.secondary,
+                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                          ),
+                        )
+                      : const SizedBox.shrink(),
                 ),
             ],
           ),
           const SizedBox(height: 8),
-          CoverLetterEditor(key: _editorKey),
+          CoverLetterEditor(
+            key: _editorKey,
+            onChanged: (_) {
+              final has = (_editorKey.currentState?.getPlainText() ?? '').isNotEmpty;
+              if (_hasCoverLetter.value != has) _hasCoverLetter.value = has;
+            },
+          ),
+          ValueListenableBuilder<bool>(
+            valueListenable: _hasCoverLetter,
+            builder: (_, hasText, __) => hasText || state is CoverLetterGenerating
+                ? const SizedBox.shrink()
+                : Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: OutlinedButton.icon(
+                      onPressed: () => _generateAiCoverLetter(context),
+                      icon: const Icon(Icons.auto_awesome, size: 18),
+                      label: const Text('Write it for me'),
+                      style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 46)),
+                    ),
+                  ),
+          ),
           const SizedBox(height: 16),
 
           // Certificates
           const Text(
-            'Certificates',
+            'Certificates (optional)',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -333,7 +364,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Select certificates to attach to your application:',
+            'Tick any you want to attach to your application:',
             style: TextStyle(
               fontSize: 14,
               color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -344,7 +375,6 @@ class _ApplyScreenState extends State<ApplyScreen> {
             final isSelected = _selectedCertificates.any((c) => c['id'] == certificate['id']);
             return CheckboxListTile(
               title: Text(certificate['name']),
-              subtitle: Text(certificate['type']),
               value: isSelected,
               onChanged: (value) {
                 if (state is! ApplySubmitting) { // Prevent changes while submitting
@@ -979,9 +1009,9 @@ class _ApplyScreenState extends State<ApplyScreen> {
       }
     }
 
-    // Validate certificates
-    if (_selectedCertificates.isEmpty) {
-      _showValidationError(context, 'Please select at least one certificate');
+    // The server requires a cover letter; certificates are optional.
+    if (widget.applicationMethod == 'ajiriwa' && (_editorKey.currentState?.getPlainText() ?? '').isEmpty) {
+      _showValidationError(context, 'Please write a cover letter, or tap "Write it for me".');
       return;
     }
 
@@ -993,10 +1023,12 @@ class _ApplyScreenState extends State<ApplyScreen> {
     }).toList();
 
     // Find the resume ID, defaulting to the first selected certificate if 'resume' type is not explicitly found
-    final resumeId = _selectedCertificates.firstWhere(
-          (c) => c['type'] == 'resume',
-      orElse: () => _selectedCertificates.first,
-    )['id'];
+    final int? resumeId = _selectedCertificates.isEmpty
+        ? null
+        : _selectedCertificates.firstWhere(
+            (c) => c['type'] == 'resume',
+            orElse: () => _selectedCertificates.first,
+          )['id'] as int?;
 
     // --- Submission Event ---
     if (widget.applicationMethod == 'ajiriwa') {
@@ -1023,6 +1055,65 @@ class _ApplyScreenState extends State<ApplyScreen> {
         ),
       );
     }
+  }
+
+  Widget _buildCvCard(BuildContext context) {
+    final authState = context.read<AuthBloc>().state;
+    final profiles = authState is Authenticated ? (authState.user.candidates ?? const []) : const [];
+    final candidate = _candidate;
+    final name = (candidate?.professionalTitle?.trim().isNotEmpty ?? false)
+        ? candidate!.professionalTitle!.trim()
+        : [candidate?.firstName, candidate?.lastName].whereType<String>().join(' ');
+
+    return ApplyCvCard(
+      profileName: name.isEmpty ? 'Your CV' : name,
+      canChange: profiles.length > 1,
+      onPreview: () => context.pushNamed(AppRouter.resumeView),
+      onChange: () => _changeProfile(context),
+    );
+  }
+
+  /// Switching profile changes who is applying, so this screen closes and the user starts
+  /// again from the job with the other CV.
+  void _changeProfile(BuildContext context) {
+    final authState = context.read<AuthBloc>().state;
+    if (authState is! Authenticated) return;
+    final user = authState.user;
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    final authBloc = context.read<AuthBloc>();
+
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: Text('Apply with which CV?', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            ),
+            for (final candidate in user.candidates ?? const <Map<String, dynamic>>[])
+              ListTile(
+                leading: const Icon(Icons.person_outline),
+                title: Text(candidate['label']?.toString() ?? 'CV #${candidate['id']}'),
+                subtitle: candidate['title'] != null ? Text(candidate['title'].toString()) : null,
+                trailing: candidate['id'] == user.selectedCandidateId ? const Icon(Icons.check_circle) : null,
+                onTap: () {
+                  Navigator.pop(sheetContext);
+                  if (candidate['id'] == user.selectedCandidateId) return;
+                  authBloc.add(SwitchCandidateEvent(candidate['id']));
+                  navigator.pop();
+                  messenger.showSnackBar(
+                    const SnackBar(content: Text('Profile switched. Tap Apply Now to continue with it.')),
+                  );
+                },
+              ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
   }
 
   void _showValidationError(BuildContext context, String message) {
