@@ -31,7 +31,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 IconButton(
                   icon: const Icon(Icons.settings),
                   onPressed: () =>
-                      context.goNamed(AppRouter.notificationSettings),
+                      context.pushNamed(AppRouter.notificationSettings),
                 ),
               ],
             ),
@@ -145,7 +145,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
             icon: const Icon(Icons.edit_outlined, size: 18),
             label: const Text('Edit Profile'),
-            onPressed: () => context.goNamed(AppRouter.resumeEditPersonal),
+            onPressed: () => context.pushNamed(AppRouter.resumeEditPersonal),
           ),
         ],
       ),
@@ -251,17 +251,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
       _menuTile(
         icon: Icons.description_outlined,
         title: 'View Resume',
-        onTap: () => context.goNamed(AppRouter.resumeView),
+        onTap: () => context.pushNamed(AppRouter.resumeView),
       ),
       _menuTile(
         icon: Icons.edit_outlined,
         title: 'Edit Resume',
-        onTap: () => context.goNamed(AppRouter.resumeEdit),
+        onTap: () => context.pushNamed(AppRouter.resumeEdit),
       ),
       _menuTile(
         icon: Icons.upload_file_outlined,
         title: 'Upload Documents',
-        onTap: () => context.goNamed(AppRouter.resumeEditAwards),
+        onTap: () => context.pushNamed(AppRouter.resumeEditAwards),
       ),
     ]);
   }
@@ -288,17 +288,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
       _menuTile(
         icon: Icons.person_outline,
         title: 'Personal Information',
-        onTap: () => context.goNamed(AppRouter.resumeEditPersonal),
+        onTap: () => context.pushNamed(AppRouter.resumeEditPersonal),
       ),
       _menuTile(
         icon: Icons.lock_outline,
         title: 'Change Password',
-        onTap: () => context.goNamed(AppRouter.changePassword),
+        onTap: () => context.pushNamed(AppRouter.changePassword),
       ),
       _menuTile(
         icon: Icons.notifications_none,
         title: 'Notification Settings',
-        onTap: () => context.goNamed(AppRouter.notificationSettings),
+        onTap: () => context.pushNamed(AppRouter.notificationSettings),
       ),
     ]);
   }

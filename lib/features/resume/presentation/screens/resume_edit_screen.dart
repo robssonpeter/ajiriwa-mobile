@@ -13,7 +13,8 @@ class ResumeEditScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     // Redirect to personal information section
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.goNamed(AppRouter.resumeEditPersonal);
+      // Replace this redirect page rather than the whole stack, so Back returns to the previous screen.
+      context.pushReplacementNamed(AppRouter.resumeEditPersonal);
     });
 
     // Show loading indicator while redirecting

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/navigation/app_router.dart';
+import '../../../../core/theme/app_theme.dart';
 
 /// Notification Settings Screen - allows users to configure their notification preferences
 class NotificationSettingsScreen extends StatefulWidget {
@@ -76,45 +77,49 @@ class _NotificationSettingsScreenState
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Manage your notification preferences',
-                    style: TextStyle(fontSize: 16, color: Colors.grey),
+                  Text(
+                    'Choose what you want to hear about.',
+                    style: TextStyle(fontSize: 15, color: Colors.grey.shade600),
                   ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: 16),
 
-                  _buildNotificationOption(
-                    title: 'Job Alerts',
-                    subtitle:
-                        'Receive notifications about new job opportunities that match your profile',
-                    value: _jobAlerts,
-                    onChanged: (v) => setState(() => _jobAlerts = v),
-                  ),
-                  const Divider(),
-
-                  _buildNotificationOption(
-                    title: 'Application Updates',
-                    subtitle:
-                        'Get notified about changes to your job applications',
-                    value: _applicationUpdates,
-                    onChanged: (v) => setState(() => _applicationUpdates = v),
-                  ),
-                  const Divider(),
-
-                  _buildNotificationOption(
-                    title: 'Messages',
-                    subtitle:
-                        'Receive notifications for new messages from employers',
-                    value: _messages,
-                    onChanged: (v) => setState(() => _messages = v),
-                  ),
-                  const Divider(),
-
-                  _buildNotificationOption(
-                    title: 'Marketing Emails',
-                    subtitle:
-                        'Receive promotional emails about Ajiriwa services and features',
-                    value: _marketingEmails,
-                    onChanged: (v) => setState(() => _marketingEmails = v),
+                  Card(
+                    clipBehavior: Clip.antiAlias,
+                    child: Column(
+                      children: [
+                        _buildNotificationOption(
+                          icon: Icons.notifications_active_outlined,
+                          title: 'Job Alerts',
+                          subtitle: 'New jobs that match your profile',
+                          value: _jobAlerts,
+                          onChanged: (v) => setState(() => _jobAlerts = v),
+                        ),
+                        const Divider(indent: 72),
+                        _buildNotificationOption(
+                          icon: Icons.description_outlined,
+                          title: 'Application Updates',
+                          subtitle: 'Changes to your job applications',
+                          value: _applicationUpdates,
+                          onChanged: (v) => setState(() => _applicationUpdates = v),
+                        ),
+                        const Divider(indent: 72),
+                        _buildNotificationOption(
+                          icon: Icons.chat_bubble_outline,
+                          title: 'Messages',
+                          subtitle: 'New messages from employers',
+                          value: _messages,
+                          onChanged: (v) => setState(() => _messages = v),
+                        ),
+                        const Divider(indent: 72),
+                        _buildNotificationOption(
+                          icon: Icons.mail_outline,
+                          title: 'Marketing Emails',
+                          subtitle: 'News and offers from Ajiriwa',
+                          value: _marketingEmails,
+                          onChanged: (v) => setState(() => _marketingEmails = v),
+                        ),
+                      ],
+                    ),
                   ),
 
                   const SizedBox(height: 32),
@@ -133,37 +138,26 @@ class _NotificationSettingsScreenState
   }
 
   Widget _buildNotificationOption({
+    required IconData icon,
     required String title,
     required String subtitle,
     required bool value,
     required ValueChanged<bool> onChanged,
   }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                      fontSize: 16, fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  subtitle,
-                  style:
-                      TextStyle(color: Colors.grey.shade600, fontSize: 14),
-                ),
-              ],
-            ),
-          ),
-          Switch(value: value, onChanged: onChanged),
-        ],
+    return SwitchListTile(
+      secondary: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: AppTheme.primaryColor.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Icon(icon, size: 22, color: AppTheme.primaryDarkColor),
       ),
+      title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+      subtitle: Text(subtitle),
+      value: value,
+      onChanged: onChanged,
     );
   }
 }

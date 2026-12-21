@@ -5,6 +5,7 @@ import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/di/injection_container.dart';
+import '../../../../core/widgets/company_logo.dart';
 import '../../../jobs/domain/entities/job_details.dart';
 import '../../domain/entities/application_details.dart';
 import '../bloc/application_details_bloc.dart';
@@ -127,45 +128,36 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Job title
-          Text(
-            applicationDetails.job.title,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
+          // Job title and company
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _buildCompanyLogo(applicationDetails.job.company),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          applicationDetails.job.title,
+                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, height: 1.25),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          applicationDetails.job.company.name,
+                          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Colors.grey.shade700),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-          const SizedBox(height: 8),
-
-          // Company name and location
-          Row(
-            children: [
-              _buildCompanyLogo(applicationDetails.job.company),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      applicationDetails.job.company.name,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    Text(
-                      applicationDetails.job.company.name, // Using company name as location is not available
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.grey.shade600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 16),
 
           // Application status
           Card(
@@ -698,45 +690,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
   }
 
   Widget _buildCompanyLogo(ApplicationCompany? company) {
-    if (company == null) {
-      // Display a placeholder if company is null
-      return CircleAvatar(
-        backgroundColor: Colors.grey.shade200,
-        radius: 24,
-        child: const Text(
-          '?',
-          style: TextStyle(
-            color: Colors.grey,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      );
-    }
-
-    final logoUrl = company.logoUrl;
-
-    if (logoUrl.isEmpty) {
-      // Display a placeholder if no logo URL is available
-      return CircleAvatar(
-        backgroundColor: Colors.grey.shade200,
-        radius: 24,
-        child: Text(
-          company.name.isNotEmpty ? company.name[0].toUpperCase() : '?',
-          style: const TextStyle(
-            color: Colors.grey,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      );
-    } else {
-      // Display the company logo
-      return CircleAvatar(
-        backgroundColor: Colors.white,
-        radius: 24,
-        backgroundImage: NetworkImage(logoUrl),
-        onBackgroundImageError: (exception, stackTrace) {},
-      );
-    }
+    return CompanyLogo(url: company?.logoUrl, name: company?.name, size: 56);
   }
 
   /// Builds the cover letter content widget based on whether the content is HTML or plain text

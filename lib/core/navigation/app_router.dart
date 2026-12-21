@@ -483,11 +483,11 @@ class AppRouter {
   static int getTabIndex(String path) {
     if (path.startsWith(dashboardPath)) return dashboardTabIndex;
     if (path.startsWith(jobsPath)) return jobsTabIndex;
-    if (path.startsWith(applicationsPath)) return applicationsTabIndex;
+    if (path.startsWith('/application')) return applicationsTabIndex;
     if (path.startsWith(savedJobsPath)) return savedJobsTabIndex;
     if (path.startsWith(profilePath)) return profileTabIndex;
-    // Resume edit routes are associated with the Profile tab
-    if (path.startsWith(resumeEditPath)) return profileTabIndex;
+    // Resume view and edit screens belong to the Profile tab
+    if (path.startsWith('/resume')) return profileTabIndex;
     return dashboardTabIndex; // Default to dashboard
   }
 }
