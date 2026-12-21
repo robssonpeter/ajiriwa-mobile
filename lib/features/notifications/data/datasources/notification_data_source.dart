@@ -70,14 +70,19 @@ class NotificationDataSourceImpl implements NotificationDataSource {
     final title = text('title').isNotEmpty ? text('title') : _titleFromClass(type);
     final message = [text('message'), text('summary'), text('body')].firstWhere((e) => e.isNotEmpty, orElse: () => '');
 
+    int? number(String key) => int.tryParse((data[key] ?? '').toString());
+    final url = [text('action_url'), text('url')].firstWhere((e) => e.isNotEmpty, orElse: () => '');
+    final slug = [text('job_slug'), text('slug')].firstWhere((e) => e.isNotEmpty, orElse: () => '');
+
     return AppNotification(
       id: json['id'].toString(),
       title: title,
       message: message,
-      kind: (data['type'] ?? '').toString().isEmpty ? null : data['type'].toString(),
-      actionUrl: [text('action_url'), text('url')].firstWhere((e) => e.isNotEmpty, orElse: () => '').isEmpty
-          ? null
-          : [text('action_url'), text('url')].firstWhere((e) => e.isNotEmpty),
+      kind: text('type').isEmpty ? null : text('type'),
+      actionUrl: url.isEmpty ? null : url,
+      applicationId: number('application_id'),
+      jobId: number('job_id'),
+      jobSlug: slug.isEmpty ? null : slug,
       createdAt: DateTime.tryParse(json['created_at'] as String? ?? '')?.toLocal(),
       read: json['read_at'] != null,
     );

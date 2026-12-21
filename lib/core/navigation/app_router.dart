@@ -151,6 +151,14 @@ class AppRouter {
                 name: dashboard,
                 builder: (context, state) => const DashboardScreen(),
               ),
+              // Notifications. Inside the shell on purpose: it opens application details, which
+              // also live in the shell, and pushing one shell page over a page outside the shell
+              // makes the router build the shell twice (duplicate page key).
+              GoRoute(
+                path: notificationsPath,
+                name: notifications,
+                builder: (context, state) => const NotificationsScreen(),
+              ),
               // Jobs tab
               GoRoute(
                 path: jobsPath,
@@ -387,12 +395,6 @@ class AppRouter {
                 child: const SubscriptionScreen(),
               );
             },
-          ),
-          // Notifications route
-          GoRoute(
-            path: notificationsPath,
-            name: notifications,
-            builder: (context, state) => const NotificationsScreen(),
           ),
           // Auto-Apply route
           GoRoute(

@@ -3,10 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection_container.dart';
-import '../../../../core/push/push_service.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../domain/entities/app_notification.dart';
+import '../notification_destination.dart';
 import '../bloc/notifications_bloc.dart';
 
 class NotificationsScreen extends StatelessWidget {
@@ -49,8 +49,46 @@ class _NotificationsViewState extends State<_NotificationsView> {
 
   void _open(BuildContext context, AppNotification n) {
     if (!n.read) context.read<NotificationsBloc>().add(MarkNotificationReadEvent(n.id));
-    final path = PushService.pathFor({'url': n.actionUrl});
-    if (path != null) context.push(path);
+
+    final path = NotificationDestination.resolve(n);
+    if (path != null) {
+      // Tab roots switch tabs; everything else opens on top, so Back returns to the list.
+      NotificationDestination.isTab(path) ? context.go(path) : context.push(path);
+    } else {
+      // Nothing to open in the app: show the whole message instead of doing nothing.
+      _showDetails(context, n);
+    }
+  }
+
+  void _showDetails(BuildContext context, AppNotification n) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(n.title, style: Theme.of(ctx).textTheme.titleMedium),
+              const SizedBox(height: 4),
+              Text(
+                _NotificationTile._ago(n.createdAt),
+                style: TextStyle(fontSize: 12, color: Theme.of(ctx).colorScheme.onSurfaceVariant),
+              ),
+              const SizedBox(height: 14),
+              SelectableText(
+                n.message.isEmpty ? 'No further details.' : n.message,
+                style: const TextStyle(fontSize: 15, height: 1.45),
+              ),
+              const SizedBox(height: 20),
+              ElevatedButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close')),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   @override

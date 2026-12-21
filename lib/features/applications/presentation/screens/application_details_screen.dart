@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/widgets/company_logo.dart';
+import '../../../../core/widgets/empty_state.dart';
 import '../../../jobs/domain/entities/job_details.dart';
 import '../../domain/entities/application_details.dart';
 import '../bloc/application_details_bloc.dart';
@@ -84,28 +85,18 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
     } else if (state is ApplicationWithdrawing) {
       return const Center(child: CircularProgressIndicator());
     } else if (state is ApplicationDetailsError) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text(
-              'Error: ${state.message}',
-              style: TextStyle(color: Colors.red.shade700),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: () {
-                if (widget.applicationId != null) {
-                  context.read<ApplicationDetailsBloc>().add(
-                    LoadApplicationDetailsEvent(widget.applicationId!),
-                  );
-                }
-              },
-              child: const Text('Retry'),
-            ),
-          ],
-        ),
+      return EmptyState(
+        icon: Icons.error_outline,
+        title: "Couldn't load this application",
+        message: 'Check your connection and try again.',
+        actionLabel: 'Try again',
+        onAction: () {
+          if (widget.applicationId != null) {
+            context.read<ApplicationDetailsBloc>().add(
+                  LoadApplicationDetailsEvent(widget.applicationId!),
+                );
+          }
+        },
       );
     } else if (state is ApplicationDetailsLoaded) {
       return _buildBody(context, state.applicationDetails);
@@ -198,7 +189,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Applied on: ${applicationDetails.applicationDateTime} (${applicationDetails.timeAgo})',
+                    '${applicationDetails.applicationStatus == 'Drafted' ? 'Draft saved' : 'Applied on'}: ${applicationDetails.applicationDateTime} (${applicationDetails.timeAgo})',
                     style: TextStyle(
                       fontSize: 14,
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -632,6 +623,10 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
       case 5: // Hired
         iconData = Icons.work;
         color = Colors.blue;
+        break;
+      case 0: // Draft
+        iconData = Icons.edit_note;
+        color = Theme.of(context).colorScheme.onSurfaceVariant;
         break;
       default:
         iconData = Icons.help;

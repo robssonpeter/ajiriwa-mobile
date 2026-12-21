@@ -11,6 +11,11 @@ class AppNotification extends Equatable {
 
   /// Web path or URL the notification points at, if any.
   final String? actionUrl;
+
+  /// The application, job id and job slug the notification is about, when the payload has them.
+  final int? applicationId;
+  final int? jobId;
+  final String? jobSlug;
   final DateTime? createdAt;
   final bool read;
 
@@ -20,6 +25,9 @@ class AppNotification extends Equatable {
     required this.message,
     this.kind,
     this.actionUrl,
+    this.applicationId,
+    this.jobId,
+    this.jobSlug,
     this.createdAt,
     required this.read,
   });
@@ -30,12 +38,16 @@ class AppNotification extends Equatable {
         message: message,
         kind: kind,
         actionUrl: actionUrl,
+        applicationId: applicationId,
+        jobId: jobId,
+        jobSlug: jobSlug,
         createdAt: createdAt,
         read: true,
       );
 
   @override
-  List<Object?> get props => [id, title, message, kind, actionUrl, createdAt, read];
+  List<Object?> get props =>
+      [id, title, message, kind, actionUrl, applicationId, jobId, jobSlug, createdAt, read];
 }
 
 /// One page of notifications.
