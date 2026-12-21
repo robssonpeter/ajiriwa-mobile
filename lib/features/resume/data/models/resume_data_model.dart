@@ -9,12 +9,14 @@ class ResumeDataModel extends ResumeData {
     required Map<String, dynamic> sections,
     required List<Map<String, dynamic>> candidateOptions,
     required int selectedCandidateId,
+    List<Map<String, dynamic>> templates = const [],
   }) : super(
           template: template,
           candidate: candidate,
           sections: sections,
           candidateOptions: candidateOptions,
           selectedCandidateId: selectedCandidateId,
+          templates: templates,
         );
 
   /// Create a model from JSON
@@ -25,6 +27,10 @@ class ResumeDataModel extends ResumeData {
       sections: json['sections'] as Map<String, dynamic>,
       candidateOptions: List<Map<String, dynamic>>.from(json['candidateOptions'] as List),
       selectedCandidateId: json['selectedCandidateId'] as int,
+      templates: [
+        for (final t in (json['templates'] as List? ?? const []))
+          if (t is Map) Map<String, dynamic>.from(t),
+      ],
     );
   }
 
@@ -36,6 +42,7 @@ class ResumeDataModel extends ResumeData {
       'sections': sections,
       'candidateOptions': candidateOptions,
       'selectedCandidateId': selectedCandidateId,
+      'templates': templates,
     };
   }
 }
