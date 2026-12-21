@@ -411,8 +411,15 @@ class JobDataSourceImpl implements JobDataSource {
       appLogger.e('Generate Cover Letter Data Source Error', error: e, stackTrace: stackTrace);
       if (e is ServerException) {
         throw e;
+      } else if (e is AuthException) {
+        // 403 means the plan does not include it; 401 means the session ended.
+        throw ServerException(
+          e.message == 'Forbidden'
+              ? "AI cover letters aren't included in your current plan."
+              : 'Your session has expired. Please sign in again.',
+        );
       } else {
-        throw ServerException('Failed to generate cover letter: ${e.toString()}');
+        throw ServerException('Please try again in a moment.');
       }
     }
   }

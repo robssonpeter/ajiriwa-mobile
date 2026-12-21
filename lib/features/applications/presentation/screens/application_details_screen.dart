@@ -12,6 +12,7 @@ import '../../../../core/widgets/empty_state.dart';
 import '../../../jobs/domain/entities/job_details.dart';
 import '../../domain/entities/application_details.dart';
 import '../bloc/application_details_bloc.dart';
+import '../widgets/draft_application_bar.dart';
 import '../bloc/application_details_event.dart';
 import '../bloc/application_details_state.dart';
 
@@ -82,68 +83,16 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
     );
   }
 
-  /// Bottom bar for a draft: finish applying while the job is open, or explain that it has closed.
   Widget? _buildDraftBar(BuildContext context, ApplicationDetailsState state) {
     if (state is! ApplicationDetailsLoaded) return null;
     final details = state.applicationDetails;
     final isDraft = details.applicationStatus == 'Drafted' || details.status == 0;
     if (!isDraft) return null;
 
-    final scheme = Theme.of(context).colorScheme;
-    final job = details.job;
-    final slug = job.slug;
-
-    final Widget content;
-    if (job.expired || isDeadlinePassed(job.deadline)) {
-      content = Row(
-        children: [
-          Icon(Icons.lock_clock_outlined, color: scheme.onSurfaceVariant),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              'This job has closed, so this draft can no longer be submitted.',
-              style: TextStyle(color: scheme.onSurfaceVariant, height: 1.35),
-            ),
-          ),
-        ],
-      );
-    } else if (slug == null || slug.isEmpty) {
-      return null;
-    } else {
-      content = Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ElevatedButton.icon(
-            icon: const Icon(Icons.edit_note),
-            label: const Text('Continue application'),
-            onPressed: () => context.push('/job/$slug?apply=1'),
-          ),
-          const SizedBox(height: 6),
-          Text(
-            _closesText(job.deadline),
-            style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
-          ),
-        ],
-      );
-    }
-
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: scheme.surface,
-        border: Border(top: BorderSide(color: scheme.outlineVariant)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 12), child: content),
-      ),
+    return DraftApplicationBar(
+      job: details.job,
+      onContinue: (slug) => context.push('/job/$slug?apply=1'),
     );
-  }
-
-  String _closesText(String deadline) {
-    final date = DateTime.tryParse(deadline);
-    if (date == null) return 'Finish and submit before the job closes.';
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    return 'Open until ${date.day} ${months[date.month - 1]} ${date.year}';
   }
 
   Widget _buildContent(BuildContext context, ApplicationDetailsState state) {
