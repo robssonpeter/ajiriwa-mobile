@@ -352,13 +352,10 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
         ),
         actions: [ResumeEditNavigationWidget(currentScreen: AppRouter.resumeEditAwards)],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _showAwardSheet(context),
-        backgroundColor: primary,
-        foregroundColor: Colors.white,
-        icon: const Icon(Icons.add),
-        label: const Text('Add Certification'),
-      ),
+      bottomNavigationBar: SafeArea(top: false, child: ResumeNavButtons(
+                      prevRoute: AppRouter.resumeEditLanguage,
+                      nextRoute: AppRouter.resumeEditReference,
+                    )),
       body: BlocConsumer<ResumeBloc, ResumeState>(
         listener: (context, state) {
           if (state is ResumeSectionLoaded) {
@@ -532,10 +529,15 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                         );
                       }).toList(),
 
-                    ResumeNavButtons(
-                      prevRoute: AppRouter.resumeEditLanguage,
-                      nextRoute: AppRouter.resumeEditReference,
-                    ),
+                    if (_awards.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                        child: OutlinedButton.icon(
+                          onPressed: () => _showAwardSheet(context),
+                          icon: const Icon(Icons.add),
+                          label: const Text('Add Certification'),
+                        ),
+                      ),
                   ],
                 ),
               ),

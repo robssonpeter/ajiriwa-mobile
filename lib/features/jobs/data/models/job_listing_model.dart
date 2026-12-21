@@ -34,6 +34,9 @@ class JobListingModel extends Equatable {
   /// Whether the user has saved this job
   final bool isSaved;
 
+  /// Closing date (`YYYY-MM-DD`), when the server sends it
+  final String? deadline;
+
   /// Constructor
   const JobListingModel({
     required this.id,
@@ -46,6 +49,7 @@ class JobListingModel extends Equatable {
     this.companyLogoUrl,
     required this.isApplied,
     required this.isSaved,
+    this.deadline,
   });
 
   /// Create a job listing model from JSON.
@@ -67,6 +71,7 @@ class JobListingModel extends Equatable {
       companyLogoUrl: json['company_logo_url']?.toString(),
       isApplied: json['is_applied'] == true || json['is_applied'] == 1,
       isSaved: json['is_saved'] == true || json['is_saved'] == 1,
+      deadline: json['deadline']?.toString(),
     );
   }
 
@@ -83,6 +88,7 @@ class JobListingModel extends Equatable {
       companyLogoUrl: companyLogoUrl,
       isApplied: isApplied,
       isSaved: isSaved,
+      deadline: deadline,
     );
   }
 
@@ -98,5 +104,6 @@ class JobListingModel extends Equatable {
         companyLogoUrl,
         isApplied,
         isSaved,
+        deadline,
       ];
 }

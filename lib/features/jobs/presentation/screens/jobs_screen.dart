@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/deadline.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
@@ -471,6 +473,12 @@ class _JobsScreenState extends State<JobsScreen> {
                   if (job.location.isNotEmpty) _buildJobDetail(Icons.location_on_outlined, job.location),
                   if (job.jobType.isNotEmpty) _buildJobDetail(Icons.work_outline, job.jobType),
                   if (job.postedTimeago.isNotEmpty) _buildJobDetail(Icons.schedule, job.postedTimeago),
+                  if (closingInfo(job.deadline) case final closing?)
+                    _buildJobDetail(
+                      Icons.event_outlined,
+                      closing.text,
+                      color: closing.urgent ? AppTheme.dangerText : null,
+                    ),
                   if (job.isApplied)
                     _buildJobDetail(Icons.check_circle_outline, 'Applied', color: Colors.green.shade700),
                 ],

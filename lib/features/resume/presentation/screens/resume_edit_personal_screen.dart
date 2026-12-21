@@ -34,7 +34,6 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
   String? _selectedGender;
   DateTime? _selectedDateOfBirth;
 
-  int _profileCompletion = 0;
   int? _candidateId;
   Map<String, dynamic> _countries = {};
   bool _isSaving = false;
@@ -135,8 +134,6 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
               setState(() => _isSaving = false);
               if (state is ResumeSectionLoaded) {
                 setState(() {
-                  _profileCompletion =
-                      state.response.data['profile_completion'] as int? ?? 0;
                   _candidateId = state.response.data['candidate_id'] as int? ??
                       state.response.selectedCandidateId;
                   _countries = state.response.countries ?? {};
@@ -163,6 +160,12 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                         (countryCode != null && countryCode.isNotEmpty)
                             ? countryCode.toUpperCase()
                             : null;
+                    // Most people here live in Tanzania; an empty Country next to a Tanzanian
+                    // address looks like a mistake, so start from it (still editable).
+                    if (_selectedCountry == null &&
+                        _countries.keys.any((k) => k.toUpperCase() == 'TZ')) {
+                      _selectedCountry = 'TZ';
+                    }
                     final gender = personal['gender'];
                     _selectedGender = gender != null
                         ? (gender == 1 ? 'male' : 'female')
@@ -218,34 +221,6 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                       onChanged: _markDirty,
                       child: ListView(
                         children: [
-                          // Profile completion banner
-                          if (_profileCompletion > 0)
-                            Container(
-                              margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 14, vertical: 10),
-                              decoration: BoxDecoration(
-                                color: primary.withOpacity(0.08),
-                                borderRadius: BorderRadius.circular(10),
-                                border:
-                                    Border.all(color: primary.withOpacity(0.2)),
-                              ),
-                              child: Row(
-                                children: [
-                                  Icon(Icons.insights,
-                                      color: primary, size: 18),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    'Profile $_profileCompletion% complete',
-                                    style: TextStyle(
-                                        color: primary,
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 13),
-                                  ),
-                                ],
-                              ),
-                            ),
-
                           const ResumeSectionHeader(
                             title: 'Personal Information',
                             icon: Icons.person_outline,

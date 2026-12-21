@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../domain/utils/job_text.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:go_router/go_router.dart';
@@ -15,7 +17,7 @@ import '../../domain/entities/job_details.dart';
 import '../../domain/entities/job_screening.dart';
 import '../../presentation/bloc/job_state.dart';
 import '../../presentation/bloc/job_event.dart';
-import '../bloc/bloc.dart';
+import '../bloc/bloc.dart' hide JobSavingState, JobUnsavingState, ToggleJobSavedEvent;
 import '../widgets/apply_button.dart';
 import 'apply_screen.dart';
 import 'web_view_screen.dart';
@@ -45,6 +47,32 @@ class JobViewScreen extends StatelessWidget {
     );
   }
 
+  /// Save and Share, within thumb reach of the job and without going back to the list.
+  List<Widget> _buildAppBarActions(BuildContext context, JobLoaded jobState) {
+    final job = jobState.jobDetails;
+    final busy = jobState is JobSavingState || jobState is JobUnsavingState;
+
+    return [
+      IconButton(
+        tooltip: job.isSaved ? 'Remove from saved' : 'Save job',
+        icon: Icon(job.isSaved ? Icons.bookmark : Icons.bookmark_border),
+        onPressed: busy
+            ? null
+            : () => context.read<JobBloc>().add(ToggleJobSavedEvent(jobId: job.id, isSaved: job.isSaved)),
+      ),
+      IconButton(
+        tooltip: 'Share job',
+        icon: const Icon(Icons.share_outlined),
+        onPressed: () => SharePlus.instance.share(
+          ShareParams(
+            text: jobShareText(title: job.title, company: job.company.name, slug: job.slug),
+            subject: job.title,
+          ),
+        ),
+      ),
+    ];
+  }
+
   Widget _buildScreen(BuildContext context) {
     return BlocProvider<ApplyBloc>(
       create: (_) => sl<ApplyBloc>(),
@@ -70,6 +98,9 @@ class JobViewScreen extends StatelessWidget {
                 return Scaffold(
                   appBar: AppBar(
                     title: const Text('Job Details'),
+                    actions: [
+                      if (jobState is JobLoaded) ..._buildAppBarActions(context, jobState),
+                    ],
                   ),
                   body: _buildBody(context, jobState),
                   // Show the apply button at the bottom of the screen when job details are loaded
@@ -473,7 +504,7 @@ class JobViewScreen extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(16.0),
               child: Html(
-                data: jobDetails.description,
+                data: stripLeadingTitle(jobDetails.description, jobDetails.title),
                 onLinkTap: (String? url, Map<String, String> attributes,
                     dom.Element? element) {
                   if (url != null) {

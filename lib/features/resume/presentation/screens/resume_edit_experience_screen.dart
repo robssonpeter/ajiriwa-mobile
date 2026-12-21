@@ -1,5 +1,6 @@
 import '../../../../core/widgets/unsaved_changes_guard.dart';
 import 'package:flutter/material.dart';
+import '../../domain/utils/experience_order.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -422,13 +423,10 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
           ResumeEditNavigationWidget(currentScreen: AppRouter.resumeEditExperience),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _showExperienceSheet(context),
-        backgroundColor: primary,
-        foregroundColor: Colors.white,
-        icon: const Icon(Icons.add),
-        label: const Text('Add Experience'),
-      ),
+      bottomNavigationBar: SafeArea(top: false, child: ResumeNavButtons(
+                      prevRoute: AppRouter.resumeEditCareer,
+                      nextRoute: AppRouter.resumeEditEducation,
+                    )),
       body: BlocConsumer<ResumeBloc, ResumeState>(
         listener: (context, state) {
           if (state is ResumeSectionLoaded) {
@@ -438,7 +436,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
               _industries = state.response.industries ?? [];
               final list = state.response.data['experience'] as List<dynamic>?;
               if (list != null) {
-                _experiences = list.map((e) {
+                _experiences = sortExperiencesNewestFirst(list.map((e) {
                   final m = e as Map<String, dynamic>;
                   return Experience(
                     id: m['id'] as int?,
@@ -450,7 +448,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                     description: m['description'] as String?,
                     location: m['country'] as String?,
                   );
-                }).toList();
+                }).toList());
               } else {
                 _experiences = [];
               }
@@ -612,10 +610,15 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                         );
                       }).toList(),
 
-                    ResumeNavButtons(
-                      prevRoute: AppRouter.resumeEditCareer,
-                      nextRoute: AppRouter.resumeEditEducation,
-                    ),
+                    if (_experiences.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                        child: OutlinedButton.icon(
+                          onPressed: () => _showExperienceSheet(context),
+                          icon: const Icon(Icons.add),
+                          label: const Text('Add Experience'),
+                        ),
+                      ),
                   ],
                 ),
               ),

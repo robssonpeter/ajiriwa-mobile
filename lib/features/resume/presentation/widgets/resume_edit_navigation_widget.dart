@@ -176,7 +176,7 @@ class ResumeSectionProgressBar extends StatelessWidget {
                 ),
               ),
               Text(
-                '${currentIndex + 1} of $total',
+                'Step ${currentIndex + 1} of $total',
                 style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.secondary, fontWeight: FontWeight.w600),
               ),
             ],

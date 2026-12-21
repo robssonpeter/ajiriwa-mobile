@@ -247,13 +247,10 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
         ),
         actions: [ResumeEditNavigationWidget(currentScreen: AppRouter.resumeEditLanguage)],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _showLanguageSheet(context),
-        backgroundColor: primary,
-        foregroundColor: Colors.white,
-        icon: const Icon(Icons.add),
-        label: const Text('Add Language'),
-      ),
+      bottomNavigationBar: SafeArea(top: false, child: ResumeNavButtons(
+                      prevRoute: AppRouter.resumeEditSkills,
+                      nextRoute: AppRouter.resumeEditAwards,
+                    )),
       body: BlocConsumer<ResumeBloc, ResumeState>(
         listener: (context, state) {
           if (state is ResumeSectionLoaded) {
@@ -417,10 +414,15 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
                         ),
                       )).toList(),
 
-                    ResumeNavButtons(
-                      prevRoute: AppRouter.resumeEditSkills,
-                      nextRoute: AppRouter.resumeEditAwards,
-                    ),
+                    if (_languages.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                        child: OutlinedButton.icon(
+                          onPressed: () => _showLanguageSheet(context),
+                          icon: const Icon(Icons.add),
+                          label: const Text('Add Language'),
+                        ),
+                      ),
                   ],
                 ),
               ),
