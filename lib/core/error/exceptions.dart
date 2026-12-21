@@ -33,3 +33,10 @@ class AuthException implements Exception {
   /// Constructor
   AuthException([this.message = 'Authentication error']);
 }
+
+/// The server refused because the user's plan does not include this feature (HTTP 403 with an
+/// upgrade hint). Screens answer it by offering a purchase instead of showing an error.
+class FeatureLockedException extends AuthException {
+  /// Constructor
+  FeatureLockedException([super.message = "This isn't included in your current plan."]);
+}

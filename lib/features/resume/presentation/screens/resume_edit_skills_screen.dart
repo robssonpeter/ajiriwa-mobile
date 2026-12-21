@@ -1,3 +1,4 @@
+import '../../../../core/widgets/unsaved_changes_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -41,6 +42,7 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      enableDrag: false, // dragging would skip the unsaved-changes prompt
       backgroundColor: Colors.transparent,
       builder: (ctx) => BlocProvider.value(
         value: resumeBloc,
@@ -62,7 +64,7 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                     Container(
                       margin: const EdgeInsets.only(top: 12, bottom: 4),
                       width: 40, height: 4,
-                      decoration: BoxDecoration(color: Colors.grey.shade300, borderRadius: BorderRadius.circular(2)),
+                      decoration: BoxDecoration(color: Theme.of(context).colorScheme.outlineVariant, borderRadius: BorderRadius.circular(2)),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -80,8 +82,8 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                     const Divider(height: 1),
                     Padding(
                       padding: const EdgeInsets.all(16),
-                      child: Form(
-                        key: formKey,
+                      child: GuardedForm(
+                        formKey: formKey,
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -209,7 +211,7 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
     final primary = Theme.of(context).colorScheme.primary;
 
     return Scaffold(
-      backgroundColor: Colors.grey.shade50,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text('Profile Builder'),
         leading: IconButton(
@@ -309,9 +311,9 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                       ResumeSectionCard(
                         child: Column(
                           children: [
-                            Icon(Icons.star_border_outlined, size: 48, color: Colors.grey.shade400),
+                            Icon(Icons.star_border_outlined, size: 48, color: Theme.of(context).colorScheme.onSurfaceVariant),
                             const SizedBox(height: 12),
-                            Text('No skills added yet', style: TextStyle(color: Colors.grey.shade600, fontWeight: FontWeight.w500)),
+                            Text('No skills added yet', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w500)),
                             const SizedBox(height: 16),
                             OutlinedButton.icon(
                               onPressed: () => _showSkillSheet(context),
@@ -367,7 +369,7 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                         child: Text(
                           'Tap a skill to edit • Long press or tap × to delete',
-                          style: TextStyle(color: Colors.grey.shade500, fontSize: 11),
+                          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 11),
                           textAlign: TextAlign.center,
                         ),
                       ),

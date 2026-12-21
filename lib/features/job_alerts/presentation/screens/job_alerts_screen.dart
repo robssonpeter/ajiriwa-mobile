@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/widgets/empty_state.dart';
 import '../../domain/entities/job_alert.dart';
 import '../bloc/job_alerts_bloc.dart';
 import '../bloc/job_alerts_event.dart';
@@ -102,39 +103,12 @@ class _JobAlertsView extends StatelessWidget {
   }
 
   Widget _buildEmpty(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.notifications_none, size: 72, color: Colors.grey.shade400),
-            const SizedBox(height: 16),
-            Text(
-              'No job alerts yet',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: Colors.grey.shade600,
-                  ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'Create an alert and we\'ll notify you when matching jobs are posted.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.grey.shade500),
-            ),
-            const SizedBox(height: 24),
-            ElevatedButton.icon(
-              onPressed: () => _showAlertForm(context, null),
-              icon: const Icon(Icons.add),
-              label: const Text('Create Alert'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppTheme.primaryColor,
-                foregroundColor: Colors.white,
-              ),
-            ),
-          ],
-        ),
-      ),
+    return EmptyState(
+      icon: Icons.notifications_active_outlined,
+      title: 'No job alerts yet',
+      message: "Create an alert and we'll notify you when matching jobs are posted.",
+      actionLabel: 'Create Alert',
+      onAction: () => _showAlertForm(context, null),
     );
   }
 

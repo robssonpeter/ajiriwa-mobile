@@ -4,9 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../../core/navigation/app_router.dart';
+import '../../../../core/widgets/company_logo.dart';
+import '../../../../core/widgets/empty_state.dart';
 import '../../domain/entities/job_listing.dart';
 import '../bloc/bloc.dart';
-import '../../../../core/utils/app_logger.dart';
 
 /// Jobs screen - allows users to browse and search for jobs
 class JobsScreen extends StatefulWidget {
@@ -89,14 +90,14 @@ class _JobsScreenState extends State<JobsScreen> {
               decoration: InputDecoration(
                 hintText: 'Search jobs...',
                 prefixIcon: const Icon(Icons.search),
-                suffixIcon: IconButton(
-                  icon: const Icon(Icons.clear),
-                  onPressed: () {
-                    _searchController.clear();
-                  },
-                ),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8.0),
+                suffixIcon: ValueListenableBuilder<TextEditingValue>(
+                  valueListenable: _searchController,
+                  builder: (context, value, _) => value.text.isEmpty
+                      ? const SizedBox.shrink()
+                      : IconButton(
+                          icon: const Icon(Icons.clear),
+                          onPressed: () => _searchController.clear(),
+                        ),
                 ),
               ),
               onSubmitted: (value) {
@@ -292,26 +293,12 @@ class _JobsScreenState extends State<JobsScreen> {
                   // This ensures we don't show a full-screen loading indicator when saving/unsaving a job
                   return _buildJobsList(state);
                 } else if (state is JobsError) {
-                  // Show error message
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          'Error: ${state.message}',
-                          style: const TextStyle(color: Colors.red),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 16),
-                        ElevatedButton(
-                          onPressed: () {
-                            // Retry loading jobs
-                            context.read<JobsBloc>().add(const LoadJobsEvent());
-                          },
-                          child: const Text('Retry'),
-                        ),
-                      ],
-                    ),
+                  return EmptyState(
+                    icon: Icons.cloud_off_outlined,
+                    title: "Couldn't load jobs",
+                    message: 'Check your connection and try again.',
+                    actionLabel: 'Try again',
+                    onAction: () => context.read<JobsBloc>().add(const LoadJobsEvent()),
                   );
                 } else {
                   // Fallback
@@ -362,209 +349,137 @@ class _JobsScreenState extends State<JobsScreen> {
     );
   }
 
+  void _openJob(JobListing job) {
+    if (job.slug.isNotEmpty) {
+      context.pushNamed(
+        AppRouter.jobView,
+        pathParameters: {'slug': job.slug},
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Job details not available')),
+      );
+    }
+  }
+
   Widget _buildJobCard(JobListing job, bool isSponsored) {
-    // Create a card with a border if it's sponsored
+    final primary = Theme.of(context).colorScheme.primary;
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(14),
+      side: BorderSide(
+        color: isSponsored ? primary.withValues(alpha: 0.6) : Theme.of(context).colorScheme.outlineVariant,
+        width: isSponsored ? 1.5 : 1,
+      ),
+    );
+
     return Card(
-      margin: const EdgeInsets.only(bottom: 16.0),
-      elevation: isSponsored ? 4 : 1,
-      shape: isSponsored
-          ? RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8.0),
-              side: BorderSide(
-                color: Theme.of(context).colorScheme.primary,
-                width: 2.0,
-              ),
-            )
-          : null,
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // Sponsored badge
-            if (isSponsored)
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 4.0),
-                margin: const EdgeInsets.only(bottom: 8.0),
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(4.0),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      Icons.star,
-                      size: 16,
-                      color: Theme.of(context).colorScheme.primary,
-                    ),
-                    const SizedBox(width: 4),
-                    Text(
-                      'Sponsored',
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.primary,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-            // Job header (logo, title, company)
-            Row(
-              children: [
-                // Company logo
-                _buildCompanyLogo(job.companyLogoUrl),
-                const SizedBox(width: 16),
-
-                // Job title and company
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+      margin: const EdgeInsets.only(bottom: 12),
+      shape: shape,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => _openJob(job),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (isSponsored)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
+                      Icon(Icons.star_rounded, size: 16, color: primary),
+                      const SizedBox(width: 4),
                       Text(
-                        job.title,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ),
-                      ),
-                      Text(
-                        job.companyName ?? 'Unknown Company',
-                        style: TextStyle(
-                          color: Colors.grey.shade600,
-                        ),
+                        'Sponsored',
+                        style: TextStyle(color: primary, fontWeight: FontWeight.w700, fontSize: 12),
                       ),
                     ],
                   ),
                 ),
 
-                // Bookmark button
-                BlocBuilder<JobsBloc, JobsState>(
-                  builder: (context, state) {
-                    // Check if this job is currently being saved or unsaved
-                    bool isLoading = false;
-                    if ((state is JobSavingState && state.jobId == job.id) ||
-                        (state is JobUnsavingState && state.jobId == job.id)) {
-                      isLoading = true;
-                    }
-
-                    if (isLoading) {
-                      // Show shimmer effect on bookmark icon during loading
-                      return Shimmer.fromColors(
-                        baseColor: Colors.grey.shade300,
-                        highlightColor: Colors.grey.shade100,
-                        child: IconButton(
-                          icon: Icon(
-                            job.isSaved ? Icons.bookmark : Icons.bookmark_border,
-                            color: Colors.grey.shade400,
-                          ),
-                          onPressed: null, // Disable the button during loading
+              // Logo, title, company and bookmark
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CompanyLogo(url: job.companyLogoUrl, name: job.companyName, size: 48),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          job.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16, height: 1.25),
                         ),
-                      );
-                    } else {
-                      // Show bookmark icon
+                        const SizedBox(height: 2),
+                        Text(
+                          job.companyName ?? 'Unknown Company',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 14),
+                        ),
+                      ],
+                    ),
+                  ),
+                  BlocBuilder<JobsBloc, JobsState>(
+                    builder: (context, state) {
+                      final isLoading = (state is JobSavingState && state.jobId == job.id) ||
+                          (state is JobUnsavingState && state.jobId == job.id);
+
+                      if (isLoading) {
+                        return Shimmer.fromColors(
+                          baseColor: Theme.of(context).colorScheme.outlineVariant,
+                          highlightColor: Theme.of(context).colorScheme.surface,
+                          child: IconButton(
+                            visualDensity: VisualDensity.compact,
+                            icon: Icon(
+                              job.isSaved ? Icons.bookmark : Icons.bookmark_border,
+                              color: Theme.of(context).colorScheme.onSurfaceVariant,
+                            ),
+                            onPressed: null,
+                          ),
+                        );
+                      }
                       return IconButton(
+                        visualDensity: VisualDensity.compact,
+                        tooltip: job.isSaved ? 'Remove from saved' : 'Save job',
                         icon: Icon(
                           job.isSaved ? Icons.bookmark : Icons.bookmark_border,
-                          color: job.isSaved ? Theme.of(context).colorScheme.primary : null,
+                          color: job.isSaved ? primary : Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                         onPressed: () {
-                          // Dispatch toggle job saved event
                           context.read<JobsBloc>().add(
-                                ToggleJobSavedEvent(
-                                  jobId: job.id,
-                                  isSaved: job.isSaved,
-                                ),
+                                ToggleJobSavedEvent(jobId: job.id, isSaved: job.isSaved),
                               );
                         },
                       );
-                    }
-                  },
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
+                    },
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
 
-            // Job details (location in one row, type and time in another)
-            Row(
-              children: [
-                Expanded(
-                  child: _buildJobDetail(Icons.location_on, job.location),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Row(
-              children: [
-                _buildJobDetail(Icons.work, job.jobType),
-                const SizedBox(width: 16),
-                _buildJobDetail(Icons.access_time, job.postedTimeago),
-                const SizedBox(width: 16),
-                if (job.isApplied)
-                  _buildJobDetail(Icons.check_circle, 'Applied', color: Colors.green),
-              ],
-            ),
-            const SizedBox(height: 16),
-
-            // View details button
-            ElevatedButton(
-              onPressed: () {
-                // Navigate to job details screen
-                if (job.slug != null && job.slug.isNotEmpty) {
-                  context.pushNamed(
-                    AppRouter.jobView,
-                    pathParameters: {'slug': job.slug},
-                  );
-                } else {
-                  // Show error message if slug is not available
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Job details not available'),
-                    ),
-                  );
-                }
-              },
-              child: const Text('View Details'),
-            ),
-          ],
+              // Location, type and age
+              Wrap(
+                spacing: 16,
+                runSpacing: 6,
+                children: [
+                  if (job.location.isNotEmpty) _buildJobDetail(Icons.location_on_outlined, job.location),
+                  if (job.jobType.isNotEmpty) _buildJobDetail(Icons.work_outline, job.jobType),
+                  if (job.postedTimeago.isNotEmpty) _buildJobDetail(Icons.schedule, job.postedTimeago),
+                  if (job.isApplied)
+                    _buildJobDetail(Icons.check_circle_outline, 'Applied', color: Colors.green.shade700),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
-  }
-
-  Widget _buildCompanyLogo(String? logoUrl) {
-    if (logoUrl == null) {
-      // Display a placeholder if no logo URL is available
-      return Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: Colors.grey.shade200,
-          borderRadius: BorderRadius.circular(8.0),
-        ),
-        child: const Icon(Icons.business, color: Colors.grey),
-      );
-    } else {
-      // Display the company logo
-      return Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(8.0),
-          image: DecorationImage(
-            image: NetworkImage(logoUrl),
-            fit: BoxFit.cover,
-            onError: (exception, stackTrace) {
-              // Handle image loading errors
-              appLogger.d('Error loading company logo: $exception');
-            },
-          ),
-        ),
-      );
-    }
   }
 
   Widget _buildFilterChip(String label, IconData icon) {
@@ -902,12 +817,12 @@ class _JobsScreenState extends State<JobsScreen> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 16, color: color ?? Colors.grey.shade600),
+        Icon(icon, size: 16, color: color ?? Theme.of(context).colorScheme.onSurfaceVariant),
         const SizedBox(width: 4),
         Flexible(
           child: Text(
             text,
-            style: TextStyle(color: color ?? Colors.grey.shade600),
+            style: TextStyle(color: color ?? Theme.of(context).colorScheme.onSurfaceVariant),
             overflow: TextOverflow.ellipsis,
           ),
         ),
@@ -923,8 +838,8 @@ class _JobsScreenState extends State<JobsScreen> {
         width: double.infinity,
         height: 210, // Increased height to prevent overflow
         child: Shimmer.fromColors(
-          baseColor: Colors.grey.shade400, // Darker base color for more contrast
-          highlightColor: Colors.grey.shade50, // Lighter highlight color for more contrast
+          baseColor: Theme.of(context).colorScheme.surfaceContainerHighest, // Darker base color for more contrast
+          highlightColor: Theme.of(context).colorScheme.surface, // Lighter highlight color for more contrast
           child: Padding(
             padding: const EdgeInsets.all(16.0),
             child: SingleChildScrollView(
@@ -939,7 +854,7 @@ class _JobsScreenState extends State<JobsScreen> {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(8.0),
                       ),
                     ),
@@ -953,13 +868,13 @@ class _JobsScreenState extends State<JobsScreen> {
                           Container(
                             width: double.infinity,
                             height: 16,
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                           ),
                           const SizedBox(height: 8),
                           Container(
                             width: 150,
                             height: 12,
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                           ),
                         ],
                       ),
@@ -969,8 +884,8 @@ class _JobsScreenState extends State<JobsScreen> {
                     Container(
                       width: 24,
                       height: 24,
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.surface,
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -982,7 +897,7 @@ class _JobsScreenState extends State<JobsScreen> {
                 Container(
                   width: double.infinity,
                   height: 12,
-                  color: Colors.white,
+                  color: Theme.of(context).colorScheme.surface,
                 ),
                 const SizedBox(height: 8),
 
@@ -992,13 +907,13 @@ class _JobsScreenState extends State<JobsScreen> {
                     Container(
                       width: 80,
                       height: 12,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                     const SizedBox(width: 16),
                     Container(
                       width: 100,
                       height: 12,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                   ],
                 ),
@@ -1009,7 +924,7 @@ class _JobsScreenState extends State<JobsScreen> {
                   width: double.infinity,
                   height: 36,
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.surface,
                     borderRadius: BorderRadius.circular(4.0),
                   ),
                 ),

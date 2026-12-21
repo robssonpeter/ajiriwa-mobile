@@ -1,5 +1,21 @@
 import '../../domain/entities/application_details.dart';
 
+// The API leaves many fields null (a draft has no application date, for instance), while the
+// entities are non-nullable. These turn a missing or oddly-typed value into a sensible default
+// instead of throwing a TypeError that makes the whole screen fail to load.
+String _s(dynamic v, [String fallback = '']) => v == null ? fallback : v.toString();
+
+int _i(dynamic v, [int fallback = 0]) {
+  if (v is bool) return v ? 1 : 0;
+  if (v is num) return v.toInt();
+  return int.tryParse(_s(v)) ?? fallback;
+}
+
+bool _b(dynamic v) => v == true || v == 1 || v == '1' || v == 'true';
+
+Map<String, dynamic> _m(dynamic v) => v is Map ? Map<String, dynamic>.from(v) : <String, dynamic>{};
+
+
 /// Application details model
 class ApplicationDetailsModel extends ApplicationDetails {
   /// Constructor
@@ -28,27 +44,41 @@ class ApplicationDetailsModel extends ApplicationDetails {
   /// Create a model from JSON
   factory ApplicationDetailsModel.fromJson(Map<String, dynamic> json) {
     return ApplicationDetailsModel(
-      id: json['id'],
-      jobId: json['job_id'],
-      candidateId: json['candidate_id'],
-      coverLetter: json['cover_letter'] ?? '',
-      status: json['status'],
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
-      autoApplied: json['auto_applied'],
-      appliedOn: json['applied_on'],
-      applicationDate: json['application_date'],
-      applicationDateTime: json['application_date_time'],
-      applicationStatus: json['application_status'],
-      currentStatus: json['current_status'],
-      timeAgo: json['time_ago'],
-      attachments: (json['attachments'] as List<dynamic>?)
-          ?.map((attachment) => ApplicationAttachmentModel.fromJson(attachment))
-          .toList() ?? [],
-      job: ApplicationJobModel.fromJson(json['job']),
-      screeningResponses: (json['screening_responses'] as List<dynamic>?)
-          ?.map((response) => ScreeningResponseModel.fromJson(response))
-          .toList() ?? [],
+      id: _i(json['id']),
+      jobId: _i(json['job_id']),
+      candidateId: _i(json['candidate_id']),
+      coverLetter: _s(json['cover_letter']),
+      status: _i(json['status']),
+      createdAt: _s(json['created_at']),
+      updatedAt: _s(json['updated_at']),
+      autoApplied: _i(json['auto_applied']),
+      appliedOn: _s(json['applied_on']),
+      applicationDate: _s(json['application_date']),
+      applicationDateTime: _s(json['application_date_time']),
+      applicationStatus: _s(json['application_status']),
+      currentStatus: _s(json['current_status']),
+      timeAgo: _s(json['time_ago']),
+      attachments: (json['attachments'] as List<dynamic>? ?? const [])
+          .map((attachment) {
+            try {
+              return ApplicationAttachmentModel.fromJson(_m(attachment));
+            } catch (_) {
+              return null; // one odd attachment should not hide the application
+            }
+          })
+          .whereType<ApplicationAttachment>()
+          .toList(),
+      job: ApplicationJobModel.fromJson(_m(json['job'])),
+      screeningResponses: (json['screening_responses'] as List<dynamic>? ?? const [])
+          .map((response) {
+            try {
+              return ScreeningResponseModel.fromJson(_m(response));
+            } catch (_) {
+              return null;
+            }
+          })
+          .whereType<ScreeningResponse>()
+          .toList(),
       logs: json['logs'] as List<dynamic>? ?? [],
       schedule: json['schedule'],
     );
@@ -165,6 +195,7 @@ class ApplicationJobModel extends ApplicationJob {
   /// Constructor
   const ApplicationJobModel({
     required super.id,
+    super.slug,
     required super.title,
     required super.jobType,
     required super.deadline,
@@ -184,20 +215,21 @@ class ApplicationJobModel extends ApplicationJob {
   /// Create a model from JSON
   factory ApplicationJobModel.fromJson(Map<String, dynamic> json) {
     return ApplicationJobModel(
-      id: json['id'],
-      title: json['title'],
-      jobType: json['job_type'],
-      deadline: json['deadline'],
-      companyId: json['company_id'],
-      applied: json['applied'] ?? false,
-      currentStatus: json['current_status'],
-      timeAgo: json['time_ago'],
-      promotionDetails: json['promotion_details'] as Map<String, dynamic>?,
+      id: _i(json['id']),
+      slug: json['slug']?.toString(),
+      title: _s(json['title'], 'Job no longer available'),
+      jobType: _i(json['job_type']),
+      deadline: _s(json['deadline']),
+      companyId: _i(json['company_id']),
+      applied: _b(json['applied']),
+      currentStatus: json['current_status']?.toString(),
+      timeAgo: _s(json['time_ago']),
+      promotionDetails: json['promotion_details'] is Map ? _m(json['promotion_details']) : null,
       categorizedJobs: json['categorized_jobs'],
-      closingTime: json['closing_time'],
-      expired: json['expired'] ?? false,
-      company: ApplicationCompanyModel.fromJson(json['company']),
-      type: ApplicationJobTypeModel.fromJson(json['type']),
+      closingTime: _s(json['closing_time']),
+      expired: _b(json['expired']),
+      company: ApplicationCompanyModel.fromJson(_m(json['company'])),
+      type: ApplicationJobTypeModel.fromJson(_m(json['type'])),
       promotion: json['promotion'],
     );
   }
@@ -221,14 +253,21 @@ class ApplicationCompanyModel extends ApplicationCompany {
   /// Create a model from JSON
   factory ApplicationCompanyModel.fromJson(Map<String, dynamic> json) {
     return ApplicationCompanyModel(
-      id: json['id'],
-      name: json['name'],
-      logoUrl: json['logo_url'],
-      coverUrl: json['cover_url'],
+      id: _i(json['id']),
+      name: _s(json['name'], 'Unknown company'),
+      logoUrl: _s(json['logo_url']),
+      coverUrl: _s(json['cover_url']),
       industry: json['industry'],
-      media: (json['media'] as List<dynamic>?)
-          ?.map((media) => ApplicationMediaModel.fromJson(media))
-          .toList() ?? [],
+      media: (json['media'] as List<dynamic>? ?? const [])
+          .map((media) {
+            try {
+              return ApplicationMediaModel.fromJson(_m(media));
+            } catch (_) {
+              return null;
+            }
+          })
+          .whereType<ApplicationMedia>()
+          .toList(),
     );
   }
 
@@ -305,10 +344,10 @@ class ApplicationJobTypeModel extends ApplicationJobType {
   /// Create a model from JSON
   factory ApplicationJobTypeModel.fromJson(Map<String, dynamic> json) {
     return ApplicationJobTypeModel(
-      id: json['id'],
-      name: json['name'],
-      createdAt: json['created_at'],
-      updatedAt: json['updated_at'],
+      id: _i(json['id']),
+      name: _s(json['name']),
+      createdAt: _s(json['created_at']),
+      updatedAt: _s(json['updated_at']),
     );
   }
 

@@ -85,12 +85,19 @@ class ApiClient {
   }
 
   /// Make a POST request
-  Future<dynamic> post(String path, {dynamic data, Map<String, dynamic>? headers}) async {
+  Future<dynamic> post(
+    String path, {
+    dynamic data,
+    Map<String, dynamic>? headers,
+    Duration? receiveTimeout,
+  }) async {
     try {
       final response = await dio.post(
         path,
         data: data,
-        options: headers != null ? Options(headers: headers) : null,
+        options: (headers != null || receiveTimeout != null)
+            ? Options(headers: headers, receiveTimeout: receiveTimeout)
+            : null,
       );
       return _handleResponse(response);
     } on DioException catch (e) {
@@ -148,14 +155,32 @@ class ApiClient {
         throw ServerException(errorMessage);
       case 401:
         throw AuthException('Unauthorized');
+      case 402:
+        throw ServerException(_bodyMessage(response.data) ?? 'Payment required');
       case 403:
+        // The plan-gate answers differ by feature: some send can_upgrade, some an error code.
+        final body = response.data;
+        if (body is Map &&
+            (body['can_upgrade'] == true ||
+                const {'subscription required', 'subscription_required'}
+                    .contains(body['error']?.toString().toLowerCase()))) {
+          throw FeatureLockedException(_bodyMessage(body) ?? "This isn't included in your current plan.");
+        }
         throw AuthException('Forbidden');
       case 404:
         throw ServerException('Not found');
       case 500:
       default:
-        throw ServerException('Server error');
+        throw ServerException(_bodyMessage(response.data) ?? 'Server error');
     }
+  }
+
+  /// A human-readable `message` from a JSON error body, if there is one.
+  String? _bodyMessage(dynamic body) {
+    if (body is Map && body['message'] is String && (body['message'] as String).trim().isNotEmpty) {
+      return body['message'] as String;
+    }
+    return null;
   }
 
   /// Handle error
@@ -178,7 +203,7 @@ class ApiClient {
         return ServerException('Server error');
       } catch (e) {
         if (e is ServerException) return e;
-        if (e is AuthException) return e;
+        if (e is AuthException) return e; // includes FeatureLockedException
         return ServerException('Server error: ${e.toString()}');
       }
     } else {

@@ -32,10 +32,14 @@ class ResumeEditNavigationWidget extends StatelessWidget {
   /// The current screen route name
   final String currentScreen;
 
+  /// Asked before leaving for another section; return false to stay (e.g. unsaved changes).
+  final Future<bool> Function()? beforeNavigate;
+
   /// Constructor
   const ResumeEditNavigationWidget({
     Key? key,
     required this.currentScreen,
+    this.beforeNavigate,
   }) : super(key: key);
 
   @override
@@ -70,7 +74,7 @@ class ResumeEditNavigationWidget extends StatelessWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
+                  color: Theme.of(context).colorScheme.outlineVariant,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -122,11 +126,11 @@ class ResumeEditNavigationWidget extends StatelessWidget {
                     trailing: isActive
                         ? Icon(Icons.check_circle, color: primary, size: 18)
                         : const Icon(Icons.chevron_right, size: 18),
-                    onTap: () {
+                    onTap: () async {
                       Navigator.pop(ctx);
-                      if (section.routeName != currentScreen) {
-                        context.goNamed(section.routeName);
-                      }
+                      if (section.routeName == currentScreen) return;
+                      if (beforeNavigate != null && !await beforeNavigate!()) return;
+                      if (context.mounted) context.goNamed(section.routeName);
                     },
                   );
                 },
@@ -267,7 +271,7 @@ class ResumeSectionHeader extends StatelessWidget {
                   Text(
                     subtitle!,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Colors.grey.shade600,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
               ],
@@ -344,8 +348,8 @@ class ResumeEditSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Shimmer.fromColors(
-      baseColor: Colors.grey.shade300,
-      highlightColor: Colors.grey.shade100,
+      baseColor: Theme.of(context).colorScheme.outlineVariant,
+      highlightColor: Theme.of(context).colorScheme.surface,
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -353,7 +357,7 @@ class ResumeEditSkeleton extends StatelessWidget {
           Container(
             height: 40,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.surface,
               borderRadius: BorderRadius.circular(10),
             ),
           ),
@@ -364,8 +368,8 @@ class ResumeEditSkeleton extends StatelessWidget {
               Container(
                 width: 40,
                 height: 40,
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surface,
                   shape: BoxShape.circle,
                 ),
               ),
@@ -377,7 +381,7 @@ class ResumeEditSkeleton extends StatelessWidget {
                     width: 150,
                     height: 20,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -386,7 +390,7 @@ class ResumeEditSkeleton extends StatelessWidget {
                     width: 200,
                     height: 12,
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -399,7 +403,7 @@ class ResumeEditSkeleton extends StatelessWidget {
           Container(
             height: 200,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.surface,
               borderRadius: BorderRadius.circular(16),
             ),
           ),
@@ -410,8 +414,8 @@ class ResumeEditSkeleton extends StatelessWidget {
               Container(
                 width: 40,
                 height: 40,
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).colorScheme.surface,
                   shape: BoxShape.circle,
                 ),
               ),
@@ -420,7 +424,7 @@ class ResumeEditSkeleton extends StatelessWidget {
                 width: 120,
                 height: 20,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: Theme.of(context).colorScheme.surface,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -431,7 +435,7 @@ class ResumeEditSkeleton extends StatelessWidget {
           Container(
             height: 150,
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.surface,
               borderRadius: BorderRadius.circular(16),
             ),
           ),

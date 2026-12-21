@@ -307,6 +307,9 @@ class AttachmentMedia extends Equatable {
 class ApplicationJob extends Equatable {
   /// Job ID
   final int id;
+
+  /// Job slug, used to open the job screen. Null when the API did not send it.
+  final String? slug;
   
   /// Job title
   final String title;
@@ -353,6 +356,7 @@ class ApplicationJob extends Equatable {
   /// Constructor
   const ApplicationJob({
     required this.id,
+    this.slug,
     required this.title,
     required this.jobType,
     required this.deadline,
@@ -372,6 +376,7 @@ class ApplicationJob extends Equatable {
   @override
   List<Object?> get props => [
     id,
+    slug,
     title,
     jobType,
     deadline,

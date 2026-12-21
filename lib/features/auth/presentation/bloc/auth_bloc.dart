@@ -104,6 +104,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final result = await authRepository.register(
       name: event.name,
       email: event.email,
+      phone: event.phone,
       password: event.password,
     );
     result.fold(

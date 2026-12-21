@@ -496,7 +496,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         // Loading indicator overlay
         if (_isLoading)
           Container(
-            color: Colors.white,
+            color: Theme.of(context).colorScheme.surface,
             child: _buildResumeSkeleton(),
           ),
       ],
@@ -507,7 +507,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
     return Container(
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         boxShadow: [
           BoxShadow(
             color: Colors.grey.withOpacity(0.2),
@@ -550,8 +550,8 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
 
   Widget _buildResumeSkeleton() {
     return Shimmer.fromColors(
-      baseColor: Colors.grey.shade200,
-      highlightColor: Colors.grey.shade50,
+      baseColor: Theme.of(context).colorScheme.outlineVariant,
+      highlightColor: Theme.of(context).colorScheme.surface,
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -560,15 +560,15 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
             // Header
             Row(
               children: [
-                Container(width: 80, height: 80, decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle)),
+                Container(width: 80, height: 80, decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, shape: BoxShape.circle)),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(width: 200, height: 24, decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(4))),
+                      Container(width: 200, height: 24, decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(4))),
                       const SizedBox(height: 8),
-                      Container(width: 150, height: 16, decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(4))),
+                      Container(width: 150, height: 16, decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(4))),
                     ],
                   ),
                 ),
@@ -578,16 +578,16 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
             // Contact info
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: List.generate(3, (index) => Container(width: 100, height: 12, decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(4)))),
+              children: List.generate(3, (index) => Container(width: 100, height: 12, decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(4)))),
             ),
             const SizedBox(height: 40),
             // Sections
             ...List.generate(3, (index) => Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(width: 120, height: 20, decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(4))),
+                Container(width: 120, height: 20, decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(4))),
                 const SizedBox(height: 16),
-                Container(width: double.infinity, height: 80, decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(8))),
+                Container(width: double.infinity, height: 80, decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(8))),
                 const SizedBox(height: 32),
               ],
             )),
@@ -618,7 +618,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
                 margin: const EdgeInsets.only(top: 12, bottom: 4),
                 width: 40, height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
+                  color: Theme.of(context).colorScheme.outlineVariant,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -639,7 +639,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
                     const Spacer(),
                     Text(
                       '${_templates.length} themes',
-                      style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
+                      style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
                     ),
                   ],
                 ),
@@ -673,7 +673,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
                           color: isSelected ? primary.withOpacity(0.05) : Theme.of(ctx2).cardColor,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: isSelected ? primary : Colors.grey.shade200,
+                            color: isSelected ? primary : Theme.of(context).colorScheme.outlineVariant,
                             width: isSelected ? 2 : 1,
                           ),
                           boxShadow: [
@@ -701,7 +701,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
                                             loadingBuilder: (ctx3, child, progress) {
                                               if (progress == null) return child;
                                               return Container(
-                                                color: Colors.grey.shade100,
+                                                color: Theme.of(context).colorScheme.surfaceContainerHighest,
                                                 child: Center(
                                                   child: CircularProgressIndicator(
                                                     value: progress.expectedTotalBytes != null
@@ -757,7 +757,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
                                     ),
                                   ),
                                   if (!isOwned)
-                                    Icon(Icons.lock_outline, size: 12, color: Colors.grey.shade400),
+                                    Icon(Icons.lock_outline, size: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
                                 ],
                               ),
                             ),
@@ -778,13 +778,13 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
 
   Widget _buildThumbPlaceholder(Color primary) {
     return Container(
-      color: Colors.grey.shade100,
+      color: Theme.of(context).colorScheme.surfaceContainerHighest,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(Icons.description_outlined, size: 36, color: primary.withOpacity(0.3)),
           const SizedBox(height: 4),
-          Text('Preview', style: TextStyle(fontSize: 10, color: Colors.grey.shade400)),
+          Text('Preview', style: TextStyle(fontSize: 10, color: Theme.of(context).colorScheme.onSurfaceVariant)),
         ],
       ),
     );

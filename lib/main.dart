@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_quill/flutter_quill.dart' show FlutterQuillLocalizations;
+import 'package:flutter_quill/flutter_quill.dart'
+    show FlutterQuillLocalizations;
 import 'dart:async';
 import 'dart:io';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -13,7 +14,9 @@ import 'core/di/injection_container.dart' as di;
 import 'core/utils/app_logger.dart';
 import 'core/navigation/app_router.dart';
 import 'core/push/push_service.dart';
+import 'core/config/app_config.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/theme_controller.dart';
 import 'features/auth/presentation/bloc/bloc.dart';
 import 'features/dashboard/presentation/bloc/bloc.dart';
 import 'features/jobs/presentation/bloc/bloc.dart';
@@ -40,7 +43,8 @@ void main() {
     // Catch any errors that occur during initialization
     FlutterError.onError = (FlutterErrorDetails details) {
       FlutterError.presentError(details);
-      appLogger.e('Flutter error', error: details.exception, stackTrace: details.stack);
+      appLogger.e('Flutter error',
+          error: details.exception, stackTrace: details.stack);
     };
 
     // Set preferred orientations
@@ -61,6 +65,8 @@ void main() {
 
     // Initialize dependencies
     await di.init();
+    await di.sl<ThemeController>().load();
+    await di.sl<AppConfig>().load();
 
     // Push notifications (no-op on platforms without Firebase config)
     await di.sl<PushService>().init(onOpenPath: AppRouter.router.go);
@@ -101,20 +107,41 @@ class AjiriwaApp extends StatelessWidget {
           push.registerDevice();
           push.openPending();
         },
-        child: MaterialApp.router(
-        title: 'Ajiriwa',
-        theme: AppTheme.lightTheme(),
-        darkTheme: AppTheme.darkTheme(),
-        themeMode: ThemeMode.light, // Default to light theme
-        debugShowCheckedModeBanner: false,
-        routerConfig: AppRouter.router,
-        localizationsDelegates: const [
-          GlobalMaterialLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          FlutterQuillLocalizations.delegate,
-        ],
-        supportedLocales: const [Locale('en')],
+        child: ValueListenableBuilder<ThemeMode>(
+          valueListenable: di.sl<ThemeController>(),
+          builder: (context, themeMode, _) => MaterialApp.router(
+            title: 'Ajiriwa',
+            theme: AppTheme.lightTheme(),
+            darkTheme: AppTheme.darkTheme(),
+            themeMode: themeMode,
+            debugShowCheckedModeBanner: false,
+            routerConfig: AppRouter.router,
+            builder: (context, child) {
+              final dark = Theme.of(context).brightness == Brightness.dark;
+              // Keep the status and navigation bar icons readable on either theme.
+              return AnnotatedRegion<SystemUiOverlayStyle>(
+                value: SystemUiOverlayStyle(
+                  statusBarColor: Colors.transparent,
+                  statusBarIconBrightness:
+                      dark ? Brightness.light : Brightness.dark,
+                  statusBarBrightness:
+                      dark ? Brightness.dark : Brightness.light,
+                  systemNavigationBarColor:
+                      Theme.of(context).colorScheme.surface,
+                  systemNavigationBarIconBrightness:
+                      dark ? Brightness.light : Brightness.dark,
+                ),
+                child: child ?? const SizedBox.shrink(),
+              );
+            },
+            localizationsDelegates: const [
+              GlobalMaterialLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              FlutterQuillLocalizations.delegate,
+            ],
+            supportedLocales: const [Locale('en')],
+          ),
         ),
       ),
     );

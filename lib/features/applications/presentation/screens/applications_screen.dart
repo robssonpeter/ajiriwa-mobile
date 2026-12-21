@@ -8,6 +8,10 @@ import '../bloc/applications_bloc.dart';
 import '../bloc/applications_event.dart';
 import '../bloc/applications_state.dart';
 import '../../../../core/navigation/app_router.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../../../core/widgets/company_logo.dart';
+import '../../../../core/widgets/empty_state.dart';
+import '../../domain/entities/application.dart';
 
 /// Applications screen - shows the user's job applications and their statuses
 class ApplicationsScreen extends StatelessWidget {
@@ -26,8 +30,8 @@ class ApplicationsScreen extends StatelessWidget {
             bottom: const TabBar(
               tabs: [
                 Tab(text: 'All'),
-                Tab(text: 'Active'),
-                Tab(text: 'Archived'),
+                Tab(text: 'Submitted'),
+                Tab(text: 'Drafts'),
               ],
             ),
           ),
@@ -121,82 +125,9 @@ class ApplicationsScreen extends StatelessWidget {
                       );
                     }
 
-                    final application = filteredApplications[index];
-                    return Card(
-                      margin: const EdgeInsets.only(bottom: 16.0),
-                      child: InkWell(
-                        onTap: () {
-                          // TODO: Navigate to application details
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          application.jobTitle,
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 16,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 4),
-                                        Text(
-                                          application.companyName,
-                                          style: TextStyle(
-                                            color: Colors.grey.shade600,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  _buildStatusChip(context, application.applicationStatus),
-                              ],
-                            ),
-                            const SizedBox(height: 16),
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    'Applied on: ${application.appliedOn} (${application.timeAgo})',
-                                    style: TextStyle(
-                                      color: Colors.grey.shade600,
-                                      fontSize: 12,
-                                    ),
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                TextButton.icon(
-                                  icon: const Icon(Icons.visibility, size: 16),
-                                  label: const Text('View Details'),
-                                  style: TextButton.styleFrom(
-                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                    minimumSize: Size.zero,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                  ),
-                                  onPressed: () {
-                                    context.pushNamed(
-                                      AppRouter.applicationView,
-                                      pathParameters: {'id': application.applicationId.toString()},
-                                    );
-                                  },
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
+                    return _buildApplicationCard(context, filteredApplications[index]);
+                  },
+                ),
               ),
               // Show loading overlay when loading more
               if (state is ApplicationsLoadingMore) ...[
@@ -217,111 +148,137 @@ class ApplicationsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildStatusChip(BuildContext context, String status) {
-    Color chipColor;
-    Color textColor = Colors.white;
+  Widget _buildApplicationCard(BuildContext context, Application application) {
+    final isDraft = application.applicationStatus == 'Drafted';
+    final when = isDraft
+        ? 'Draft saved ${application.timeAgo}'
+        : 'Applied ${application.timeAgo} · ${application.appliedOn}';
 
-    // STATUS mapping:
-    // 0 => 'Drafted'
-    // 1 => 'Applied'
-    // 2 => 'Rejected'
-    // 3 => 'Shortlisted'
-    // 4 => 'To be interviewed'
-    // 5 => 'Interviewed'
-    // 6 => 'Selected'
-
-    switch (status) {
-      case 'Drafted':
-        chipColor = Colors.grey;
-        break;
-      case 'Applied':
-        chipColor = Colors.blue;
-        break;
-      case 'Rejected':
-        chipColor = Colors.red;
-        break;
-      case 'Shortlisted':
-        chipColor = Colors.amber.shade700;
-        break;
-      case 'To be interviewed':
-        chipColor = Colors.purple;
-        break;
-      case 'Interviewed':
-        chipColor = Colors.deepPurple;
-        break;
-      case 'Selected':
-        chipColor = Colors.green;
-        break;
-      default:
-        chipColor = Colors.grey.shade600;
-    }
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      decoration: BoxDecoration(
-        color: chipColor,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Text(
-        status,
-        style: TextStyle(
-          color: textColor,
-          fontSize: 12,
-          fontWeight: FontWeight.bold,
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => context.pushNamed(
+          AppRouter.applicationView,
+          pathParameters: {'id': application.applicationId.toString()},
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              CompanyLogo(name: application.companyName, size: 44),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      application.jobTitle,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16, height: 1.25),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      application.companyName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                    ),
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        _buildStatusChip(context, application.applicationStatus),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            when,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.onSurfaceVariant),
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _buildEmptyState(BuildContext context, String filter) {
-    String message;
-    String buttonText;
-    IconData icon;
-
-    switch (filter) {
-      case 'active':
-        message = 'You have no active applications';
-        buttonText = 'Browse Jobs';
-        icon = Icons.work_outline;
+  /// A soft tinted chip: coloured text on a pale background.
+  Widget _buildStatusChip(BuildContext context, String status) {
+    final Color color;
+    switch (status) {
+      case 'Drafted':
+        color = Theme.of(context).colorScheme.onSurfaceVariant;
         break;
-      case 'archived':
-        message = 'You have no archived applications';
-        buttonText = 'View All Applications';
-        icon = Icons.archive_outlined;
+      case 'Applied':
+        color = Colors.blue.shade700;
+        break;
+      case 'Rejected':
+        color = Colors.red.shade700;
+        break;
+      case 'Shortlisted':
+        color = Colors.amber.shade800;
+        break;
+      case 'To be interviewed':
+        color = Colors.purple.shade600;
+        break;
+      case 'Interviewed':
+        color = Colors.deepPurple.shade600;
+        break;
+      case 'Selected':
+        color = Theme.of(context).colorScheme.secondary;
         break;
       default:
-        message = 'You haven\'t applied to any jobs yet';
-        buttonText = 'Browse Jobs';
-        icon = Icons.work_outline;
+        color = Theme.of(context).colorScheme.onSurfaceVariant;
     }
 
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            icon,
-            size: 64,
-            color: Colors.grey.shade400,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            message,
-            style: TextStyle(
-              fontSize: 18,
-              color: Colors.grey.shade600,
-            ),
-          ),
-          const SizedBox(height: 24),
-          ElevatedButton(
-            onPressed: () {
-              // TODO: Navigate to jobs screen or all applications
-            },
-            child: Text(buttonText),
-          ),
-        ],
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        status == 'Drafted' ? 'Draft' : status,
+        style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w700),
       ),
     );
+  }
+
+  Widget _buildEmptyState(BuildContext context, String filter) {
+    switch (filter) {
+      case 'active':
+        return EmptyState(
+          icon: Icons.send_outlined,
+          title: 'No submitted applications',
+          message: 'Applications you submit will show up here.',
+          actionLabel: 'Browse Jobs',
+          onAction: () => context.goNamed(AppRouter.jobs),
+        );
+      case 'archived':
+        return const EmptyState(
+          icon: Icons.edit_note,
+          title: 'No drafts',
+          message: 'Applications you start but do not finish are saved here.',
+        );
+      default:
+        return EmptyState(
+          icon: Icons.description_outlined,
+          title: "You haven't applied to any jobs yet",
+          message: 'Find a job you like and apply in a few taps.',
+          actionLabel: 'Browse Jobs',
+          onAction: () => context.goNamed(AppRouter.jobs),
+        );
+    }
   }
 
   /// Build a skeleton loading UI for applications list
@@ -331,20 +288,20 @@ class ApplicationsScreen extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(), // Disable scrolling
       shrinkWrap: true, // Ensure the ListView takes only the space it needs
       itemCount: 5, // Show 5 skeleton cards
-      itemBuilder: (context, index) => _buildSkeletonApplicationCard(),
+      itemBuilder: (context, index) => _buildSkeletonApplicationCard(context),
     );
   }
 
   /// Build a skeleton loading UI for a single application card
-  Widget _buildSkeletonApplicationCard() {
+  Widget _buildSkeletonApplicationCard(BuildContext context) {
     return Card(
       margin: const EdgeInsets.only(bottom: 16.0),
       child: Container(
         width: double.infinity,
         height: 150, // Adjusted height for application card
         child: Shimmer.fromColors(
-          baseColor: Colors.grey.shade400,
-          highlightColor: Colors.grey.shade50,
+          baseColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+          highlightColor: Theme.of(context).colorScheme.surface,
           child: Padding(
             padding: const EdgeInsets.all(16.0),
             child: Column(
@@ -361,13 +318,13 @@ class ApplicationsScreen extends StatelessWidget {
                           Container(
                             width: double.infinity,
                             height: 16,
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                           ),
                           const SizedBox(height: 8),
                           Container(
                             width: 150,
                             height: 12,
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                           ),
                         ],
                       ),
@@ -377,7 +334,7 @@ class ApplicationsScreen extends StatelessWidget {
                       width: 80,
                       height: 24,
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(16),
                       ),
                     ),
@@ -392,7 +349,7 @@ class ApplicationsScreen extends StatelessWidget {
                       child: Container(
                         width: double.infinity,
                         height: 12,
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -401,7 +358,7 @@ class ApplicationsScreen extends StatelessWidget {
                       width: 100,
                       height: 24,
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),

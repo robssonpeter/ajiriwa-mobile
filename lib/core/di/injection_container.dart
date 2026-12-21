@@ -9,7 +9,15 @@ import '../../features/auto_apply/data/datasources/auto_apply_data_source_impl.d
 import '../../features/auto_apply/data/repositories/auto_apply_repository_impl.dart';
 import '../../features/auto_apply/domain/repositories/auto_apply_repository.dart';
 import '../../features/auto_apply/presentation/bloc/auto_apply_bloc.dart';
+import '../../features/notifications/data/datasources/notification_data_source.dart';
+import '../../features/notifications/data/repositories/notification_repository_impl.dart';
+import '../../features/notifications/domain/repositories/notification_repository.dart';
+import '../../features/notifications/presentation/bloc/notifications_bloc.dart';
+import '../../features/profile/data/notification_preferences_api.dart';
+import '../../features/payments/data/payments_api.dart';
+import '../config/app_config.dart';
 import '../push/push_service.dart';
+import '../theme/theme_controller.dart';
 import '../utils/app_logger.dart';
 
 import '../../features/auth/data/datasources/auth_data_source.dart';
@@ -205,6 +213,15 @@ Future<void> init() async {
     () => JobAlertsBloc(repository: sl()),
   );
 
+  // Features - Notifications
+  sl.registerFactory(() => NotificationsBloc(repository: sl()));
+  sl.registerLazySingleton<NotificationRepository>(
+    () => NotificationRepositoryImpl(dataSource: sl(), networkInfo: sl()),
+  );
+  sl.registerLazySingleton<NotificationDataSource>(
+    () => NotificationDataSourceImpl(apiClient: sl()),
+  );
+
   // Features - Auto-Apply
   sl.registerFactory(
     () => AutoApplyBloc(repository: sl()),
@@ -258,6 +275,10 @@ Future<void> init() async {
   );
 
   sl.registerLazySingleton(() => PushService(apiClient: sl()));
+  sl.registerLazySingleton(() => ThemeController());
+  sl.registerLazySingleton(() => AppConfig(apiClient: sl()));
+  sl.registerLazySingleton(() => PaymentsApi(apiClient: sl()));
+  sl.registerLazySingleton(() => NotificationPreferencesApi(apiClient: sl()));
 
   // External
   sl.registerLazySingleton(() => Dio());

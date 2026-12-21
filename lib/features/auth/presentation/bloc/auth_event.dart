@@ -38,6 +38,9 @@ class RegisterEvent extends AuthEvent {
   /// Email
   final String email;
 
+  /// Phone number
+  final String phone;
+
   /// Password
   final String password;
 
@@ -45,11 +48,12 @@ class RegisterEvent extends AuthEvent {
   const RegisterEvent({
     required this.name,
     required this.email,
+    required this.phone,
     required this.password,
   });
 
   @override
-  List<Object?> get props => [name, email, password];
+  List<Object?> get props => [name, email, phone, password];
 }
 
 /// Login with Google event

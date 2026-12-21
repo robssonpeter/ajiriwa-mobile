@@ -48,19 +48,25 @@ class JobListingModel extends Equatable {
     required this.isSaved,
   });
 
-  /// Create a job listing model from JSON
+  /// Create a job listing model from JSON.
+  ///
+  /// Listings come from many employers and several fields are legitimately empty (a remote role
+  /// with no location, for example), so missing values become empty strings instead of
+  /// throwing and taking the whole list down with them.
   factory JobListingModel.fromJson(Map<String, dynamic> json) {
+    String text(String key) => json[key]?.toString().trim() ?? '';
+
     return JobListingModel(
-      id: json['id'] as int,
-      slug: json['slug'] as String,
-      title: json['title'] as String,
-      companyName: json['company_name'] as String?,
-      location: json['location'] as String,
-      jobType: json['job_type'] as String,
-      postedTimeago: json['posted_timeago'] as String,
-      companyLogoUrl: json['company_logo_url'] as String?,
-      isApplied: (json['is_applied'] as bool?) ?? false,
-      isSaved: (json['is_saved'] as bool?) ?? false,
+      id: (json['id'] as num).toInt(),
+      slug: text('slug'),
+      title: text('title').isEmpty ? 'Untitled job' : text('title'),
+      companyName: json['company_name']?.toString(),
+      location: text('location'),
+      jobType: text('job_type'),
+      postedTimeago: text('posted_timeago'),
+      companyLogoUrl: json['company_logo_url']?.toString(),
+      isApplied: json['is_applied'] == true || json['is_applied'] == 1,
+      isSaved: json['is_saved'] == true || json['is_saved'] == 1,
     );
   }
 

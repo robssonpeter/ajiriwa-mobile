@@ -409,10 +409,17 @@ class JobDataSourceImpl implements JobDataSource {
       return response as Map<String, dynamic>;
     } catch (e, stackTrace) {
       appLogger.e('Generate Cover Letter Data Source Error', error: e, stackTrace: stackTrace);
-      if (e is ServerException) {
+      if (e is ServerException || e is FeatureLockedException) {
         throw e;
+      } else if (e is AuthException) {
+        // A 403 that is not a plan gate, or a 401 (the session ended).
+        throw ServerException(
+          e.message == 'Forbidden'
+              ? "You don't have permission to do that."
+              : 'Your session has expired. Please sign in again.',
+        );
       } else {
-        throw ServerException('Failed to generate cover letter: ${e.toString()}');
+        throw ServerException('Please try again in a moment.');
       }
     }
   }

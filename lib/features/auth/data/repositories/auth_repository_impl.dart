@@ -50,6 +50,7 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Either<Failure, User>> register({
     required String name,
     required String email,
+    required String phone,
     required String password,
   }) async {
     if (await networkInfo.isConnected) {
@@ -57,6 +58,7 @@ class AuthRepositoryImpl implements AuthRepository {
         final user = await remoteDataSource.register(
           name: name,
           email: email,
+          phone: phone,
           password: password,
         );
         return Right(user);

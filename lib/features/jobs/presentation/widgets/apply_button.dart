@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection_container.dart';
+import '../../../../core/navigation/app_router.dart';
 import '../../../../core/network/api_client.dart';
+import '../../../../core/utils/deadline.dart';
 import '../../domain/entities/job_details.dart';
 import '../bloc/bloc.dart';
 import '../../../applications/presentation/screens/application_details_screen.dart';
@@ -29,7 +32,7 @@ class ApplyButton extends StatelessWidget {
         }
 
         // If the job has expired or past deadline, show "Closed" button
-        if (jobDetails.expired) {
+        if (jobDetails.expired || isDeadlinePassed(jobDetails.deadline)) {
           return _buildClosedButton(context);
         }
 
@@ -69,7 +72,7 @@ class ApplyButton extends StatelessWidget {
         },
         style: ElevatedButton.styleFrom(
           padding: const EdgeInsets.symmetric(vertical: 16.0),
-          backgroundColor: Colors.blue.shade100,
+          backgroundColor: Colors.blue.withValues(alpha: 0.18),
         ),
         child: const Text(
           'View Application',
@@ -88,11 +91,11 @@ class ApplyButton extends StatelessWidget {
         onPressed: null, // Disabled
         style: ElevatedButton.styleFrom(
           padding: const EdgeInsets.symmetric(vertical: 16.0),
-          backgroundColor: Colors.grey.shade300,
+          backgroundColor: Theme.of(context).colorScheme.outlineVariant,
         ),
-        child: const Text(
+        child: Text(
           'Closed',
-          style: TextStyle(fontSize: 18, color: Colors.grey),
+          style: TextStyle(fontSize: 18, color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
       ),
     );
@@ -134,6 +137,9 @@ class ApplyButton extends StatelessWidget {
   Widget _buildEligibilityButton(BuildContext context, ApplyEligibilityReady state) {
     if (state.eligible) {
       return _buildApplyNowButton(context);
+    } else if ((state.details.reason ?? '').toLowerCase().contains('closed')) {
+      // The server says the job is closed; there is no profile problem to report.
+      return _buildClosedButton(context);
     } else {
       // Not eligible, show "Complete Profile to Apply" button
       final percentage = state.details.profileCompletion.percentage;
@@ -144,22 +150,15 @@ class ApplyButton extends StatelessWidget {
             width: double.infinity,
             height: 56.0,
             child: ElevatedButton(
-              onPressed: () {
-                // Navigate to profile completion wizard
-                // TODO: Implement navigation to profile completion wizard
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Profile completion wizard will be implemented in the future'),
-                  ),
-                );
-              },
+              // The Profile Builder walks through each section of the profile.
+              onPressed: () => context.pushNamed(AppRouter.resumeEdit),
               style: ElevatedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 16.0),
                 backgroundColor: Colors.amber,
               ),
               child: Text(
                 'Complete Profile to Apply',
-                style: TextStyle(fontSize: 18, color: Colors.grey.shade800),
+                style: TextStyle(fontSize: 18, color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
             ),
           ),
@@ -168,7 +167,7 @@ class ApplyButton extends StatelessWidget {
             'Your profile is $percentage% complete',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: Colors.grey.shade600,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
               fontSize: 12,
             ),
           ),

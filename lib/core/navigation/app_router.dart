@@ -31,6 +31,7 @@ import '../../features/cv_optimization/presentation/screens/cv_optimization_scre
 import '../../features/cv_optimization/presentation/screens/subscription_screen.dart';
 import '../../features/cv_optimization/presentation/bloc/cv_optimization_bloc.dart';
 import '../../features/auto_apply/presentation/screens/auto_apply_screen.dart';
+import '../../features/notifications/presentation/screens/notifications_screen.dart';
 import '../../features/job_alerts/presentation/screens/job_alerts_screen.dart';
 import '../../features/jobs/presentation/screens/pre_apply_analysis_screen.dart';
 import '../../features/onboarding/presentation/bloc/onboarding_bloc.dart';
@@ -76,6 +77,7 @@ class AppRouter {
   static const String subscription = 'subscription';
   static const String jobAlerts = 'job-alerts';
   static const String autoApply = 'auto-apply';
+  static const String notifications = 'notifications';
   static const String preApplyAnalysis = 'pre-apply-analysis';
   static const String onboardingChoice = 'onboarding-choice';
   static const String onboardingUpload = 'onboarding-upload';
@@ -112,6 +114,7 @@ class AppRouter {
   static const String subscriptionPath = '/subscription';
   static const String jobAlertsPath = '/job-alerts';
   static const String autoApplyPath = '/auto-apply';
+  static const String notificationsPath = '/notifications';
   static const String preApplyAnalysisPath = '/pre-apply-analysis';
   static const String onboardingChoicePath = '/onboarding/cv-choice';
   static const String onboardingUploadPath = '/onboarding/cv-upload';
@@ -123,6 +126,10 @@ class AppRouter {
   static const int applicationsTabIndex = 2;
   static const int savedJobsTabIndex = 3;
   static const int profileTabIndex = 4;
+
+  /// Set when the user taps "I'll do this later" on the CV step, so the router stops sending
+  /// an incomplete profile back to onboarding for the rest of the session.
+  static bool onboardingSkipped = false;
 
   /// The app's single router. Built once so push-notification taps can navigate it.
   static final GoRouter router = _buildRouter();
@@ -143,6 +150,14 @@ class AppRouter {
                 path: dashboardPath,
                 name: dashboard,
                 builder: (context, state) => const DashboardScreen(),
+              ),
+              // Notifications. Inside the shell on purpose: it opens application details, which
+              // also live in the shell, and pushing one shell page over a page outside the shell
+              // makes the router build the shell twice (duplicate page key).
+              GoRoute(
+                path: notificationsPath,
+                name: notifications,
+                builder: (context, state) => const NotificationsScreen(),
               ),
               // Jobs tab
               GoRoute(
@@ -332,7 +347,10 @@ class AppRouter {
               // Provide the JobBloc to the JobViewScreen
               return BlocProvider(
                 create: (context) => di.sl<JobBloc>(),
-                child: JobViewScreen(slug: slug),
+                child: JobViewScreen(
+                  slug: slug,
+                  startApply: state.uri.queryParameters['apply'] == '1',
+                ),
               );
             },
           ),
@@ -453,6 +471,7 @@ class AppRouter {
           final isAuthenticated = authState is Authenticated;
 
           // Unauthenticated → login
+          if (!isAuthenticated) onboardingSkipped = false;
           if (!isAuthenticated && !isGoingToLogin && !isGoingToRegister && !isGoingToForgotPassword) {
             return loginPath;
           }
@@ -460,7 +479,7 @@ class AppRouter {
           // Authenticated on auth screens → redirect away
           if (authState is Authenticated && (isGoingToLogin || isGoingToRegister)) {
             final completion = authState.user.candidateDetails?['profile_completion'] as int? ?? 0;
-            return completion <= 10 ? onboardingChoicePath : dashboardPath;
+            return completion <= 10 && !onboardingSkipped ? onboardingChoicePath : dashboardPath;
           }
 
           // Authenticated, heading to main app — check if onboarding is needed
@@ -468,6 +487,7 @@ class AppRouter {
             final completion = authState.user.candidateDetails?['profile_completion'] as int? ?? 0;
             // Profile completion of 10 is the default set on register — user hasn't set up yet
             if (completion <= 10 &&
+                !onboardingSkipped &&
                 !isGoingToLogin &&
                 !isGoingToRegister &&
                 !isGoingToForgotPassword) {
@@ -483,11 +503,11 @@ class AppRouter {
   static int getTabIndex(String path) {
     if (path.startsWith(dashboardPath)) return dashboardTabIndex;
     if (path.startsWith(jobsPath)) return jobsTabIndex;
-    if (path.startsWith(applicationsPath)) return applicationsTabIndex;
+    if (path.startsWith('/application')) return applicationsTabIndex;
     if (path.startsWith(savedJobsPath)) return savedJobsTabIndex;
     if (path.startsWith(profilePath)) return profileTabIndex;
-    // Resume edit routes are associated with the Profile tab
-    if (path.startsWith(resumeEditPath)) return profileTabIndex;
+    // Resume view and edit screens belong to the Profile tab
+    if (path.startsWith('/resume')) return profileTabIndex;
     return dashboardTabIndex; // Default to dashboard
   }
 }

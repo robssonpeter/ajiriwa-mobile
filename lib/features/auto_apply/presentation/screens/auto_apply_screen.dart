@@ -75,7 +75,7 @@ class _AutoApplyView extends StatelessWidget {
                           ? "Nothing yet. We'll list every job we apply to for you here."
                           : 'Turn on Auto-Apply and the jobs we apply to will appear here.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.grey.shade600),
+                      style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                     ),
                   )
                 else
@@ -142,7 +142,7 @@ class _StatusCard extends StatelessWidget {
                   : config.enabled
                       ? 'On. We apply to jobs that match your preferences, up to ${config.maxApplicationsPerDay} a day.'
                       : 'Off. Turn it on and we apply to matching jobs for you.',
-              style: TextStyle(color: Colors.grey.shade600),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
           ],
         ),
@@ -186,7 +186,7 @@ class _Stat extends StatelessWidget {
             Text('$value',
                 style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: AppTheme.primaryColor)),
             const SizedBox(height: 2),
-            Text(label, style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
+            Text(label, style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
           ],
         ),
       ),
@@ -216,7 +216,7 @@ class _SettingsCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               'How closely should a job match your profile before we apply?',
-              style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 13),
             ),
             const SizedBox(height: 10),
             _MatchStylePicker(
@@ -371,7 +371,7 @@ class _MatchStylePicker extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
-                    color: style == selected ? AppTheme.primaryColor : Colors.grey.shade300,
+                    color: style == selected ? AppTheme.primaryColor : Theme.of(context).colorScheme.outlineVariant,
                     width: 2,
                   ),
                   color: style == selected ? AppTheme.primaryColor.withValues(alpha: 0.06) : null,
@@ -381,7 +381,7 @@ class _MatchStylePicker extends StatelessWidget {
                   children: [
                     Icon(
                       style == selected ? Icons.radio_button_checked : Icons.radio_button_off,
-                      color: style == selected ? AppTheme.primaryColor : Colors.grey,
+                      color: style == selected ? AppTheme.primaryColor : Theme.of(context).colorScheme.onSurfaceVariant,
                       size: 20,
                     ),
                     const SizedBox(width: 10),
@@ -409,7 +409,7 @@ class _MatchStylePicker extends StatelessWidget {
                             ],
                           ),
                           const SizedBox(height: 2),
-                          Text(style.description, style: TextStyle(color: Colors.grey.shade600, fontSize: 13)),
+                          Text(style.description, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 13)),
                         ],
                       ),
                     ),
@@ -450,7 +450,7 @@ class _ActivationSheetState extends State<_ActivationSheet> {
             const SizedBox(height: 4),
             Text(
               'Two quick questions and you are done. You can change these any time.',
-              style: TextStyle(color: Colors.grey.shade600),
+              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 20),
             _ChipEditor(
@@ -676,7 +676,7 @@ class _ChipEditor extends StatelessWidget {
         ),
         if (help != null) ...[
           const SizedBox(height: 4),
-          Text(help!, style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
+          Text(help!, style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
         ],
       ],
     );
@@ -720,7 +720,7 @@ class _AppliedJobTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = _colors[job.status] ?? Colors.grey;
+    final color = _colors[job.status] ?? Theme.of(context).colorScheme.onSurfaceVariant;
     final details = [
       if (job.company != null && job.company!.isNotEmpty) job.company!,
       _ago(job.appliedAt),

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'dart:io' show Platform;
 
 import '../../../../core/navigation/app_router.dart';
+import '../../../../core/theme/app_theme.dart';
 import '../bloc/bloc.dart';
 
 /// Login screen - allows users to log in to the app
@@ -93,7 +94,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         decoration: const InputDecoration(
                           labelText: 'Email',
                           hintText: 'Enter your email',
-                          prefixIcon: Icon(Icons.email),
+                          prefixIcon: Icon(Icons.email_outlined),
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
@@ -114,12 +115,12 @@ class _LoginScreenState extends State<LoginScreen> {
                         decoration: InputDecoration(
                           labelText: 'Password',
                           hintText: 'Enter your password',
-                          prefixIcon: const Icon(Icons.lock),
+                          prefixIcon: const Icon(Icons.lock_outline),
                           suffixIcon: IconButton(
                             icon: Icon(
                               _isPasswordVisible
-                                  ? Icons.visibility
-                                  : Icons.visibility_off,
+                                  ? Icons.visibility_outlined
+                                  : Icons.visibility_off_outlined,
                             ),
                             onPressed: () {
                               setState(() {
@@ -167,12 +168,17 @@ class _LoginScreenState extends State<LoginScreen> {
                       // Login button
                       ElevatedButton(
                         onPressed: _isLoading ? null : _handleLogin,
+                        style: ElevatedButton.styleFrom(
+                          disabledBackgroundColor: AppTheme.primaryColor.withValues(alpha: 0.7),
+                          disabledForegroundColor: Colors.white,
+                        ),
                         child: _isLoading
                             ? const SizedBox(
-                                height: 20,
-                                width: 20,
+                                height: 22,
+                                width: 22,
                                 child: CircularProgressIndicator(
-                                  strokeWidth: 2,
+                                  strokeWidth: 2.5,
+                                  color: Colors.white,
                                 ),
                               )
                             : const Text('Login'),
@@ -185,15 +191,15 @@ class _LoginScreenState extends State<LoginScreen> {
                 // Or divider
                 Row(
                   children: [
-                    Expanded(child: Divider(color: Colors.grey.shade400)),
+                    Expanded(child: Divider(color: Theme.of(context).colorScheme.onSurfaceVariant)),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Text(
                         'OR',
-                        style: TextStyle(color: Colors.grey.shade600),
+                        style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                       ),
                     ),
-                    Expanded(child: Divider(color: Colors.grey.shade400)),
+                    Expanded(child: Divider(color: Theme.of(context).colorScheme.onSurfaceVariant)),
                   ],
                 ),
                 const SizedBox(height: 24),
@@ -234,18 +240,18 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         const SizedBox(height: 24),
         const Text(
-          'Welcome to Ajiriwa',
+          'Welcome back',
           style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
+            fontSize: 26,
+            fontWeight: FontWeight.w800,
           ),
         ),
         const SizedBox(height: 8),
         Text(
-          'Sign in to continue',
+          'Sign in to find and apply for jobs',
           style: TextStyle(
             fontSize: 16,
-            color: Colors.grey.shade600,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
       ],
@@ -264,8 +270,8 @@ class _LoginScreenState extends State<LoginScreen> {
               ? null
               : () => context.read<AuthBloc>().add(LoginWithGoogleEvent()),
           style: OutlinedButton.styleFrom(
-            padding: const EdgeInsets.symmetric(vertical: 14),
-            side: BorderSide(color: Colors.grey.shade300),
+            foregroundColor: Theme.of(context).colorScheme.onSurface,
+            side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
           ),
         ),
         if (Platform.isIOS) ...[
@@ -277,8 +283,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 ? null
                 : () => context.read<AuthBloc>().add(LoginWithAppleEvent()),
             style: OutlinedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              side: BorderSide(color: Colors.grey.shade300),
+              foregroundColor: Theme.of(context).colorScheme.onSurface,
+              side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
             ),
           ),
         ],

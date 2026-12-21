@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/navigation/app_router.dart';
+import '../../../../core/widgets/step_progress.dart';
 import '../bloc/onboarding_bloc.dart';
 import '../bloc/onboarding_event.dart';
 import '../bloc/onboarding_state.dart';
@@ -76,9 +77,18 @@ class _CvUploadScreenState extends State<CvUploadScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const SizedBox(height: 16),
-                  _buildStepIndicator(state),
-                  const SizedBox(height: 40),
+                  const StepProgress(current: 1),
+                  const SizedBox(height: 28),
+                  Text('Upload your CV', style: Theme.of(context).textTheme.headlineSmall),
+                  const SizedBox(height: 6),
+                  Text(
+                    "We'll read it and fill in your profile. It only takes a moment.",
+                    style: TextStyle(
+                      fontSize: 15,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: 24),
 
                   // Drop zone / file picker
                   GestureDetector(
@@ -89,12 +99,12 @@ class _CvUploadScreenState extends State<CvUploadScreen> {
                       decoration: BoxDecoration(
                         color: _pickedFile != null
                             ? Theme.of(context).colorScheme.primary.withAlpha(15)
-                            : Colors.grey.shade50,
+                            : Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
                           color: _pickedFile != null
                               ? Theme.of(context).colorScheme.primary
-                              : Colors.grey.shade300,
+                              : Theme.of(context).colorScheme.outlineVariant,
                           width: 2,
                           strokeAlign: BorderSide.strokeAlignInside,
                         ),
@@ -107,7 +117,7 @@ class _CvUploadScreenState extends State<CvUploadScreen> {
                   const SizedBox(height: 12),
                   Text(
                     'Supported formats: PDF, DOC, DOCX (max 10 MB)',
-                    style: TextStyle(color: Colors.grey.shade500, fontSize: 12),
+                    style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12),
                     textAlign: TextAlign.center,
                   ),
                   const Spacer(),
@@ -122,7 +132,7 @@ class _CvUploadScreenState extends State<CvUploadScreen> {
                             child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                           )
                         : const Icon(Icons.cloud_upload_rounded),
-                    label: Text(isBusy ? _busyLabel(state) : 'Upload & Analyse'),
+                    label: Text(isBusy ? _busyLabel(state) : 'Upload my CV'),
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -130,8 +140,13 @@ class _CvUploadScreenState extends State<CvUploadScreen> {
                   ),
                   const SizedBox(height: 12),
                   TextButton(
-                    onPressed: isBusy ? null : () => context.go(AppRouter.dashboardPath),
-                    child: const Text('Skip for now'),
+                    onPressed: isBusy
+                        ? null
+                        : () {
+                            AppRouter.onboardingSkipped = true;
+                            context.go(AppRouter.dashboardPath);
+                          },
+                    child: const Text("I'll do this later"),
                   ),
                 ],
               ),
@@ -144,7 +159,7 @@ class _CvUploadScreenState extends State<CvUploadScreen> {
 
   String _busyLabel(OnboardingState state) {
     if (state is CvUploading) return 'Uploading…';
-    if (state is CvUploaded || state is CvParsing) return 'Analysing with AI…';
+    if (state is CvUploaded || state is CvParsing) return 'Reading your CV…';
     return 'Processing…';
   }
 
@@ -152,11 +167,12 @@ class _CvUploadScreenState extends State<CvUploadScreen> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(Icons.upload_file_rounded, size: 48, color: Colors.grey.shade400),
+        Icon(Icons.upload_file_rounded, size: 48, color: Theme.of(context).colorScheme.onSurfaceVariant),
         const SizedBox(height: 12),
-        const Text('Tap to select your CV', style: TextStyle(fontWeight: FontWeight.w600)),
+        const Text('Tap to choose your CV', style: TextStyle(fontWeight: FontWeight.w700)),
         const SizedBox(height: 4),
-        Text('PDF, DOC or DOCX', style: TextStyle(color: Colors.grey.shade500, fontSize: 13)),
+        Text('PDF, DOC or DOCX',
+            style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 13)),
       ],
     );
   }
@@ -187,54 +203,6 @@ class _CvUploadScreenState extends State<CvUploadScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           ),
         ),
-      ],
-    );
-  }
-
-  Widget _buildStepIndicator(OnboardingState state) {
-    final isUploading = state is CvUploading;
-    final isParsing = state is CvUploaded || state is CvParsing;
-
-    return Row(
-      children: [
-        _Step(number: 1, label: 'Upload', active: isUploading, done: isParsing || state is CvParsed),
-        Expanded(
-          child: Divider(
-            color: (isParsing || state is CvParsed) ? Theme.of(context).colorScheme.primary : Colors.grey.shade300,
-            thickness: 2,
-          ),
-        ),
-        _Step(number: 2, label: 'AI Parse', active: isParsing, done: state is CvParsed),
-      ],
-    );
-  }
-}
-
-class _Step extends StatelessWidget {
-  final int number;
-  final String label;
-  final bool active;
-  final bool done;
-
-  const _Step({required this.number, required this.label, required this.active, required this.done});
-
-  @override
-  Widget build(BuildContext context) {
-    final color = (active || done) ? Theme.of(context).colorScheme.primary : Colors.grey.shade300;
-    return Column(
-      children: [
-        Container(
-          width: 32,
-          height: 32,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-          child: Center(
-            child: done
-                ? const Icon(Icons.check, color: Colors.white, size: 18)
-                : Text('$number', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(label, style: TextStyle(fontSize: 11, color: color, fontWeight: FontWeight.w600)),
       ],
     );
   }

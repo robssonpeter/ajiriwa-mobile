@@ -5,6 +5,7 @@ import 'package:shimmer/shimmer.dart';
 
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/navigation/app_router.dart';
+import '../../../../core/widgets/empty_state.dart';
 import '../../../jobs/presentation/bloc/bloc.dart';
 import '../../../jobs/presentation/screens/apply_screen.dart';
 import '../../presentation/bloc/saved_jobs_bloc.dart';
@@ -136,7 +137,7 @@ class SavedJobsScreen extends StatelessWidget {
                                 width: 40,
                                 height: 40,
                                 decoration: BoxDecoration(
-                                  color: Colors.grey.shade200,
+                                  color: Theme.of(context).colorScheme.outlineVariant,
                                   borderRadius: BorderRadius.circular(8.0),
                                 ),
                                 child: job.company.logoUrl != null && job.company.logoUrl!.isNotEmpty
@@ -161,7 +162,7 @@ class SavedJobsScreen extends StatelessWidget {
                                     Text(
                                       job.company.name,
                                       style: TextStyle(
-                                        color: Colors.grey.shade600,
+                                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                                       ),
                                     ),
                                   ],
@@ -192,22 +193,22 @@ class SavedJobsScreen extends StatelessWidget {
                           const SizedBox(height: 16),
                           Row(
                             children: [
-                              _buildJobDetail(Icons.location_on, job.location),
+                              _buildJobDetail(context, Icons.location_on, job.location),
                               const SizedBox(width: 16),
-                              _buildJobDetail(Icons.work, job.type.name),
+                              _buildJobDetail(context, Icons.work, job.type.name),
                             ],
                           ),
                           const SizedBox(height: 8),
                           Row(
                             children: [
-                              _buildJobDetail(
+                              _buildJobDetail(context,
                                 Icons.attach_money, 
                                 job.minSalary != null && job.maxSalary != null
                                     ? '\$${job.minSalary}k - \$${job.maxSalary}k'
                                     : 'Salary not specified'
                               ),
                               const SizedBox(width: 16),
-                              _buildJobDetail(Icons.access_time, job.timeAgo),
+                              _buildJobDetail(context, Icons.access_time, job.timeAgo),
                             ],
                           ),
                           const SizedBox(height: 16),
@@ -286,55 +287,27 @@ class SavedJobsScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildJobDetail(IconData icon, String text) {
+  Widget _buildJobDetail(BuildContext context, IconData icon, String text) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(icon, size: 16, color: Colors.grey.shade600),
+        Icon(icon, size: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
         const SizedBox(width: 4),
         Text(
           text,
-          style: TextStyle(color: Colors.grey.shade600),
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
       ],
     );
   }
 
   Widget _buildEmptyState(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.bookmark_border,
-            size: 64,
-            color: Colors.grey.shade400,
-          ),
-          const SizedBox(height: 16),
-          Text(
-            'No saved jobs yet',
-            style: TextStyle(
-              fontSize: 18,
-              color: Colors.grey.shade600,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Jobs you save will appear here',
-            style: TextStyle(
-              color: Colors.grey.shade600,
-            ),
-          ),
-          const SizedBox(height: 24),
-          ElevatedButton(
-            onPressed: () {
-              // Navigate to jobs screen
-              context.pushNamed(AppRouter.jobs);
-            },
-            child: const Text('Browse Jobs'),
-          ),
-        ],
-      ),
+    return EmptyState(
+      icon: Icons.bookmark_border,
+      title: 'No saved jobs yet',
+      message: 'Tap the bookmark on any job to keep it here for later.',
+      actionLabel: 'Browse Jobs',
+      onAction: () => context.goNamed(AppRouter.jobs),
     );
   }
 
@@ -345,20 +318,20 @@ class SavedJobsScreen extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(), // Disable scrolling
       shrinkWrap: true, // Ensure the ListView takes only the space it needs
       itemCount: 5, // Show 5 skeleton cards
-      itemBuilder: (context, index) => _buildSkeletonJobCard(),
+      itemBuilder: (context, index) => _buildSkeletonJobCard(context),
     );
   }
 
   /// Build a skeleton loading UI for a single job card
-  Widget _buildSkeletonJobCard() {
+  Widget _buildSkeletonJobCard(BuildContext context) {
     return Card(
       margin: const EdgeInsets.only(bottom: 16.0),
       child: Container(
         width: double.infinity,
         height: 210, // Adjusted height for job card
         child: Shimmer.fromColors(
-          baseColor: Colors.grey.shade400,
-          highlightColor: Colors.grey.shade50,
+          baseColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+          highlightColor: Theme.of(context).colorScheme.surface,
           child: Padding(
             padding: const EdgeInsets.all(16.0),
             child: Column(
@@ -372,7 +345,7 @@ class SavedJobsScreen extends StatelessWidget {
                       width: 40,
                       height: 40,
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: Theme.of(context).colorScheme.surface,
                         borderRadius: BorderRadius.circular(8.0),
                       ),
                     ),
@@ -386,13 +359,13 @@ class SavedJobsScreen extends StatelessWidget {
                           Container(
                             width: double.infinity,
                             height: 16,
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                           ),
                           const SizedBox(height: 8),
                           Container(
                             width: 150,
                             height: 12,
-                            color: Colors.white,
+                            color: Theme.of(context).colorScheme.surface,
                           ),
                         ],
                       ),
@@ -402,8 +375,8 @@ class SavedJobsScreen extends StatelessWidget {
                     Container(
                       width: 24,
                       height: 24,
-                      decoration: const BoxDecoration(
-                        color: Colors.white,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.surface,
                         shape: BoxShape.circle,
                       ),
                     ),
@@ -417,13 +390,13 @@ class SavedJobsScreen extends StatelessWidget {
                     Container(
                       width: 120,
                       height: 12,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                     const SizedBox(width: 16),
                     Container(
                       width: 100,
                       height: 12,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                   ],
                 ),
@@ -435,13 +408,13 @@ class SavedJobsScreen extends StatelessWidget {
                     Container(
                       width: 80,
                       height: 12,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                     const SizedBox(width: 16),
                     Container(
                       width: 100,
                       height: 12,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.surface,
                     ),
                   ],
                 ),
@@ -454,7 +427,7 @@ class SavedJobsScreen extends StatelessWidget {
                       child: Container(
                         height: 36,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: Theme.of(context).colorScheme.surface,
                           borderRadius: BorderRadius.circular(4.0),
                         ),
                       ),
@@ -464,7 +437,7 @@ class SavedJobsScreen extends StatelessWidget {
                       child: Container(
                         height: 36,
                         decoration: BoxDecoration(
-                          color: Colors.white,
+                          color: Theme.of(context).colorScheme.surface,
                           borderRadius: BorderRadius.circular(4.0),
                         ),
                       ),
