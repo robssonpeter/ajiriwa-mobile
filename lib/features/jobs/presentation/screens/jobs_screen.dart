@@ -5,6 +5,7 @@ import 'package:shimmer/shimmer.dart';
 
 import '../../../../core/navigation/app_router.dart';
 import '../../../../core/widgets/company_logo.dart';
+import '../../../../core/widgets/empty_state.dart';
 import '../../domain/entities/job_listing.dart';
 import '../bloc/bloc.dart';
 
@@ -292,26 +293,12 @@ class _JobsScreenState extends State<JobsScreen> {
                   // This ensures we don't show a full-screen loading indicator when saving/unsaving a job
                   return _buildJobsList(state);
                 } else if (state is JobsError) {
-                  // Show error message
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          'Error: ${state.message}',
-                          style: const TextStyle(color: Colors.red),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 16),
-                        ElevatedButton(
-                          onPressed: () {
-                            // Retry loading jobs
-                            context.read<JobsBloc>().add(const LoadJobsEvent());
-                          },
-                          child: const Text('Retry'),
-                        ),
-                      ],
-                    ),
+                  return EmptyState(
+                    icon: Icons.cloud_off_outlined,
+                    title: "Couldn't load jobs",
+                    message: 'Check your connection and try again.',
+                    actionLabel: 'Try again',
+                    onAction: () => context.read<JobsBloc>().add(const LoadJobsEvent()),
                   );
                 } else {
                   // Fallback
@@ -481,9 +468,9 @@ class _JobsScreenState extends State<JobsScreen> {
                 spacing: 16,
                 runSpacing: 6,
                 children: [
-                  _buildJobDetail(Icons.location_on_outlined, job.location),
-                  _buildJobDetail(Icons.work_outline, job.jobType),
-                  _buildJobDetail(Icons.schedule, job.postedTimeago),
+                  if (job.location.isNotEmpty) _buildJobDetail(Icons.location_on_outlined, job.location),
+                  if (job.jobType.isNotEmpty) _buildJobDetail(Icons.work_outline, job.jobType),
+                  if (job.postedTimeago.isNotEmpty) _buildJobDetail(Icons.schedule, job.postedTimeago),
                   if (job.isApplied)
                     _buildJobDetail(Icons.check_circle_outline, 'Applied', color: Colors.green.shade700),
                 ],

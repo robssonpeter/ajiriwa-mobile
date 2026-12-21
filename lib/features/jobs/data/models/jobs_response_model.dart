@@ -33,19 +33,32 @@ class JobsResponseModel extends Equatable {
     required this.hasMore,
   });
 
+  /// Parse one list, dropping any single listing that cannot be read rather than failing all.
+  static List<JobListingModel> _parseJobs(dynamic list) {
+    if (list is! List) return const [];
+    final jobs = <JobListingModel>[];
+    for (final item in list) {
+      try {
+        jobs.add(JobListingModel.fromJson(Map<String, dynamic>.from(item as Map)));
+      } catch (_) {
+        // Skip it: one malformed listing must not blank the whole screen.
+      }
+    }
+    return jobs;
+  }
+
   /// Create a jobs response model from JSON
   factory JobsResponseModel.fromJson(Map<String, dynamic> json) {
+    final meta = (json['meta'] as Map?) ?? const {};
+    int number(String key, int fallback) => (meta[key] as num?)?.toInt() ?? fallback;
+
     return JobsResponseModel(
-      jobs: (json['data'] as List)
-          .map((job) => JobListingModel.fromJson(job as Map<String, dynamic>))
-          .toList(),
-      sponsoredJobs: (json['sponsored_jobs'] as List)
-          .map((job) => JobListingModel.fromJson(job as Map<String, dynamic>))
-          .toList(),
-      page: json['meta']['page'] as int,
-      perPage: json['meta']['per_page'] as int,
-      total: json['meta']['total'] as int,
-      hasMore: json['meta']['has_more'] as bool,
+      jobs: _parseJobs(json['data']),
+      sponsoredJobs: _parseJobs(json['sponsored_jobs']),
+      page: number('page', 1),
+      perPage: number('per_page', 0),
+      total: number('total', 0),
+      hasMore: meta['has_more'] == true,
     );
   }
 
