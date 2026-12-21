@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../applications/domain/utils/application_status.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
@@ -124,6 +125,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ],
             ),
           ),
+
+          // Drafts that can still be finished
+          if (dashboard.openDraftCount > 0)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                child: _buildDraftsNudge(context, dashboard.openDraftCount),
+              ),
+            ),
 
           // Recent applications
           SliverToBoxAdapter(
@@ -884,35 +894,37 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
   }
 
-  String _getStatusText(int status) {
-    switch (status) {
-      case 1:
-        return 'Submitted';
-      case 2:
-        return 'In Review';
-      case 3:
-        return 'Rejected';
-      case 4:
-        return 'Accepted';
-      default:
-        return 'Unknown';
-    }
+  Widget _buildDraftsNudge(BuildContext context, int count) {
+    final scheme = Theme.of(context).colorScheme;
+    final text = count == 1
+        ? 'You have 1 application you have not finished.'
+        : 'You have $count applications you have not finished.';
+
+    return Card(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () => context.goNamed('applications'),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Icon(Icons.edit_note_rounded, color: scheme.secondary, size: 28),
+              const SizedBox(width: 12),
+              Expanded(child: Text(text, style: const TextStyle(fontWeight: FontWeight.w600))),
+              const SizedBox(width: 8),
+              Text('Continue', style: TextStyle(color: scheme.secondary, fontWeight: FontWeight.w700)),
+              Icon(Icons.chevron_right, color: scheme.secondary),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
-  Color _getStatusColor(int status) {
-    switch (status) {
-      case 1:
-        return Colors.blue;
-      case 2:
-        return Colors.orange;
-      case 3:
-        return Colors.red;
-      case 4:
-        return Colors.green;
-      default:
-        return Theme.of(context).colorScheme.onSurfaceVariant;
-    }
-  }
+  String _getStatusText(int status) => applicationStatusLabel(status);
+
+  Color _getStatusColor(int status) =>
+      applicationStatusColor(status, Theme.of(context).colorScheme.onSurfaceVariant);
 }
 
 class _JobBadge {

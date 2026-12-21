@@ -22,6 +22,7 @@ class DashboardModel extends Equatable {
 
   /// Total applications count (all time)
   final int totalApplicationsCount;
+  final int openDraftCount;
 
   /// Unread notifications count
   final int unreadNotificationsCount;
@@ -35,6 +36,7 @@ class DashboardModel extends Equatable {
     required this.jobMatchCount,
     required this.autoAppliedCount,
     required this.totalApplicationsCount,
+    this.openDraftCount = 0,
     required this.unreadNotificationsCount,
   });
 
@@ -56,6 +58,7 @@ class DashboardModel extends Equatable {
       jobMatchCount: json['job_match_count'] as int? ?? 0,
       autoAppliedCount: json['auto_applied_count'] as int? ?? 0,
       totalApplicationsCount: json['total_applications_count'] as int? ?? 0,
+      openDraftCount: json['open_draft_count'] as int? ?? 0,
       unreadNotificationsCount: json['unread_notifications_count'] as int? ?? 0,
     );
   }
@@ -69,6 +72,7 @@ class DashboardModel extends Equatable {
         jobMatchCount,
         autoAppliedCount,
         totalApplicationsCount,
+        openDraftCount,
         unreadNotificationsCount,
       ];
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../domain/utils/application_status.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:go_router/go_router.dart';
@@ -97,6 +98,25 @@ class ApplicationsScreen extends StatelessWidget {
             return _buildEmptyState(context, filter);
           }
 
+          // The All tab leads with drafts that can still be finished, then submitted
+          // applications, then drafts for jobs that have closed.
+          final rows = <Object>[];
+          if (filter == 'all') {
+            final groups = GroupedApplications.from(filteredApplications);
+            if (groups.unfinished.isNotEmpty) {
+              rows..add('Unfinished (${groups.unfinished.length})')..addAll(groups.unfinished);
+            }
+            if (groups.submitted.isNotEmpty) {
+              if (groups.unfinished.isNotEmpty) rows.add('Submitted');
+              rows.addAll(groups.submitted);
+            }
+            if (groups.closedDrafts.isNotEmpty) {
+              rows..add('Closed drafts')..addAll(groups.closedDrafts);
+            }
+          } else {
+            rows.addAll(filteredApplications);
+          }
+
           return Stack(
             children: [
               // Applications list
@@ -113,10 +133,10 @@ class ApplicationsScreen extends StatelessWidget {
                 },
                 child: ListView.builder(
                   padding: const EdgeInsets.all(16.0),
-                  itemCount: filteredApplications.length + (state.hasMore ? 1 : 0),
+                  itemCount: rows.length + (state.hasMore ? 1 : 0),
                   itemBuilder: (context, index) {
                     // Show loading indicator at the bottom when loading more
-                    if (index == filteredApplications.length) {
+                    if (index == rows.length) {
                       return const Center(
                         child: Padding(
                           padding: EdgeInsets.all(16.0),
@@ -125,7 +145,9 @@ class ApplicationsScreen extends StatelessWidget {
                       );
                     }
 
-                    return _buildApplicationCard(context, filteredApplications[index]);
+                    final row = rows[index];
+                    if (row is String) return _buildSectionHeader(context, row);
+                    return _buildApplicationCard(context, row as Application);
                   },
                 ),
               ),
@@ -148,10 +170,30 @@ class ApplicationsScreen extends StatelessWidget {
     );
   }
 
+  Widget _buildSectionHeader(BuildContext context, String title) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
+      child: Text(
+        title,
+        style: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w800,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      ),
+    );
+  }
+
   Widget _buildApplicationCard(BuildContext context, Application application) {
-    final isDraft = application.applicationStatus == 'Drafted';
+    final isDraft = application.isDraft;
+    final canContinue = isDraft && application.canStillApply() && (application.jobSlug?.isNotEmpty ?? false);
+    final closing = formatClosingDay(application.deadline);
     final when = isDraft
-        ? 'Draft saved ${application.timeAgo}'
+        ? (!application.canStillApply()
+            ? 'Closed · draft saved ${application.timeAgo}'
+            : closing != null
+                ? 'Closes $closing · saved ${application.timeAgo}'
+                : 'Draft saved ${application.timeAgo}')
         : 'Applied ${application.timeAgo} · ${application.appliedOn}';
 
     return Card(
@@ -201,6 +243,17 @@ class ApplicationsScreen extends StatelessWidget {
                         ),
                       ],
                     ),
+                    if (canContinue) ...[
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        height: 40,
+                        child: ElevatedButton(
+                          onPressed: () => context.push('/job/${application.jobSlug}?apply=1'),
+                          style: ElevatedButton.styleFrom(minimumSize: const Size(0, 40)),
+                          child: const Text('Continue'),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
