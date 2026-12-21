@@ -547,7 +547,7 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                                         children: [
                                           Icon(Icons.calendar_today_outlined, size: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
                                           const SizedBox(width: 4),
-                                          Text('${edu.startDate} – $endStr', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12)),
+                                          Text(endStr.isEmpty ? '${edu.startDate}' : '${edu.startDate} – $endStr', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12)),
                                         ],
                                       ),
                                     ],
