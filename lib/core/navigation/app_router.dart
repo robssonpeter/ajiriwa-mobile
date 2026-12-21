@@ -31,6 +31,7 @@ import '../../features/cv_optimization/presentation/screens/cv_optimization_scre
 import '../../features/cv_optimization/presentation/screens/subscription_screen.dart';
 import '../../features/cv_optimization/presentation/bloc/cv_optimization_bloc.dart';
 import '../../features/auto_apply/presentation/screens/auto_apply_screen.dart';
+import '../../features/notifications/presentation/screens/notifications_screen.dart';
 import '../../features/job_alerts/presentation/screens/job_alerts_screen.dart';
 import '../../features/jobs/presentation/screens/pre_apply_analysis_screen.dart';
 import '../../features/onboarding/presentation/bloc/onboarding_bloc.dart';
@@ -76,6 +77,7 @@ class AppRouter {
   static const String subscription = 'subscription';
   static const String jobAlerts = 'job-alerts';
   static const String autoApply = 'auto-apply';
+  static const String notifications = 'notifications';
   static const String preApplyAnalysis = 'pre-apply-analysis';
   static const String onboardingChoice = 'onboarding-choice';
   static const String onboardingUpload = 'onboarding-upload';
@@ -112,6 +114,7 @@ class AppRouter {
   static const String subscriptionPath = '/subscription';
   static const String jobAlertsPath = '/job-alerts';
   static const String autoApplyPath = '/auto-apply';
+  static const String notificationsPath = '/notifications';
   static const String preApplyAnalysisPath = '/pre-apply-analysis';
   static const String onboardingChoicePath = '/onboarding/cv-choice';
   static const String onboardingUploadPath = '/onboarding/cv-upload';
@@ -384,6 +387,12 @@ class AppRouter {
                 child: const SubscriptionScreen(),
               );
             },
+          ),
+          // Notifications route
+          GoRoute(
+            path: notificationsPath,
+            name: notifications,
+            builder: (context, state) => const NotificationsScreen(),
           ),
           // Auto-Apply route
           GoRoute(

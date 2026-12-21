@@ -236,7 +236,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               // Notification bell with unread count
               IconButton(
-                onPressed: () {},
+                tooltip: 'Notifications',
+                onPressed: () async {
+                  await context.pushNamed(AppRouter.notifications);
+                  // Refresh the unread badge after reading some.
+                  if (context.mounted) context.read<DashboardBloc>().add(LoadDashboardEvent());
+                },
                 icon: Stack(
                   clipBehavior: Clip.none,
                   children: [

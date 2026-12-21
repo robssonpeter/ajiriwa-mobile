@@ -33,9 +33,14 @@ class JobViewScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Load job details when the screen is built
-    context.read<JobBloc>().add(LoadJobDetailsEvent(slug));
+    // Load the job once when the screen opens, not on every rebuild.
+    return _RunOnce(
+      onInit: () => context.read<JobBloc>().add(LoadJobDetailsEvent(slug)),
+      child: _buildScreen(context),
+    );
+  }
 
+  Widget _buildScreen(BuildContext context) {
     return BlocProvider<ApplyBloc>(
       create: (_) => sl<ApplyBloc>(),
       child: BlocBuilder<JobBloc, JobState>(
@@ -912,4 +917,26 @@ class JobViewScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Runs [onInit] once, when the widget is first inserted into the tree.
+class _RunOnce extends StatefulWidget {
+  final VoidCallback onInit;
+  final Widget child;
+
+  const _RunOnce({required this.onInit, required this.child});
+
+  @override
+  State<_RunOnce> createState() => _RunOnceState();
+}
+
+class _RunOnceState extends State<_RunOnce> {
+  @override
+  void initState() {
+    super.initState();
+    widget.onInit();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

@@ -72,14 +72,14 @@ class PushService {
       );
 
       FirebaseMessaging.onMessage.listen(_showForeground);
-      FirebaseMessaging.onMessageOpenedApp.listen((m) => _open(pathFor(m.data)));
+      FirebaseMessaging.onMessageOpenedApp.listen((m) => _open(_destination(m.data)));
       messaging.onTokenRefresh.listen((token) {
         if (_authenticated) _sendToken(token);
       });
 
       // App launched by tapping a notification while terminated.
       final initial = await messaging.getInitialMessage();
-      if (initial != null) _pendingPath = pathFor(initial.data);
+      if (initial != null) _pendingPath = _destination(initial.data);
     } catch (e, st) {
       _messaging = null;
       appLogger.w('Push init failed — push disabled', error: e, stackTrace: st);
@@ -154,9 +154,12 @@ class PushService {
           priority: Priority.high,
         ),
       ),
-      payload: pathFor(message.data),
+      payload: _destination(message.data),
     );
   }
+
+  /// Where a tapped push should land: its specific screen, else the notifications list.
+  String _destination(Map<String, dynamic> data) => pathFor(data) ?? AppRouter.notificationsPath;
 
   void _open(String? path) {
     if (path == null || path.isEmpty) return;
@@ -170,7 +173,6 @@ class PushService {
 
   /// Map a push payload's web URL (e.g. `/view-job/{slug}`) to an in-app route, or null to
   /// just open the app.
-  @visibleForTesting
   static String? pathFor(Map<String, dynamic> data) {
     final raw = (data['url'] ?? data['link']) as String?;
     final uri = raw == null ? null : Uri.tryParse(raw);
