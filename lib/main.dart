@@ -14,6 +14,7 @@ import 'core/di/injection_container.dart' as di;
 import 'core/utils/app_logger.dart';
 import 'core/navigation/app_router.dart';
 import 'core/push/push_service.dart';
+import 'core/config/app_config.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
 import 'features/auth/presentation/bloc/bloc.dart';
@@ -65,6 +66,7 @@ void main() {
     // Initialize dependencies
     await di.init();
     await di.sl<ThemeController>().load();
+    await di.sl<AppConfig>().load();
 
     // Push notifications (no-op on platforms without Firebase config)
     await di.sl<PushService>().init(onOpenPath: AppRouter.router.go);

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/di/injection_container.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/money.dart';
 import '../data/payments_api.dart';
 import 'payment_sheet.dart';
+import 'upgrade_access.dart';
 
 /// What the user chose on the unlock offer.
 enum _Choice { payOnce, seePlans }
@@ -22,7 +24,23 @@ Future<bool> offerFeatureUnlock(
   int? jobId,
   required VoidCallback onSeePlans,
   PaymentsApi? api,
+  AppConfig? config,
 }) async {
+  final appConfig = config ?? sl<AppConfig>();
+
+  switch (appConfig.paymentMode) {
+    case PaymentMode.hidden:
+    case PaymentMode.store:
+      // Nothing is sold in the app: say so plainly, with no price, button or link.
+      await _showInfo(context, featureName: featureName);
+      return false;
+    case PaymentMode.web:
+      await _showInfo(context, featureName: featureName, onUpgradeOnWeb: () => openWebUpgrade(context, config: appConfig));
+      return false;
+    case PaymentMode.inApp:
+      break;
+  }
+
   final payments = api ?? sl<PaymentsApi>();
 
   UnlockQuote quote;
@@ -56,6 +74,62 @@ Future<bool> offerFeatureUnlock(
     amount: price,
     start: (method, phone) => payments.buyFeature(featureKey, method, jobId: jobId, phone: phone),
     confirmPaid: () async => (await payments.quote(featureKey, jobId: jobId)).owned,
+  );
+}
+
+/// "This isn't in your plan", for modes where the app does not sell anything itself. With
+/// [onUpgradeOnWeb] it also offers the website; without it there is nothing to tap but OK.
+Future<void> _showInfo(
+  BuildContext context, {
+  required String featureName,
+  VoidCallback? onUpgradeOnWeb,
+}) {
+  return showModalBottomSheet<void>(
+    context: context,
+    builder: (ctx) {
+      final scheme = Theme.of(ctx).colorScheme;
+      return SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 64,
+                  height: 64,
+                  decoration: BoxDecoration(
+                    color: AppTheme.primaryColor.withValues(alpha: 0.12),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(Icons.lock_outline_rounded, size: 30, color: scheme.secondary),
+                ),
+              ),
+              const SizedBox(height: 14),
+              Text(
+                "$featureName isn't included in your current plan.",
+                textAlign: TextAlign.center,
+                style: Theme.of(ctx).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 20),
+              if (onUpgradeOnWeb != null) ...[
+                ElevatedButton(
+                  onPressed: () {
+                    Navigator.pop(ctx);
+                    onUpgradeOnWeb();
+                  },
+                  child: const Text('Upgrade on the website'),
+                ),
+                const SizedBox(height: 10),
+                OutlinedButton(onPressed: () => Navigator.pop(ctx), child: const Text('Not now')),
+              ] else
+                ElevatedButton(onPressed: () => Navigator.pop(ctx), child: const Text('OK')),
+            ],
+          ),
+        ),
+      );
+    },
   );
 }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../payments/presentation/upgrade_access.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -141,21 +142,14 @@ class _PreApplyAnalysisView extends StatelessWidget {
             const SizedBox(height: 8),
             Text(
               state.isSubscriptionRequired
-                  ? 'Pre-application analysis is a premium feature. Upgrade your plan to access it.'
+                  ? "Pre-application analysis isn't included in your current plan."
                   : state.message,
               textAlign: TextAlign.center,
               style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 24),
             if (state.isSubscriptionRequired)
-              ElevatedButton(
-                onPressed: () => context.push('/subscription'),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: AppTheme.primaryColor,
-                  foregroundColor: Colors.white,
-                ),
-                child: const Text('View Plans'),
-              )
+              UpgradeButton(inAppLabel: 'View Plans', onInApp: () => context.push('/subscription'))
             else
               ElevatedButton(
                 onPressed: () => context.read<PreApplyBloc>().add(

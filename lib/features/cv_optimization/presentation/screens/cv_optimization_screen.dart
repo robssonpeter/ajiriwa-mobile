@@ -7,6 +7,7 @@ import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../auth/presentation/bloc/auth_state.dart';
 import '../../domain/entities/cv_optimization.dart';
 import '../../../payments/presentation/unlock_feature.dart';
+import '../../../payments/presentation/upgrade_access.dart';
 import '../bloc/cv_optimization_bloc.dart';
 import '../bloc/cv_optimization_event.dart';
 import '../bloc/cv_optimization_state.dart';
@@ -527,17 +528,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
               style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.5),
             ),
             const SizedBox(height: 24),
-            OutlinedButton.icon(
-              onPressed: _openPlans,
-              icon: const Icon(Icons.workspace_premium_rounded, size: 18),
-              label: const Text('View Subscription Plans'),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppTheme.primaryColor,
-                side: const BorderSide(color: AppTheme.primaryColor),
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-              ),
-            ),
+            UpgradeButton(inAppLabel: 'View Subscription Plans', onInApp: _openPlans),
           ],
         ),
       ),
