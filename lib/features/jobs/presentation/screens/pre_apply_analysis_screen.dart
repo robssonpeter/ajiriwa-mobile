@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import '../../../payments/presentation/upgrade_access.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../payments/presentation/upgrade_access.dart';
 import '../../domain/entities/pre_apply_analysis.dart';
 import '../bloc/pre_apply_bloc.dart';
 import '../bloc/pre_apply_event.dart';
@@ -17,6 +17,11 @@ class PreApplyAnalysisScreen extends StatelessWidget {
   final Map<String, dynamic>? screeningResponses;
   final int? cvOptimizationId;
 
+  /// Run a fresh analysis even with an empty cover letter and no screening answers (the user
+  /// tapped Analyze on the form). Without it, a screen opened with nothing to analyse only loads
+  /// an earlier result.
+  final bool runNow;
+
   const PreApplyAnalysisScreen({
     Key? key,
     required this.jobSlug,
@@ -24,6 +29,7 @@ class PreApplyAnalysisScreen extends StatelessWidget {
     this.coverLetter,
     this.screeningResponses,
     this.cvOptimizationId,
+    this.runNow = false,
   }) : super(key: key);
 
   @override
@@ -32,7 +38,7 @@ class PreApplyAnalysisScreen extends StatelessWidget {
       create: (_) {
         final bloc = sl<PreApplyBloc>();
         // If we have content to analyse, run fresh analysis; otherwise load existing
-        if (coverLetter != null || screeningResponses != null) {
+        if (runNow || coverLetter != null || screeningResponses != null) {
           bloc.add(RunAnalysisEvent(
             jobSlug: jobSlug,
             coverLetter: coverLetter,
