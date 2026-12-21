@@ -313,7 +313,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
                         : 'Refine with AI',
                   ),
                   style: TextButton.styleFrom(
-                    foregroundColor: Colors.green,
+                    foregroundColor: Theme.of(context).colorScheme.secondary,
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   ),
                 ),
@@ -866,8 +866,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
               icon: const Icon(Icons.analytics_outlined, size: 18),
               label: const Text('Analyze My Application'),
               style: OutlinedButton.styleFrom(
-                foregroundColor: Colors.deepPurple,
-                side: const BorderSide(color: Colors.deepPurple),
+                foregroundColor: Theme.of(context).colorScheme.secondary,
+                side: BorderSide(color: Theme.of(context).colorScheme.secondary),
                 padding: const EdgeInsets.symmetric(vertical: 12),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 textStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
@@ -920,6 +920,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
               ? _editorKey.currentState?.getHtml()
               : null,
           screeningResponses: screeningMap.isNotEmpty ? screeningMap : null,
+          runNow: true,
         ),
       ),
     );
