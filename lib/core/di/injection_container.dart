@@ -4,6 +4,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 
+import '../../features/auto_apply/data/datasources/auto_apply_data_source.dart';
+import '../../features/auto_apply/data/datasources/auto_apply_data_source_impl.dart';
+import '../../features/auto_apply/data/repositories/auto_apply_repository_impl.dart';
+import '../../features/auto_apply/domain/repositories/auto_apply_repository.dart';
+import '../../features/auto_apply/presentation/bloc/auto_apply_bloc.dart';
 import '../push/push_service.dart';
 import '../utils/app_logger.dart';
 
@@ -198,6 +203,17 @@ Future<void> init() async {
   // Features - Job Alerts
   sl.registerFactory(
     () => JobAlertsBloc(repository: sl()),
+  );
+
+  // Features - Auto-Apply
+  sl.registerFactory(
+    () => AutoApplyBloc(repository: sl()),
+  );
+  sl.registerLazySingleton<AutoApplyRepository>(
+    () => AutoApplyRepositoryImpl(dataSource: sl(), networkInfo: sl()),
+  );
+  sl.registerLazySingleton<AutoApplyDataSource>(
+    () => AutoApplyDataSourceImpl(apiClient: sl()),
   );
   sl.registerLazySingleton<JobAlertRepository>(
     () => JobAlertRepositoryImpl(dataSource: sl(), networkInfo: sl()),

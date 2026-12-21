@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -18,28 +17,6 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  static const _keyAutoApply = 'auto_apply_enabled';
-  bool _autoApplyEnabled = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadAutoApplySetting();
-  }
-
-  Future<void> _loadAutoApplySetting() async {
-    final prefs = await SharedPreferences.getInstance();
-    setState(() {
-      _autoApplyEnabled = prefs.getBool(_keyAutoApply) ?? false;
-    });
-  }
-
-  Future<void> _setAutoApply(bool value) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_keyAutoApply, value);
-    setState(() => _autoApplyEnabled = value);
-  }
-
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<AuthBloc, AuthState>(
@@ -311,43 +288,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _buildAutoApplyCard(BuildContext context) {
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                const Text(
-                  'Auto-Apply Status',
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                ),
-                Switch(
-                  value: _autoApplyEnabled,
-                  onChanged: _setAutoApply,
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              _autoApplyEnabled
-                  ? "Auto-Apply is enabled. We'll automatically apply to jobs that match your criteria."
-                  : 'Auto-Apply is disabled. Enable it to automatically apply to matching jobs.',
-              style: TextStyle(color: Colors.grey.shade600),
-            ),
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                      content: Text('Auto-apply configuration coming soon')),
-                );
-              },
-              child: const Text('Configure Auto-Apply'),
-            ),
-          ],
-        ),
+      child: ListTile(
+        leading: const Icon(Icons.auto_awesome),
+        title: const Text('Auto-Apply'),
+        subtitle: const Text('Apply to matching jobs automatically'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => context.pushNamed(AppRouter.autoApply),
       ),
     );
   }
