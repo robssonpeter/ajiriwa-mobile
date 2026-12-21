@@ -4,8 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../core/di/injection_container.dart';
 import '../../../../core/navigation/app_router.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/theme/theme_controller.dart';
 import '../../../auth/domain/entities/user.dart';
 import '../../../auth/presentation/bloc/bloc.dart';
 
@@ -300,7 +302,65 @@ class _ProfileScreenState extends State<ProfileScreen> {
         title: 'Notification Settings',
         onTap: () => context.pushNamed(AppRouter.notificationSettings),
       ),
+      _menuTile(
+        icon: Icons.brightness_6_outlined,
+        title: 'Appearance',
+        subtitle: switch (sl<ThemeController>().value) {
+          ThemeMode.light => 'Light',
+          ThemeMode.dark => 'Dark',
+          ThemeMode.system => 'Match my phone',
+        },
+        onTap: () async {
+          await _showAppearanceSheet(context);
+          if (mounted) setState(() {});
+        },
+      ),
     ]);
+  }
+
+  Future<void> _showAppearanceSheet(BuildContext context) {
+    final controller = sl<ThemeController>();
+
+    return showModalBottomSheet<void>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(8, 0, 8, 16),
+          child: StatefulBuilder(
+            builder: (ctx, setSheetState) => Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text('Appearance',
+                        style: Theme.of(ctx).textTheme.titleMedium),
+                  ),
+                ),
+                for (final option in const [
+                  (ThemeMode.system, 'Match my phone', Icons.smartphone),
+                  (ThemeMode.light, 'Light', Icons.light_mode_outlined),
+                  (ThemeMode.dark, 'Dark', Icons.dark_mode_outlined),
+                ])
+                  RadioListTile<ThemeMode>(
+                    value: option.$1,
+                    groupValue: controller.value,
+                    title: Text(option.$2),
+                    secondary: Icon(option.$3),
+                    onChanged: (mode) async {
+                      if (mode == null) return;
+                      await controller.set(mode);
+                      setSheetState(() {});
+                      if (ctx.mounted) Navigator.pop(ctx);
+                    },
+                  ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _buildSupportOptions(BuildContext context) {

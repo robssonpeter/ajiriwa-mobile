@@ -34,9 +34,49 @@ class AppTheme {
   static const Color background = Color(0xFFF7F8FA);
   static const Color border = Color(0xFFE5E7EB);
 
+  // Dark palette (green-tinted neutrals so the brand colour sits naturally on them)
+  static const Color _darkBackground = Color(0xFF0E1311);
+  static const Color _darkSurface = Color(0xFF161C19);
+  static const Color _darkSurfaceHigh = Color(0xFF202823);
+  static const Color _darkBorder = Color(0xFF2B3530);
+  static const Color _darkText = Color(0xFFE6EAE8);
+  static const Color _darkTextMuted = Color(0xFF9BA7A1);
+  static const Color _darkAccent = Color(0xFF34D399);
+
+  static ColorScheme _scheme(Brightness brightness) {
+    final dark = brightness == Brightness.dark;
+    return ColorScheme(
+      brightness: brightness,
+      primary: primaryColor,
+      onPrimary: white,
+      primaryContainer: primaryColor.withValues(alpha: dark ? 0.2 : 0.1),
+      onPrimaryContainer: dark ? _darkAccent : primaryDarkColor,
+      // `secondary` doubles as the accent for green text and icons: the brand green is too dark
+      // to read on the dark surfaces, so it is lighter there.
+      secondary: dark ? _darkAccent : primaryDarkColor,
+      onSecondary: dark ? const Color(0xFF04130D) : white,
+      error: dark ? Colors.red.shade300 : Colors.red.shade700,
+      onError: dark ? const Color(0xFF1A0505) : white,
+      surface: dark ? _darkSurface : white,
+      onSurface: dark ? _darkText : darkGray,
+      onSurfaceVariant: dark ? _darkTextMuted : lightGray,
+      surfaceContainerHighest: dark ? _darkSurfaceHigh : const Color(0xFFF1F3F5),
+      outline: dark ? _darkTextMuted : lightGray,
+      outlineVariant: dark ? _darkBorder : border,
+    );
+  }
+
   /// Light theme configuration
-  static ThemeData lightTheme() {
-    final base = GoogleFonts.nunitoTextTheme().apply(bodyColor: darkGray, displayColor: darkGray);
+  static ThemeData lightTheme() => _build(Brightness.light);
+
+  /// Dark theme configuration
+  static ThemeData darkTheme() => _build(Brightness.dark);
+
+  static ThemeData _build(Brightness brightness) {
+    final dark = brightness == Brightness.dark;
+    final scheme = _scheme(brightness);
+    final base = GoogleFonts.nunitoTextTheme(ThemeData(brightness: brightness).textTheme)
+        .apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
     // Nunito's default weights are light for headings; give the hierarchy some contrast.
     final textTheme = base.copyWith(
       headlineMedium: base.headlineMedium?.copyWith(fontWeight: FontWeight.w800),
@@ -47,48 +87,37 @@ class AppTheme {
       labelLarge: base.labelLarge?.copyWith(fontWeight: FontWeight.w700),
     );
     final radius = BorderRadius.circular(12);
+    final hairline = BorderSide(color: scheme.outlineVariant);
 
     return ThemeData(
       useMaterial3: true,
+      brightness: brightness,
       textTheme: textTheme,
-      colorScheme: ColorScheme.light(
-        primary: primaryColor,
-        onPrimary: white,
-        primaryContainer: primaryColor.withOpacity(0.1),
-        onPrimaryContainer: primaryDarkColor,
-        secondary: primaryDarkColor,
-        onSecondary: white,
-        error: Colors.red.shade700,
-        surface: white,
-        onSurface: darkGray,
-        outlineVariant: border,
-      ),
-      scaffoldBackgroundColor: background,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: dark ? _darkBackground : background,
       appBarTheme: AppBarTheme(
-        backgroundColor: white,
-        foregroundColor: darkGray,
+        backgroundColor: scheme.surface,
+        foregroundColor: scheme.onSurface,
         elevation: 0,
         scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
         centerTitle: false,
-        titleTextStyle: textTheme.titleLarge?.copyWith(color: darkGray),
-        shape: const Border(bottom: BorderSide(color: border)),
+        titleTextStyle: textTheme.titleLarge?.copyWith(color: scheme.onSurface),
+        shape: Border(bottom: hairline),
       ),
       cardTheme: CardThemeData(
         elevation: 0,
-        color: white,
+        color: scheme.surface,
         surfaceTintColor: Colors.transparent,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-          side: const BorderSide(color: border),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: hairline),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: primaryColor,
           foregroundColor: white,
-          disabledBackgroundColor: border,
+          disabledBackgroundColor: scheme.outlineVariant,
+          disabledForegroundColor: scheme.onSurfaceVariant,
           minimumSize: const Size(double.infinity, 52),
           shape: RoundedRectangleBorder(borderRadius: radius),
           elevation: 0,
@@ -98,7 +127,7 @@ class AppTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: primaryDarkColor,
+          foregroundColor: scheme.secondary,
           minimumSize: const Size(double.infinity, 52),
           side: const BorderSide(color: primaryColor, width: 1.5),
           shape: RoundedRectangleBorder(borderRadius: radius),
@@ -108,7 +137,7 @@ class AppTheme {
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: primaryDarkColor,
+          foregroundColor: scheme.secondary,
           minimumSize: const Size(0, 44),
           textStyle: textTheme.labelLarge,
           padding: const EdgeInsets.symmetric(horizontal: spacingMedium, vertical: spacing),
@@ -116,128 +145,107 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: white,
+        fillColor: scheme.surface,
         contentPadding: const EdgeInsets.symmetric(horizontal: spacingMedium, vertical: 14),
-        hintStyle: TextStyle(color: lightGray.withOpacity(0.8)),
-        border: OutlineInputBorder(borderRadius: radius, borderSide: const BorderSide(color: border)),
-        enabledBorder: OutlineInputBorder(borderRadius: radius, borderSide: const BorderSide(color: border)),
+        hintStyle: TextStyle(color: scheme.onSurfaceVariant.withValues(alpha: 0.8)),
+        border: OutlineInputBorder(borderRadius: radius, borderSide: hairline),
+        enabledBorder: OutlineInputBorder(borderRadius: radius, borderSide: hairline),
         focusedBorder: OutlineInputBorder(
           borderRadius: radius,
           borderSide: const BorderSide(color: primaryColor, width: 1.5),
         ),
-        errorBorder: OutlineInputBorder(borderRadius: radius, borderSide: BorderSide(color: Colors.red.shade700)),
+        errorBorder: OutlineInputBorder(borderRadius: radius, borderSide: BorderSide(color: scheme.error)),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: radius,
-          borderSide: BorderSide(color: Colors.red.shade700, width: 1.5),
+          borderSide: BorderSide(color: scheme.error, width: 1.5),
         ),
       ),
-      dividerTheme: const DividerThemeData(color: border, thickness: 1, space: 1),
-      listTileTheme: const ListTileThemeData(
-        contentPadding: EdgeInsets.symmetric(horizontal: spacingMedium, vertical: 2),
-        iconColor: darkGray,
+      dividerTheme: DividerThemeData(color: scheme.outlineVariant, thickness: 1, space: 1),
+      listTileTheme: ListTileThemeData(
+        contentPadding: const EdgeInsets.symmetric(horizontal: spacingMedium, vertical: 2),
+        iconColor: scheme.onSurface,
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: white,
+        backgroundColor: scheme.surface,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         height: 68,
-        indicatorColor: primaryColor.withOpacity(0.14),
+        indicatorColor: primaryColor.withValues(alpha: dark ? 0.22 : 0.14),
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return TextStyle(
             fontSize: 12,
             fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
-            color: selected ? primaryDarkColor : lightGray,
+            color: selected ? scheme.secondary : scheme.onSurfaceVariant,
           );
         }),
         iconTheme: WidgetStateProperty.resolveWith((states) {
           return IconThemeData(
             size: 24,
-            color: states.contains(WidgetState.selected) ? primaryDarkColor : lightGray,
+            color: states.contains(WidgetState.selected) ? scheme.secondary : scheme.onSurfaceVariant,
           );
         }),
       ),
       tabBarTheme: TabBarThemeData(
-        labelColor: primaryDarkColor,
-        unselectedLabelColor: lightGray,
+        labelColor: scheme.secondary,
+        unselectedLabelColor: scheme.onSurfaceVariant,
         labelStyle: textTheme.labelLarge,
         unselectedLabelStyle: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
         indicatorColor: primaryColor,
         indicatorSize: TabBarIndicatorSize.label,
-        dividerColor: border,
+        dividerColor: scheme.outlineVariant,
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: primaryColor.withOpacity(0.08),
-        disabledColor: lightGray.withOpacity(0.1),
-        selectedColor: primaryColor.withOpacity(0.18),
-        secondarySelectedColor: primaryDarkColor,
+        backgroundColor: primaryColor.withValues(alpha: dark ? 0.16 : 0.08),
+        disabledColor: scheme.onSurfaceVariant.withValues(alpha: 0.1),
+        selectedColor: primaryColor.withValues(alpha: dark ? 0.3 : 0.18),
+        secondarySelectedColor: scheme.secondary,
         padding: const EdgeInsets.symmetric(horizontal: spacing, vertical: spacingSmall),
         shape: const StadiumBorder(),
         side: BorderSide.none,
-        labelStyle: const TextStyle(color: darkGray, fontWeight: FontWeight.w600),
+        labelStyle: TextStyle(color: scheme.onSurface, fontWeight: FontWeight.w600),
         secondaryLabelStyle: const TextStyle(color: white),
-        brightness: Brightness.light,
+        brightness: brightness,
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? white : Colors.grey.shade500,
+          (states) => states.contains(WidgetState.selected) ? white : scheme.onSurfaceVariant,
         ),
         trackColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? primaryColor : Colors.grey.shade300,
+          (states) => states.contains(WidgetState.selected) ? primaryColor : scheme.surfaceContainerHighest,
         ),
         trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
       ),
       checkboxTheme: CheckboxThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
-        side: const BorderSide(color: lightGray, width: 1.5),
+        side: BorderSide(color: scheme.onSurfaceVariant, width: 1.5),
         fillColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected) ? primaryColor : Colors.transparent,
         ),
       ),
       radioTheme: RadioThemeData(
         fillColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? primaryColor : lightGray,
+          (states) => states.contains(WidgetState.selected) ? primaryColor : scheme.onSurfaceVariant,
         ),
       ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(color: primaryColor),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: darkGray,
-        contentTextStyle: const TextStyle(color: white, fontWeight: FontWeight.w600),
+        backgroundColor: dark ? _darkSurfaceHigh : darkGray,
+        contentTextStyle: TextStyle(color: dark ? _darkText : white, fontWeight: FontWeight.w600),
         shape: RoundedRectangleBorder(borderRadius: radius),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: white,
+        backgroundColor: scheme.surface,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       ),
-      bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: white,
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: scheme.surface,
         surfaceTintColor: Colors.transparent,
         showDragHandle: true,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       ),
-    );
-  }
-
-  /// Dark theme configuration (optional)
-  static ThemeData darkTheme() {
-    return ThemeData(
-      useMaterial3: true,
-      textTheme: GoogleFonts.nunitoTextTheme(ThemeData.dark().textTheme),
-      colorScheme: ColorScheme.dark(
-        primary: primaryColor,
-        onPrimary: white,
-        primaryContainer: primaryColor.withOpacity(0.2),
-        onPrimaryContainer: white,
-        secondary: primaryDarkColor,
-        onSecondary: white,
-        error: Colors.red.shade300,
-        background: const Color(0xFF121212),
-        surface: const Color(0xFF1E1E1E),
-        onSurface: Colors.grey.shade300,
-      ),
-      // Other theme configurations would be similar to light theme but adapted for dark mode
     );
   }
 }
