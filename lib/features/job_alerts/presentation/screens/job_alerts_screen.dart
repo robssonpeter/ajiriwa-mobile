@@ -1,3 +1,4 @@
+import '../../../dashboard/presentation/widgets/first_run_checklist.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -99,6 +100,7 @@ class _JobAlertsView extends StatelessWidget {
       body: BlocConsumer<JobAlertsBloc, JobAlertsState>(
         listener: (context, state) {
           if (state is JobAlertSaved) {
+            FirstRunProgress.markAlertCreated();
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text(state.message), backgroundColor: Colors.green),
             );

@@ -25,6 +25,9 @@ abstract class JobDataSource {
     int? perPage,
   });
 
+  /// The last first page of jobs seen, for when there is no connection (null if none).
+  Future<JobsResponseModel?> getCachedJobs();
+
   /// Check eligibility to apply for a job
   Future<JobEligibilityModel> checkJobEligibility(int jobId, {int? candidateId});
 

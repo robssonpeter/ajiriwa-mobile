@@ -50,6 +50,9 @@ class JobsLoaded extends JobsState {
   /// Current filters
   final Map<String, dynamic> filters;
 
+  /// True when these jobs are the copy kept on the phone (no connection right now).
+  final bool fromCache;
+
   /// Constructor
   const JobsLoaded({
     required this.jobs,
@@ -59,6 +62,7 @@ class JobsLoaded extends JobsState {
     required this.total,
     required this.hasMore,
     this.filters = const {},
+    this.fromCache = false,
   });
 
   /// Create a copy of this JobsLoaded state with the given fields replaced with the new values
@@ -95,6 +99,7 @@ class JobsLoaded extends JobsState {
       total: response.total,
       hasMore: response.hasMore,
       filters: filters,
+      fromCache: response.fromCache,
     );
   }
 
@@ -107,6 +112,7 @@ class JobsLoaded extends JobsState {
         total,
         hasMore,
         filters,
+        fromCache,
       ];
 }
 

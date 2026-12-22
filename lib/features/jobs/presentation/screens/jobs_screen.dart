@@ -1,3 +1,4 @@
+import '../../../../core/widgets/slow_loading_notice.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/deadline.dart';
@@ -303,12 +304,15 @@ class _JobsScreenState extends State<JobsScreen> {
               builder: (context, state) {
                 if (state is JobsInitial || (state is JobsLoading && state.isInitialLoad)) {
                   // Show skeleton loading indicators for initial load
-                  return ListView.builder(
-                    padding: const EdgeInsets.all(16.0),
-                    physics: const NeverScrollableScrollPhysics(), // Disable scrolling
-                    shrinkWrap: true, // Ensure the ListView takes only the space it needs
-                    itemCount: 5, // Show 5 skeleton cards
-                    itemBuilder: (context, index) => _buildSkeletonJobCard(),
+                  return SlowLoadingNotice(
+                    onRetry: () => context.read<JobsBloc>().add(const LoadJobsEvent()),
+                    child: ListView.builder(
+                      padding: const EdgeInsets.all(16.0),
+                      physics: const NeverScrollableScrollPhysics(), // Disable scrolling
+                      shrinkWrap: true, // Ensure the ListView takes only the space it needs
+                      itemCount: 5, // Show 5 skeleton cards
+                      itemBuilder: (context, index) => _buildSkeletonJobCard(),
+                    ),
                   );
                 } else if (state is JobsLoadingMore) {
                   // Show current jobs list with skeleton loader at the bottom
@@ -316,6 +320,17 @@ class _JobsScreenState extends State<JobsScreen> {
                 } else if (state is JobsLoaded) {
                   // Show jobs list - for saving/unsaving states, we'll handle the loading UI in the bookmark icon
                   // This ensures we don't show a full-screen loading indicator when saving/unsaving a job
+                  if (state.fromCache) {
+                    return Column(
+                      children: [
+                        OfflineBanner(
+                          message: "You're offline. Showing the jobs from your last visit.",
+                          onRetry: () => context.read<JobsBloc>().add(const LoadJobsEvent()),
+                        ),
+                        Expanded(child: _buildJobsList(state)),
+                      ],
+                    );
+                  }
                   return _buildJobsList(state);
                 } else if (state is JobsError) {
                   return EmptyState(

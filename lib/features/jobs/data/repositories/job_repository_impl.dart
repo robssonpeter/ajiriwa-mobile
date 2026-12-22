@@ -1,3 +1,4 @@
+import '../jobs_cache.dart';
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/error/exceptions.dart';
@@ -56,6 +57,26 @@ class JobRepositoryImpl implements JobRepository {
     int? page,
     int? perPage,
   }) async {
+    final firstPage = JobsCache.isFirstPage(
+      query: query,
+      location: location,
+      jobType: jobType,
+      category: category,
+      industry: industry,
+      minSalary: minSalary,
+      maxSalary: maxSalary,
+      page: page,
+    );
+
+    /// Without a connection the plain first page can still come from the phone.
+    Future<Either<Failure, JobsResponse>> offline(Failure failure) async {
+      if (firstPage) {
+        final cached = await remoteDataSource.getCachedJobs();
+        if (cached != null) return Right(cached.toEntity().copyWith(fromCache: true));
+      }
+      return Left(failure);
+    }
+
     if (await networkInfo.isConnected) {
       try {
         final jobsResponseModel = await remoteDataSource.getJobs(
@@ -70,13 +91,15 @@ class JobRepositoryImpl implements JobRepository {
           perPage: perPage,
         );
         return Right(jobsResponseModel.toEntity());
+      } on NetworkException catch (e) {
+        return offline(NetworkFailure(e.message));
       } on ServerException catch (e) {
         return Left(ServerFailure(e.message));
       } catch (e) {
         return const Left(ServerFailure('An unexpected error occurred'));
       }
     } else {
-      return const Left(NetworkFailure('No internet connection'));
+      return offline(const NetworkFailure('No internet connection'));
     }
   }
 

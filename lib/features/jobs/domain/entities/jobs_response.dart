@@ -22,6 +22,9 @@ class JobsResponse extends Equatable {
   /// Whether there are more jobs to load
   final bool hasMore;
 
+  /// True when this is the copy kept on the phone because the network was not available.
+  final bool fromCache;
+
   /// Constructor
   const JobsResponse({
     required this.jobs,
@@ -30,6 +33,7 @@ class JobsResponse extends Equatable {
     required this.perPage,
     required this.total,
     required this.hasMore,
+    this.fromCache = false,
   });
 
   /// Create a copy of this JobsResponse with the given fields replaced with the new values
@@ -40,6 +44,7 @@ class JobsResponse extends Equatable {
     int? perPage,
     int? total,
     bool? hasMore,
+    bool? fromCache,
   }) {
     return JobsResponse(
       jobs: jobs ?? this.jobs,
@@ -48,6 +53,7 @@ class JobsResponse extends Equatable {
       perPage: perPage ?? this.perPage,
       total: total ?? this.total,
       hasMore: hasMore ?? this.hasMore,
+      fromCache: fromCache ?? this.fromCache,
     );
   }
 
@@ -59,5 +65,6 @@ class JobsResponse extends Equatable {
         perPage,
         total,
         hasMore,
+        fromCache,
       ];
 }

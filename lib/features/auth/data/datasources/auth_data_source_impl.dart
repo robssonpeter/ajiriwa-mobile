@@ -1,3 +1,4 @@
+import '../../../jobs/data/jobs_cache.dart';
 import 'dart:convert';
 
 import 'package:google_sign_in/google_sign_in.dart';
@@ -238,6 +239,7 @@ class AuthDataSourceImpl implements AuthDataSource {
 
       // Delete stored user data
       await apiClient.secureStorage.delete(key: userDataKey);
+      await JobsCache.clear();
     } catch (e) {
       throw ServerException('Logout failed');
     }
