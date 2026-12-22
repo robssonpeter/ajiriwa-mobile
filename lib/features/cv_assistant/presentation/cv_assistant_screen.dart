@@ -8,6 +8,7 @@ import '../../../core/navigation/app_router.dart';
 import '../../auth/domain/entities/user.dart';
 import '../../auth/presentation/bloc/auth_bloc.dart';
 import '../../auth/presentation/bloc/auth_state.dart';
+import '../data/cv_assistant_api.dart';
 import '../domain/cv_draft.dart';
 import 'cv_assistant_cubit.dart';
 
@@ -40,12 +41,18 @@ class _CvAssistantView extends StatefulWidget {
   State<_CvAssistantView> createState() => _CvAssistantViewState();
 }
 
+/// The steps of the form, in order.
+enum _Step { details, story, work, study, skills, referees, language }
+
 class _CvAssistantViewState extends State<_CvAssistantView> {
   late final CvDraft _draft;
   int _step = 0;
   String? _formError;
 
-  static const _steps = 4;
+  /// Bumped when the profile's details arrive, so the first step redraws with them.
+  int _prefillVersion = 0;
+
+  static const _steps = _Step.values;
 
   @override
   void initState() {
@@ -60,12 +67,24 @@ class _CvAssistantViewState extends State<_CvAssistantView> {
     );
     if (_draft.experiences.isEmpty) _draft.experiences.add(ExperienceEntry());
     if (_draft.education.isEmpty) _draft.education.add(EducationEntry());
+    _loadPrefill();
   }
+
+  /// What the person already gave at sign-up (phone, address...) is not asked for again.
+  Future<void> _loadPrefill() async {
+    final prefill = await di.sl<CvAssistantApi>().prefill();
+    if (!mounted || prefill == null) return;
+    setState(() {
+      prefill.fill(_draft);
+      _prefillVersion++;
+    });
+  }
+
+  _Step get _current => _steps[_step];
 
   void _next() {
     final l10n = context.l10n;
-    if (_step == 0 &&
-        (_draft.firstName.trim().isEmpty || _draft.lastName.trim().isEmpty)) {
+    if (_current == _Step.details && (_draft.firstName.trim().isEmpty || _draft.lastName.trim().isEmpty)) {
       setState(() => _formError = l10n.cvaNeedName);
       return;
     }
@@ -76,15 +95,34 @@ class _CvAssistantViewState extends State<_CvAssistantView> {
   }
 
   void _write() {
+    final l10n = context.l10n;
+    if (_draft.firstName.trim().isEmpty || _draft.lastName.trim().isEmpty) {
+      setState(() => _formError = l10n.cvaNeedName);
+      return;
+    }
     if (!_draft.hasEnough) {
-      setState(() => _formError =
-          _draft.firstName.trim().isEmpty || _draft.lastName.trim().isEmpty
-              ? context.l10n.cvaNeedName
-              : context.l10n.cvaNeedSomething);
+      setState(() => _formError = l10n.cvaNeedSomething);
+      return;
+    }
+    if (_draft.cvLanguage.isEmpty) {
+      setState(() => _formError = l10n.cvaNeedLanguage);
       return;
     }
     setState(() => _formError = null);
     context.read<CvAssistantCubit>().write(_draft);
+  }
+
+  String _label(_Step step) {
+    final l10n = context.l10n;
+    return switch (step) {
+      _Step.details => l10n.cvaStepDetails,
+      _Step.story => l10n.cvaStepAbout,
+      _Step.work => l10n.cvaStepWork,
+      _Step.study => l10n.cvaStepStudy,
+      _Step.skills => l10n.cvaStepSkills,
+      _Step.referees => l10n.cvaStepReferees,
+      _Step.language => l10n.cvaStepLanguage,
+    };
   }
 
   @override
@@ -93,28 +131,34 @@ class _CvAssistantViewState extends State<_CvAssistantView> {
       builder: (context, state) {
         return switch (state.phase) {
           CvAssistantPhase.filling => _form(context, state),
-          CvAssistantPhase.writing => _Busy(
-              title: context.l10n.cvaWriting,
-              note: context.l10n.cvaWritingWait),
+          CvAssistantPhase.writing => _Busy(title: context.l10n.cvaWriting, note: context.l10n.cvaWritingWait),
           CvAssistantPhase.questions => _Questions(state: state),
           CvAssistantPhase.ready => _Ready(state: state),
-          CvAssistantPhase.saving =>
-            _Busy(title: context.l10n.cvaSaveToProfile, note: null),
+          CvAssistantPhase.saving => _Busy(title: context.l10n.cvaSaveToProfile, note: null),
           CvAssistantPhase.saved => _Saved(isDraft: state.isDraft),
         };
       },
     );
   }
 
+  Widget _stepBody() {
+    void changed() => setState(() {});
+    return switch (_current) {
+      _Step.details => _AboutStep(key: ValueKey(_prefillVersion), draft: _draft),
+      _Step.story => _StoryStep(draft: _draft),
+      _Step.work => _WorkStep(draft: _draft, onChanged: changed),
+      _Step.study => _StudyStep(draft: _draft, onChanged: changed),
+      _Step.skills => _SkillsStep(draft: _draft, onChanged: changed),
+      _Step.referees => _RefereesStep(draft: _draft, onChanged: changed),
+      _Step.language => _LanguageStep(draft: _draft, onChanged: changed),
+    };
+  }
+
   Widget _form(BuildContext context, CvAssistantState state) {
     final l10n = context.l10n;
-    final labels = [
-      l10n.cvaStepAbout,
-      l10n.cvaStepWork,
-      l10n.cvaStepStudy,
-      l10n.cvaStepSkills
-    ];
+    final scheme = Theme.of(context).colorScheme;
     final failed = state.error != null;
+    final last = _step == _steps.length - 1;
 
     return PopScope(
       canPop: _step == 0,
@@ -128,35 +172,30 @@ class _CvAssistantViewState extends State<_CvAssistantView> {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
-                child: Row(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    for (var i = 0; i < _steps; i++) ...[
-                      Expanded(
-                        child: Column(
-                          children: [
-                            Container(
+                    Row(
+                      children: [
+                        for (var i = 0; i < _steps.length; i++) ...[
+                          Expanded(
+                            child: Container(
                               height: 4,
                               decoration: BoxDecoration(
-                                color: i <= _step
-                                    ? Theme.of(context).colorScheme.primary
-                                    : Theme.of(context)
-                                        .colorScheme
-                                        .outlineVariant,
+                                color: i <= _step ? scheme.primary : scheme.outlineVariant,
                                 borderRadius: BorderRadius.circular(2),
                               ),
                             ),
-                            const SizedBox(height: 4),
-                            Text(labels[i],
-                                style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: i == _step
-                                        ? FontWeight.w800
-                                        : FontWeight.w500)),
-                          ],
-                        ),
-                      ),
-                      if (i < _steps - 1) const SizedBox(width: 6),
-                    ],
+                          ),
+                          if (i < _steps.length - 1) const SizedBox(width: 4),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      '${_step + 1}/${_steps.length}  ·  ${_label(_current)}',
+                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
+                    ),
                   ],
                 ),
               ),
@@ -164,20 +203,10 @@ class _CvAssistantViewState extends State<_CvAssistantView> {
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
                   children: [
-                    switch (_step) {
-                      0 => _AboutStep(draft: _draft),
-                      1 => _WorkStep(
-                          draft: _draft, onChanged: () => setState(() {})),
-                      2 => _StudyStep(
-                          draft: _draft, onChanged: () => setState(() {})),
-                      _ => _SkillsStep(
-                          draft: _draft, onChanged: () => setState(() {})),
-                    },
+                    _stepBody(),
                     if (_formError != null || failed) ...[
                       const SizedBox(height: 12),
-                      Text(_formError ?? l10n.cvaBuildFailed,
-                          style: TextStyle(
-                              color: Theme.of(context).colorScheme.error)),
+                      Text(_formError ?? l10n.cvaBuildFailed, style: TextStyle(color: scheme.error)),
                     ],
                   ],
                 ),
@@ -193,8 +222,7 @@ class _CvAssistantViewState extends State<_CvAssistantView> {
                             _formError = null;
                             _step--;
                           }),
-                          style: OutlinedButton.styleFrom(
-                              minimumSize: const Size(0, 52)),
+                          style: OutlinedButton.styleFrom(minimumSize: const Size(0, 52)),
                           child: Text(l10n.cvaBack),
                         ),
                       ),
@@ -203,12 +231,9 @@ class _CvAssistantViewState extends State<_CvAssistantView> {
                     Expanded(
                       flex: 2,
                       child: FilledButton(
-                        onPressed: _step < _steps - 1 ? _next : _write,
-                        style: FilledButton.styleFrom(
-                            minimumSize: const Size(0, 52)),
-                        child: Text(_step < _steps - 1
-                            ? l10n.cvaNext
-                            : l10n.cvaWriteMyCv),
+                        onPressed: last ? _write : _next,
+                        style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
+                        child: Text(last ? l10n.cvaWriteMyCv : l10n.cvaNext),
                       ),
                     ),
                   ],
@@ -230,7 +255,7 @@ InputDecoration _decoration(String label, {String? hint}) => InputDecoration(
 
 class _AboutStep extends StatelessWidget {
   final CvDraft draft;
-  const _AboutStep({required this.draft});
+  const _AboutStep({super.key, required this.draft});
 
   @override
   Widget build(BuildContext context) {
@@ -262,6 +287,7 @@ class _AboutStep extends StatelessWidget {
                 height: 1.4)),
         const SizedBox(height: 20),
         field(l10n.cvaFirstName, draft.firstName, (v) => draft.firstName = v),
+        field(l10n.cvaMiddleName, draft.middleName, (v) => draft.middleName = v),
         field(l10n.cvaLastName, draft.lastName, (v) => draft.lastName = v),
         field(l10n.cvaPhone, draft.phone, (v) => draft.phone = v,
             type: TextInputType.phone),
@@ -271,11 +297,190 @@ class _AboutStep extends StatelessWidget {
         field(l10n.cvaJobTitle, draft.professionalTitle,
             (v) => draft.professionalTitle = v,
             hint: l10n.cvaJobTitleHint),
-        field(l10n.cvaObjective, draft.careerObjective,
-            (v) => draft.careerObjective = v,
-            hint: l10n.cvaObjectiveHint,
-            lines: 3,
-            caps: TextCapitalization.sentences),
+      ],
+    );
+  }
+}
+
+/// In their own words: who they are, what they are good at, where they want to go. Swahili or English.
+class _StoryStep extends StatelessWidget {
+  final CvDraft draft;
+  const _StoryStep({required this.draft});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final ideas = [l10n.cvaStoryIdea1, l10n.cvaStoryIdea2, l10n.cvaStoryIdea3, l10n.cvaStoryIdea4, l10n.cvaStoryIdea5];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l10n.cvaStoryTitle, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 8),
+        Text(l10n.cvaStoryIntro, style: TextStyle(color: scheme.onSurfaceVariant, height: 1.4)),
+        const SizedBox(height: 16),
+        Container(
+          padding: const EdgeInsets.all(14),
+          decoration: BoxDecoration(color: scheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(12)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.cvaStoryIdeasHeading, style: const TextStyle(fontWeight: FontWeight.w700)),
+              const SizedBox(height: 8),
+              for (final idea in ideas)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(padding: const EdgeInsets.only(top: 6, right: 10), child: Icon(Icons.circle, size: 5, color: scheme.primary)),
+                      Expanded(child: Text(idea, style: const TextStyle(height: 1.35))),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+        TextFormField(
+          initialValue: draft.aboutMe,
+          onChanged: (v) => draft.aboutMe = v,
+          minLines: 8,
+          maxLines: 16,
+          maxLength: 4000,
+          textCapitalization: TextCapitalization.sentences,
+          decoration: _decoration(l10n.cvaStoryLabel, hint: l10n.cvaStoryHint),
+        ),
+      ],
+    );
+  }
+}
+
+class _RefereesStep extends StatelessWidget {
+  final CvDraft draft;
+  final VoidCallback onChanged;
+  const _RefereesStep({required this.draft, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l10n.cvaRefIntro, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.4)),
+        const SizedBox(height: 16),
+        for (final ref in draft.referees)
+          _EntryCard(
+            key: ObjectKey(ref),
+            onRemove: () {
+              draft.referees.remove(ref);
+              onChanged();
+            },
+            children: [
+              TextFormField(
+                initialValue: ref.name,
+                onChanged: (v) => ref.name = v,
+                textCapitalization: TextCapitalization.words,
+                decoration: _decoration(l10n.cvaRefName),
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                initialValue: ref.position,
+                onChanged: (v) => ref.position = v,
+                textCapitalization: TextCapitalization.sentences,
+                decoration: _decoration(l10n.cvaRefPosition),
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                initialValue: ref.company,
+                onChanged: (v) => ref.company = v,
+                textCapitalization: TextCapitalization.words,
+                decoration: _decoration(l10n.cvaRefCompany),
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
+                initialValue: ref.phone,
+                onChanged: (v) => ref.phone = v,
+                keyboardType: TextInputType.phone,
+                decoration: _decoration(l10n.cvaRefPhone),
+              ),
+            ],
+          ),
+        OutlinedButton.icon(
+          onPressed: () {
+            draft.referees.add(RefereeEntry());
+            onChanged();
+          },
+          icon: const Icon(Icons.add),
+          label: Text(l10n.cvaAddReferee),
+          style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
+        ),
+      ],
+    );
+  }
+}
+
+/// Which language the finished CV is written in, whatever language the person wrote in.
+class _LanguageStep extends StatelessWidget {
+  final CvDraft draft;
+  final VoidCallback onChanged;
+  const _LanguageStep({required this.draft, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+
+    Widget choice(String code, String title, String description) {
+      final selected = draft.cvLanguage == code;
+      return Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: Material(
+          color: selected ? scheme.primaryContainer : scheme.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: BorderSide(color: selected ? scheme.primary : scheme.outlineVariant, width: selected ? 2 : 1),
+          ),
+          child: InkWell(
+            customBorder: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            onTap: () {
+              draft.cvLanguage = code;
+              onChanged();
+            },
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Icon(selected ? Icons.radio_button_checked : Icons.radio_button_unchecked, color: selected ? scheme.primary : scheme.outline),
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title, style: Theme.of(context).textTheme.titleMedium),
+                        const SizedBox(height: 2),
+                        Text(description, style: TextStyle(color: scheme.onSurfaceVariant)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l10n.cvaLangTitle, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 8),
+        Text(l10n.cvaLangIntro, style: TextStyle(color: scheme.onSurfaceVariant, height: 1.4)),
+        const SizedBox(height: 20),
+        choice('sw', l10n.cvaLangSwahili, l10n.cvaLangSwahiliDesc),
+        choice('en', l10n.cvaLangEnglish, l10n.cvaLangEnglishDesc),
       ],
     );
   }

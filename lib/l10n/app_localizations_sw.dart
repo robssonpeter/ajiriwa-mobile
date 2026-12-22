@@ -2701,7 +2701,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get cvaNeedSomething =>
-      'Ongeza angalau kazi moja, shule au ujuzi ili tuwe na cha kuandika.';
+      'Tuambie kuhusu wewe, au ongeza kazi, shule au ujuzi, ili tuwe na cha kuandika.';
 
   @override
   String get cvaNext => 'Endelea';
@@ -2946,4 +2946,103 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get assessmentStatusCompleted => 'Limewasilishwa';
+
+  @override
+  String get unlockCvToApply => 'Fungua CV yako ili uombe';
+
+  @override
+  String get cvLockedExplanation =>
+      'CV iliyotengenezwa na msaidizi wa CV hufunguliwa ukichagua mpango.';
+
+  @override
+  String get cvLockedTitle => 'CV yako imefungwa';
+
+  @override
+  String get cvLockedDownloadMessage =>
+      'CV iliyotengenezwa na msaidizi wa CV hufunguliwa ukichagua mpango. Kisha unaweza kuipakua na kuombea kazi nayo.';
+
+  @override
+  String get cvaStepDetails => 'Taarifa zako';
+
+  @override
+  String get cvaStepReferees => 'Wadhamini';
+
+  @override
+  String get cvaStepLanguage => 'Lugha';
+
+  @override
+  String get cvaMiddleName => 'Jina la kati (si lazima)';
+
+  @override
+  String get cvaStoryTitle => 'Tuambie kuhusu wewe';
+
+  @override
+  String get cvaStoryIntro =>
+      'Andika kwa uhuru, kwa Kiswahili au Kiingereza. Kadiri unavyotuambia zaidi, ndivyo CV yako itakavyokuwa bora.';
+
+  @override
+  String get cvaStoryIdeasHeading => 'Unaweza kuzungumzia:';
+
+  @override
+  String get cvaStoryIdea1 =>
+      'Wewe ni nani na kazi unayofanya au unayotaka kufanya';
+
+  @override
+  String get cvaStoryIdea2 => 'Unachokiweza vizuri';
+
+  @override
+  String get cvaStoryIdea3 => 'Ulichofanikisha na unachojivunia';
+
+  @override
+  String get cvaStoryIdea4 => 'Unapotaka kuwa baada ya miaka michache';
+
+  @override
+  String get cvaStoryIdea5 => 'Aina ya kazi na mahali pa kazi unayotafuta';
+
+  @override
+  String get cvaStoryLabel => 'Kuhusu mimi';
+
+  @override
+  String get cvaStoryHint => 'Anza kuandika hapa…';
+
+  @override
+  String get cvaRefIntro =>
+      'Ongeza watu wanaoweza kukushuhudia kuhusu kazi yako. Unaweza kuruka hatua hii.';
+
+  @override
+  String get cvaRefName => 'Jina';
+
+  @override
+  String get cvaRefPosition => 'Cheo chao';
+
+  @override
+  String get cvaRefCompany => 'Wanapofanya kazi';
+
+  @override
+  String get cvaRefPhone => 'Simu';
+
+  @override
+  String get cvaAddReferee => 'Ongeza mdhamini';
+
+  @override
+  String get cvaLangTitle => 'CV yako iandikwe kwa lugha gani?';
+
+  @override
+  String get cvaLangIntro =>
+      'Unaweza kutuambia kuhusu wewe kwa Kiswahili na bado ukapata CV ya Kiingereza, au kinyume chake.';
+
+  @override
+  String get cvaLangSwahili => 'Kiswahili';
+
+  @override
+  String get cvaLangSwahiliDesc => 'CV yako itaandikwa kwa Kiswahili';
+
+  @override
+  String get cvaLangEnglish => 'Kiingereza';
+
+  @override
+  String get cvaLangEnglishDesc => 'CV yako itaandikwa kwa Kiingereza';
+
+  @override
+  String get cvaNeedLanguage => 'Tafadhali chagua lugha ya CV yako.';
 }

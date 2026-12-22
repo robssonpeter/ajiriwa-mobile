@@ -1,6 +1,7 @@
 import 'package:ajiriwa/features/cv_assistant/data/cv_assistant_api.dart';
 import 'package:ajiriwa/features/cv_assistant/domain/cv_draft.dart';
 import 'package:ajiriwa/features/cv_assistant/presentation/cv_assistant_cubit.dart';
+import 'package:ajiriwa/features/jobs/data/models/job_eligibility_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Map<String, dynamic> written({List<String> questions = const [], int round = 0}) => {
@@ -90,6 +91,58 @@ void main() {
       expect(draft.toFormData()['experience'], hasLength(1));
       expect(draft.toFormData()['education'], hasLength(1));
     });
+  });
+
+  group('PersonalPrefill', () {
+    test('reads the profile record and fills only what is empty', () {
+      final prefill = PersonalPrefill.fromJson({'first_name': 'Asha', 'last_name': 'Juma', 'phone': '0712345678', 'address': 'Mwanza', 'professional_title': 'Driver'});
+      final draft = CvDraft(firstName: 'Asha', lastName: 'Written Already', professionalTitle: 'Accountant');
+
+      prefill.fill(draft);
+
+      expect(draft.lastName, 'Written Already');
+      expect(draft.professionalTitle, 'Accountant');
+      expect(draft.phone, '0712345678');
+      expect(draft.address, 'Mwanza');
+    });
+
+    test('anything unexpected leaves the draft alone', () {
+      final draft = CvDraft(firstName: 'A');
+      PersonalPrefill.fromJson(null).fill(draft);
+      PersonalPrefill.fromJson('nope').fill(draft);
+      expect(draft.firstName, 'A');
+      expect(draft.phone, '');
+    });
+  });
+
+  group('what the writer is given', () {
+    test('the person\'s own words and the CV language go in', () {
+      final form = CvDraft(firstName: 'A', lastName: 'B', aboutMe: '  Mimi ni dereva.  ', cvLanguage: 'sw').toFormData();
+      expect(form['about_me'], 'Mimi ni dereva.');
+      expect(form['cv_language'], 'sw');
+    });
+
+    test('no language is sent until one is chosen', () {
+      expect(CvDraft(firstName: 'A', lastName: 'B').toFormData().containsKey('cv_language'), isFalse);
+    });
+
+    test('telling us about yourself is enough to write from', () {
+      expect(CvDraft(firstName: 'A', lastName: 'B', aboutMe: 'I drive.').hasEnough, isTrue);
+      expect(CvDraft(firstName: 'A', lastName: 'B', aboutMe: '   ').hasEnough, isFalse);
+    });
+
+    test('referees without a name are left out', () {
+      final form = CvDraft(firstName: 'A', lastName: 'B', referees: [RefereeEntry(name: 'Mr Mushi', phone: '0712'), RefereeEntry()]).toFormData();
+      expect(form['referees'], hasLength(1));
+      expect(form['referees'][0]['name'], 'Mr Mushi');
+    });
+  });
+
+  test('a locked CV is read from the eligibility answer', () {
+    final locked = JobEligibilityModel.fromJson({'eligible': false, 'cv_locked': true, 'reason': 'cv_locked'});
+    expect(locked.cvLocked, isTrue);
+    expect(locked.toEntity().cvLocked, isTrue);
+    expect(JobEligibilityModel.fromJson({'eligible': true}).cvLocked, isFalse);
   });
 
   group('splitFullName', () {
