@@ -89,7 +89,7 @@ class CvChoiceScreen extends StatelessWidget {
                   AppRouter.onboardingSkipped = true;
                   context.goNamed(AppRouter.dashboard);
                 },
-                child: const Text("I'll do this later"),
+                child: Text(context.l10n.doThisLater),
               ),
             ],
           ),

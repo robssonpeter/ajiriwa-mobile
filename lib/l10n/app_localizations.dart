@@ -5515,6 +5515,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please choose the language of your CV.'**
   String get cvaNeedLanguage;
+
+  /// No description provided for @stepAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get stepAccount;
+
+  /// No description provided for @stepYourCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Your CV'**
+  String get stepYourCv;
+
+  /// No description provided for @stepDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get stepDone;
+
+  /// No description provided for @orUseEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'or use your email'**
+  String get orUseEmail;
+
+  /// No description provided for @doThisLater.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll do this later'**
+  String get doThisLater;
 }
 
 class _AppLocalizationsDelegate

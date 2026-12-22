@@ -978,5 +978,10 @@
   "cvaLangSwahiliDesc": "CV yako itaandikwa kwa Kiswahili",
   "cvaLangEnglish": "Kiingereza",
   "cvaLangEnglishDesc": "CV yako itaandikwa kwa Kiingereza",
-  "cvaNeedLanguage": "Tafadhali chagua lugha ya CV yako."
+  "cvaNeedLanguage": "Tafadhali chagua lugha ya CV yako.",
+  "stepAccount": "Akaunti",
+  "stepYourCv": "CV yako",
+  "stepDone": "Imekamilika",
+  "orUseEmail": "au tumia barua pepe",
+  "doThisLater": "Nitafanya hii baadaye"
 }

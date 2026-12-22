@@ -1517,5 +1517,10 @@
   "cvaLangSwahiliDesc": "Your CV is written in Swahili",
   "cvaLangEnglish": "English",
   "cvaLangEnglishDesc": "Your CV is written in English",
-  "cvaNeedLanguage": "Please choose the language of your CV."
+  "cvaNeedLanguage": "Please choose the language of your CV.",
+  "stepAccount": "Account",
+  "stepYourCv": "Your CV",
+  "stepDone": "Done",
+  "orUseEmail": "or use your email",
+  "doThisLater": "I'll do this later"
 }

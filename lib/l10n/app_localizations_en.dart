@@ -3046,4 +3046,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cvaNeedLanguage => 'Please choose the language of your CV.';
+
+  @override
+  String get stepAccount => 'Account';
+
+  @override
+  String get stepYourCv => 'Your CV';
+
+  @override
+  String get stepDone => 'Done';
+
+  @override
+  String get orUseEmail => 'or use your email';
+
+  @override
+  String get doThisLater => 'I\'ll do this later';
 }

@@ -3045,4 +3045,19 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get cvaNeedLanguage => 'Tafadhali chagua lugha ya CV yako.';
+
+  @override
+  String get stepAccount => 'Akaunti';
+
+  @override
+  String get stepYourCv => 'CV yako';
+
+  @override
+  String get stepDone => 'Imekamilika';
+
+  @override
+  String get orUseEmail => 'au tumia barua pepe';
+
+  @override
+  String get doThisLater => 'Nitafanya hii baadaye';
 }
