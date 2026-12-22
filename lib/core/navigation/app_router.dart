@@ -1,3 +1,4 @@
+import 'guest_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -478,7 +479,12 @@ class AppRouter {
 
           // Unauthenticated → login
           if (!isAuthenticated) onboardingSkipped = false;
-          if (!isAuthenticated && !isGoingToLogin && !isGoingToRegister && !isGoingToForgotPassword) {
+          // Anyone may look at jobs; everything else needs an account.
+          if (!isAuthenticated &&
+              !isGoingToLogin &&
+              !isGoingToRegister &&
+              !isGoingToForgotPassword &&
+              !isGuestBrowsable(state.matchedLocation)) {
             return loginPath;
           }
 

@@ -1,3 +1,4 @@
+import '../../../../core/widgets/sign_in_required.dart';
 import '../../../../core/l10n/time_ago.dart';
 import '../../../../core/l10n/closing_text.dart';
 import '../../../../core/l10n/locale_controller.dart';
@@ -74,11 +75,12 @@ class _JobsScreenState extends State<JobsScreen> {
       appBar: AppBar(
         title: Text(context.l10n.browseJobsTitle),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.notifications_none),
-            tooltip: context.l10n.jobAlertsTooltip,
-            onPressed: _openJobAlerts,
-          ),
+          if (isSignedIn(context))
+            IconButton(
+              icon: const Icon(Icons.notifications_none),
+              tooltip: context.l10n.jobAlertsTooltip,
+              onPressed: _openJobAlerts,
+            ),
           IconButton(
             icon: Icon(
               _showFilters ? Icons.filter_list_off : Icons.filter_list,
@@ -121,7 +123,7 @@ class _JobsScreenState extends State<JobsScreen> {
           // With nothing typed, the list is ordered by how well jobs fit the profile.
           ValueListenableBuilder<TextEditingValue>(
             valueListenable: _searchController,
-            builder: (context, value, _) => value.text.trim().isNotEmpty
+            builder: (context, value, _) => value.text.trim().isNotEmpty || !isSignedIn(context)
                 ? const SizedBox.shrink()
                 : Padding(
                     padding: const EdgeInsets.fromLTRB(20, 0, 16, 8),
@@ -141,7 +143,7 @@ class _JobsScreenState extends State<JobsScreen> {
           // After a search, the natural next step: be told when more of these appear.
           ValueListenableBuilder<TextEditingValue>(
             valueListenable: _searchController,
-            builder: (context, value, _) => value.text.trim().isEmpty
+            builder: (context, value, _) => value.text.trim().isEmpty || !isSignedIn(context)
                 ? const SizedBox.shrink()
                 : Padding(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
@@ -516,6 +518,10 @@ class _JobsScreenState extends State<JobsScreen> {
                           color: job.isSaved ? primary : Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                         onPressed: () {
+                          if (!isSignedIn(context)) {
+                            showSignInRequired(context);
+                            return;
+                          }
                           context.read<JobsBloc>().add(
                                 ToggleJobSavedEvent(jobId: job.id, isSaved: job.isSaved),
                               );
