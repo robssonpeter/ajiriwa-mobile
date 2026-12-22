@@ -2444,4 +2444,37 @@ class AppLocalizationsSw extends AppLocalizations {
   String statusLine(String status) {
     return 'Hali: $status';
   }
+
+  @override
+  String get errServer => 'Hitilafu ya seva';
+
+  @override
+  String get errNetwork => 'Hitilafu ya mtandao';
+
+  @override
+  String get errCache => 'Hitilafu ya hifadhi';
+
+  @override
+  String get errAuth => 'Hitilafu ya kuingia';
+
+  @override
+  String get errNoInternet => 'Huna mtandao';
+
+  @override
+  String get errTimeout => 'Muda wa muunganisho umeisha';
+
+  @override
+  String get errNotFound => 'Haijapatikana';
+
+  @override
+  String get errBadRequest => 'Ombi si sahihi';
+
+  @override
+  String get errValidation => 'Taarifa si sahihi';
+
+  @override
+  String get errPaymentRequired => 'Malipo yanahitajika';
+
+  @override
+  String get errUnexpected => 'Kuna tatizo lisilotarajiwa';
 }

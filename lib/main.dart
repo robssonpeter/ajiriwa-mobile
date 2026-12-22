@@ -1,3 +1,4 @@
+import 'core/l10n/failure_text.dart';
 import 'l10n/app_localizations.dart';
 import 'core/widgets/language_choice.dart';
 import 'core/l10n/locale_controller.dart';
@@ -70,6 +71,10 @@ void main() {
     await di.init();
     await di.sl<ThemeController>().load();
     await di.sl<LocaleController>().load();
+    // Standard error messages are made far from any screen, so they read the language from here.
+    final language = di.sl<LocaleController>();
+    FailureText.languageCode = language.value.languageCode;
+    language.addListener(() => FailureText.languageCode = language.value.languageCode);
     await di.sl<AppConfig>().load();
 
     // Push notifications (no-op on platforms without Firebase config)

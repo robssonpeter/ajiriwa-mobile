@@ -2447,4 +2447,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String statusLine(String status) {
     return 'Status: $status';
   }
+
+  @override
+  String get errServer => 'Server error';
+
+  @override
+  String get errNetwork => 'Network error';
+
+  @override
+  String get errCache => 'Cache error';
+
+  @override
+  String get errAuth => 'Authentication error';
+
+  @override
+  String get errNoInternet => 'No internet connection';
+
+  @override
+  String get errTimeout => 'Connection timeout';
+
+  @override
+  String get errNotFound => 'Not found';
+
+  @override
+  String get errBadRequest => 'Bad request';
+
+  @override
+  String get errValidation => 'Validation failed';
+
+  @override
+  String get errPaymentRequired => 'Payment required';
+
+  @override
+  String get errUnexpected => 'An unexpected error occurred';
 }
