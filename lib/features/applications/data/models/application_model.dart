@@ -29,6 +29,7 @@ class ApplicationModel {
   final String? jobSlug;
   final bool? jobOpen;
   final bool autoApplied;
+  final String? companyLogoUrl;
 
   /// Constructor
   const ApplicationModel({
@@ -44,6 +45,7 @@ class ApplicationModel {
     this.jobSlug,
     this.jobOpen,
     this.autoApplied = false,
+    this.companyLogoUrl,
   });
 
   /// Create an ApplicationModel from JSON
@@ -61,6 +63,7 @@ class ApplicationModel {
       jobSlug: json['job_slug'] as String?,
       jobOpen: json['job_open'] as bool?,
       autoApplied: json['auto_applied'] == true || json['auto_applied'] == 1,
+      companyLogoUrl: json['company_logo_url'] as String?,
     );
   }
 
@@ -79,6 +82,7 @@ class ApplicationModel {
       jobSlug: jobSlug,
       jobOpen: jobOpen,
       autoApplied: autoApplied,
+      companyLogoUrl: companyLogoUrl,
     );
   }
 }

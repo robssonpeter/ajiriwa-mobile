@@ -60,4 +60,21 @@ void main() {
     expect(ApplicationModel.fromJson(json(false)).toEntity().autoApplied, isFalse);
     expect(ApplicationModel.fromJson(json(null)).toEntity().autoApplied, isFalse);
   });
+
+  test('applications carry the company logo when the server sends one', () {
+    Map<String, dynamic> json(String? logo) => {
+          'job_title': 'Dev',
+          'job_id': 1,
+          'applied_on': '2026-12-01',
+          'application_status': 'Applied',
+          'current_status': 'Applied',
+          'time_ago': 'a day ago',
+          'company_name': 'Securiport',
+          'application_id': 5,
+          if (logo != null) 'company_logo_url': logo,
+        };
+
+    expect(ApplicationModel.fromJson(json('https://cdn.test/logo.png')).toEntity().companyLogoUrl, 'https://cdn.test/logo.png');
+    expect(ApplicationModel.fromJson(json(null)).toEntity().companyLogoUrl, isNull);
+  });
 }
