@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -43,9 +44,9 @@ class FirstRunChecklist extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final steps = [
-      _Step('Complete your profile', profileDone, onProfile),
-      _Step('Set a job alert', alertDone, onAlert),
-      _Step('Apply for your first job', false, onApply),
+      _Step(context.l10n.stepProfile, profileDone, onProfile),
+      _Step(context.l10n.stepAlert, alertDone, onAlert),
+      _Step(context.l10n.stepApply, false, onApply),
     ];
 
     return Card(
@@ -54,10 +55,10 @@ class FirstRunChecklist extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Get started', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+            Text(context.l10n.getStarted, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
             const SizedBox(height: 4),
             Text(
-              '${steps.where((s) => s.done).length} of ${steps.length} done',
+              context.l10n.stepsDone(steps.where((s) => s.done).length, steps.length),
               style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 8),

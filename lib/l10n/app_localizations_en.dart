@@ -290,4 +290,322 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get greetingMorning => 'Good Morning';
+
+  @override
+  String get greetingAfternoon => 'Good Afternoon';
+
+  @override
+  String get greetingEvening => 'Good Evening';
+
+  @override
+  String get recommendedForYou => 'Recommended for You';
+
+  @override
+  String get seeAll => 'See All';
+
+  @override
+  String get viewAll => 'View All';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String get defaultCv => 'Default CV';
+
+  @override
+  String get noRecommendationsTitle => 'No recommendations yet';
+
+  @override
+  String get noRecommendationsMessage => 'Complete your profile to get matches';
+
+  @override
+  String get badgeNew => 'New';
+
+  @override
+  String get badgeLastDay => 'Last day';
+
+  @override
+  String get noApplicationsTitle => 'No applications yet';
+
+  @override
+  String get noApplicationsMessage =>
+      'Start applying to jobs above to track your progress here.';
+
+  @override
+  String get jobNoLongerAvailable => 'Job no longer available';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get autoApplyOnTitle => 'Auto-Apply is on';
+
+  @override
+  String get autoApplyOffTitle => 'Let Auto-Apply send applications for you';
+
+  @override
+  String get autoApplyWaiting => 'We\'ll apply to matching jobs for you';
+
+  @override
+  String get autoApplySetupHint =>
+      'Set it up once and it applies to matching jobs.';
+
+  @override
+  String get manage => 'Manage';
+
+  @override
+  String get setUp => 'Set up';
+
+  @override
+  String get getStarted => 'Get started';
+
+  @override
+  String get stepProfile => 'Complete your profile';
+
+  @override
+  String get stepAlert => 'Set a job alert';
+
+  @override
+  String get stepApply => 'Apply for your first job';
+
+  @override
+  String get slowConnection => 'Slow connection. Still trying.';
+
+  @override
+  String get offlineJobs =>
+      'You\'re offline. Showing the jobs from your last visit.';
+
+  @override
+  String get jobDetailsTitle => 'Job Details';
+
+  @override
+  String get aboutThisJob => 'About this job';
+
+  @override
+  String get shareJob => 'Share job';
+
+  @override
+  String get saveJob => 'Save job';
+
+  @override
+  String get removeFromSaved => 'Remove from saved';
+
+  @override
+  String get optimizeCvForJob => 'Optimize CV for this Job';
+
+  @override
+  String get applyNow => 'Apply Now';
+
+  @override
+  String get viewApplication => 'View Application';
+
+  @override
+  String get closedLabel => 'Closed';
+
+  @override
+  String get checkingEligibility => 'Checking Eligibility';
+
+  @override
+  String get completeProfileToApply => 'Complete Profile to Apply';
+
+  @override
+  String get submittingApplication => 'Submitting Application';
+
+  @override
+  String get loginRequiredTitle => 'Login Required';
+
+  @override
+  String get loginRequiredMessage =>
+      'You need to be logged in to apply for this job.';
+
+  @override
+  String get loginLabel => 'Login';
+
+  @override
+  String get browseJobsTitle => 'Browse Jobs';
+
+  @override
+  String get jobAlertsTooltip => 'Job alerts';
+
+  @override
+  String get searchJobsHint => 'Search jobs...';
+
+  @override
+  String get alertMeToJobs => 'Alert me to jobs like these';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get apply => 'Apply';
+
+  @override
+  String get clearAll => 'Clear All';
+
+  @override
+  String get viewSaved => 'View Saved';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get couldntLoadJobs => 'Couldn\'t load jobs';
+
+  @override
+  String get checkConnection => 'Check your connection and try again.';
+
+  @override
+  String get noJobsFound => 'No jobs found';
+
+  @override
+  String get jobDetailsUnavailable => 'Job details not available';
+
+  @override
+  String get filterByLocation => 'Filter by Location';
+
+  @override
+  String get enterLocation => 'Enter location';
+
+  @override
+  String get filterByJobType => 'Filter by Job Type';
+
+  @override
+  String get filterBySalary => 'Filter by Salary';
+
+  @override
+  String get minimumSalary => 'Minimum Salary';
+
+  @override
+  String get maximumSalary => 'Maximum Salary';
+
+  @override
+  String get enterMinimumSalary => 'Enter minimum salary';
+
+  @override
+  String get enterMaximumSalary => 'Enter maximum salary';
+
+  @override
+  String get closesToday => 'Closes today';
+
+  @override
+  String get closesTomorrow => 'Closes tomorrow';
+
+  @override
+  String profileCompleteNudge(int percent) {
+    return 'Profile $percent% complete — tap to finish';
+  }
+
+  @override
+  String daysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String autoApplySent(int count) {
+    return 'Sent $count for you so far';
+  }
+
+  @override
+  String unfinishedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You have $count applications you have not finished.',
+      one: 'You have 1 application you have not finished.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String stepsDone(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String closesInDays(int count) {
+    return 'Closes in $count days';
+  }
+
+  @override
+  String closesOnDay(String day) {
+    return 'Closes $day';
+  }
+
+  @override
+  String jobAddedToSaved(String title) {
+    return '$title added to saved jobs';
+  }
+
+  @override
+  String jobRemovedFromSaved(String title) {
+    return '$title removed from saved jobs';
+  }
+
+  @override
+  String filterSearch(String value) {
+    return 'Search: $value';
+  }
+
+  @override
+  String filterLocation(String value) {
+    return 'Location: $value';
+  }
+
+  @override
+  String filterType(String value) {
+    return 'Type: $value';
+  }
+
+  @override
+  String filterCategory(String value) {
+    return 'Category: $value';
+  }
+
+  @override
+  String filterIndustry(String value) {
+    return 'Industry: $value';
+  }
+
+  @override
+  String filterSalary(String value) {
+    return 'Salary: $value';
+  }
+
+  @override
+  String errorSavingJob(String message) {
+    return 'Couldn\'t save this job: $message';
+  }
+
+  @override
+  String errorUnsavingJob(String message) {
+    return 'Couldn\'t remove this job from saved: $message';
+  }
+
+  @override
+  String salaryMin(String value) {
+    return 'Min: $value';
+  }
+
+  @override
+  String salaryMax(String value) {
+    return 'Max: $value';
+  }
+
+  @override
+  String get close => 'Close';
 }

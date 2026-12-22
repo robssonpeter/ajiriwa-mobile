@@ -1,4 +1,8 @@
+import 'package:ajiriwa/core/l10n/closing_text.dart';
 import 'package:ajiriwa/core/l10n/locale_controller.dart';
+import 'package:ajiriwa/core/utils/deadline.dart';
+import 'package:ajiriwa/core/widgets/slow_loading_notice.dart';
+import 'package:ajiriwa/features/dashboard/presentation/widgets/first_run_checklist.dart';
 import 'package:ajiriwa/core/l10n/time_ago.dart';
 import 'package:ajiriwa/core/widgets/language_choice.dart';
 import 'package:ajiriwa/features/applications/domain/utils/application_status.dart';
@@ -9,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'helpers/localized_app.dart';
 
 void main() {
   final en = AppLocalizationsEn();
@@ -120,5 +125,56 @@ void main() {
     ));
 
     expect(find.text('Kazi'), findsOneWidget);
+  });
+
+  group('phase 2 screens', () {
+    test('closing dates read naturally in both languages', () {
+      final now = DateTime(2026, 12, 21);
+      expect(localizedClosing(sw, closingInfo('2026-12-21', now: now)!, 'sw'), 'Inafungwa leo');
+      expect(localizedClosing(sw, closingInfo('2026-12-22', now: now)!, 'sw'), 'Inafungwa kesho');
+      expect(localizedClosing(sw, closingInfo('2026-12-26', now: now)!, 'sw'), 'Inafungwa baada ya siku 5');
+      expect(localizedClosing(sw, closingInfo('2027-05-15', now: now)!, 'sw'), 'Inafungwa 15 Mei');
+      expect(localizedClosing(en, closingInfo('2026-12-26', now: now)!, 'en'), 'Closes in 5 days');
+    });
+
+    test('counts and plurals', () {
+      expect(sw.daysLeft(1), 'Siku 1 imebaki');
+      expect(sw.daysLeft(4), 'Siku 4 zimebaki');
+      expect(sw.unfinishedCount(1), 'Una ombi 1 ambalo hujalikamilisha.');
+      expect(sw.unfinishedCount(3), 'Una maombi 3 ambayo hujayakamilisha.');
+      expect(sw.stepsDone(1, 3), '1 kati ya 3 yamekamilika');
+    });
+
+    testWidgets('the first-run checklist speaks Swahili', (tester) async {
+      await tester.pumpWidget(localizedApp(
+        Scaffold(
+          body: FirstRunChecklist(
+            profileDone: true,
+            alertDone: false,
+            onProfile: () {},
+            onAlert: () {},
+            onApply: () {},
+          ),
+        ),
+        locale: const Locale('sw'),
+      ));
+
+      expect(find.text('Anza hapa'), findsOneWidget);
+      expect(find.text('Kamilisha wasifu wako'), findsOneWidget);
+      expect(find.text('1 kati ya 3 yamekamilika'), findsOneWidget);
+    });
+
+    testWidgets('the slow-connection notice speaks Swahili', (tester) async {
+      await tester.pumpWidget(localizedApp(
+        Scaffold(
+          body: SlowLoadingNotice(delay: const Duration(seconds: 1), onRetry: () {}, child: const Text('loading')),
+        ),
+        locale: const Locale('sw'),
+      ));
+      await tester.pump(const Duration(seconds: 2));
+
+      expect(find.text('Mtandao uko polepole. Bado tunajaribu.'), findsOneWidget);
+      expect(find.text('Jaribu tena'), findsOneWidget);
+    });
   });
 }

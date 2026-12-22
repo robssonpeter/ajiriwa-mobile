@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -74,8 +75,8 @@ class ApplyButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 16.0),
           backgroundColor: Colors.blue.withValues(alpha: 0.18),
         ),
-        child: const Text(
-          'View Application',
+        child: Text(
+          context.l10n.viewApplication,
           style: TextStyle(fontSize: 16, color: Colors.blue),
         ),
       ),
@@ -94,7 +95,7 @@ class ApplyButton extends StatelessWidget {
           backgroundColor: Theme.of(context).colorScheme.outlineVariant,
         ),
         child: Text(
-          'Closed',
+          context.l10n.closedLabel,
           style: TextStyle(fontSize: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
       ),
@@ -113,7 +114,7 @@ class ApplyButton extends StatelessWidget {
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
+          children: [
             SizedBox(
               width: 20,
               height: 20,
@@ -124,7 +125,7 @@ class ApplyButton extends StatelessWidget {
             ),
             SizedBox(width: 10),
             Text(
-              'Checking Eligibility',
+              context.l10n.checkingEligibility,
               style: TextStyle(fontSize: 16),
             ),
           ],
@@ -157,7 +158,7 @@ class ApplyButton extends StatelessWidget {
                 backgroundColor: Colors.amber,
               ),
               child: Text(
-                'Complete Profile to Apply',
+                context.l10n.completeProfileToApply,
                 style: TextStyle(fontSize: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
             ),
@@ -188,7 +189,7 @@ class ApplyButton extends StatelessWidget {
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
+          children: [
             SizedBox(
               width: 20,
               height: 20,
@@ -199,7 +200,7 @@ class ApplyButton extends StatelessWidget {
             ),
             SizedBox(width: 10),
             Text(
-              'Submitting Application',
+              context.l10n.submittingApplication,
               style: TextStyle(fontSize: 16),
             ),
           ],
@@ -308,8 +309,8 @@ class ApplyButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           padding: const EdgeInsets.symmetric(vertical: 16.0),
         ),
-        child: const Text(
-          'Apply Now',
+        child: Text(
+          context.l10n.applyNow,
           style: TextStyle(fontSize: 16),
         ),
       ),
@@ -321,14 +322,14 @@ class ApplyButton extends StatelessWidget {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Login Required'),
-        content: const Text('You need to be logged in to apply for this job.'),
+        title: Text(context.l10n.loginRequiredTitle),
+        content: Text(context.l10n.loginRequiredMessage),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.of(context).pop();
             },
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () {
@@ -341,7 +342,7 @@ class ApplyButton extends StatelessWidget {
                 ),
               );
             },
-            child: const Text('Login'),
+            child: Text(context.l10n.loginLabel),
           ),
         ],
       ),

@@ -1,3 +1,4 @@
+import '../l10n/locale_controller.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -57,8 +58,8 @@ class _SlowLoadingNoticeState extends State<SlowLoadingNotice> {
             children: [
               Icon(Icons.network_check_rounded, color: scheme.onSurfaceVariant),
               const SizedBox(width: 10),
-              const Expanded(child: Text('Slow connection. Still trying.')),
-              TextButton(onPressed: widget.onRetry, child: const Text('Try again')),
+              Expanded(child: Text(context.l10n.slowConnection)),
+              TextButton(onPressed: widget.onRetry, child: Text(context.l10n.tryAgain)),
             ],
           ),
         ),
@@ -91,7 +92,7 @@ class OfflineBanner extends StatelessWidget {
           Icon(Icons.cloud_off_outlined, color: scheme.onSurfaceVariant),
           const SizedBox(width: 10),
           Expanded(child: Text(message)),
-          TextButton(onPressed: onRetry, child: const Text('Try again')),
+          TextButton(onPressed: onRetry, child: Text(context.l10n.tryAgain)),
         ],
       ),
     );

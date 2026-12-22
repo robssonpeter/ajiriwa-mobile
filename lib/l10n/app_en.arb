@@ -1,18 +1,15 @@
 {
   "@@locale": "en",
-
   "navDashboard": "Dashboard",
   "navJobs": "Jobs",
   "navApplications": "Applications",
   "navSaved": "Saved",
   "navProfile": "Profile",
-
   "language": "Language",
   "chooseLanguage": "Choose your language",
   "languageEnglish": "English",
   "languageSwahili": "Kiswahili",
   "continueLabel": "Continue",
-
   "myProfile": "My Profile",
   "editProfile": "Edit Profile",
   "logOut": "Log out",
@@ -41,13 +38,18 @@
   "contactSupport": "Contact Support",
   "aboutAjiriwa": "About Ajiriwa",
   "visitUs": "Visit us at ajiriwa.net",
-
   "myApplications": "My Applications",
   "tabAll": "All",
   "tabSubmitted": "Submitted",
   "tabDrafts": "Drafts",
   "sectionUnfinished": "Unfinished ({count})",
-  "@sectionUnfinished": {"placeholders": {"count": {"type": "int"}}},
+  "@sectionUnfinished": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "sectionSubmitted": "Submitted",
   "sectionClosedDrafts": "Closed drafts",
   "retry": "Retry",
@@ -69,25 +71,314 @@
   "statusSelected": "Selected",
   "statusPending": "Pending",
   "closedDraftSaved": "Closed · draft saved {when}",
-  "@closedDraftSaved": {"placeholders": {"when": {"type": "String"}}},
+  "@closedDraftSaved": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "closesDraftSaved": "Closes {day} · saved {when}",
-  "@closesDraftSaved": {"placeholders": {"day": {"type": "String"}, "when": {"type": "String"}}},
+  "@closesDraftSaved": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "draftSaved": "Draft saved {when}",
-  "@draftSaved": {"placeholders": {"when": {"type": "String"}}},
+  "@draftSaved": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "appliedWhen": "Applied {when} · {date}",
-  "@appliedWhen": {"placeholders": {"when": {"type": "String"}, "date": {"type": "String"}}},
-
+  "@appliedWhen": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "timeAgoJustNow": "just now",
   "timeAgoMinutes": "{count, plural, =1{1 minute ago} other{{count} minutes ago}}",
-  "@timeAgoMinutes": {"placeholders": {"count": {"type": "int"}}},
+  "@timeAgoMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "timeAgoHours": "{count, plural, =1{1 hour ago} other{{count} hours ago}}",
-  "@timeAgoHours": {"placeholders": {"count": {"type": "int"}}},
+  "@timeAgoHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "timeAgoDays": "{count, plural, =1{1 day ago} other{{count} days ago}}",
-  "@timeAgoDays": {"placeholders": {"count": {"type": "int"}}},
+  "@timeAgoDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "timeAgoWeeks": "{count, plural, =1{1 week ago} other{{count} weeks ago}}",
-  "@timeAgoWeeks": {"placeholders": {"count": {"type": "int"}}},
+  "@timeAgoWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "timeAgoMonths": "{count, plural, =1{1 month ago} other{{count} months ago}}",
-  "@timeAgoMonths": {"placeholders": {"count": {"type": "int"}}},
+  "@timeAgoMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "timeAgoYears": "{count, plural, =1{1 year ago} other{{count} years ago}}",
-  "@timeAgoYears": {"placeholders": {"count": {"type": "int"}}}
+  "@timeAgoYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "greetingMorning": "Good Morning",
+  "greetingAfternoon": "Good Afternoon",
+  "greetingEvening": "Good Evening",
+  "recommendedForYou": "Recommended for You",
+  "seeAll": "See All",
+  "viewAll": "View All",
+  "notifications": "Notifications",
+  "defaultCv": "Default CV",
+  "noRecommendationsTitle": "No recommendations yet",
+  "noRecommendationsMessage": "Complete your profile to get matches",
+  "badgeNew": "New",
+  "badgeLastDay": "Last day",
+  "noApplicationsTitle": "No applications yet",
+  "noApplicationsMessage": "Start applying to jobs above to track your progress here.",
+  "jobNoLongerAvailable": "Job no longer available",
+  "tryAgain": "Try again",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "autoApplyOnTitle": "Auto-Apply is on",
+  "autoApplyOffTitle": "Let Auto-Apply send applications for you",
+  "autoApplyWaiting": "We'll apply to matching jobs for you",
+  "autoApplySetupHint": "Set it up once and it applies to matching jobs.",
+  "manage": "Manage",
+  "setUp": "Set up",
+  "getStarted": "Get started",
+  "stepProfile": "Complete your profile",
+  "stepAlert": "Set a job alert",
+  "stepApply": "Apply for your first job",
+  "slowConnection": "Slow connection. Still trying.",
+  "offlineJobs": "You're offline. Showing the jobs from your last visit.",
+  "jobDetailsTitle": "Job Details",
+  "aboutThisJob": "About this job",
+  "shareJob": "Share job",
+  "saveJob": "Save job",
+  "removeFromSaved": "Remove from saved",
+  "optimizeCvForJob": "Optimize CV for this Job",
+  "applyNow": "Apply Now",
+  "viewApplication": "View Application",
+  "closedLabel": "Closed",
+  "checkingEligibility": "Checking Eligibility",
+  "completeProfileToApply": "Complete Profile to Apply",
+  "submittingApplication": "Submitting Application",
+  "loginRequiredTitle": "Login Required",
+  "loginRequiredMessage": "You need to be logged in to apply for this job.",
+  "loginLabel": "Login",
+  "browseJobsTitle": "Browse Jobs",
+  "jobAlertsTooltip": "Job alerts",
+  "searchJobsHint": "Search jobs...",
+  "alertMeToJobs": "Alert me to jobs like these",
+  "clear": "Clear",
+  "apply": "Apply",
+  "clearAll": "Clear All",
+  "viewSaved": "View Saved",
+  "undo": "Undo",
+  "couldntLoadJobs": "Couldn't load jobs",
+  "checkConnection": "Check your connection and try again.",
+  "noJobsFound": "No jobs found",
+  "jobDetailsUnavailable": "Job details not available",
+  "filterByLocation": "Filter by Location",
+  "enterLocation": "Enter location",
+  "filterByJobType": "Filter by Job Type",
+  "filterBySalary": "Filter by Salary",
+  "minimumSalary": "Minimum Salary",
+  "maximumSalary": "Maximum Salary",
+  "enterMinimumSalary": "Enter minimum salary",
+  "enterMaximumSalary": "Enter maximum salary",
+  "closesToday": "Closes today",
+  "closesTomorrow": "Closes tomorrow",
+  "profileCompleteNudge": "Profile {percent}% complete — tap to finish",
+  "@profileCompleteNudge": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "daysLeft": "{count, plural, =1{1 day left} other{{count} days left}}",
+  "@daysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "autoApplySent": "Sent {count} for you so far",
+  "@autoApplySent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unfinishedCount": "{count, plural, =1{You have 1 application you have not finished.} other{You have {count} applications you have not finished.}}",
+  "@unfinishedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stepsDone": "{done} of {total} done",
+  "@stepsDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "closesInDays": "Closes in {count} days",
+  "@closesInDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closesOnDay": "Closes {day}",
+  "@closesOnDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "jobAddedToSaved": "{title} added to saved jobs",
+  "@jobAddedToSaved": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "jobRemovedFromSaved": "{title} removed from saved jobs",
+  "@jobRemovedFromSaved": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "filterSearch": "Search: {value}",
+  "@filterSearch": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "filterLocation": "Location: {value}",
+  "@filterLocation": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "filterType": "Type: {value}",
+  "@filterType": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "filterCategory": "Category: {value}",
+  "@filterCategory": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "filterIndustry": "Industry: {value}",
+  "@filterIndustry": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "filterSalary": "Salary: {value}",
+  "@filterSalary": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "errorSavingJob": "Couldn't save this job: {message}",
+  "@errorSavingJob": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "errorUnsavingJob": "Couldn't remove this job from saved: {message}",
+  "@errorUnsavingJob": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "salaryMin": "Min: {value}",
+  "@salaryMin": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "salaryMax": "Max: {value}",
+  "@salaryMax": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "close": "Close"
 }

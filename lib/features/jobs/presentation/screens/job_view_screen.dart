@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import '../../domain/utils/job_text.dart';
 import 'package:share_plus/share_plus.dart';
@@ -54,14 +55,14 @@ class JobViewScreen extends StatelessWidget {
 
     return [
       IconButton(
-        tooltip: job.isSaved ? 'Remove from saved' : 'Save job',
+        tooltip: job.isSaved ? context.l10n.removeFromSaved : context.l10n.saveJob,
         icon: Icon(job.isSaved ? Icons.bookmark : Icons.bookmark_border),
         onPressed: busy
             ? null
             : () => context.read<JobBloc>().add(ToggleJobSavedEvent(jobId: job.id, isSaved: job.isSaved)),
       ),
       IconButton(
-        tooltip: 'Share job',
+        tooltip: context.l10n.shareJob,
         icon: const Icon(Icons.share_outlined),
         onPressed: () => SharePlus.instance.share(
           ShareParams(
@@ -97,7 +98,7 @@ class JobViewScreen extends StatelessWidget {
               builder: (context, applyState) {
                 return Scaffold(
                   appBar: AppBar(
-                    title: const Text('Job Details'),
+                    title: Text(context.l10n.jobDetailsTitle),
                     actions: [
                       if (jobState is JobLoaded) ..._buildAppBarActions(context, jobState),
                     ],
@@ -139,7 +140,7 @@ class JobViewScreen extends StatelessWidget {
                                         Icons.auto_fix_high_rounded,
                                         size: 18),
                                     label:
-                                        const Text('Optimize CV for this Job'),
+                                        Text(context.l10n.optimizeCvForJob),
                                     style: OutlinedButton.styleFrom(
                                       minimumSize:
                                           const Size(double.infinity, 46),
@@ -496,7 +497,7 @@ class JobViewScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
 
-          Text('About this job',
+          Text(context.l10n.aboutThisJob,
               style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 10),
 
