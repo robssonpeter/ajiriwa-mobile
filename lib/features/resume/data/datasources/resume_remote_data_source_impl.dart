@@ -1,3 +1,4 @@
+import '../../domain/utils/gender.dart';
 import 'package:dio/dio.dart';
 
 import '../../../../core/error/exceptions.dart';
@@ -84,7 +85,13 @@ class ResumeRemoteDataSourceImpl implements ResumeRemoteDataSource {
       data['last_name'] = data['lastName'];
       data['dob'] = data['dateOfBirth'];
       data['professional_title'] = data['headline'];
-      data['gender'] = data['gender']=="male" ? 1 : 2;
+      // Only the two stored values are sent; an unset gender is left out rather than guessed.
+      final gender = genderToServer(data['gender'] as String?);
+      if (gender == null) {
+        data.remove('gender');
+      } else {
+        data['gender'] = gender;
+      }
 
       final response = await apiClient.put(
         '/my-resume/personal',
