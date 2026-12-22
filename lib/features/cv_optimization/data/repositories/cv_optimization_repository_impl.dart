@@ -40,7 +40,8 @@ class CvOptimizationRepositoryImpl implements CvOptimizationRepository {
   Future<void> deleteOptimization(int id) => dataSource.deleteOptimization(id);
 
   @override
-  Future<List<SubscriptionPlan>> getSubscriptionPlans() => dataSource.getSubscriptionPlans();
+  Future<List<SubscriptionPlan>> getSubscriptionPlans({String? feature}) =>
+      dataSource.getSubscriptionPlans(feature: feature);
 
   @override
   Future<Map<String, dynamic>> initiatePayment({

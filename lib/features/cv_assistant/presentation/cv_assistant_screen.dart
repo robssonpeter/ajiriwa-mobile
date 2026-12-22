@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/di/injection_container.dart' as di;
 import '../../../core/l10n/locale_controller.dart';
 import '../../../core/navigation/app_router.dart';
+import '../../../core/platform/screen_security.dart';
 import '../../auth/domain/entities/user.dart';
 import '../../auth/presentation/bloc/auth_bloc.dart';
 import '../../auth/presentation/bloc/auth_state.dart';
@@ -907,9 +908,30 @@ class _QuestionsState extends State<_Questions> {
 }
 
 /// The written CV, to read before saving it to the profile.
-class _Ready extends StatelessWidget {
+class _Ready extends StatefulWidget {
   final CvAssistantState state;
   const _Ready({required this.state});
+
+  @override
+  State<_Ready> createState() => _ReadyState();
+}
+
+class _ReadyState extends State<_Ready> {
+  CvAssistantState get state => widget.state;
+
+  // The whole written CV is on this screen before it is saved (and so before anyone knows whether
+  // it will be unlocked): no screenshots of it.
+  @override
+  void initState() {
+    super.initState();
+    ScreenSecurity.hold();
+  }
+
+  @override
+  void dispose() {
+    ScreenSecurity.release();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1064,7 +1086,7 @@ class _Saved extends StatelessWidget {
                 FilledButton(
                   onPressed: () {
                     AppRouter.onboardingSkipped = true;
-                    context.go(AppRouter.subscriptionPath);
+                    context.go(AppRouter.unlockCvPlansPath);
                   },
                   style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
                   child: Text(l10n.cvaChoosePlan),

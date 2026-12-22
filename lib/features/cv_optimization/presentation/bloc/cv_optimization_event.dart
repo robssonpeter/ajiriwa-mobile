@@ -52,7 +52,10 @@ class DeleteOptimization extends CvOptimizationEvent {
 }
 
 class LoadSubscriptionPlans extends CvOptimizationEvent {
-  const LoadSubscriptionPlans();
+  /// What the plans are wanted for ('cv_assistant', ...). The server lists only plans that include it;
+  /// null means the default (CV-job optimization).
+  final String? feature;
+  const LoadSubscriptionPlans({this.feature});
 }
 
 class InitiatePayment extends CvOptimizationEvent {

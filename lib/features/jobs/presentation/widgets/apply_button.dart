@@ -190,7 +190,7 @@ class ApplyButton extends StatelessWidget {
         SizedBox(
           height: 56.0,
           child: ElevatedButton.icon(
-            onPressed: () => context.push(AppRouter.subscriptionPath),
+            onPressed: () => context.push(AppRouter.unlockCvPlansPath),
             icon: const Icon(Icons.lock_outline),
             label: Text(context.l10n.unlockCvToApply, style: const TextStyle(fontSize: 16)),
             style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16.0)),
