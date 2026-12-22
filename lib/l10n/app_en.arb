@@ -1268,5 +1268,39 @@
   "errBadRequest": "Bad request",
   "errValidation": "Validation failed",
   "errPaymentRequired": "Payment required",
-  "errUnexpected": "An unexpected error occurred"
+  "errUnexpected": "An unexpected error occurred",
+  "myInterviews": "My Interviews",
+  "interviewsUpcoming": "Upcoming",
+  "interviewsAwaitingDetails": "Waiting for details",
+  "interviewsPast": "Past",
+  "noInterviewsTitle": "No interviews yet",
+  "noInterviewsMessage": "When an employer invites you to an interview, it will show up here.",
+  "interviewToday": "Today",
+  "interviewTomorrow": "Tomorrow",
+  "interviewConfirmAttend": "Confirm I'll attend",
+  "interviewConfirming": "Confirming…",
+  "interviewConfirmed": "You've confirmed you'll attend",
+  "interviewPrepare": "Prepare",
+  "interviewPrepTitle": "Prepare for your interview",
+  "interviewPrepMaking": "Making your preparation tips…",
+  "interviewPrepTips": "Tips",
+  "interviewPrepLikely": "Questions they may ask",
+  "interviewPrepAsk": "Questions you can ask",
+  "interviewPrepRefresh": "Make new tips",
+  "interviewJoin": "Join meeting",
+  "interviewTypeFaceToFace": "Face to face",
+  "interviewTypePhone": "Phone",
+  "interviewTypeVirtual": "Online",
+  "interviewDateFromEmail": "Date read from the employer's email. Place or link not confirmed on Ajiriwa.",
+  "interviewDetailsPending": "Invited. The employer hasn't sent a date yet.",
+  "interviewSelfReported": "You told us you were invited. We have no date from the employer.",
+  "interviewViewApplication": "View application",
+  "interviewInDays": "In {days} days",
+  "@interviewInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  }
 }

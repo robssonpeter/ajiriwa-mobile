@@ -2477,4 +2477,91 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get errUnexpected => 'Kuna tatizo lisilotarajiwa';
+
+  @override
+  String get myInterviews => 'Usaili Wangu';
+
+  @override
+  String get interviewsUpcoming => 'Unaokuja';
+
+  @override
+  String get interviewsAwaitingDetails => 'Unasubiri maelezo';
+
+  @override
+  String get interviewsPast => 'Uliopita';
+
+  @override
+  String get noInterviewsTitle => 'Bado huna usaili';
+
+  @override
+  String get noInterviewsMessage =>
+      'Mwajiri akikualika kwenye usaili, utaonekana hapa.';
+
+  @override
+  String get interviewToday => 'Leo';
+
+  @override
+  String get interviewTomorrow => 'Kesho';
+
+  @override
+  String get interviewConfirmAttend => 'Thibitisha nitahudhuria';
+
+  @override
+  String get interviewConfirming => 'Inathibitisha…';
+
+  @override
+  String get interviewConfirmed => 'Umethibitisha kuhudhuria';
+
+  @override
+  String get interviewPrepare => 'Jiandae';
+
+  @override
+  String get interviewPrepTitle => 'Jiandae kwa usaili wako';
+
+  @override
+  String get interviewPrepMaking => 'Inaandaa vidokezo vyako…';
+
+  @override
+  String get interviewPrepTips => 'Vidokezo';
+
+  @override
+  String get interviewPrepLikely => 'Maswali wanayoweza kuuliza';
+
+  @override
+  String get interviewPrepAsk => 'Maswali unayoweza kuuliza';
+
+  @override
+  String get interviewPrepRefresh => 'Tengeneza vidokezo vipya';
+
+  @override
+  String get interviewJoin => 'Jiunge na mkutano';
+
+  @override
+  String get interviewTypeFaceToFace => 'Ana kwa ana';
+
+  @override
+  String get interviewTypePhone => 'Simu';
+
+  @override
+  String get interviewTypeVirtual => 'Mtandaoni';
+
+  @override
+  String get interviewDateFromEmail =>
+      'Tarehe imesomwa kwenye barua pepe ya mwajiri. Mahali au kiungo havijathibitishwa kwenye Ajiriwa.';
+
+  @override
+  String get interviewDetailsPending =>
+      'Umealikwa. Mwajiri bado hajatuma tarehe.';
+
+  @override
+  String get interviewSelfReported =>
+      'Uliutuambia kuwa umealikwa. Hatuna tarehe kutoka kwa mwajiri.';
+
+  @override
+  String get interviewViewApplication => 'Tazama ombi';
+
+  @override
+  String interviewInDays(int days) {
+    return 'Baada ya siku $days';
+  }
 }

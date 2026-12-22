@@ -4477,6 +4477,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An unexpected error occurred'**
   String get errUnexpected;
+
+  /// No description provided for @myInterviews.
+  ///
+  /// In en, this message translates to:
+  /// **'My Interviews'**
+  String get myInterviews;
+
+  /// No description provided for @interviewsUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get interviewsUpcoming;
+
+  /// No description provided for @interviewsAwaitingDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for details'**
+  String get interviewsAwaitingDetails;
+
+  /// No description provided for @interviewsPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get interviewsPast;
+
+  /// No description provided for @noInterviewsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No interviews yet'**
+  String get noInterviewsTitle;
+
+  /// No description provided for @noInterviewsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'When an employer invites you to an interview, it will show up here.'**
+  String get noInterviewsMessage;
+
+  /// No description provided for @interviewToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get interviewToday;
+
+  /// No description provided for @interviewTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get interviewTomorrow;
+
+  /// No description provided for @interviewConfirmAttend.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm I\'ll attend'**
+  String get interviewConfirmAttend;
+
+  /// No description provided for @interviewConfirming.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming…'**
+  String get interviewConfirming;
+
+  /// No description provided for @interviewConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve confirmed you\'ll attend'**
+  String get interviewConfirmed;
+
+  /// No description provided for @interviewPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare'**
+  String get interviewPrepare;
+
+  /// No description provided for @interviewPrepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare for your interview'**
+  String get interviewPrepTitle;
+
+  /// No description provided for @interviewPrepMaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Making your preparation tips…'**
+  String get interviewPrepMaking;
+
+  /// No description provided for @interviewPrepTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips'**
+  String get interviewPrepTips;
+
+  /// No description provided for @interviewPrepLikely.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions they may ask'**
+  String get interviewPrepLikely;
+
+  /// No description provided for @interviewPrepAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions you can ask'**
+  String get interviewPrepAsk;
+
+  /// No description provided for @interviewPrepRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Make new tips'**
+  String get interviewPrepRefresh;
+
+  /// No description provided for @interviewJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join meeting'**
+  String get interviewJoin;
+
+  /// No description provided for @interviewTypeFaceToFace.
+  ///
+  /// In en, this message translates to:
+  /// **'Face to face'**
+  String get interviewTypeFaceToFace;
+
+  /// No description provided for @interviewTypePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get interviewTypePhone;
+
+  /// No description provided for @interviewTypeVirtual.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get interviewTypeVirtual;
+
+  /// No description provided for @interviewDateFromEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Date read from the employer\'s email. Place or link not confirmed on Ajiriwa.'**
+  String get interviewDateFromEmail;
+
+  /// No description provided for @interviewDetailsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited. The employer hasn\'t sent a date yet.'**
+  String get interviewDetailsPending;
+
+  /// No description provided for @interviewSelfReported.
+  ///
+  /// In en, this message translates to:
+  /// **'You told us you were invited. We have no date from the employer.'**
+  String get interviewSelfReported;
+
+  /// No description provided for @interviewViewApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'View application'**
+  String get interviewViewApplication;
+
+  /// No description provided for @interviewInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'In {days} days'**
+  String interviewInDays(int days);
 }
 
 class _AppLocalizationsDelegate

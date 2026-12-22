@@ -729,5 +729,39 @@
   "errBadRequest": "Ombi si sahihi",
   "errValidation": "Taarifa si sahihi",
   "errPaymentRequired": "Malipo yanahitajika",
-  "errUnexpected": "Kuna tatizo lisilotarajiwa"
+  "errUnexpected": "Kuna tatizo lisilotarajiwa",
+  "myInterviews": "Usaili Wangu",
+  "interviewsUpcoming": "Unaokuja",
+  "interviewsAwaitingDetails": "Unasubiri maelezo",
+  "interviewsPast": "Uliopita",
+  "noInterviewsTitle": "Bado huna usaili",
+  "noInterviewsMessage": "Mwajiri akikualika kwenye usaili, utaonekana hapa.",
+  "interviewToday": "Leo",
+  "interviewTomorrow": "Kesho",
+  "interviewConfirmAttend": "Thibitisha nitahudhuria",
+  "interviewConfirming": "Inathibitisha…",
+  "interviewConfirmed": "Umethibitisha kuhudhuria",
+  "interviewPrepare": "Jiandae",
+  "interviewPrepTitle": "Jiandae kwa usaili wako",
+  "interviewPrepMaking": "Inaandaa vidokezo vyako…",
+  "interviewPrepTips": "Vidokezo",
+  "interviewPrepLikely": "Maswali wanayoweza kuuliza",
+  "interviewPrepAsk": "Maswali unayoweza kuuliza",
+  "interviewPrepRefresh": "Tengeneza vidokezo vipya",
+  "interviewJoin": "Jiunge na mkutano",
+  "interviewTypeFaceToFace": "Ana kwa ana",
+  "interviewTypePhone": "Simu",
+  "interviewTypeVirtual": "Mtandaoni",
+  "interviewDateFromEmail": "Tarehe imesomwa kwenye barua pepe ya mwajiri. Mahali au kiungo havijathibitishwa kwenye Ajiriwa.",
+  "interviewDetailsPending": "Umealikwa. Mwajiri bado hajatuma tarehe.",
+  "interviewSelfReported": "Uliutuambia kuwa umealikwa. Hatuna tarehe kutoka kwa mwajiri.",
+  "interviewViewApplication": "Tazama ombi",
+  "interviewInDays": "Baada ya siku {days}",
+  "@interviewInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  }
 }

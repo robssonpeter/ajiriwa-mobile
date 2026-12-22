@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/interviews/presentation/interviews_screen.dart';
 import '../../features/auth/presentation/bloc/bloc.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
@@ -88,6 +89,7 @@ class AppRouter {
   static const String jobsPath = '/jobs';
   static const String jobViewPath = '/job/:slug';
   static const String applicationsPath = '/applications';
+  static const String interviewsPath = '/interviews';
   static const String applicationViewPath = '/application/:id';
   static const String savedJobsPath = '/saved-jobs';
   static const String profilePath = '/profile';
@@ -170,6 +172,11 @@ class AppRouter {
                 path: applicationsPath,
                 name: applications,
                 builder: (context, state) => const ApplicationsScreen(),
+              ),
+              // My interviews
+              GoRoute(
+                path: interviewsPath,
+                builder: (context, state) => const InterviewsScreen(),
               ),
               // Applications tab
               GoRoute(

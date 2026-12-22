@@ -2480,4 +2480,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errUnexpected => 'An unexpected error occurred';
+
+  @override
+  String get myInterviews => 'My Interviews';
+
+  @override
+  String get interviewsUpcoming => 'Upcoming';
+
+  @override
+  String get interviewsAwaitingDetails => 'Waiting for details';
+
+  @override
+  String get interviewsPast => 'Past';
+
+  @override
+  String get noInterviewsTitle => 'No interviews yet';
+
+  @override
+  String get noInterviewsMessage =>
+      'When an employer invites you to an interview, it will show up here.';
+
+  @override
+  String get interviewToday => 'Today';
+
+  @override
+  String get interviewTomorrow => 'Tomorrow';
+
+  @override
+  String get interviewConfirmAttend => 'Confirm I\'ll attend';
+
+  @override
+  String get interviewConfirming => 'Confirming…';
+
+  @override
+  String get interviewConfirmed => 'You\'ve confirmed you\'ll attend';
+
+  @override
+  String get interviewPrepare => 'Prepare';
+
+  @override
+  String get interviewPrepTitle => 'Prepare for your interview';
+
+  @override
+  String get interviewPrepMaking => 'Making your preparation tips…';
+
+  @override
+  String get interviewPrepTips => 'Tips';
+
+  @override
+  String get interviewPrepLikely => 'Questions they may ask';
+
+  @override
+  String get interviewPrepAsk => 'Questions you can ask';
+
+  @override
+  String get interviewPrepRefresh => 'Make new tips';
+
+  @override
+  String get interviewJoin => 'Join meeting';
+
+  @override
+  String get interviewTypeFaceToFace => 'Face to face';
+
+  @override
+  String get interviewTypePhone => 'Phone';
+
+  @override
+  String get interviewTypeVirtual => 'Online';
+
+  @override
+  String get interviewDateFromEmail =>
+      'Date read from the employer\'s email. Place or link not confirmed on Ajiriwa.';
+
+  @override
+  String get interviewDetailsPending =>
+      'Invited. The employer hasn\'t sent a date yet.';
+
+  @override
+  String get interviewSelfReported =>
+      'You told us you were invited. We have no date from the employer.';
+
+  @override
+  String get interviewViewApplication => 'View application';
+
+  @override
+  String interviewInDays(int days) {
+    return 'In $days days';
+  }
 }
