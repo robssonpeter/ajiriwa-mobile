@@ -23,6 +23,14 @@ class CvDraft {
   String address;
   String professionalTitle;
   String careerObjective;
+
+  /// The person's own description of themselves, in any language. The writer builds the career
+  /// objective and the focus of the CV from it.
+  String aboutMe;
+
+  /// The language the CV is written in: 'sw' or 'en' ('' until chosen).
+  String cvLanguage;
+  final List<RefereeEntry> referees;
   final List<ExperienceEntry> experiences;
   final List<EducationEntry> education;
   final List<String> skills;
@@ -37,11 +45,15 @@ class CvDraft {
     this.address = '',
     this.professionalTitle = '',
     this.careerObjective = '',
+    this.aboutMe = '',
+    this.cvLanguage = '',
+    List<RefereeEntry>? referees,
     List<ExperienceEntry>? experiences,
     List<EducationEntry>? education,
     List<String>? skills,
     List<String>? languages,
-  })  : experiences = experiences ?? [],
+  })  : referees = referees ?? [],
+        experiences = experiences ?? [],
         education = education ?? [],
         skills = skills ?? [],
         languages = languages ?? [];
@@ -50,7 +62,8 @@ class CvDraft {
   bool get hasEnough =>
       firstName.trim().isNotEmpty &&
       lastName.trim().isNotEmpty &&
-      (experiences.any((e) => !e.isEmpty) ||
+      (aboutMe.trim().isNotEmpty ||
+          experiences.any((e) => !e.isEmpty) ||
           education.any((e) => !e.isEmpty) ||
           skills.isNotEmpty);
 
@@ -68,6 +81,8 @@ class CvDraft {
           'marital_status': '',
         },
         'career_objective': careerObjective.trim(),
+        'about_me': aboutMe.trim(),
+        if (cvLanguage.isNotEmpty) 'cv_language': cvLanguage,
         'experience': [
           for (final e in experiences)
             if (!e.isEmpty) e.toJson()
@@ -82,8 +97,71 @@ class CvDraft {
         'languages': [
           for (final l in languages) {'name': l, 'rating': 3}
         ],
-        'referees': <Map<String, dynamic>>[],
+        'referees': [for (final r in referees) if (!r.isEmpty) r.toJson()],
       };
+}
+
+class RefereeEntry {
+  String name;
+  String position;
+  String company;
+  String phone;
+
+  RefereeEntry({this.name = '', this.position = '', this.company = '', this.phone = ''});
+
+  bool get isEmpty => name.trim().isEmpty;
+
+  Map<String, dynamic> toJson() => {
+        'name': name.trim(),
+        'position': position.trim(),
+        'company': company.trim(),
+        'phone': phone.trim(),
+        'email': '',
+        'postal_address': '-',
+      };
+}
+
+/// What the profile already holds about the person (from sign-up), to start the form with.
+class PersonalPrefill {
+  final String firstName;
+  final String middleName;
+  final String lastName;
+  final String phone;
+  final String address;
+  final String professionalTitle;
+
+  const PersonalPrefill({
+    this.firstName = '',
+    this.middleName = '',
+    this.lastName = '',
+    this.phone = '',
+    this.address = '',
+    this.professionalTitle = '',
+  });
+
+  /// From the profile editor's `data.personal` record.
+  factory PersonalPrefill.fromJson(Object? json) {
+    String text(Map m, String key) => '${m[key] ?? ''}'.trim();
+    if (json is! Map) return const PersonalPrefill();
+    return PersonalPrefill(
+      firstName: text(json, 'first_name'),
+      middleName: text(json, 'middle_name'),
+      lastName: text(json, 'last_name'),
+      phone: text(json, 'phone'),
+      address: text(json, 'address'),
+      professionalTitle: text(json, 'professional_title'),
+    );
+  }
+
+  /// Puts what is known into [draft], without overwriting anything already written.
+  void fill(CvDraft draft) {
+    if (draft.firstName.trim().isEmpty) draft.firstName = firstName;
+    if (draft.middleName.trim().isEmpty) draft.middleName = middleName;
+    if (draft.lastName.trim().isEmpty) draft.lastName = lastName;
+    if (draft.phone.trim().isEmpty) draft.phone = phone;
+    if (draft.address.trim().isEmpty) draft.address = address;
+    if (draft.professionalTitle.trim().isEmpty) draft.professionalTitle = professionalTitle;
+  }
 }
 
 class ExperienceEntry {

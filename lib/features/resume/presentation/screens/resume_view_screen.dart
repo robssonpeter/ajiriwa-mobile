@@ -1,3 +1,4 @@
+import '../../../cv_assistant/presentation/cv_locked_dialog.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -255,6 +256,15 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         final resumePdf = response['resume_pdf'];
         final bool exists = resumePdf['exists'] ?? false;
         final String? downloadUrl = resumePdf['download_url'];
+
+        // A CV the assistant wrote stays locked until a plan is bought.
+        if (resumePdf['can_download'] == false) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).hideCurrentSnackBar();
+            showCvLockedDialog(context);
+          }
+          return;
+        }
 
         if (exists && downloadUrl != null) {
           // PDF is ready, trigger download
