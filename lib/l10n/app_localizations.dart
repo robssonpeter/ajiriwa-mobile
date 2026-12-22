@@ -5041,6 +5041,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We couldn\'t write your CV just now. Please try again.'**
   String get cvaBuildFailed;
+
+  /// No description provided for @makeCvBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'We write it for you'**
+  String get makeCvBadge;
 }
 
 class _AppLocalizationsDelegate

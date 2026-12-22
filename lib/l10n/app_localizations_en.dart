@@ -2776,4 +2776,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cvaBuildFailed =>
       'We couldn\'t write your CV just now. Please try again.';
+
+  @override
+  String get makeCvBadge => 'We write it for you';
 }

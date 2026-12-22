@@ -830,5 +830,6 @@
   "cvaChoosePlan": "Chagua mpango",
   "cvaGoToDashboard": "Nenda kwenye dashibodi",
   "cvaSaveFailed": "Hatukuweza kuhifadhi CV yako. Tafadhali jaribu tena.",
-  "cvaBuildFailed": "Hatukuweza kuandika CV yako sasa hivi. Tafadhali jaribu tena."
+  "cvaBuildFailed": "Hatukuweza kuandika CV yako sasa hivi. Tafadhali jaribu tena.",
+  "makeCvBadge": "Tunakuandikia"
 }

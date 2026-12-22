@@ -2776,4 +2776,7 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get cvaBuildFailed =>
       'Hatukuweza kuandika CV yako sasa hivi. Tafadhali jaribu tena.';
+
+  @override
+  String get makeCvBadge => 'Tunakuandikia';
 }

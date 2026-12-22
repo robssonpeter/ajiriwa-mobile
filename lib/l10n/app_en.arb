@@ -1369,5 +1369,6 @@
   "cvaChoosePlan": "Choose a plan",
   "cvaGoToDashboard": "Go to my dashboard",
   "cvaSaveFailed": "We couldn't save your CV. Please try again.",
-  "cvaBuildFailed": "We couldn't write your CV just now. Please try again."
+  "cvaBuildFailed": "We couldn't write your CV just now. Please try again.",
+  "makeCvBadge": "We write it for you"
 }
