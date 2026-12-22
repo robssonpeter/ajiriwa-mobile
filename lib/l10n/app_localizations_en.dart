@@ -3147,4 +3147,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String fromLabel(String name) {
     return 'From $name';
   }
+
+  @override
+  String get errSocialSignIn =>
+      'We couldn\'t sign you in with that account. Please try again.';
+
+  @override
+  String get errSocialCancelled => 'Sign-in was cancelled.';
 }

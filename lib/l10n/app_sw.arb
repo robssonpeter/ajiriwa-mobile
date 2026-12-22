@@ -1010,5 +1010,7 @@
   "replyOffer": "Ofa ya kazi",
   "replyShortlisted": "Umechaguliwa awali",
   "replyAcknowledged": "Ombi limepokelewa",
-  "fromLabel": "Kutoka kwa {name}"
+  "fromLabel": "Kutoka kwa {name}",
+  "errSocialSignIn": "Hatukuweza kukuingiza kwa akaunti hiyo. Tafadhali jaribu tena.",
+  "errSocialCancelled": "Umeghairi kuingia."
 }
