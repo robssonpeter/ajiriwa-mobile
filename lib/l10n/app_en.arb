@@ -1268,5 +1268,6 @@
   "errBadRequest": "Bad request",
   "errValidation": "Validation failed",
   "errPaymentRequired": "Payment required",
-  "errUnexpected": "An unexpected error occurred"
+  "errUnexpected": "An unexpected error occurred",
+  "sortedForYou": "Most relevant to you first"
 }

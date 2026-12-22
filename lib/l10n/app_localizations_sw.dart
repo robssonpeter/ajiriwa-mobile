@@ -2477,4 +2477,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get errUnexpected => 'Kuna tatizo lisilotarajiwa';
+
+  @override
+  String get sortedForYou => 'Zinazokufaa zaidi kwanza';
 }

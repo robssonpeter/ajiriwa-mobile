@@ -2480,4 +2480,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errUnexpected => 'An unexpected error occurred';
+
+  @override
+  String get sortedForYou => 'Most relevant to you first';
 }

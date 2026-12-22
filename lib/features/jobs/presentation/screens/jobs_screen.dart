@@ -118,6 +118,26 @@ class _JobsScreenState extends State<JobsScreen> {
             ),
           ),
 
+          // With nothing typed, the list is ordered by how well jobs fit the profile.
+          ValueListenableBuilder<TextEditingValue>(
+            valueListenable: _searchController,
+            builder: (context, value, _) => value.text.trim().isNotEmpty
+                ? const SizedBox.shrink()
+                : Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 0, 16, 8),
+                    child: Row(
+                      children: [
+                        Icon(Icons.auto_awesome, size: 14, color: Theme.of(context).colorScheme.secondary),
+                        const SizedBox(width: 6),
+                        Text(
+                          context.l10n.sortedForYou,
+                          style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                        ),
+                      ],
+                    ),
+                  ),
+          ),
+
           // After a search, the natural next step: be told when more of these appear.
           ValueListenableBuilder<TextEditingValue>(
             valueListenable: _searchController,

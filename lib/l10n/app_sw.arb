@@ -729,5 +729,6 @@
   "errBadRequest": "Ombi si sahihi",
   "errValidation": "Taarifa si sahihi",
   "errPaymentRequired": "Malipo yanahitajika",
-  "errUnexpected": "Kuna tatizo lisilotarajiwa"
+  "errUnexpected": "Kuna tatizo lisilotarajiwa",
+  "sortedForYou": "Zinazokufaa zaidi kwanza"
 }

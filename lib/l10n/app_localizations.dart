@@ -4477,6 +4477,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An unexpected error occurred'**
   String get errUnexpected;
+
+  /// No description provided for @sortedForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Most relevant to you first'**
+  String get sortedForYou;
 }
 
 class _AppLocalizationsDelegate
