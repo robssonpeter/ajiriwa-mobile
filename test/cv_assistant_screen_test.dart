@@ -1,4 +1,5 @@
 import 'package:ajiriwa/core/di/injection_container.dart' as di;
+import 'package:ajiriwa/core/platform/screen_security.dart';
 import 'package:ajiriwa/features/auth/domain/entities/user.dart';
 import 'package:ajiriwa/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:ajiriwa/features/auth/presentation/bloc/auth_event.dart';
@@ -25,6 +26,10 @@ class _FakeApi implements CvAssistantApi {
   CvDraft? sent;
   List<String> questions = [];
   bool draft = false;
+  PersonalPrefill? prefillResult = const PersonalPrefill(phone: '0712345678', address: 'Dar es Salaam');
+
+  @override
+  Future<PersonalPrefill?> prefill() async => prefillResult;
 
   @override
   Future<CvBuildResult> build(int candidateId, CvDraft d,
@@ -32,7 +37,7 @@ class _FakeApi implements CvAssistantApi {
     sent = d;
     return CvBuildResult.fromJson({
       'data': {
-        'personal': {'first_name': 'Asha', 'last_name': 'Juma Hassan', 'professional_title': 'Accountant'},
+        'personal': {'first_name': 'Asha', 'last_name': 'Hassan', 'professional_title': 'Accountant'},
         'career_objective': 'A careful accountant.',
         'experiences': [
           {'title': 'Clerk', 'company': 'Acme', 'description': 'Kept the books.'}
@@ -57,6 +62,7 @@ void main() {
   late _FakeApi api;
 
   setUp(() async {
+    ScreenSecurity.resetForTest();
     await di.sl.reset();
     api = _FakeApi();
     di.sl.registerSingleton<CvAssistantApi>(api);
@@ -78,12 +84,15 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('starts with the name from the account', (tester) async {
+  testWidgets('starts with the name from the account and what sign-up already collected', (tester) async {
     await open(tester);
 
     expect(find.text('Asha'), findsOneWidget);
-    expect(find.text('Juma Hassan'), findsOneWidget);
+    expect(find.text('Juma'), findsOneWidget, reason: 'the middle name');
+    expect(find.text('Hassan'), findsOneWidget, reason: 'the last name is the last word');
     expect(find.text('asha@example.com'), findsOneWidget);
+    expect(find.text('0712345678'), findsOneWidget, reason: 'the phone number given at sign-up');
+    expect(find.text('Dar es Salaam'), findsOneWidget);
   });
 
   testWidgets('will not go on without a name', (tester) async {
@@ -92,41 +101,78 @@ void main() {
     await tapText(tester, 'Next');
 
     expect(find.text('Please add your first and last name.'), findsOneWidget);
-    expect(find.text('Add a job'), findsNothing);
+    expect(find.text('Tell us about yourself'), findsNothing);
+  });
+
+  testWidgets('the second step is the person describing themselves, with ideas to start from', (tester) async {
+    await open(tester);
+    await tapText(tester, 'Next');
+
+    expect(find.text('Tell us about yourself'), findsOneWidget);
+    expect(find.text('You could talk about:'), findsOneWidget);
+    expect(find.textContaining('What you are good at'), findsOneWidget);
+    expect(find.textContaining('Swahili or English'), findsOneWidget);
   });
 
   testWidgets('will not write a CV with nothing to write about', (tester) async {
     await open(tester);
-    for (var i = 0; i < 3; i++) {
+    for (var i = 0; i < 6; i++) {
       await tapText(tester, 'Next');
     }
     await tapText(tester, 'Write my CV');
 
-    expect(find.text('Add at least one job, school or skill so we have something to write about.'), findsOneWidget);
+    expect(find.text('Tell us about yourself, or add a job, school or skill, so we have something to write about.'), findsOneWidget);
     expect(api.sent, isNull);
   });
 
-  testWidgets('fills the four steps, writes the CV, shows it and saves it', (tester) async {
+  testWidgets('will not write a CV until its language is chosen', (tester) async {
+    await open(tester);
+    await tapText(tester, 'Next');
+    await tester.enterText(find.widgetWithText(TextFormField, 'About me'), 'Mimi ni mhasibu.');
+    for (var i = 0; i < 5; i++) {
+      await tapText(tester, 'Next');
+    }
+    await tapText(tester, 'Write my CV');
+
+    expect(find.text('Please choose the language of your CV.'), findsOneWidget);
+    expect(api.sent, isNull);
+  });
+
+  testWidgets('the person writes in Swahili, picks an English CV, and both reach the writer', (tester) async {
     await open(tester);
 
     await tapText(tester, 'Next');
+    await tester.enterText(find.widgetWithText(TextFormField, 'About me'), 'Mimi ni mhasibu ninayetaka kazi Dar es Salaam.');
+    await tapText(tester, 'Next');
     await tester.enterText(find.widgetWithText(TextFormField, 'Employer'), 'Acme');
-    await tester.enterText(find.widgetWithText(TextFormField, 'Your job title'), 'Clerk');
     await tapText(tester, 'Next');
     await tapText(tester, 'Next');
     await tester.enterText(find.byType(TextField).first, 'Excel');
     await tapText(tester, 'Add');
     expect(find.widgetWithText(InputChip, 'Excel'), findsOneWidget);
-
+    await tapText(tester, 'Next');
+    await tapText(tester, 'Add a referee');
+    await tester.enterText(find.widgetWithText(TextFormField, 'Name'), 'Mr Mushi');
+    await tapText(tester, 'Next');
+    await tapText(tester, 'English');
     await tapText(tester, 'Write my CV');
 
-    expect(api.sent!.experiences.first.company, 'Acme');
-    expect(api.sent!.skills, ['Excel']);
+    final sent = api.sent!;
+    expect(sent.aboutMe, 'Mimi ni mhasibu ninayetaka kazi Dar es Salaam.');
+    expect(sent.cvLanguage, 'en');
+    expect(sent.experiences.first.company, 'Acme');
+    expect(sent.skills, ['Excel']);
+    expect(sent.referees.single.name, 'Mr Mushi');
+    expect(sent.phone, '0712345678');
+    final form = sent.toFormData();
+    expect(form['about_me'], contains('mhasibu'));
+    expect(form['cv_language'], 'en');
+    expect(form['referees'], hasLength(1));
+
     expect(find.text('Your CV is ready'), findsOneWidget);
-    expect(find.text('A careful accountant.'), findsOneWidget);
-
+    expect(ScreenSecurity.holders, 1, reason: 'the written CV is protected from screenshots while it is on screen');
     await tapText(tester, 'Save to my profile');
-
+    expect(ScreenSecurity.holders, 0, reason: 'and released when the screen is left');
     expect(find.text('Your CV is saved to your profile.'), findsOneWidget);
   });
 
@@ -135,9 +181,11 @@ void main() {
     await open(tester);
 
     await tapText(tester, 'Next');
-    await tester.enterText(find.widgetWithText(TextFormField, 'Employer'), 'Acme');
-    await tapText(tester, 'Next');
-    await tapText(tester, 'Next');
+    await tester.enterText(find.widgetWithText(TextFormField, 'About me'), 'Accountant.');
+    for (var i = 0; i < 5; i++) {
+      await tapText(tester, 'Next');
+    }
+    await tapText(tester, 'English');
     await tapText(tester, 'Write my CV');
 
     expect(find.text('A few quick questions'), findsOneWidget);
@@ -153,9 +201,11 @@ void main() {
     await open(tester);
 
     await tapText(tester, 'Next');
-    await tester.enterText(find.widgetWithText(TextFormField, 'Employer'), 'Acme');
-    await tapText(tester, 'Next');
-    await tapText(tester, 'Next');
+    await tester.enterText(find.widgetWithText(TextFormField, 'About me'), 'Accountant.');
+    for (var i = 0; i < 5; i++) {
+      await tapText(tester, 'Next');
+    }
+    await tapText(tester, 'English');
     await tapText(tester, 'Write my CV');
     await tapText(tester, 'Save to my profile');
 
@@ -167,7 +217,10 @@ void main() {
     await open(tester, locale: const Locale('sw'));
 
     expect(find.text('Nitengenezee CV'), findsOneWidget);
-    expect(find.text('Kuhusu wewe'), findsOneWidget);
+    expect(find.textContaining('Taarifa zako'), findsOneWidget);
     expect(find.text('Endelea'), findsOneWidget);
+
+    await tapText(tester, 'Endelea');
+    expect(find.text('Tuambie kuhusu wewe'), findsOneWidget);
   });
 }

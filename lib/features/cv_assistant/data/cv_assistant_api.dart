@@ -34,11 +34,27 @@ class CvAssistantApi {
     return CvBuildResult.fromJson(Map<String, dynamic>.from(response));
   }
 
+  /// What the profile already knows (phone, address, title...), to prefill the form. Null if unavailable.
+  Future<PersonalPrefill?> prefill() async {
+    try {
+      final response = await apiClient.get('/my-resume/edit/personal');
+      final data = response is Map ? response['data'] : null;
+      return PersonalPrefill.fromJson(data is Map ? data['personal'] : null);
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Puts the written CV on the profile. It is a draft until the user has a plan with the assistant.
   Future<CvSaveResult> save(int candidateId, WrittenCv cv) async {
     final response = await apiClient.post(
       '/cv-assistant/save',
-      data: {'cv_data': cv.data, 'candidate_id': candidateId, 'from_assistant': true, 'cv_generated_by': 'platform_ai'},
+      data: {
+        'cv_data': cv.data,
+        'candidate_id': candidateId,
+        'from_assistant': true,
+        'cv_generated_by': 'platform_ai'
+      },
     );
     final isDraft = response is Map && response['is_assistant_draft'] == true;
     return CvSaveResult(isDraft: isDraft);

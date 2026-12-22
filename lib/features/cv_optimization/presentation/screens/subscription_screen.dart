@@ -14,7 +14,11 @@ import '../bloc/cv_optimization_event.dart';
 import '../bloc/cv_optimization_state.dart';
 
 class SubscriptionScreen extends StatefulWidget {
-  const SubscriptionScreen({super.key});
+  /// What the plans are for: 'cv_assistant' lists every plan that unlocks a CV the assistant wrote
+  /// (including the cheapest), null the default list (CV-job optimization).
+  final String? feature;
+
+  const SubscriptionScreen({super.key, this.feature});
 
   @override
   State<SubscriptionScreen> createState() => _SubscriptionScreenState();
@@ -24,7 +28,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<CvOptimizationBloc>().add(const LoadSubscriptionPlans());
+    context.read<CvOptimizationBloc>().add(LoadSubscriptionPlans(feature: widget.feature));
   }
 
   @override
@@ -32,14 +36,15 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        foregroundColor: Theme.of(context).colorScheme.onSurface,
         elevation: 0,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, size: 24),
           onPressed: () => Navigator.of(context).pop(),
         ),
         title: Text(context.l10n.subscriptionPlans,
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF1F2937))),
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Theme.of(context).colorScheme.onSurface)),
       ),
       body: BlocConsumer<CvOptimizationBloc, CvOptimizationState>(
         listener: (context, state) {
@@ -203,7 +208,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(plan.name,
-                              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Color(0xFF1F2937))),
+                              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Theme.of(context).colorScheme.onSurface)),
                           if (plan.offerName != null)
                             Container(
                               margin: const EdgeInsets.only(top: 4),
@@ -307,7 +312,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             Text(message, textAlign: TextAlign.center, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
             const SizedBox(height: 16),
             ElevatedButton(
-              onPressed: () => context.read<CvOptimizationBloc>().add(const LoadSubscriptionPlans()),
+              onPressed: () => context.read<CvOptimizationBloc>().add(LoadSubscriptionPlans(feature: widget.feature)),
               style: ElevatedButton.styleFrom(backgroundColor: AppTheme.primaryDeep, foregroundColor: Colors.white),
               child: Text(context.l10n.retry),
             ),
@@ -456,14 +461,15 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          backgroundColor: Colors.white,
+          backgroundColor: Theme.of(context).colorScheme.surface,
+          foregroundColor: Theme.of(context).colorScheme.onSurface,
           elevation: 0,
           leading: IconButton(
             icon: const Icon(Icons.close_rounded),
             onPressed: () => _confirmExit(context),
           ),
           title: Text(context.l10n.securePayment,
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Color(0xFF1F2937))),
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Theme.of(context).colorScheme.onSurface)),
           actions: [
             if (!_isLoading)
               IconButton(

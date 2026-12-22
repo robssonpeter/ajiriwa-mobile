@@ -29,6 +29,9 @@ class JobEligibilityModel extends Equatable {
   /// Reason for ineligibility
   final String? reason;
 
+  /// The CV is a locked assistant draft (a plan is needed to apply)
+  final bool cvLocked;
+
   /// Constructor
   const JobEligibilityModel({
     required this.eligible,
@@ -39,6 +42,7 @@ class JobEligibilityModel extends Equatable {
     required this.hasInstructionInDescription,
     required this.applicationMethod,
     this.reason,
+    this.cvLocked = false,
   });
 
   /// Convert model to entity
@@ -52,6 +56,7 @@ class JobEligibilityModel extends Equatable {
       hasInstructionInDescription: hasInstructionInDescription,
       applicationMethod: applicationMethod,
       reason: reason,
+      cvLocked: cvLocked,
     );
   }
 
@@ -70,6 +75,7 @@ class JobEligibilityModel extends Equatable {
       hasInstructionInDescription: json['has_instruction_in_description'] ?? false,
       applicationMethod: json['application_method'] ?? json['apply_method'] ?? 'ajiriwa',
       reason: json['reason'],
+      cvLocked: json['cv_locked'] == true,
     );
   }
 
@@ -84,12 +90,14 @@ class JobEligibilityModel extends Equatable {
       'has_instruction_in_description': hasInstructionInDescription,
       'application_method': applicationMethod,
       'reason': reason,
+      'cv_locked': cvLocked,
     };
   }
 
   @override
   List<Object?> get props => [
         eligible,
+        cvLocked,
         profileCompletion,
         jobRequirements,
         screeningRequired,

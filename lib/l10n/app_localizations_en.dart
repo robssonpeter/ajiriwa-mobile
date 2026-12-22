@@ -2703,7 +2703,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cvaNeedSomething =>
-      'Add at least one job, school or skill so we have something to write about.';
+      'Tell us about yourself, or add a job, school or skill, so we have something to write about.';
 
   @override
   String get cvaNext => 'Next';
@@ -2947,6 +2947,105 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assessmentStatusCompleted => 'Submitted';
+
+  @override
+  String get unlockCvToApply => 'Unlock your CV to apply';
+
+  @override
+  String get cvLockedExplanation =>
+      'A CV made with the CV assistant is unlocked when you choose a plan.';
+
+  @override
+  String get cvLockedTitle => 'Your CV is locked';
+
+  @override
+  String get cvLockedDownloadMessage =>
+      'A CV made with the CV assistant is unlocked when you choose a plan. Then you can download it and apply with it.';
+
+  @override
+  String get cvaStepDetails => 'Your details';
+
+  @override
+  String get cvaStepReferees => 'Referees';
+
+  @override
+  String get cvaStepLanguage => 'Language';
+
+  @override
+  String get cvaMiddleName => 'Middle name (optional)';
+
+  @override
+  String get cvaStoryTitle => 'Tell us about yourself';
+
+  @override
+  String get cvaStoryIntro =>
+      'Write freely, in Swahili or English. The more you tell us, the better your CV will be.';
+
+  @override
+  String get cvaStoryIdeasHeading => 'You could talk about:';
+
+  @override
+  String get cvaStoryIdea1 => 'Who you are and the work you do or want to do';
+
+  @override
+  String get cvaStoryIdea2 => 'What you are good at';
+
+  @override
+  String get cvaStoryIdea3 => 'What you have achieved and are proud of';
+
+  @override
+  String get cvaStoryIdea4 => 'Where you want to be in a few years';
+
+  @override
+  String get cvaStoryIdea5 =>
+      'The kind of job and workplace you are looking for';
+
+  @override
+  String get cvaStoryLabel => 'About me';
+
+  @override
+  String get cvaStoryHint => 'Start writing here…';
+
+  @override
+  String get cvaRefIntro =>
+      'Add people who can speak well of your work. You can skip this.';
+
+  @override
+  String get cvaRefName => 'Name';
+
+  @override
+  String get cvaRefPosition => 'Their job title';
+
+  @override
+  String get cvaRefCompany => 'Where they work';
+
+  @override
+  String get cvaRefPhone => 'Phone';
+
+  @override
+  String get cvaAddReferee => 'Add a referee';
+
+  @override
+  String get cvaLangTitle => 'Which language should your CV be in?';
+
+  @override
+  String get cvaLangIntro =>
+      'You can tell us about yourself in Swahili and still get an English CV, or the other way round.';
+
+  @override
+  String get cvaLangSwahili => 'Kiswahili';
+
+  @override
+  String get cvaLangSwahiliDesc => 'Your CV is written in Swahili';
+
+  @override
+  String get cvaLangEnglish => 'English';
+
+  @override
+  String get cvaLangEnglishDesc => 'Your CV is written in English';
+
+  @override
+  String get cvaNeedLanguage => 'Please choose the language of your CV.';
 
   @override
   String get stepAccount => 'Account';

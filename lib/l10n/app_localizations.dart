@@ -4901,7 +4901,7 @@ abstract class AppLocalizations {
   /// No description provided for @cvaNeedSomething.
   ///
   /// In en, this message translates to:
-  /// **'Add at least one job, school or skill so we have something to write about.'**
+  /// **'Tell us about yourself, or add a job, school or skill, so we have something to write about.'**
   String get cvaNeedSomething;
 
   /// No description provided for @cvaNext.
@@ -5329,6 +5329,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Submitted'**
   String get assessmentStatusCompleted;
+
+  /// No description provided for @unlockCvToApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock your CV to apply'**
+  String get unlockCvToApply;
+
+  /// No description provided for @cvLockedExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'A CV made with the CV assistant is unlocked when you choose a plan.'**
+  String get cvLockedExplanation;
+
+  /// No description provided for @cvLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your CV is locked'**
+  String get cvLockedTitle;
+
+  /// No description provided for @cvLockedDownloadMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A CV made with the CV assistant is unlocked when you choose a plan. Then you can download it and apply with it.'**
+  String get cvLockedDownloadMessage;
+
+  /// No description provided for @cvaStepDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details'**
+  String get cvaStepDetails;
+
+  /// No description provided for @cvaStepReferees.
+  ///
+  /// In en, this message translates to:
+  /// **'Referees'**
+  String get cvaStepReferees;
+
+  /// No description provided for @cvaStepLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get cvaStepLanguage;
+
+  /// No description provided for @cvaMiddleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle name (optional)'**
+  String get cvaMiddleName;
+
+  /// No description provided for @cvaStoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about yourself'**
+  String get cvaStoryTitle;
+
+  /// No description provided for @cvaStoryIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Write freely, in Swahili or English. The more you tell us, the better your CV will be.'**
+  String get cvaStoryIntro;
+
+  /// No description provided for @cvaStoryIdeasHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'You could talk about:'**
+  String get cvaStoryIdeasHeading;
+
+  /// No description provided for @cvaStoryIdea1.
+  ///
+  /// In en, this message translates to:
+  /// **'Who you are and the work you do or want to do'**
+  String get cvaStoryIdea1;
+
+  /// No description provided for @cvaStoryIdea2.
+  ///
+  /// In en, this message translates to:
+  /// **'What you are good at'**
+  String get cvaStoryIdea2;
+
+  /// No description provided for @cvaStoryIdea3.
+  ///
+  /// In en, this message translates to:
+  /// **'What you have achieved and are proud of'**
+  String get cvaStoryIdea3;
+
+  /// No description provided for @cvaStoryIdea4.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you want to be in a few years'**
+  String get cvaStoryIdea4;
+
+  /// No description provided for @cvaStoryIdea5.
+  ///
+  /// In en, this message translates to:
+  /// **'The kind of job and workplace you are looking for'**
+  String get cvaStoryIdea5;
+
+  /// No description provided for @cvaStoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'About me'**
+  String get cvaStoryLabel;
+
+  /// No description provided for @cvaStoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start writing here…'**
+  String get cvaStoryHint;
+
+  /// No description provided for @cvaRefIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Add people who can speak well of your work. You can skip this.'**
+  String get cvaRefIntro;
+
+  /// No description provided for @cvaRefName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get cvaRefName;
+
+  /// No description provided for @cvaRefPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Their job title'**
+  String get cvaRefPosition;
+
+  /// No description provided for @cvaRefCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Where they work'**
+  String get cvaRefCompany;
+
+  /// No description provided for @cvaRefPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get cvaRefPhone;
+
+  /// No description provided for @cvaAddReferee.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a referee'**
+  String get cvaAddReferee;
+
+  /// No description provided for @cvaLangTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which language should your CV be in?'**
+  String get cvaLangTitle;
+
+  /// No description provided for @cvaLangIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'You can tell us about yourself in Swahili and still get an English CV, or the other way round.'**
+  String get cvaLangIntro;
+
+  /// No description provided for @cvaLangSwahili.
+  ///
+  /// In en, this message translates to:
+  /// **'Kiswahili'**
+  String get cvaLangSwahili;
+
+  /// No description provided for @cvaLangSwahiliDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your CV is written in Swahili'**
+  String get cvaLangSwahiliDesc;
+
+  /// No description provided for @cvaLangEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get cvaLangEnglish;
+
+  /// No description provided for @cvaLangEnglishDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your CV is written in English'**
+  String get cvaLangEnglishDesc;
+
+  /// No description provided for @cvaNeedLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose the language of your CV.'**
+  String get cvaNeedLanguage;
 
   /// No description provided for @stepAccount.
   ///
