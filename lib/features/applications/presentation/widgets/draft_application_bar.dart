@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/utils/deadline.dart';
@@ -15,11 +16,13 @@ class DraftApplicationBar extends StatelessWidget {
   const DraftApplicationBar({super.key, required this.job, required this.onContinue});
 
   static const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  static const _monthsSw = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ago', 'Sep', 'Okt', 'Nov', 'Des'];
 
-  String _openUntil() {
+  String _openUntil(BuildContext context) {
     final date = DateTime.tryParse(job.deadline);
-    if (date == null) return 'Finish and submit before the job closes.';
-    return 'Open until ${date.day} ${_months[date.month - 1]} ${date.year}';
+    if (date == null) return context.l10n.finishBeforeCloses;
+    final months = Localizations.localeOf(context).languageCode == 'sw' ? _monthsSw : _months;
+    return context.l10n.openUntil('${date.day} ${months[date.month - 1]} ${date.year}');
   }
 
   @override
@@ -35,7 +38,7 @@ class DraftApplicationBar extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              'This job has closed, so this draft can no longer be submitted.',
+              context.l10n.jobClosedDraft,
               style: TextStyle(color: scheme.onSurfaceVariant, height: 1.35),
             ),
           ),
@@ -49,11 +52,11 @@ class DraftApplicationBar extends StatelessWidget {
         children: [
           ElevatedButton.icon(
             icon: const Icon(Icons.edit_note),
-            label: const Text('Continue application'),
+            label: Text(context.l10n.continueApplicationLong),
             onPressed: () => onContinue(slug),
           ),
           const SizedBox(height: 6),
-          Text(_openUntil(), style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
+          Text(_openUntil(context), style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
         ],
       );
     }

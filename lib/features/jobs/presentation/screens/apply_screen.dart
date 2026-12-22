@@ -1,3 +1,4 @@
+import '../../../applications/domain/utils/application_status.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -176,7 +177,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
     final unlocked = await offerFeatureUnlock(
       context,
       featureKey: 'cover_letter_assistance',
-      featureName: 'AI cover letters',
+      featureName: context.l10n.featureAiCoverLetters,
       jobId: locked.retry.jobId,
       onSeePlans: () => context.pushNamed(AppRouter.subscription),
     );
@@ -530,7 +531,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Status: ${application.statusLabel}',
+                context.l10n.statusLine(localizedApplicationStatusName(context.l10n, application.statusLabel)),
                 style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),

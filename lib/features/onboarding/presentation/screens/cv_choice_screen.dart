@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -35,29 +36,29 @@ class CvChoiceScreen extends StatelessWidget {
               const StepProgress(current: 1),
               const SizedBox(height: 32),
               Text(
-                name.isEmpty ? 'Welcome to Ajiriwa' : 'Welcome, $name',
+                name.isEmpty ? context.l10n.welcomeToAjiriwa : context.l10n.welcomeName(name),
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
               const SizedBox(height: 8),
               Text(
-                'Employers find you through your CV. Choose how you would like to add yours.',
+                context.l10n.cvChoiceIntro,
                 style: TextStyle(fontSize: 16, height: 1.4, color: scheme.onSurfaceVariant),
               ),
               const SizedBox(height: 28),
               _ChoiceCard(
                 icon: Icons.upload_file_rounded,
-                title: 'Upload my CV',
-                description: "We read it and fill in your profile for you. You can review everything afterwards.",
-                badge: 'Fastest · about 1 minute',
+                title: context.l10n.uploadMyCv,
+                description: context.l10n.uploadDescription,
+                badge: context.l10n.fastestBadge,
                 recommended: true,
                 onTap: () => context.push(AppRouter.onboardingUploadPath),
               ),
               const SizedBox(height: 14),
               _ChoiceCard(
                 icon: Icons.edit_note_rounded,
-                title: "I'll fill it in myself",
-                description: "Answer a few simple questions, one section at a time.",
-                badge: 'About 5 minutes',
+                title: context.l10n.fillMyself,
+                description: context.l10n.fillDescription,
+                badge: context.l10n.about5Minutes,
                 onTap: () => context.go(AppRouter.resumeEditPath),
               ),
               const SizedBox(height: 24),
@@ -68,7 +69,7 @@ class CvChoiceScreen extends StatelessWidget {
                   const SizedBox(width: 6),
                   Flexible(
                     child: Text(
-                      'Your CV is private until you apply. You can change anything later.',
+                      context.l10n.cvPrivate,
                       style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant),
                     ),
                   ),

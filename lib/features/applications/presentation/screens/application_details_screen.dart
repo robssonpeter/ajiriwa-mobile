@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_html/flutter_html.dart';
@@ -55,8 +56,8 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
         listener: (context, state) {
           if (state is ApplicationWithdrawn) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Application withdrawn successfully'),
+              SnackBar(
+                content: Text(context.l10n.applicationWithdrawn),
                 backgroundColor: Colors.green,
               ),
             );
@@ -64,7 +65,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
           } else if (state is ApplicationDetailsError) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text('Error: ${state.message}'),
+                content: Text(context.l10n.errorWithMessage(state.message)),
                 backgroundColor: Colors.red,
               ),
             );
@@ -73,7 +74,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
         builder: (context, state) {
           return Scaffold(
             appBar: AppBar(
-              title: const Text('Application Details'),
+              title: Text(context.l10n.applicationDetails),
             ),
             body: _buildContent(context, state),
             bottomNavigationBar: _buildDraftBar(context, state),
@@ -103,9 +104,9 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
     } else if (state is ApplicationDetailsError) {
       return EmptyState(
         icon: Icons.error_outline,
-        title: "Couldn't load this application",
-        message: 'Check your connection and try again.',
-        actionLabel: 'Try again',
+        title: context.l10n.couldntLoadApplication,
+        message: context.l10n.checkConnection,
+        actionLabel: context.l10n.tryAgain,
         onAction: () {
           if (widget.applicationId != null) {
             context.read<ApplicationDetailsBloc>().add(
@@ -125,7 +126,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
     }
 
     // Fallback
-    return const Center(child: Text('Something went wrong'));
+    return Center(child: Text(context.l10n.somethingWentWrong));
   }
 
   Widget _buildBody(BuildContext context, ApplicationDetails applicationDetails) {
@@ -173,8 +174,8 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Application Status',
+                  Text(
+                    context.l10n.applicationStatusTitle,
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -197,7 +198,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Application ID: ${applicationDetails.id}',
+                    context.l10n.applicationIdLabel('${applicationDetails.id}'),
                     style: TextStyle(
                       fontSize: 14,
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -205,7 +206,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    '${applicationDetails.applicationStatus == 'Drafted' ? 'Draft saved' : 'Applied on'}: ${applicationDetails.applicationDateTime} (${applicationDetails.timeAgo})',
+                    '${applicationDetails.applicationStatus == 'Drafted' ? context.l10n.draftSavedLabel : context.l10n.appliedOnShort}: ${applicationDetails.applicationDateTime} (${applicationDetails.timeAgo})',
                     style: TextStyle(
                       fontSize: 14,
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -224,8 +225,8 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Cover Letter',
+                  Text(
+                    context.l10n.coverLetter,
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -247,8 +248,8 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Attached Documents',
+                    Text(
+                      context.l10n.attachedDocuments,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -270,8 +271,8 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Screening Questions',
+                    Text(
+                      context.l10n.screeningQuestions,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -293,8 +294,8 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Status History',
+                    Text(
+                      context.l10n.statusHistory,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -368,7 +369,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                   backgroundColor: Colors.red,
                 ),
                 child: state is ApplicationWithdrawing
-                    ? const Row(
+                    ? Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           SizedBox(
@@ -381,13 +382,13 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                           ),
                           SizedBox(width: 10),
                           Text(
-                            'Processing...',
+                            context.l10n.processingDots,
                             style: TextStyle(fontSize: 18),
                           ),
                         ],
                       )
-                    : const Text(
-                        'Withdraw Application',
+                    : Text(
+                        context.l10n.withdrawApplication,
                         style: TextStyle(fontSize: 18),
                       ),
               ),
@@ -404,8 +405,8 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
   ) {
     final Map<String, dynamic> s =
         schedule is Map<String, dynamic> ? schedule : {};
-    final typeLabels = {1: 'Face to Face', 2: 'Telephone', 3: 'Virtual'};
-    final interviewType = typeLabels[s['interview_type']] ?? 'Interview';
+    final typeLabels = {1: context.l10n.interviewFaceToFace, 2: context.l10n.interviewTelephone, 3: context.l10n.interviewVirtual};
+    final interviewType = typeLabels[s['interview_type']] ?? context.l10n.interview;
     final date = s['date'] ?? '';
     final time = s['time'] ?? '';
     final venue = s['venue'];
@@ -426,8 +427,8 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
               children: [
                 const Icon(Icons.event, color: Colors.purple),
                 const SizedBox(width: 8),
-                const Text(
-                  'Interview Scheduled',
+                Text(
+                  context.l10n.interviewScheduled,
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
               ],
@@ -438,7 +439,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
             if (venue != null && venue.toString().isNotEmpty)
               _buildInfoRow(Icons.location_on, venue.toString()),
             if (meetingLink != null && meetingLink.toString().isNotEmpty)
-              _buildInfoRow(Icons.videocam, 'Virtual meeting link available'),
+              _buildInfoRow(Icons.videocam, context.l10n.virtualMeetingLink),
             const SizedBox(height: 12),
             const Divider(),
             const SizedBox(height: 8),
@@ -448,13 +449,13 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
             ),
             const SizedBox(height: 8),
             if (prepData != null) ...[
-              _buildPrepSection('Preparation Tips', Icons.lightbulb_outline,
+              _buildPrepSection(context.l10n.preparationTips, Icons.lightbulb_outline,
                   _toStringList(prepData['tips']), Colors.blue),
               const SizedBox(height: 12),
-              _buildPrepSection('Likely Questions', Icons.help_outline,
+              _buildPrepSection(context.l10n.likelyQuestions, Icons.help_outline,
                   _toStringList(prepData['likely_questions']), Colors.orange),
               const SizedBox(height: 12),
-              _buildPrepSection('Questions to Ask', Icons.question_answer_outlined,
+              _buildPrepSection(context.l10n.questionsToAsk, Icons.question_answer_outlined,
                   _toStringList(prepData['questions_to_ask']), Colors.green),
               const SizedBox(height: 12),
               if (scheduleId != null)
@@ -465,10 +466,10 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                             GenerateInterviewPrepEvent(scheduleId, refresh: true),
                           ),
                   icon: const Icon(Icons.refresh, size: 16),
-                  label: const Text('Refresh Tips'),
+                  label: Text(context.l10n.refreshTips),
                 ),
             ] else if (prepError != null) ...[
-              Text('Error: $prepError',
+              Text(context.l10n.errorWithMessage('$prepError'),
                   style: TextStyle(color: Colors.red.shade600)),
               const SizedBox(height: 8),
               if (scheduleId != null)
@@ -477,24 +478,24 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                         GenerateInterviewPrepEvent(scheduleId),
                       ),
                   icon: const Icon(Icons.refresh),
-                  label: const Text('Retry'),
+                  label: Text(context.l10n.retry),
                 ),
             ] else if (isPrepLoading) ...[
-              const Center(
+              Center(
                 child: Padding(
                   padding: EdgeInsets.symmetric(vertical: 16),
                   child: Column(
                     children: [
                       CircularProgressIndicator(),
                       SizedBox(height: 8),
-                      Text('Generating personalised tips...'),
+                      Text(context.l10n.generatingTips),
                     ],
                   ),
                 ),
               ),
             ] else ...[
               Text(
-                'Get AI-powered tips, likely interview questions, and smart questions to ask the interviewer.',
+                context.l10n.tipsIntro,
                 style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 13),
               ),
               const SizedBox(height: 12),
@@ -506,7 +507,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                           GenerateInterviewPrepEvent(scheduleId),
                         ),
                     icon: const Icon(Icons.auto_awesome),
-                    label: const Text('Generate Prep Tips'),
+                    label: Text(context.l10n.generatePrepTips),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.purple,
                       foregroundColor: Colors.white,
@@ -604,7 +605,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
               await launchUrl(url!, mode: LaunchMode.externalApplication);
             } else if (context.mounted) {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Cannot open ${attachment.name}')),
+                SnackBar(content: Text(context.l10n.cannotOpenFile(attachment.name))),
               );
             }
           },
@@ -765,16 +766,16 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Withdraw Application'),
-        content: const Text(
-          'Are you sure you want to withdraw your application? This action cannot be undone.',
+        title: Text(context.l10n.withdrawApplication),
+        content: Text(
+          context.l10n.withdrawConfirm,
         ),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.of(context).pop();
             },
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () {
@@ -783,8 +784,8 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                 WithdrawApplicationEvent(applicationId),
               );
             },
-            child: const Text(
-              'Withdraw',
+            child: Text(
+              context.l10n.withdraw,
               style: TextStyle(color: Colors.red),
             ),
           ),

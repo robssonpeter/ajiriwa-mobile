@@ -89,7 +89,7 @@ class JobViewScreen extends StatelessWidget {
                 } else if (applyState is ApplyFailure) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Error: ${applyState.message}'),
+                      content: Text(context.l10n.errorWithMessage(applyState.message)),
                       backgroundColor: Colors.red,
                     ),
                   );
@@ -176,7 +176,7 @@ class JobViewScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              'Error: ${state.message}',
+              context.l10n.errorWithMessage(state.message),
               style: const TextStyle(color: Colors.red),
               textAlign: TextAlign.center,
             ),
@@ -185,7 +185,7 @@ class JobViewScreen extends StatelessWidget {
               onPressed: () {
                 context.read<JobBloc>().add(LoadJobDetailsEvent(slug));
               },
-              child: const Text('Retry'),
+              child: Text(context.l10n.retry),
             ),
           ],
         ),
@@ -428,7 +428,7 @@ class JobViewScreen extends StatelessWidget {
   Widget _buildJobDetails(BuildContext context, JobDetails jobDetails) {
     final salary =
         (jobDetails.minSalary != null || jobDetails.maxSalary != null)
-            ? _formatSalary(jobDetails.minSalary, jobDetails.maxSalary)
+            ? _formatSalary(context, jobDetails.minSalary, jobDetails.maxSalary)
             : null;
 
     return SingleChildScrollView(
@@ -485,7 +485,7 @@ class JobViewScreen extends StatelessWidget {
                           context, Icons.work_outline, jobDetails.type.name),
                       if (jobDetails.deadline.isNotEmpty)
                         _buildFactChip(context, Icons.event_outlined,
-                            'Closes ${_prettyDate(jobDetails.deadline)}'),
+                            context.l10n.closesOnDay(_prettyDate(context, jobDetails.deadline))),
                       if (salary != null)
                         _buildFactChip(
                             context, Icons.payments_outlined, salary),
@@ -569,23 +569,12 @@ class JobViewScreen extends StatelessWidget {
   }
 
   /// 2027-01-15 -> 15 Jan 2027; anything unparseable is shown as given.
-  String _prettyDate(String value) {
+  String _prettyDate(BuildContext context, String value) {
     final date = DateTime.tryParse(value);
     if (date == null) return value;
-    const months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec'
-    ];
+    const english = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const swahili = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ago', 'Sep', 'Okt', 'Nov', 'Des'];
+    final months = Localizations.localeOf(context).languageCode == 'sw' ? swahili : english;
     return '${date.day} ${months[date.month - 1]} ${date.year}';
   }
 
@@ -593,15 +582,15 @@ class JobViewScreen extends StatelessWidget {
       .toString()
       .replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (m) => ',');
 
-  String _formatSalary(int? minSalary, int? maxSalary) {
+  String _formatSalary(BuildContext context, int? minSalary, int? maxSalary) {
     if (minSalary != null && maxSalary != null) {
       return '${_money(minSalary)} – ${_money(maxSalary)}';
     } else if (minSalary != null) {
-      return 'From ${_money(minSalary)}';
+      return context.l10n.fromAmount(_money(minSalary));
     } else if (maxSalary != null) {
-      return 'Up to ${_money(maxSalary)}';
+      return context.l10n.upToAmount(_money(maxSalary));
     } else {
-      return 'Not specified';
+      return context.l10n.notSpecified;
     }
   }
 
@@ -641,10 +630,10 @@ class JobViewScreen extends StatelessWidget {
     appLogger.d('JobId: $jobId');
 
     if (jobId == 0) {
-      appLogger.d('Error: Job details not loaded');
+      appLogger.d(context.l10n.jobDetailsNotLoaded);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Error: Job details not loaded'),
+        SnackBar(
+          content: Text(context.l10n.jobDetailsNotLoaded),
           backgroundColor: Colors.red,
         ),
       );
@@ -694,8 +683,8 @@ class JobViewScreen extends StatelessWidget {
 
     if (jobDetails == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Error: Job details not available'),
+        SnackBar(
+          content: Text(context.l10n.jobDetailsNotAvailable),
           backgroundColor: Colors.red,
         ),
       );
@@ -741,10 +730,10 @@ class JobViewScreen extends StatelessWidget {
     appLogger.d('ApplyMethod: ${jobDetails?.applyMethod}');
 
     if (jobDetails == null || jobDetails.applicationUrl == null) {
-      appLogger.d('Error: Application URL not available');
+      appLogger.d(context.l10n.applicationUrlMissing);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Error: Application URL not available'),
+        SnackBar(
+          content: Text(context.l10n.applicationUrlMissing),
           backgroundColor: Colors.red,
         ),
       );
@@ -787,7 +776,7 @@ class JobViewScreen extends StatelessWidget {
             value: applyBloc, // Pass the same ApplyBloc instance
             child: WebViewScreen(
               url: jobDetails.applicationUrl!,
-              title: 'Job Application',
+              title: context.l10n.jobApplicationTitle,
               jobId: jobId,
               applicationId: null, // We don't have the applicationId yet
             ),
@@ -799,7 +788,7 @@ class JobViewScreen extends StatelessWidget {
       appLogger.d('Error navigating to WebViewScreen: $e');
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Error: $e'),
+          content: Text(context.l10n.errorWithMessage('$e')),
           backgroundColor: Colors.red,
         ),
       );
@@ -814,8 +803,8 @@ class JobViewScreen extends StatelessWidget {
 
     if (jobDetails == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Error: Job details not available'),
+        SnackBar(
+          content: Text(context.l10n.jobDetailsNotAvailable),
           backgroundColor: Colors.red,
         ),
       );
@@ -835,8 +824,8 @@ class JobViewScreen extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'Application Instructions',
+            Text(
+              context.l10n.applicationInstructions,
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -884,20 +873,20 @@ class JobViewScreen extends StatelessWidget {
                   ApplyExternalIntentRecorded(
                     jobId: jobId,
                     mode: 'instructions',
-                    notes: 'Applied via instructions',
+                    notes: context.l10n.appliedViaInstructions,
                     candidateId: selectedCandidateId,
                   ),
                 );
                 Navigator.of(context).pop();
               },
-              child: const Text('I followed the instructions'),
+              child: Text(context.l10n.followedInstructions),
             ),
             const SizedBox(height: 8),
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
               },
-              child: const Text('Cancel'),
+              child: Text(context.l10n.cancel),
             ),
           ],
         ),
@@ -920,8 +909,8 @@ class JobViewScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 16.0),
             backgroundColor: Theme.of(context).colorScheme.outlineVariant,
           ),
-          child: const Text(
-            'Error: Invalid Job ID',
+          child: Text(
+            context.l10n.invalidJobId,
             style: TextStyle(fontSize: 18, color: Colors.red),
           ),
         ),
@@ -940,8 +929,8 @@ class JobViewScreen extends StatelessWidget {
 
     if (jobDetails == null || jobDetails.applicationEmail == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Error: Application email not available'),
+        SnackBar(
+          content: Text(context.l10n.applicationEmailMissing),
           backgroundColor: Colors.red,
         ),
       );
@@ -984,14 +973,14 @@ class JobViewScreen extends StatelessWidget {
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Application Submitted'),
+        title: Text(context.l10n.applicationSubmitted),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Your application has been submitted successfully.'),
+            Text(context.l10n.applicationSubmittedSuccess),
             const SizedBox(height: 8),
-            Text('Application ID: ${state.applicationId}'),
+            Text(context.l10n.applicationIdLabel('${state.applicationId}')),
           ],
         ),
         actions: [
@@ -1012,7 +1001,7 @@ class JobViewScreen extends StatelessWidget {
                 }
               }
             },
-            child: const Text('OK'),
+            child: Text(context.l10n.ok),
           ),
         ],
       ),

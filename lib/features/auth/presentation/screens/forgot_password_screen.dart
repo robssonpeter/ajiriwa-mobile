@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -61,7 +62,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Forgot Password'),
+          title: Text(context.l10n.forgotPassword),
         ),
         body: SafeArea(
           child: Center(
@@ -85,17 +86,17 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         TextFormField(
                           controller: _emailController,
                           keyboardType: TextInputType.emailAddress,
-                          decoration: const InputDecoration(
-                            labelText: 'Email',
-                            hintText: 'Enter your email',
+                          decoration: InputDecoration(
+                            labelText: context.l10n.email,
+                            hintText: context.l10n.enterEmail,
                             prefixIcon: Icon(Icons.email_outlined),
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) {
-                              return 'Please enter your email';
+                              return context.l10n.pleaseEnterEmail;
                             }
                             if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-                              return 'Please enter a valid email';
+                              return context.l10n.pleaseEnterValidEmail;
                             }
                             return null;
                           },
@@ -113,7 +114,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                     strokeWidth: 2,
                                   ),
                                 )
-                              : const Text('Reset Password'),
+                              : Text(context.l10n.resetPassword),
                         ),
                       ],
                     ),
@@ -124,12 +125,12 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Text('Remember your password?'),
+                      Text(context.l10n.rememberPasswordQ),
                       TextButton(
                         onPressed: () {
                           context.goNamed(AppRouter.login);
                         },
-                        child: const Text('Login'),
+                        child: Text(context.l10n.loginButton),
                       ),
                     ],
                   ),
@@ -152,8 +153,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           width: 120,
         ),
         const SizedBox(height: 24),
-        const Text(
-          'Forgot Password',
+        Text(
+          context.l10n.forgotPassword,
           style: TextStyle(
             fontSize: 26,
             fontWeight: FontWeight.w800,
@@ -161,7 +162,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         ),
         const SizedBox(height: 8),
         Text(
-          'Enter your email to receive password reset instructions',
+          context.l10n.forgotInstructions,
           textAlign: TextAlign.center,
           style: TextStyle(
             fontSize: 16,

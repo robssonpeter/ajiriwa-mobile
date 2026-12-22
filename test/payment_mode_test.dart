@@ -3,6 +3,7 @@ import 'package:ajiriwa/core/network/api_client.dart';
 import 'package:ajiriwa/features/payments/presentation/upgrade_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'helpers/localized_app.dart';
 
 class _NoApi implements ApiClient {
   @override
@@ -16,8 +17,8 @@ AppConfig _config(String mode, {required bool store}) {
 }
 
 Future<void> _pump(WidgetTester tester, AppConfig config) {
-  return tester.pumpWidget(MaterialApp(
-    home: Scaffold(body: UpgradeButton(inAppLabel: 'View Plans', onInApp: () {}, config: config)),
+  return tester.pumpWidget(localizedApp(
+    Scaffold(body: UpgradeButton(inAppLabel: 'View Plans', onInApp: () {}, config: config)),
   ));
 }
 

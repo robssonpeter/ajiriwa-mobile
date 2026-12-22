@@ -1803,4 +1803,648 @@ class AppLocalizationsEn extends AppLocalizations {
   String removeExperienceConfirm(String title, String company) {
     return 'Remove \"$title\" at $company?';
   }
+
+  @override
+  String get loginButton => 'Login';
+
+  @override
+  String get registerButton => 'Register';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get enterEmail => 'Enter your email';
+
+  @override
+  String get pleaseEnterEmail => 'Please enter your email';
+
+  @override
+  String get pleaseEnterValidEmail => 'Please enter a valid email';
+
+  @override
+  String get enterPassword => 'Enter your password';
+
+  @override
+  String get pleaseEnterPassword => 'Please enter your password';
+
+  @override
+  String get rememberMe => 'Remember me';
+
+  @override
+  String get forgotPasswordQ => 'Forgot Password?';
+
+  @override
+  String get dontHaveAccount => 'Don\'t have an account?';
+
+  @override
+  String get welcomeBack => 'Welcome back';
+
+  @override
+  String get signInSubtitle => 'Sign in to find and apply for jobs';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get continueWithApple => 'Continue with Apple';
+
+  @override
+  String get forgotPassword => 'Forgot Password';
+
+  @override
+  String get forgotInstructions =>
+      'Enter your email to receive password reset instructions';
+
+  @override
+  String get resetPassword => 'Reset Password';
+
+  @override
+  String get rememberPasswordQ => 'Remember your password?';
+
+  @override
+  String get couldNotOpenLink => 'Could not open the link';
+
+  @override
+  String get createYourAccount => 'Create your account';
+
+  @override
+  String get registerSub =>
+      'Find and apply for jobs faster. It takes about a minute.';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get pleaseEnterName => 'Please enter your name';
+
+  @override
+  String get alreadyHaveAccount => 'Already have an account?';
+
+  @override
+  String get signIn => 'Sign in';
+
+  @override
+  String get tooWeak => 'Too weak';
+
+  @override
+  String get okay => 'Okay';
+
+  @override
+  String get good => 'Good';
+
+  @override
+  String get strong => 'Strong';
+
+  @override
+  String get almostThere => 'Almost there';
+
+  @override
+  String get addPhoneChoosePassword =>
+      'Add your phone number and choose a password.';
+
+  @override
+  String get employersUseThis => 'Employers use this to reach you.';
+
+  @override
+  String get pleaseEnterPhone => 'Please enter your phone number';
+
+  @override
+  String get numberTooShort => 'That number looks too short';
+
+  @override
+  String get pleaseChoosePassword => 'Please choose a password';
+
+  @override
+  String get useAtLeast8 => 'Use at least 8 characters';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get termsPrefix => 'By creating an account you agree to our ';
+
+  @override
+  String get termsWord => 'Terms';
+
+  @override
+  String get termsAnd => ' and ';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get welcomeToAjiriwa => 'Welcome to Ajiriwa';
+
+  @override
+  String get cvChoiceIntro =>
+      'Employers find you through your CV. Choose how you would like to add yours.';
+
+  @override
+  String get uploadMyCv => 'Upload my CV';
+
+  @override
+  String get uploadDescription =>
+      'We read it and fill in your profile for you. You can review everything afterwards.';
+
+  @override
+  String get fastestBadge => 'Fastest · about 1 minute';
+
+  @override
+  String get fillMyself => 'I\'ll fill it in myself';
+
+  @override
+  String get fillDescription =>
+      'Answer a few simple questions, one section at a time.';
+
+  @override
+  String get about5Minutes => 'About 5 minutes';
+
+  @override
+  String get cvPrivate =>
+      'Your CV is private until you apply. You can change anything later.';
+
+  @override
+  String get allSet => 'You\'re all set';
+
+  @override
+  String get cvReadSuccess =>
+      'We read your CV and filled in your profile. Take a quick look, then start finding jobs.';
+
+  @override
+  String get addMoreDetails =>
+      'Add more details in your profile to increase your chances of being found by employers.';
+
+  @override
+  String get reviewEditProfile => 'Review & Edit Profile';
+
+  @override
+  String get uploadYourCv => 'Upload Your CV';
+
+  @override
+  String get readItFills =>
+      'We\'ll read it and fill in your profile. It only takes a moment.';
+
+  @override
+  String get supportedFormats =>
+      'Supported formats: PDF, DOC, DOCX (max 10 MB)';
+
+  @override
+  String get readingCv => 'Reading your CV…';
+
+  @override
+  String get tapToChooseCv => 'Tap to choose your CV';
+
+  @override
+  String get leavePayment => 'Leave payment?';
+
+  @override
+  String get alreadyPaidNote =>
+      'If you\'ve already paid, it will still be applied to your account.';
+
+  @override
+  String get stay => 'Stay';
+
+  @override
+  String get leave => 'Leave';
+
+  @override
+  String get securePayment => 'Secure payment';
+
+  @override
+  String get paymentStarting => 'Starting your payment…';
+
+  @override
+  String get paymentFailedTryAgain =>
+      'The payment could not be completed. Please try again.';
+
+  @override
+  String get payingFromBalance => 'Paying from your balance…';
+
+  @override
+  String get balanceNotConfirmed => 'Your balance payment was not confirmed.';
+
+  @override
+  String get openingSecurePage => 'Opening the secure payment page…';
+
+  @override
+  String get paymentPageCouldNotOpen => 'The payment page could not be opened.';
+
+  @override
+  String get enterMpesaNumber =>
+      'Enter your M-Pesa phone number, for example 0712 345 678.';
+
+  @override
+  String get checkPhonePin => 'Check your phone and enter your M-Pesa PIN…';
+
+  @override
+  String get paymentNotConfirmed => 'The payment was not confirmed.';
+
+  @override
+  String get checkingPayment => 'Checking your payment…';
+
+  @override
+  String get getPaymentPrompt => 'Get a payment prompt on your phone';
+
+  @override
+  String get cardOrMobileMoney => 'Card or other mobile money';
+
+  @override
+  String get cardSubtitle => 'Visa, Mastercard and other mobile money services';
+
+  @override
+  String get ajiriwaBalance => 'Ajiriwa balance';
+
+  @override
+  String get sendRequestToNumber =>
+      'We\'ll send a payment request to this number.';
+
+  @override
+  String get chooseAnotherWay => 'Choose another way to pay';
+
+  @override
+  String get notHeardBack =>
+      'We haven\'t heard back yet. If you entered your PIN, your payment will be applied in a moment.';
+
+  @override
+  String get paymentReceived => 'Payment received';
+
+  @override
+  String get payOnceForJob => 'Pay once for this job. No subscription needed.';
+
+  @override
+  String get payOnce => 'Pay once. No subscription needed.';
+
+  @override
+  String get upgradeOnWebsite => 'Upgrade on the website';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get notIncluded => 'It isn\'t included in your current plan.';
+
+  @override
+  String get notIncludedPayOnce =>
+      'It isn\'t included in your current plan. You can pay for just this one use, or get a plan.';
+
+  @override
+  String get seeSubscriptionPlans => 'See subscription plans';
+
+  @override
+  String get couldntOpenWebsite => 'Couldn\'t open the website.';
+
+  @override
+  String get featureCvOptimization => 'CV optimization';
+
+  @override
+  String get featureAiCoverLetters => 'AI cover letters';
+
+  @override
+  String get featureAnalysis => 'Pre-application analysis';
+
+  @override
+  String get subscriptionPlans => 'Subscription Plans';
+
+  @override
+  String get billedMonthly => 'Billed monthly';
+
+  @override
+  String get unlockPremium => 'Unlock Premium Features';
+
+  @override
+  String get premiumHint =>
+      'Get unlimited CV optimizations, AI cover letters, and more with a premium plan.';
+
+  @override
+  String get paymentSuccessful => 'Payment Successful!';
+
+  @override
+  String get subscriptionActivated => 'Your subscription has been activated.';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get paymentPending => 'Payment Pending';
+
+  @override
+  String get loadingSecurePayment => 'Loading secure payment...';
+
+  @override
+  String get exitPayment => 'Exit Payment?';
+
+  @override
+  String get exitPaymentMessage =>
+      'Are you sure you want to exit? Your payment may not be completed.';
+
+  @override
+  String get exit => 'Exit';
+
+  @override
+  String get optimizationStarted =>
+      'Optimization started! This may take ~30 seconds.';
+
+  @override
+  String get tailorHero => 'Tailor your CV to match job requirements';
+
+  @override
+  String get refinementHint => 'Optional: Add refinement instructions...';
+
+  @override
+  String get optimizeMyCv => 'Optimize My CV for this Job';
+
+  @override
+  String get generatePdf => 'Generate PDF';
+
+  @override
+  String get statusCompleted => 'Completed';
+
+  @override
+  String get statusProcessing => 'Processing';
+
+  @override
+  String get statusFailed => 'Failed';
+
+  @override
+  String get deleteOptimization => 'Delete Optimization';
+
+  @override
+  String get deleteOptimizationConfirm =>
+      'Are you sure you want to delete this CV optimization?';
+
+  @override
+  String get cvEmptyForJob =>
+      'Your tailored CVs for this job will appear here.';
+
+  @override
+  String get cvEmptyGeneral =>
+      'Open a job and tap \"Optimize CV for this Job\" to tailor your CV to it.';
+
+  @override
+  String get optimizedReady => 'Your optimized CV is ready!';
+
+  @override
+  String get tapToOpenPdf => 'Tap below to open the PDF';
+
+  @override
+  String get openPdf => 'Open PDF';
+
+  @override
+  String get aiOptimizing => 'AI is optimizing your CV...';
+
+  @override
+  String get applicationWithdrawn => 'Application withdrawn successfully';
+
+  @override
+  String get applicationDetails => 'Application Details';
+
+  @override
+  String get couldntLoadApplication => 'Couldn\'t load this application';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong';
+
+  @override
+  String get applicationStatusTitle => 'Application Status';
+
+  @override
+  String get draftSavedLabel => 'Draft saved';
+
+  @override
+  String get appliedOnShort => 'Applied on';
+
+  @override
+  String get coverLetter => 'Cover Letter';
+
+  @override
+  String get attachedDocuments => 'Attached Documents';
+
+  @override
+  String get statusHistory => 'Status History';
+
+  @override
+  String get processingDots => 'Processing...';
+
+  @override
+  String get withdrawApplication => 'Withdraw Application';
+
+  @override
+  String get interviewFaceToFace => 'Face to Face';
+
+  @override
+  String get interviewTelephone => 'Telephone';
+
+  @override
+  String get interviewVirtual => 'Virtual';
+
+  @override
+  String get interview => 'Interview';
+
+  @override
+  String get interviewScheduled => 'Interview Scheduled';
+
+  @override
+  String get virtualMeetingLink => 'Virtual meeting link available';
+
+  @override
+  String get preparationTips => 'Preparation Tips';
+
+  @override
+  String get likelyQuestions => 'Likely Questions';
+
+  @override
+  String get questionsToAsk => 'Questions to Ask';
+
+  @override
+  String get refreshTips => 'Refresh Tips';
+
+  @override
+  String get generatingTips => 'Generating personalised tips...';
+
+  @override
+  String get tipsIntro =>
+      'Get AI-powered tips, likely interview questions, and smart questions to ask the interviewer.';
+
+  @override
+  String get generatePrepTips => 'Generate Prep Tips';
+
+  @override
+  String get withdrawConfirm =>
+      'Are you sure you want to withdraw your application? This action cannot be undone.';
+
+  @override
+  String get withdraw => 'Withdraw';
+
+  @override
+  String get finishBeforeCloses => 'Finish and submit before the job closes.';
+
+  @override
+  String get jobClosedDraft =>
+      'This job has closed, so this draft can no longer be submitted.';
+
+  @override
+  String get continueApplicationLong => 'Continue application';
+
+  @override
+  String get notSpecified => 'Not specified';
+
+  @override
+  String get jobDetailsNotLoaded => 'Error: Job details not loaded';
+
+  @override
+  String get jobDetailsNotAvailable => 'Error: Job details not available';
+
+  @override
+  String get applicationUrlMissing => 'Error: Application URL not available';
+
+  @override
+  String get jobApplicationTitle => 'Job Application';
+
+  @override
+  String get applicationInstructions => 'Application Instructions';
+
+  @override
+  String get followedInstructions => 'I followed the instructions';
+
+  @override
+  String get appliedViaInstructions => 'Applied via instructions';
+
+  @override
+  String get invalidJobId => 'Error: Invalid Job ID';
+
+  @override
+  String get applicationEmailMissing =>
+      'Error: Application email not available';
+
+  @override
+  String get applicationSubmitted => 'Application Submitted';
+
+  @override
+  String get applicationSubmittedSuccess =>
+      'Your application has been submitted successfully.';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get failedToLoadPage => 'Failed to load webpage';
+
+  @override
+  String get didYouApply => 'Did you apply?';
+
+  @override
+  String get didYouCompleteExternal =>
+      'Did you complete the application on the external website?';
+
+  @override
+  String get noIDidnt => 'No, I didn\'t';
+
+  @override
+  String get yesIApplied => 'Yes, I applied';
+
+  @override
+  String niceToMeetYou(String name) {
+    return 'Nice to meet you, $name';
+  }
+
+  @override
+  String welcomeName(String name) {
+    return 'Welcome, $name';
+  }
+
+  @override
+  String balanceAvailable(String amount) {
+    return 'Available: $amount';
+  }
+
+  @override
+  String balanceNotEnough(String amount) {
+    return 'Not enough: you have $amount';
+  }
+
+  @override
+  String payAmount(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String payAmountOnce(String amount) {
+    return 'Pay $amount once';
+  }
+
+  @override
+  String unlockFeature(String feature) {
+    return 'Unlock $feature';
+  }
+
+  @override
+  String featureNotSwitchedOn(String feature) {
+    return '$feature isn\'t switched on for your account.';
+  }
+
+  @override
+  String subscribeTo(String plan) {
+    return 'Subscribe to $plan';
+  }
+
+  @override
+  String paymentStatusLater(String status) {
+    return 'Your payment status: $status. Please check back later.';
+  }
+
+  @override
+  String optimizedCvVersion(int version) {
+    return 'Optimized CV v$version';
+  }
+
+  @override
+  String cannotOpenFile(String name) {
+    return 'Cannot open $name';
+  }
+
+  @override
+  String openUntil(String date) {
+    return 'Open until $date';
+  }
+
+  @override
+  String fromAmount(String amount) {
+    return 'From $amount';
+  }
+
+  @override
+  String upToAmount(String amount) {
+    return 'Up to $amount';
+  }
+
+  @override
+  String couldNotLaunch(String url) {
+    return 'Could not launch $url';
+  }
+
+  @override
+  String get uploading => 'Uploading…';
+
+  @override
+  String get processingEllipsis => 'Processing…';
+
+  @override
+  String get aboutAjiriwaText =>
+      'Ajiriwa is a job board platform connecting job seekers with employers across Africa.';
+
+  @override
+  String profilePercentComplete(int percent) {
+    return 'Your profile is $percent% complete';
+  }
+
+  @override
+  String couldNotOpenUrl(String url) {
+    return 'Could not open $url';
+  }
+
+  @override
+  String statusLine(String status) {
+    return 'Status: $status';
+  }
 }

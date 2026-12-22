@@ -3259,6 +3259,1158 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove \"{title}\" at {company}?'**
   String removeExperienceConfirm(String title, String company);
+
+  /// No description provided for @loginButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get loginButton;
+
+  /// No description provided for @registerButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get registerButton;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @enterEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get enterEmail;
+
+  /// No description provided for @pleaseEnterEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email'**
+  String get pleaseEnterEmail;
+
+  /// No description provided for @pleaseEnterValidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email'**
+  String get pleaseEnterValidEmail;
+
+  /// No description provided for @enterPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get enterPassword;
+
+  /// No description provided for @pleaseEnterPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your password'**
+  String get pleaseEnterPassword;
+
+  /// No description provided for @rememberMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember me'**
+  String get rememberMe;
+
+  /// No description provided for @forgotPasswordQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password?'**
+  String get forgotPasswordQ;
+
+  /// No description provided for @dontHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get dontHaveAccount;
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get welcomeBack;
+
+  /// No description provided for @signInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to find and apply for jobs'**
+  String get signInSubtitle;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @continueWithApple.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Apple'**
+  String get continueWithApple;
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password'**
+  String get forgotPassword;
+
+  /// No description provided for @forgotInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email to receive password reset instructions'**
+  String get forgotInstructions;
+
+  /// No description provided for @resetPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Password'**
+  String get resetPassword;
+
+  /// No description provided for @rememberPasswordQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember your password?'**
+  String get rememberPasswordQ;
+
+  /// No description provided for @couldNotOpenLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the link'**
+  String get couldNotOpenLink;
+
+  /// No description provided for @createYourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get createYourAccount;
+
+  /// No description provided for @registerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Find and apply for jobs faster. It takes about a minute.'**
+  String get registerSub;
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get fullName;
+
+  /// No description provided for @pleaseEnterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your name'**
+  String get pleaseEnterName;
+
+  /// No description provided for @alreadyHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get alreadyHaveAccount;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signIn;
+
+  /// No description provided for @tooWeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Too weak'**
+  String get tooWeak;
+
+  /// No description provided for @okay.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay'**
+  String get okay;
+
+  /// No description provided for @good.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get good;
+
+  /// No description provided for @strong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get strong;
+
+  /// No description provided for @almostThere.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost there'**
+  String get almostThere;
+
+  /// No description provided for @addPhoneChoosePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your phone number and choose a password.'**
+  String get addPhoneChoosePassword;
+
+  /// No description provided for @employersUseThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Employers use this to reach you.'**
+  String get employersUseThis;
+
+  /// No description provided for @pleaseEnterPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your phone number'**
+  String get pleaseEnterPhone;
+
+  /// No description provided for @numberTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'That number looks too short'**
+  String get numberTooShort;
+
+  /// No description provided for @pleaseChoosePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a password'**
+  String get pleaseChoosePassword;
+
+  /// No description provided for @useAtLeast8.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 8 characters'**
+  String get useAtLeast8;
+
+  /// No description provided for @createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccount;
+
+  /// No description provided for @termsPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'By creating an account you agree to our '**
+  String get termsPrefix;
+
+  /// No description provided for @termsWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get termsWord;
+
+  /// No description provided for @termsAnd.
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get termsAnd;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @welcomeToAjiriwa.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Ajiriwa'**
+  String get welcomeToAjiriwa;
+
+  /// No description provided for @cvChoiceIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Employers find you through your CV. Choose how you would like to add yours.'**
+  String get cvChoiceIntro;
+
+  /// No description provided for @uploadMyCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload my CV'**
+  String get uploadMyCv;
+
+  /// No description provided for @uploadDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'We read it and fill in your profile for you. You can review everything afterwards.'**
+  String get uploadDescription;
+
+  /// No description provided for @fastestBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest · about 1 minute'**
+  String get fastestBadge;
+
+  /// No description provided for @fillMyself.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll fill it in myself'**
+  String get fillMyself;
+
+  /// No description provided for @fillDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer a few simple questions, one section at a time.'**
+  String get fillDescription;
+
+  /// No description provided for @about5Minutes.
+  ///
+  /// In en, this message translates to:
+  /// **'About 5 minutes'**
+  String get about5Minutes;
+
+  /// No description provided for @cvPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your CV is private until you apply. You can change anything later.'**
+  String get cvPrivate;
+
+  /// No description provided for @allSet.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all set'**
+  String get allSet;
+
+  /// No description provided for @cvReadSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'We read your CV and filled in your profile. Take a quick look, then start finding jobs.'**
+  String get cvReadSuccess;
+
+  /// No description provided for @addMoreDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Add more details in your profile to increase your chances of being found by employers.'**
+  String get addMoreDetails;
+
+  /// No description provided for @reviewEditProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Review & Edit Profile'**
+  String get reviewEditProfile;
+
+  /// No description provided for @uploadYourCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Your CV'**
+  String get uploadYourCv;
+
+  /// No description provided for @readItFills.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll read it and fill in your profile. It only takes a moment.'**
+  String get readItFills;
+
+  /// No description provided for @supportedFormats.
+  ///
+  /// In en, this message translates to:
+  /// **'Supported formats: PDF, DOC, DOCX (max 10 MB)'**
+  String get supportedFormats;
+
+  /// No description provided for @readingCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading your CV…'**
+  String get readingCv;
+
+  /// No description provided for @tapToChooseCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to choose your CV'**
+  String get tapToChooseCv;
+
+  /// No description provided for @leavePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave payment?'**
+  String get leavePayment;
+
+  /// No description provided for @alreadyPaidNote.
+  ///
+  /// In en, this message translates to:
+  /// **'If you\'ve already paid, it will still be applied to your account.'**
+  String get alreadyPaidNote;
+
+  /// No description provided for @stay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get stay;
+
+  /// No description provided for @leave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get leave;
+
+  /// No description provided for @securePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure payment'**
+  String get securePayment;
+
+  /// No description provided for @paymentStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting your payment…'**
+  String get paymentStarting;
+
+  /// No description provided for @paymentFailedTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment could not be completed. Please try again.'**
+  String get paymentFailedTryAgain;
+
+  /// No description provided for @payingFromBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Paying from your balance…'**
+  String get payingFromBalance;
+
+  /// No description provided for @balanceNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your balance payment was not confirmed.'**
+  String get balanceNotConfirmed;
+
+  /// No description provided for @openingSecurePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening the secure payment page…'**
+  String get openingSecurePage;
+
+  /// No description provided for @paymentPageCouldNotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment page could not be opened.'**
+  String get paymentPageCouldNotOpen;
+
+  /// No description provided for @enterMpesaNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your M-Pesa phone number, for example 0712 345 678.'**
+  String get enterMpesaNumber;
+
+  /// No description provided for @checkPhonePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your phone and enter your M-Pesa PIN…'**
+  String get checkPhonePin;
+
+  /// No description provided for @paymentNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment was not confirmed.'**
+  String get paymentNotConfirmed;
+
+  /// No description provided for @checkingPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your payment…'**
+  String get checkingPayment;
+
+  /// No description provided for @getPaymentPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a payment prompt on your phone'**
+  String get getPaymentPrompt;
+
+  /// No description provided for @cardOrMobileMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Card or other mobile money'**
+  String get cardOrMobileMoney;
+
+  /// No description provided for @cardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa, Mastercard and other mobile money services'**
+  String get cardSubtitle;
+
+  /// No description provided for @ajiriwaBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Ajiriwa balance'**
+  String get ajiriwaBalance;
+
+  /// No description provided for @sendRequestToNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll send a payment request to this number.'**
+  String get sendRequestToNumber;
+
+  /// No description provided for @chooseAnotherWay.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another way to pay'**
+  String get chooseAnotherWay;
+
+  /// No description provided for @notHeardBack.
+  ///
+  /// In en, this message translates to:
+  /// **'We haven\'t heard back yet. If you entered your PIN, your payment will be applied in a moment.'**
+  String get notHeardBack;
+
+  /// No description provided for @paymentReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received'**
+  String get paymentReceived;
+
+  /// No description provided for @payOnceForJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay once for this job. No subscription needed.'**
+  String get payOnceForJob;
+
+  /// No description provided for @payOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay once. No subscription needed.'**
+  String get payOnce;
+
+  /// No description provided for @upgradeOnWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade on the website'**
+  String get upgradeOnWebsite;
+
+  /// No description provided for @notNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNow;
+
+  /// No description provided for @notIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'It isn\'t included in your current plan.'**
+  String get notIncluded;
+
+  /// No description provided for @notIncludedPayOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'It isn\'t included in your current plan. You can pay for just this one use, or get a plan.'**
+  String get notIncludedPayOnce;
+
+  /// No description provided for @seeSubscriptionPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'See subscription plans'**
+  String get seeSubscriptionPlans;
+
+  /// No description provided for @couldntOpenWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the website.'**
+  String get couldntOpenWebsite;
+
+  /// No description provided for @featureCvOptimization.
+  ///
+  /// In en, this message translates to:
+  /// **'CV optimization'**
+  String get featureCvOptimization;
+
+  /// No description provided for @featureAiCoverLetters.
+  ///
+  /// In en, this message translates to:
+  /// **'AI cover letters'**
+  String get featureAiCoverLetters;
+
+  /// No description provided for @featureAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-application analysis'**
+  String get featureAnalysis;
+
+  /// No description provided for @subscriptionPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription Plans'**
+  String get subscriptionPlans;
+
+  /// No description provided for @billedMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Billed monthly'**
+  String get billedMonthly;
+
+  /// No description provided for @unlockPremium.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Premium Features'**
+  String get unlockPremium;
+
+  /// No description provided for @premiumHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Get unlimited CV optimizations, AI cover letters, and more with a premium plan.'**
+  String get premiumHint;
+
+  /// No description provided for @paymentSuccessful.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Successful!'**
+  String get paymentSuccessful;
+
+  /// No description provided for @subscriptionActivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subscription has been activated.'**
+  String get subscriptionActivated;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @paymentPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Pending'**
+  String get paymentPending;
+
+  /// No description provided for @loadingSecurePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading secure payment...'**
+  String get loadingSecurePayment;
+
+  /// No description provided for @exitPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit Payment?'**
+  String get exitPayment;
+
+  /// No description provided for @exitPaymentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to exit? Your payment may not be completed.'**
+  String get exitPaymentMessage;
+
+  /// No description provided for @exit.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit'**
+  String get exit;
+
+  /// No description provided for @optimizationStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimization started! This may take ~30 seconds.'**
+  String get optimizationStarted;
+
+  /// No description provided for @tailorHero.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailor your CV to match job requirements'**
+  String get tailorHero;
+
+  /// No description provided for @refinementHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: Add refinement instructions...'**
+  String get refinementHint;
+
+  /// No description provided for @optimizeMyCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimize My CV for this Job'**
+  String get optimizeMyCv;
+
+  /// No description provided for @generatePdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate PDF'**
+  String get generatePdf;
+
+  /// No description provided for @statusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get statusCompleted;
+
+  /// No description provided for @statusProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing'**
+  String get statusProcessing;
+
+  /// No description provided for @statusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get statusFailed;
+
+  /// No description provided for @deleteOptimization.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Optimization'**
+  String get deleteOptimization;
+
+  /// No description provided for @deleteOptimizationConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this CV optimization?'**
+  String get deleteOptimizationConfirm;
+
+  /// No description provided for @cvEmptyForJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tailored CVs for this job will appear here.'**
+  String get cvEmptyForJob;
+
+  /// No description provided for @cvEmptyGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'Open a job and tap \"Optimize CV for this Job\" to tailor your CV to it.'**
+  String get cvEmptyGeneral;
+
+  /// No description provided for @optimizedReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your optimized CV is ready!'**
+  String get optimizedReady;
+
+  /// No description provided for @tapToOpenPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap below to open the PDF'**
+  String get tapToOpenPdf;
+
+  /// No description provided for @openPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Open PDF'**
+  String get openPdf;
+
+  /// No description provided for @aiOptimizing.
+  ///
+  /// In en, this message translates to:
+  /// **'AI is optimizing your CV...'**
+  String get aiOptimizing;
+
+  /// No description provided for @applicationWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Application withdrawn successfully'**
+  String get applicationWithdrawn;
+
+  /// No description provided for @applicationDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Application Details'**
+  String get applicationDetails;
+
+  /// No description provided for @couldntLoadApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this application'**
+  String get couldntLoadApplication;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get somethingWentWrong;
+
+  /// No description provided for @applicationStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Application Status'**
+  String get applicationStatusTitle;
+
+  /// No description provided for @draftSavedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft saved'**
+  String get draftSavedLabel;
+
+  /// No description provided for @appliedOnShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied on'**
+  String get appliedOnShort;
+
+  /// No description provided for @coverLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover Letter'**
+  String get coverLetter;
+
+  /// No description provided for @attachedDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Attached Documents'**
+  String get attachedDocuments;
+
+  /// No description provided for @statusHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Status History'**
+  String get statusHistory;
+
+  /// No description provided for @processingDots.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing...'**
+  String get processingDots;
+
+  /// No description provided for @withdrawApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw Application'**
+  String get withdrawApplication;
+
+  /// No description provided for @interviewFaceToFace.
+  ///
+  /// In en, this message translates to:
+  /// **'Face to Face'**
+  String get interviewFaceToFace;
+
+  /// No description provided for @interviewTelephone.
+  ///
+  /// In en, this message translates to:
+  /// **'Telephone'**
+  String get interviewTelephone;
+
+  /// No description provided for @interviewVirtual.
+  ///
+  /// In en, this message translates to:
+  /// **'Virtual'**
+  String get interviewVirtual;
+
+  /// No description provided for @interview.
+  ///
+  /// In en, this message translates to:
+  /// **'Interview'**
+  String get interview;
+
+  /// No description provided for @interviewScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Interview Scheduled'**
+  String get interviewScheduled;
+
+  /// No description provided for @virtualMeetingLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Virtual meeting link available'**
+  String get virtualMeetingLink;
+
+  /// No description provided for @preparationTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparation Tips'**
+  String get preparationTips;
+
+  /// No description provided for @likelyQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely Questions'**
+  String get likelyQuestions;
+
+  /// No description provided for @questionsToAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions to Ask'**
+  String get questionsToAsk;
+
+  /// No description provided for @refreshTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh Tips'**
+  String get refreshTips;
+
+  /// No description provided for @generatingTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Generating personalised tips...'**
+  String get generatingTips;
+
+  /// No description provided for @tipsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Get AI-powered tips, likely interview questions, and smart questions to ask the interviewer.'**
+  String get tipsIntro;
+
+  /// No description provided for @generatePrepTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate Prep Tips'**
+  String get generatePrepTips;
+
+  /// No description provided for @withdrawConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to withdraw your application? This action cannot be undone.'**
+  String get withdrawConfirm;
+
+  /// No description provided for @withdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get withdraw;
+
+  /// No description provided for @finishBeforeCloses.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish and submit before the job closes.'**
+  String get finishBeforeCloses;
+
+  /// No description provided for @jobClosedDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'This job has closed, so this draft can no longer be submitted.'**
+  String get jobClosedDraft;
+
+  /// No description provided for @continueApplicationLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue application'**
+  String get continueApplicationLong;
+
+  /// No description provided for @notSpecified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not specified'**
+  String get notSpecified;
+
+  /// No description provided for @jobDetailsNotLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: Job details not loaded'**
+  String get jobDetailsNotLoaded;
+
+  /// No description provided for @jobDetailsNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: Job details not available'**
+  String get jobDetailsNotAvailable;
+
+  /// No description provided for @applicationUrlMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: Application URL not available'**
+  String get applicationUrlMissing;
+
+  /// No description provided for @jobApplicationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Job Application'**
+  String get jobApplicationTitle;
+
+  /// No description provided for @applicationInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Application Instructions'**
+  String get applicationInstructions;
+
+  /// No description provided for @followedInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'I followed the instructions'**
+  String get followedInstructions;
+
+  /// No description provided for @appliedViaInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied via instructions'**
+  String get appliedViaInstructions;
+
+  /// No description provided for @invalidJobId.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: Invalid Job ID'**
+  String get invalidJobId;
+
+  /// No description provided for @applicationEmailMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: Application email not available'**
+  String get applicationEmailMissing;
+
+  /// No description provided for @applicationSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Application Submitted'**
+  String get applicationSubmitted;
+
+  /// No description provided for @applicationSubmittedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your application has been submitted successfully.'**
+  String get applicationSubmittedSuccess;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get ok;
+
+  /// No description provided for @failedToLoadPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load webpage'**
+  String get failedToLoadPage;
+
+  /// No description provided for @didYouApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you apply?'**
+  String get didYouApply;
+
+  /// No description provided for @didYouCompleteExternal.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you complete the application on the external website?'**
+  String get didYouCompleteExternal;
+
+  /// No description provided for @noIDidnt.
+  ///
+  /// In en, this message translates to:
+  /// **'No, I didn\'t'**
+  String get noIDidnt;
+
+  /// No description provided for @yesIApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, I applied'**
+  String get yesIApplied;
+
+  /// No description provided for @niceToMeetYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice to meet you, {name}'**
+  String niceToMeetYou(String name);
+
+  /// No description provided for @welcomeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome, {name}'**
+  String welcomeName(String name);
+
+  /// No description provided for @balanceAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available: {amount}'**
+  String balanceAvailable(String amount);
+
+  /// No description provided for @balanceNotEnough.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough: you have {amount}'**
+  String balanceNotEnough(String amount);
+
+  /// No description provided for @payAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String payAmount(String amount);
+
+  /// No description provided for @payAmountOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount} once'**
+  String payAmountOnce(String amount);
+
+  /// No description provided for @unlockFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock {feature}'**
+  String unlockFeature(String feature);
+
+  /// No description provided for @featureNotSwitchedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{feature} isn\'t switched on for your account.'**
+  String featureNotSwitchedOn(String feature);
+
+  /// No description provided for @subscribeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe to {plan}'**
+  String subscribeTo(String plan);
+
+  /// No description provided for @paymentStatusLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payment status: {status}. Please check back later.'**
+  String paymentStatusLater(String status);
+
+  /// No description provided for @optimizedCvVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimized CV v{version}'**
+  String optimizedCvVersion(int version);
+
+  /// No description provided for @cannotOpenFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot open {name}'**
+  String cannotOpenFile(String name);
+
+  /// No description provided for @openUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Open until {date}'**
+  String openUntil(String date);
+
+  /// No description provided for @fromAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'From {amount}'**
+  String fromAmount(String amount);
+
+  /// No description provided for @upToAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {amount}'**
+  String upToAmount(String amount);
+
+  /// No description provided for @couldNotLaunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not launch {url}'**
+  String couldNotLaunch(String url);
+
+  /// No description provided for @uploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading…'**
+  String get uploading;
+
+  /// No description provided for @processingEllipsis.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing…'**
+  String get processingEllipsis;
+
+  /// No description provided for @aboutAjiriwaText.
+  ///
+  /// In en, this message translates to:
+  /// **'Ajiriwa is a job board platform connecting job seekers with employers across Africa.'**
+  String get aboutAjiriwaText;
+
+  /// No description provided for @profilePercentComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile is {percent}% complete'**
+  String profilePercentComplete(int percent);
+
+  /// No description provided for @couldNotOpenUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open {url}'**
+  String couldNotOpenUrl(String url);
+
+  /// No description provided for @statusLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Status: {status}'**
+  String statusLine(String status);
 }
 
 class _AppLocalizationsDelegate

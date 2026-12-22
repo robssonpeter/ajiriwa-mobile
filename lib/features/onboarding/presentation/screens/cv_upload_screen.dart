@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -65,7 +66,7 @@ class _CvUploadScreenState extends State<CvUploadScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Upload Your CV'),
+          title: Text(context.l10n.uploadYourCv),
           leading: BackButton(onPressed: () => context.pop()),
         ),
         body: BlocBuilder<OnboardingBloc, OnboardingState>(
@@ -79,10 +80,10 @@ class _CvUploadScreenState extends State<CvUploadScreen> {
                 children: [
                   const StepProgress(current: 1),
                   const SizedBox(height: 28),
-                  Text('Upload your CV', style: Theme.of(context).textTheme.headlineSmall),
+                  Text(context.l10n.uploadYourCv, style: Theme.of(context).textTheme.headlineSmall),
                   const SizedBox(height: 6),
                   Text(
-                    "We'll read it and fill in your profile. It only takes a moment.",
+                    context.l10n.readItFills,
                     style: TextStyle(
                       fontSize: 15,
                       color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -116,7 +117,7 @@ class _CvUploadScreenState extends State<CvUploadScreen> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Supported formats: PDF, DOC, DOCX (max 10 MB)',
+                    context.l10n.supportedFormats,
                     style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12),
                     textAlign: TextAlign.center,
                   ),
@@ -132,7 +133,7 @@ class _CvUploadScreenState extends State<CvUploadScreen> {
                             child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                           )
                         : const Icon(Icons.cloud_upload_rounded),
-                    label: Text(isBusy ? _busyLabel(state) : 'Upload my CV'),
+                    label: Text(isBusy ? _busyLabel(state) : context.l10n.uploadMyCv),
                     style: FilledButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -158,9 +159,9 @@ class _CvUploadScreenState extends State<CvUploadScreen> {
   }
 
   String _busyLabel(OnboardingState state) {
-    if (state is CvUploading) return 'Uploading…';
-    if (state is CvUploaded || state is CvParsing) return 'Reading your CV…';
-    return 'Processing…';
+    if (state is CvUploading) return context.l10n.uploading;
+    if (state is CvUploaded || state is CvParsing) return context.l10n.readingCv;
+    return context.l10n.processingEllipsis;
   }
 
   Widget _buildDropZone() {
@@ -169,7 +170,7 @@ class _CvUploadScreenState extends State<CvUploadScreen> {
       children: [
         Icon(Icons.upload_file_rounded, size: 48, color: Theme.of(context).colorScheme.onSurfaceVariant),
         const SizedBox(height: 12),
-        const Text('Tap to choose your CV', style: TextStyle(fontWeight: FontWeight.w700)),
+        Text(context.l10n.tapToChooseCv, style: TextStyle(fontWeight: FontWeight.w700)),
         const SizedBox(height: 4),
         Text('PDF, DOC or DOCX',
             style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 13)),
@@ -198,7 +199,7 @@ class _CvUploadScreenState extends State<CvUploadScreen> {
         TextButton.icon(
           onPressed: _pickFile,
           icon: const Icon(Icons.swap_horiz, size: 16),
-          label: const Text('Change file'),
+          label: Text(context.l10n.changeFile),
           style: TextButton.styleFrom(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           ),

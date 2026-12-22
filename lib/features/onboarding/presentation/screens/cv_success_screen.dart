@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/navigation/app_router.dart';
@@ -72,13 +73,13 @@ class _CvSuccessScreenState extends State<CvSuccessScreen>
               ),
               const SizedBox(height: 24),
               Text(
-                "You're all set",
+                context.l10n.allSet,
                 style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
               Text(
-                'We read your CV and filled in your profile. Take a quick look, then start finding jobs.',
+                context.l10n.cvReadSuccess,
                 style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                 textAlign: TextAlign.center,
               ),
@@ -143,7 +144,7 @@ class _CvSuccessScreenState extends State<CvSuccessScreen>
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          'Add more details in your profile to increase your chances of being found by employers.',
+                          context.l10n.addMoreDetails,
                           style: TextStyle(color: Colors.orange.shade700, fontSize: 13),
                         ),
                       ),
@@ -158,7 +159,7 @@ class _CvSuccessScreenState extends State<CvSuccessScreen>
               FilledButton.icon(
                 onPressed: () => context.go(AppRouter.jobsPath),
                 icon: const Icon(Icons.search),
-                label: const Text('Browse Jobs'),
+                label: Text(context.l10n.browseJobs),
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 16),
                   textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
@@ -168,7 +169,7 @@ class _CvSuccessScreenState extends State<CvSuccessScreen>
               OutlinedButton.icon(
                 onPressed: () => context.go(AppRouter.resumeEditPath),
                 icon: const Icon(Icons.edit_outlined),
-                label: const Text('Review & Edit Profile'),
+                label: Text(context.l10n.reviewEditProfile),
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 14),
                 ),

@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/utils/money.dart';
@@ -37,7 +38,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
           icon: const Icon(Icons.arrow_back, size: 24),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: const Text('Subscription Plans',
+        title: Text(context.l10n.subscriptionPlans,
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF1F2937))),
       ),
       body: BlocConsumer<CvOptimizationBloc, CvOptimizationState>(
@@ -81,8 +82,8 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     final api = sl<PaymentsApi>();
     final paid = await showPaymentSheet(
       context,
-      title: 'Subscribe to ${plan.name}',
-      subtitle: 'Billed monthly',
+      title: context.l10n.subscribeTo(plan.name),
+      subtitle: context.l10n.billedMonthly,
       amount: plan.effectivePrice,
       allowBalance: false,
       start: (method, phone) => api.payPlan(plan.id, method, phone: phone),
@@ -137,11 +138,11 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             child: const Icon(Icons.workspace_premium_rounded, color: AppTheme.primaryColor, size: 32),
           ),
           const SizedBox(height: 14),
-          const Text('Unlock Premium Features',
+          Text(context.l10n.unlockPremium,
               style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
-          const Text(
-            'Get unlimited CV optimizations, AI cover letters, and more with a premium plan.',
+          Text(
+            context.l10n.premiumHint,
             textAlign: TextAlign.center,
             style: TextStyle(color: Colors.white60, fontSize: 13, height: 1.5),
           ),
@@ -283,7 +284,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                       textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
                     ),
-                    child: Text('Subscribe to ${plan.name}'),
+                    child: Text(context.l10n.subscribeTo(plan.name)),
                   ),
                 ),
               ],
@@ -308,7 +309,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             ElevatedButton(
               onPressed: () => context.read<CvOptimizationBloc>().add(const LoadSubscriptionPlans()),
               style: ElevatedButton.styleFrom(backgroundColor: AppTheme.primaryDeep, foregroundColor: Colors.white),
-              child: const Text('Retry'),
+              child: Text(context.l10n.retry),
             ),
           ],
         ),
@@ -387,7 +388,7 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
     final status = uri.queryParameters['payment_status'] ?? '';
 
     if (status.toLowerCase() == 'completed' || status.toLowerCase() == 'success') {
-      _showPaymentResult(true, 'Payment Successful!', 'Your subscription has been activated.');
+      _showPaymentResult(true, context.l10n.paymentSuccessful, context.l10n.subscriptionActivated);
     } else if (status.isNotEmpty) {
       context.read<CvOptimizationBloc>().add(CheckPaymentStatus(trackingId));
     }
@@ -431,7 +432,7 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
-              child: const Text('Done'),
+              child: Text(context.l10n.done),
             ),
           ),
         ],
@@ -446,10 +447,10 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
         if (state is PaymentStatusChecked) {
           _showPaymentResult(
             state.isCompleted,
-            state.isCompleted ? 'Payment Successful!' : 'Payment Pending',
+            state.isCompleted ? context.l10n.paymentSuccessful : context.l10n.paymentPending,
             state.isCompleted
-                ? 'Your subscription has been activated.'
-                : 'Your payment status: ${state.status}. Please check back later.',
+                ? context.l10n.subscriptionActivated
+                : context.l10n.paymentStatusLater(state.status),
           );
         }
       },
@@ -461,7 +462,7 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
             icon: const Icon(Icons.close_rounded),
             onPressed: () => _confirmExit(context),
           ),
-          title: const Text('Secure Payment',
+          title: Text(context.l10n.securePayment,
               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Color(0xFF1F2937))),
           actions: [
             if (!_isLoading)
@@ -481,7 +482,7 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
                   children: [
                     CircularProgressIndicator(color: AppTheme.primaryColor),
                     SizedBox(height: 16),
-                    Text('Loading secure payment...', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+                    Text(context.l10n.loadingSecurePayment, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
                   ],
                 ),
               ),
@@ -496,16 +497,16 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('Exit Payment?'),
-        content: const Text('Are you sure you want to exit? Your payment may not be completed.'),
+        title: Text(context.l10n.exitPayment),
+        content: Text(context.l10n.exitPaymentMessage),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Stay')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(context.l10n.stay)),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               Navigator.of(context).pop();
             },
-            child: const Text('Exit', style: TextStyle(color: Colors.red)),
+            child: Text(context.l10n.exit, style: TextStyle(color: Colors.red)),
           ),
         ],
       ),

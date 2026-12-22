@@ -1,3 +1,4 @@
+import '../../../core/l10n/locale_controller.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -76,7 +77,7 @@ class _PaymentSheetState extends State<_PaymentSheet> {
   final _phone = TextEditingController();
   _Step _step = _Step.choose;
   String? _error;
-  String _workingText = 'Starting your payment…';
+  String? _workingText;
   double? _balance;
 
   @override
@@ -123,7 +124,7 @@ class _PaymentSheetState extends State<_PaymentSheet> {
           ? error.message
           : error is NetworkException
               ? error.message
-              : 'The payment could not be completed. Please try again.';
+              : context.l10n.paymentFailedTryAgain;
     });
   }
 
@@ -131,11 +132,11 @@ class _PaymentSheetState extends State<_PaymentSheet> {
     setState(() {
       _error = null;
       _step = _Step.working;
-      _workingText = 'Paying from your balance…';
+      _workingText = context.l10n.payingFromBalance;
     });
     try {
       final result = await widget.start(PayMethod.balance, null);
-      result.completed ? _finish() : _fail(ServerException('Your balance payment was not confirmed.'));
+      result.completed ? _finish() : _fail(ServerException(context.l10n.balanceNotConfirmed));
     } catch (e) {
       _fail(e);
     }
@@ -145,13 +146,13 @@ class _PaymentSheetState extends State<_PaymentSheet> {
     setState(() {
       _error = null;
       _step = _Step.working;
-      _workingText = 'Opening the secure payment page…';
+      _workingText = context.l10n.openingSecurePage;
     });
     try {
       final result = await widget.start(PayMethod.card, null);
       if (result.completed) return _finish();
       final url = result.redirectUrl;
-      if (url == null) throw ServerException('The payment page could not be opened.');
+      if (url == null) throw ServerException(context.l10n.paymentPageCouldNotOpen);
       if (!mounted) return;
       final ok = await Navigator.of(context).push<bool>(MaterialPageRoute(
         builder: (_) => HostedPaymentScreen(url: url, trackingId: result.trackingId, api: widget.api),
@@ -173,19 +174,19 @@ class _PaymentSheetState extends State<_PaymentSheet> {
   Future<void> _payMpesa() async {
     final phone = _phone.text.trim();
     if (phone.replaceAll(RegExp(r'\D'), '').length < 9) {
-      setState(() => _error = 'Enter your M-Pesa phone number, for example 0712 345 678.');
+      setState(() => _error = context.l10n.enterMpesaNumber);
       return;
     }
     await _rememberPhone();
     setState(() {
       _error = null;
       _step = _Step.working;
-      _workingText = 'Check your phone and enter your M-Pesa PIN…';
+      _workingText = context.l10n.checkPhonePin;
     });
     try {
       final result = await widget.start(PayMethod.mpesa, phone);
       if (!mounted) return;
-      result.completed ? _finish() : _fail(ServerException(result.message ?? 'The payment was not confirmed.'));
+      result.completed ? _finish() : _fail(ServerException(result.message ?? context.l10n.paymentNotConfirmed));
     } on NetworkException {
       // The answer may have been lost on the way back even though the customer paid.
       if (mounted) setState(() => _step = _Step.mpesaUnconfirmed);
@@ -200,7 +201,7 @@ class _PaymentSheetState extends State<_PaymentSheet> {
   Future<void> _recheck() async {
     setState(() {
       _step = _Step.working;
-      _workingText = 'Checking your payment…';
+      _workingText = context.l10n.checkingPayment;
     });
     final paid = await widget.confirmPaid?.call() ?? false;
     if (!mounted) return;
@@ -230,7 +231,7 @@ class _PaymentSheetState extends State<_PaymentSheet> {
                     if (_canClose)
                       IconButton(
                         icon: const Icon(Icons.close),
-                        tooltip: 'Close',
+                        tooltip: context.l10n.close,
                         onPressed: () => Navigator.of(context).pop(false),
                       ),
                   ],
@@ -264,7 +265,7 @@ class _PaymentSheetState extends State<_PaymentSheet> {
           _MethodTile(
             icon: Icons.phone_android,
             title: 'M-Pesa',
-            subtitle: 'Get a payment prompt on your phone',
+            subtitle: context.l10n.getPaymentPrompt,
             onTap: () => setState(() {
               _error = null;
               _step = _Step.mpesaPhone;
@@ -273,16 +274,16 @@ class _PaymentSheetState extends State<_PaymentSheet> {
           const SizedBox(height: 10),
           _MethodTile(
             icon: Icons.credit_card,
-            title: 'Card or other mobile money',
-            subtitle: 'Visa, Mastercard and other mobile money services',
+            title: context.l10n.cardOrMobileMoney,
+            subtitle: context.l10n.cardSubtitle,
             onTap: _payCard,
           ),
           if (widget.allowBalance && balance != null && balance > 0) ...[
             const SizedBox(height: 10),
             _MethodTile(
               icon: Icons.account_balance_wallet_outlined,
-              title: 'Ajiriwa balance',
-              subtitle: enough ? 'Available: ${formatTzs(balance)}' : 'Not enough: you have ${formatTzs(balance)}',
+              title: context.l10n.ajiriwaBalance,
+              subtitle: enough ? context.l10n.balanceAvailable(formatTzs(balance)) : context.l10n.balanceNotEnough(formatTzs(balance)),
               onTap: enough ? _payBalance : null,
             ),
           ],
@@ -295,22 +296,22 @@ class _PaymentSheetState extends State<_PaymentSheet> {
             controller: _phone,
             keyboardType: TextInputType.phone,
             autofocus: true,
-            decoration: const InputDecoration(
+            decoration: InputDecoration(
               labelText: 'M-Pesa phone number',
               hintText: '0712 345 678',
-              helperText: "We'll send a payment request to this number.",
+              helperText: context.l10n.sendRequestToNumber,
               prefixIcon: Icon(Icons.phone_outlined),
             ),
             onSubmitted: (_) => _payMpesa(),
           ),
           const SizedBox(height: 16),
-          ElevatedButton(onPressed: _payMpesa, child: Text('Pay ${formatTzs(widget.amount)}')),
+          ElevatedButton(onPressed: _payMpesa, child: Text(context.l10n.payAmount(formatTzs(widget.amount)))),
           TextButton(
             onPressed: () => setState(() {
               _error = null;
               _step = _Step.choose;
             }),
-            child: const Text('Choose another way to pay'),
+            child: Text(context.l10n.chooseAnotherWay),
           ),
         ];
 
@@ -319,14 +320,14 @@ class _PaymentSheetState extends State<_PaymentSheet> {
           const SizedBox(height: 12),
           const Center(child: CircularProgressIndicator()),
           const SizedBox(height: 16),
-          Text(_workingText, textAlign: TextAlign.center, style: TextStyle(color: scheme.onSurfaceVariant)),
+          Text(_workingText ?? context.l10n.paymentStarting, textAlign: TextAlign.center, style: TextStyle(color: scheme.onSurfaceVariant)),
           const SizedBox(height: 12),
         ];
 
       case _Step.mpesaUnconfirmed:
         return [
           Text(
-            "We haven't heard back yet. If you entered your PIN, your payment will be applied in a moment.",
+            context.l10n.notHeardBack,
             style: TextStyle(color: scheme.onSurfaceVariant, height: 1.4),
           ),
           const SizedBox(height: 16),
@@ -334,7 +335,7 @@ class _PaymentSheetState extends State<_PaymentSheet> {
             ElevatedButton(onPressed: _recheck, child: const Text("I've paid, check again")),
           TextButton(
             onPressed: () => setState(() => _step = _Step.mpesaPhone),
-            child: const Text('Try again'),
+            child: Text(context.l10n.tryAgain),
           ),
         ];
 
@@ -343,7 +344,7 @@ class _PaymentSheetState extends State<_PaymentSheet> {
           const SizedBox(height: 8),
           const Center(child: Icon(Icons.check_circle_rounded, size: 64, color: AppTheme.primaryColor)),
           const SizedBox(height: 12),
-          Text('Payment received', textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+          Text(context.l10n.paymentReceived, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 12),
         ];
     }
