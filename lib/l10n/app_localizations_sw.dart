@@ -3111,4 +3111,39 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get closeTooltip => 'Funga';
+
+  @override
+  String get employerMessages => 'Ujumbe kutoka kwa mwajiri';
+
+  @override
+  String get youLabel => 'Wewe';
+
+  @override
+  String get actionNeeded => 'Hatua inahitajika';
+
+  @override
+  String get showFullMessage => 'Onyesha ujumbe wote';
+
+  @override
+  String get hideFullMessage => 'Ficha';
+
+  @override
+  String get replyInterview => 'Mwaliko wa usaili';
+
+  @override
+  String get replyRejected => 'Hukuchaguliwa';
+
+  @override
+  String get replyOffer => 'Ofa ya kazi';
+
+  @override
+  String get replyShortlisted => 'Umechaguliwa awali';
+
+  @override
+  String get replyAcknowledged => 'Ombi limepokelewa';
+
+  @override
+  String fromLabel(String name) {
+    return 'Kutoka kwa $name';
+  }
 }

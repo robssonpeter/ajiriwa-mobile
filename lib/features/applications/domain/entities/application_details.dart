@@ -59,6 +59,9 @@ class ApplicationDetails extends Equatable {
   /// Schedule information
   final dynamic schedule;
 
+  /// The conversation with the employer, oldest first.
+  final List<EmployerReply> replies;
+
   /// Constructor
   const ApplicationDetails({
     required this.id,
@@ -80,6 +83,7 @@ class ApplicationDetails extends Equatable {
     required this.screeningResponses,
     required this.logs,
     this.schedule,
+    this.replies = const [],
   });
 
   @override
@@ -103,7 +107,61 @@ class ApplicationDetails extends Equatable {
     screeningResponses,
     logs,
     schedule,
+    replies,
   ];
+}
+
+/// One message in the conversation with the employer.
+class EmployerReply extends Equatable {
+  final int id;
+
+  /// 'employer' or 'candidate'.
+  final String direction;
+  final String fromName;
+  final String subject;
+  final String body;
+
+  /// A short plain-language reading of the message, when the server has one.
+  final String summary;
+
+  /// What the message amounts to: interview, rejected, offer, shortlisted, acknowledged, ...
+  final String outcome;
+
+  /// What the employer is waiting for, if anything.
+  final String actionRequired;
+  final DateTime? receivedAt;
+
+  const EmployerReply({
+    required this.id,
+    required this.direction,
+    required this.fromName,
+    required this.subject,
+    required this.body,
+    required this.summary,
+    required this.outcome,
+    required this.actionRequired,
+    this.receivedAt,
+  });
+
+  bool get fromCandidate => direction == 'candidate';
+
+  factory EmployerReply.fromJson(Map<String, dynamic> json) {
+    String s(String key) => json[key]?.toString().trim() ?? '';
+    return EmployerReply(
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      direction: s('direction'),
+      fromName: s('from_name').isNotEmpty ? s('from_name') : s('from_address'),
+      subject: s('subject'),
+      body: s('body'),
+      summary: s('summary'),
+      outcome: s('outcome'),
+      actionRequired: s('action_required'),
+      receivedAt: DateTime.tryParse(s('received_at'))?.toLocal(),
+    );
+  }
+
+  @override
+  List<Object?> get props => [id, direction, fromName, subject, body, summary, outcome, actionRequired, receivedAt];
 }
 
 /// Application attachment entity

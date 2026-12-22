@@ -39,6 +39,7 @@ class ApplicationDetailsModel extends ApplicationDetails {
     required super.screeningResponses,
     required super.logs,
     super.schedule,
+    super.replies,
   });
 
   /// Create a model from JSON
@@ -81,6 +82,16 @@ class ApplicationDetailsModel extends ApplicationDetails {
           .toList(),
       logs: json['logs'] as List<dynamic>? ?? [],
       schedule: json['schedule'],
+      replies: (json['replies'] as List<dynamic>? ?? const [])
+          .map((reply) {
+            try {
+              return EmployerReply.fromJson(_m(reply));
+            } catch (_) {
+              return null; // one odd message should not hide the application
+            }
+          })
+          .whereType<EmployerReply>()
+          .toList(),
     );
   }
 

@@ -1538,5 +1538,23 @@
   "goBackTooltip": "Back",
   "goForwardTooltip": "Forward",
   "reloadTooltip": "Reload",
-  "closeTooltip": "Close"
+  "closeTooltip": "Close",
+  "employerMessages": "Messages from the employer",
+  "youLabel": "You",
+  "actionNeeded": "Action needed",
+  "showFullMessage": "Show full message",
+  "hideFullMessage": "Hide",
+  "replyInterview": "Interview invitation",
+  "replyRejected": "Not selected",
+  "replyOffer": "Job offer",
+  "replyShortlisted": "Shortlisted",
+  "replyAcknowledged": "Application received",
+  "fromLabel": "From {name}",
+  "@fromLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }
