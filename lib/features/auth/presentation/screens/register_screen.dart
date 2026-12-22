@@ -187,7 +187,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               const Expanded(child: Divider()),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: Text('or use your email', style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13)),
+                child: Text(context.l10n.orUseEmail, style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13)),
               ),
               const Expanded(child: Divider()),
             ],

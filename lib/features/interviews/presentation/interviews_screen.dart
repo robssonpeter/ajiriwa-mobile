@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/di/injection_container.dart' as di;
@@ -138,6 +139,10 @@ String typeLabel(BuildContext context, Interview interview) =>
       _ => interview.typeLabel,
     };
 
+/// "Thursday, 24 December 2026" in the app's language (the server's wording is always English).
+String interviewDateLabel(BuildContext context, DateTime date) =>
+    DateFormat.yMMMMEEEEd(Localizations.localeOf(context).toString()).format(date);
+
 /// "Today", "Tomorrow" or "In 3 days"; nothing once the day has passed.
 String? countdownLabel(BuildContext context, Interview interview,
     {DateTime? now}) {
@@ -172,7 +177,10 @@ class InterviewCard extends StatelessWidget {
                 .isBefore(DateTime.now().subtract(const Duration(hours: 2))));
 
     final when = [
-      if (interview.formattedDate.isNotEmpty) interview.formattedDate,
+      if (interview.startsAt != null)
+        interviewDateLabel(context, interview.startsAt!)
+      else if (interview.formattedDate.isNotEmpty)
+        interview.formattedDate,
       if (interview.hasTime && interview.startsAt != null)
         TimeOfDay.fromDateTime(interview.startsAt!).format(context),
     ].join(' · ');

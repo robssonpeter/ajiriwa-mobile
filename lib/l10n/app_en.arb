@@ -1486,5 +1486,10 @@
         "type": "int"
       }
     }
-  }
+  },
+  "stepAccount": "Account",
+  "stepYourCv": "Your CV",
+  "stepDone": "Done",
+  "orUseEmail": "or use your email",
+  "doThisLater": "I'll do this later"
 }

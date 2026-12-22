@@ -543,6 +543,8 @@ class AppRouter {
     if (path.startsWith('/application')) return applicationsTabIndex;
     if (path.startsWith(savedJobsPath)) return savedJobsTabIndex;
     if (path.startsWith(profilePath)) return profileTabIndex;
+    // Reached from the profile menu
+    if (path.startsWith(interviewsPath)) return profileTabIndex;
     // Resume view and edit screens belong to the Profile tab
     if (path.startsWith('/resume')) return profileTabIndex;
     return dashboardTabIndex; // Default to dashboard

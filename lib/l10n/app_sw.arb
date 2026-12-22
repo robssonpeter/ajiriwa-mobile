@@ -947,5 +947,10 @@
         "type": "int"
       }
     }
-  }
+  },
+  "stepAccount": "Akaunti",
+  "stepYourCv": "CV yako",
+  "stepDone": "Imekamilika",
+  "orUseEmail": "au tumia barua pepe",
+  "doThisLater": "Nitafanya hii baadaye"
 }

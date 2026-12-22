@@ -1,4 +1,5 @@
 import 'package:ajiriwa/core/di/injection_container.dart' as di;
+import 'package:ajiriwa/core/navigation/app_router.dart';
 import 'package:ajiriwa/features/interviews/data/interviews_api.dart';
 import 'package:ajiriwa/features/interviews/domain/interview.dart';
 import 'package:ajiriwa/features/interviews/presentation/interviews_screen.dart';
@@ -152,6 +153,10 @@ void main() {
     });
   });
 
+  test('My Interviews keeps the Profile tab lit, since that is where it is opened from', () {
+    expect(AppRouter.getTabIndex(AppRouter.interviewsPath), AppRouter.profileTabIndex);
+  });
+
   group('screen', () {
     late FakeApi api;
 
@@ -254,6 +259,13 @@ void main() {
       expect(find.text('Past'), findsOneWidget);
       expect(find.text("Confirm I'll attend"), findsNothing);
       expect(find.text('Prepare'), findsNothing);
+    });
+
+    testWidgets('the date is written in the app language, not the server\'s English', (tester) async {
+      await open(tester, [scheduled(date: '2026-12-24')], locale: const Locale('sw'));
+
+      expect(find.textContaining('Desemba'), findsOneWidget);
+      expect(find.textContaining('December'), findsNothing);
     });
 
     testWidgets('speaks Swahili', (tester) async {
