@@ -1,3 +1,6 @@
+import '../linkedin_sign_in.dart';
+import 'package:flutter_web_auth_2/flutter_web_auth_2.dart';
+import 'package:flutter/services.dart';
 import '../../../../core/l10n/failure_text.dart';
 import 'package:flutter/foundation.dart';
 import '../google_sign_in_setup.dart';
@@ -208,6 +211,43 @@ class AuthDataSourceImpl implements AuthDataSource {
     }
   }
 
+  @override
+  Future<UserModel> loginWithLinkedIn() async {
+    final verifier = LinkedInSignIn.newVerifier();
+
+    final String callback;
+    try {
+      callback = await FlutterWebAuth2.authenticate(
+        url: LinkedInSignIn.startUri(verifier).toString(),
+        callbackUrlScheme: LinkedInSignIn.callbackScheme,
+      );
+    } on PlatformException catch (e) {
+      // Closing the browser sheet is not an error worth shouting about
+      if (e.code == 'CANCELED') {
+        throw AuthException(FailureText.localize('Social sign-in cancelled'));
+      }
+      throw AuthException(FailureText.localize('Social sign-in failed'));
+    }
+
+    final result = LinkedInSignIn.parseCallback(Uri.parse(callback));
+    if (!result.ok) {
+      throw AuthException(FailureText.localize(
+          result.failure == LinkedInFailure.cancelled ? 'Social sign-in cancelled' : 'Social sign-in failed'));
+    }
+
+    final dynamic response;
+    try {
+      response = await apiClient.post(
+        '/auth/social/exchange',
+        data: {'code': result.code, 'verifier': verifier},
+        headers: {'Accept': 'application/json'},
+      );
+    } on AuthException {
+      throw AuthException(FailureText.localize('Social sign-in failed'));
+    }
+    return _finishSignIn(response);
+  }
+
   /// Shared logic: send the provider ID token to the backend and
   /// return a fully authenticated [UserModel] with a Sanctum token.
   Future<UserModel> _socialLogin({
@@ -232,6 +272,11 @@ class AuthDataSourceImpl implements AuthDataSource {
       throw AuthException(FailureText.localize('Social sign-in failed'));
     }
 
+    return _finishSignIn(response);
+  }
+
+  /// The login response of the server (user + token) saved as the signed-in user.
+  Future<UserModel> _finishSignIn(dynamic response) async {
     final userData = response['user'] as Map<String, dynamic>;
     final userMap = {
       ...userData,

@@ -1558,5 +1558,6 @@
     }
   },
   "errSocialSignIn": "We couldn't sign you in with that account. Please try again.",
-  "errSocialCancelled": "Sign-in was cancelled."
+  "errSocialCancelled": "Sign-in was cancelled.",
+  "continueWithLinkedIn": "Continue with LinkedIn"
 }

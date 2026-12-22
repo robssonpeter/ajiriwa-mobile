@@ -282,6 +282,18 @@ class _LoginScreenState extends State<LoginScreen> {
             side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
           ),
         ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          icon: const Icon(Icons.business_center_outlined, size: 20),
+          label: Text(context.l10n.continueWithLinkedIn),
+          onPressed: _isLoading
+              ? null
+              : () => context.read<AuthBloc>().add(LoginWithLinkedInEvent()),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: Theme.of(context).colorScheme.onSurface,
+            side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+          ),
+        ),
         if (Platform.isIOS) ...[
           const SizedBox(height: 12),
           OutlinedButton.icon(

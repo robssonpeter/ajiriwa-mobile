@@ -1012,5 +1012,6 @@
   "replyAcknowledged": "Ombi limepokelewa",
   "fromLabel": "Kutoka kwa {name}",
   "errSocialSignIn": "Hatukuweza kukuingiza kwa akaunti hiyo. Tafadhali jaribu tena.",
-  "errSocialCancelled": "Umeghairi kuingia."
+  "errSocialCancelled": "Umeghairi kuingia.",
+  "continueWithLinkedIn": "Endelea na LinkedIn"
 }

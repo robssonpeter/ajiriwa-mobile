@@ -3154,4 +3154,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errSocialCancelled => 'Sign-in was cancelled.';
+
+  @override
+  String get continueWithLinkedIn => 'Continue with LinkedIn';
 }

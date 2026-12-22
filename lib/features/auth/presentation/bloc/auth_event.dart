@@ -62,6 +62,9 @@ class LoginWithGoogleEvent extends AuthEvent {}
 /// Login with Apple event
 class LoginWithAppleEvent extends AuthEvent {}
 
+/// Login with LinkedIn event
+class LoginWithLinkedInEvent extends AuthEvent {}
+
 /// Logout event
 class LogoutEvent extends AuthEvent {}
 
