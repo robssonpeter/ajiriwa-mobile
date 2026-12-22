@@ -26,6 +26,9 @@ class JobEligibility extends Equatable {
   /// Reason for ineligibility
   final String? reason;
 
+  /// The CV was written by the CV assistant and stays a locked draft until a plan is bought
+  final bool cvLocked;
+
   /// Constructor
   const JobEligibility({
     required this.eligible,
@@ -36,11 +39,13 @@ class JobEligibility extends Equatable {
     required this.hasInstructionInDescription,
     required this.applicationMethod,
     this.reason,
+    this.cvLocked = false,
   });
 
   @override
   List<Object?> get props => [
         eligible,
+        cvLocked,
         profileCompletion,
         jobRequirements,
         screeningRequired,

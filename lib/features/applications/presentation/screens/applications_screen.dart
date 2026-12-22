@@ -220,7 +220,7 @@ class ApplicationsScreen extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CompanyLogo(name: application.companyName, size: 44),
+              CompanyLogo(url: application.companyLogoUrl, name: application.companyName, size: 44),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

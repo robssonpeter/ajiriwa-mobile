@@ -13,7 +13,7 @@ abstract class CvOptimizationDataSource {
   Future<CvOptimizationModel> generatePdf(int id);
   Future<String> getPdfStatus(int id);
   Future<void> deleteOptimization(int id);
-  Future<List<SubscriptionPlanModel>> getSubscriptionPlans();
+  Future<List<SubscriptionPlanModel>> getSubscriptionPlans({String? feature});
   Future<Map<String, dynamic>> initiatePayment({
     required int planId,
     required String fromUrl,

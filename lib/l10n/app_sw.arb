@@ -730,6 +730,270 @@
   "errValidation": "Taarifa si sahihi",
   "errPaymentRequired": "Malipo yanahitajika",
   "errUnexpected": "Kuna tatizo lisilotarajiwa",
+  "myInterviews": "Usaili Wangu",
+  "interviewsUpcoming": "Unaokuja",
+  "interviewsAwaitingDetails": "Unasubiri maelezo",
+  "interviewsPast": "Uliopita",
+  "noInterviewsTitle": "Bado huna usaili",
+  "noInterviewsMessage": "Mwajiri akikualika kwenye usaili, utaonekana hapa.",
+  "interviewToday": "Leo",
+  "interviewTomorrow": "Kesho",
+  "interviewConfirmAttend": "Thibitisha nitahudhuria",
+  "interviewConfirming": "Inathibitisha…",
+  "interviewConfirmed": "Umethibitisha kuhudhuria",
+  "interviewPrepare": "Jiandae",
+  "interviewPrepTitle": "Jiandae kwa usaili wako",
+  "interviewPrepMaking": "Inaandaa vidokezo vyako…",
+  "interviewPrepTips": "Vidokezo",
+  "interviewPrepLikely": "Maswali wanayoweza kuuliza",
+  "interviewPrepAsk": "Maswali unayoweza kuuliza",
+  "interviewPrepRefresh": "Tengeneza vidokezo vipya",
+  "interviewJoin": "Jiunge na mkutano",
+  "interviewTypeFaceToFace": "Ana kwa ana",
+  "interviewTypePhone": "Simu",
+  "interviewTypeVirtual": "Mtandaoni",
+  "interviewDateFromEmail": "Tarehe imesomwa kwenye barua pepe ya mwajiri. Mahali au kiungo havijathibitishwa kwenye Ajiriwa.",
+  "interviewDetailsPending": "Umealikwa. Mwajiri bado hajatuma tarehe.",
+  "interviewSelfReported": "Uliutuambia kuwa umealikwa. Hatuna tarehe kutoka kwa mwajiri.",
+  "interviewViewApplication": "Tazama ombi",
+  "interviewInDays": "Baada ya siku {days}",
+  "@interviewInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "sortedForYou": "Zinazokufaa zaidi kwanza",
+  "signInToContinue": "Ingia ili uendelee",
+  "signInToContinueMessage": "Fungua akaunti bila malipo au ingia ili uombe kazi, uzihifadhi na uweke arifa.",
+  "browseWithoutSignIn": "Angalia kazi bila kuingia",
+  "signInToApply": "Ingia ili uombe",
+  "makeCvForMe": "Nitengenezee CV",
+  "makeCvDescription": "Tuambie kidogo kuhusu wewe nasi tutakuandikia CV ya kitaalamu.",
+  "cvaStepAbout": "Kuhusu wewe",
+  "cvaStepWork": "Kazi",
+  "cvaStepStudy": "Elimu",
+  "cvaStepSkills": "Ujuzi",
+  "cvaFirstName": "Jina la kwanza",
+  "cvaLastName": "Jina la mwisho",
+  "cvaPhone": "Simu",
+  "cvaEmail": "Barua pepe",
+  "cvaLocation": "Unapoishi",
+  "cvaJobTitle": "Kazi unayofanya au unayotaka",
+  "cvaJobTitleHint": "mf. Mhasibu",
+  "cvaObjective": "Unatafuta kazi ya aina gani?",
+  "cvaObjectiveHint": "Sentensi moja au mbili zinatosha",
+  "cvaWorkIntro": "Ongeza kazi ulizofanya, mpya kwanza. Bado huna uzoefu? Ruka hatua hii.",
+  "cvaCompany": "Mwajiri",
+  "cvaRole": "Cheo chako",
+  "cvaStarted": "Ulianza",
+  "cvaStartedHint": "mf. Machi 2021",
+  "cvaEnded": "Uliacha",
+  "cvaStillWorking": "Bado nafanya kazi hapa",
+  "cvaDidWhat": "Ulifanya nini hapo?",
+  "cvaDidWhatHint": "Andika kwa urahisi. Sisi tutaipa sauti ya kitaalamu.",
+  "cvaAddJob": "Ongeza kazi",
+  "cvaStudyIntro": "Ongeza shule na mafunzo yako, ya hivi karibuni kwanza.",
+  "cvaSchool": "Shule au chuo",
+  "cvaQualification": "Ulichosomea",
+  "cvaQualificationHint": "mf. Stashahada ya Uhasibu",
+  "cvaYearDone": "Mwaka uliomaliza",
+  "cvaStillStudying": "Bado nasoma",
+  "cvaAddSchool": "Ongeza elimu",
+  "cvaSkillsIntro": "Andika ujuzi au lugha kisha gusa Ongeza.",
+  "cvaSkillsLabel": "Ujuzi",
+  "cvaLanguagesLabel": "Lugha unazozungumza",
+  "cvaAdd": "Ongeza",
+  "cvaRemove": "Ondoa",
+  "cvaNeedName": "Tafadhali weka jina lako la kwanza na la mwisho.",
+  "cvaNeedSomething": "Tuambie kuhusu wewe, au ongeza kazi, shule au ujuzi, ili tuwe na cha kuandika.",
+  "cvaNext": "Endelea",
+  "cvaBack": "Rudi",
+  "cvaWriteMyCv": "Andika CV yangu",
+  "cvaWriting": "Inaandika CV yako…",
+  "cvaWritingWait": "Hii inaweza kuchukua hadi dakika moja.",
+  "cvaQuestionsTitle": "Maswali machache",
+  "cvaQuestionsIntro": "Majibu yako yatafanya CV yako iwe bora zaidi.",
+  "cvaYourAnswer": "Jibu lako",
+  "cvaSendAnswers": "Sasisha CV yangu",
+  "cvaSkipQuestions": "Ruka maswali",
+  "cvaReadyTitle": "CV yako iko tayari",
+  "cvaReadyIntro": "Isome yote. Unaweza kubadilisha chochote baadaye kwenye wasifu wako.",
+  "cvaSummary": "Muhtasari",
+  "cvaWorkHeading": "Uzoefu wa kazi",
+  "cvaEducationHeading": "Elimu",
+  "cvaSaveToProfile": "Hifadhi kwenye wasifu wangu",
+  "cvaStartOver": "Anza upya",
+  "cvaSaved": "CV yako imehifadhiwa kwenye wasifu wako.",
+  "cvaSavedDraft": "CV yako imehifadhiwa kama rasimu. Chagua mpango ili kuifungua na kuombea kazi nayo.",
+  "cvaChoosePlan": "Chagua mpango",
+  "cvaGoToDashboard": "Nenda kwenye dashibodi",
+  "cvaSaveFailed": "Hatukuweza kuhifadhi CV yako. Tafadhali jaribu tena.",
+  "cvaBuildFailed": "Hatukuweza kuandika CV yako sasa hivi. Tafadhali jaribu tena.",
+  "makeCvBadge": "Tunakuandikia",
+  "myAssessments": "Majaribio Yangu",
+  "assessmentsToDo": "Ya kufanya",
+  "assessmentsDone": "Yaliyokamilika",
+  "assessmentsMissed": "Yaliyopita muda",
+  "noAssessmentsTitle": "Bado huna jaribio",
+  "noAssessmentsMessage": "Mwajiri akikutumia jaribio lenye muda, litaonekana hapa.",
+  "assessmentContinue": "Endelea",
+  "assessmentStart": "Anza jaribio",
+  "assessmentQuestionsCount": "Maswali {count}",
+  "assessmentMinutes": "Dakika {minutes}",
+  "assessmentPassMark": "Alama ya kufaulu: {percent}%",
+  "assessmentDueBy": "Likamilishe kabla ya {date}",
+  "assessmentInstructionsTitle": "Kabla ya kuanza",
+  "assessmentRulesTitle": "Jinsi inavyofanya kazi",
+  "assessmentRuleTimer": "Saa inaanza ukigusa Anza na haiwezi kusimamishwa, hata ukifunga programu.",
+  "assessmentRuleLeave": "Kutoka kwenye programu wakati wa jaribio kunarekodiwa na kuonyeshwa kwa mwajiri. Mara nyingi sana huhitimisha jaribio.",
+  "assessmentRuleSaved": "Majibu yako huhifadhiwa unapoendelea.",
+  "assessmentStartFailed": "Hatukuweza kuanza jaribio. Angalia mtandao wako kisha ujaribu tena.",
+  "assessmentQuestionOf": "Swali {current} kati ya {total}",
+  "assessmentRequired": "Lazima",
+  "assessmentPoints": "Alama {points}",
+  "assessmentTypeAnswer": "Andika jibu lako",
+  "assessmentFileNotSupported": "Majibu ya faili hayawezi kutolewa kwenye programu. Unaweza kuruka swali hili.",
+  "assessmentPrevious": "Lililopita",
+  "assessmentNext": "Linalofuata",
+  "assessmentSubmit": "Wasilisha",
+  "assessmentSubmitTitle": "Kuwasilisha majibu yako?",
+  "assessmentSubmitAnswered": "Umejibu maswali {answered} kati ya {total}. Huwezi kuyabadilisha baada ya kuwasilisha.",
+  "assessmentSubmitMissing": "Maswali {missing} ya lazima bado hayajajibiwa.",
+  "assessmentKeepGoing": "Endelea kujibu",
+  "assessmentSubmitting": "Inawasilisha majibu yako…",
+  "assessmentSubmitFailed": "Hatukuweza kuwasilisha. Angalia mtandao wako kisha ujaribu tena. Muda wako bado unaenda.",
+  "assessmentLeaveTitle": "Kuondoka kwenye jaribio?",
+  "assessmentLeaveMessage": "Saa inaendelea na kuondoka kunarekodiwa. Unaweza kurudi kupitia Majaribio Yangu.",
+  "assessmentLeave": "Ondoka",
+  "assessmentSubmittedTitle": "Jaribio limewasilishwa",
+  "assessmentSubmittedMessage": "Mwajiri ataona majibu yako.",
+  "assessmentTimeUp": "Muda umeisha. Majibu yako yamewasilishwa.",
+  "assessmentEndedLeaving": "Jaribio limekatishwa kwa sababu uliondoka kwenye programu mara nyingi sana. Majibu yako yamewasilishwa.",
+  "assessmentScore": "Alama yako: {percent}%",
+  "assessmentPassed": "Umefaulu",
+  "assessmentNotPassed": "Hukufikia alama ya kufaulu",
+  "assessmentBackToList": "Rudi kwenye majaribio yangu",
+  "assessmentStatusPending": "Halijaanza",
+  "assessmentStatusInProgress": "Linaendelea",
+  "assessmentStatusExpired": "Limepita muda",
+  "assessmentStatusCompleted": "Limewasilishwa",
+  "@assessmentQuestionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentPassMark": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentDueBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@assessmentQuestionOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentSubmitAnswered": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentSubmitMissing": {
+    "placeholders": {
+      "missing": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentScore": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "unlockCvToApply": "Fungua CV yako ili uombe",
+  "cvLockedExplanation": "CV iliyotengenezwa na msaidizi wa CV hufunguliwa ukichagua mpango.",
+  "cvLockedTitle": "CV yako imefungwa",
+  "cvLockedDownloadMessage": "CV iliyotengenezwa na msaidizi wa CV hufunguliwa ukichagua mpango. Kisha unaweza kuipakua na kuombea kazi nayo.",
+  "cvaStepDetails": "Taarifa zako",
+  "cvaStepReferees": "Wadhamini",
+  "cvaStepLanguage": "Lugha",
+  "cvaMiddleName": "Jina la kati (si lazima)",
+  "cvaStoryTitle": "Tuambie kuhusu wewe",
+  "cvaStoryIntro": "Andika kwa uhuru, kwa Kiswahili au Kiingereza. Kadiri unavyotuambia zaidi, ndivyo CV yako itakavyokuwa bora.",
+  "cvaStoryIdeasHeading": "Unaweza kuzungumzia:",
+  "cvaStoryIdea1": "Wewe ni nani na kazi unayofanya au unayotaka kufanya",
+  "cvaStoryIdea2": "Unachokiweza vizuri",
+  "cvaStoryIdea3": "Ulichofanikisha na unachojivunia",
+  "cvaStoryIdea4": "Unapotaka kuwa baada ya miaka michache",
+  "cvaStoryIdea5": "Aina ya kazi na mahali pa kazi unayotafuta",
+  "cvaStoryLabel": "Kuhusu mimi",
+  "cvaStoryHint": "Anza kuandika hapa…",
+  "cvaRefIntro": "Ongeza watu wanaoweza kukushuhudia kuhusu kazi yako. Unaweza kuruka hatua hii.",
+  "cvaRefName": "Jina",
+  "cvaRefPosition": "Cheo chao",
+  "cvaRefCompany": "Wanapofanya kazi",
+  "cvaRefPhone": "Simu",
+  "cvaAddReferee": "Ongeza mdhamini",
+  "cvaLangTitle": "CV yako iandikwe kwa lugha gani?",
+  "cvaLangIntro": "Unaweza kutuambia kuhusu wewe kwa Kiswahili na bado ukapata CV ya Kiingereza, au kinyume chake.",
+  "cvaLangSwahili": "Kiswahili",
+  "cvaLangSwahiliDesc": "CV yako itaandikwa kwa Kiswahili",
+  "cvaLangEnglish": "Kiingereza",
+  "cvaLangEnglishDesc": "CV yako itaandikwa kwa Kiingereza",
+  "cvaNeedLanguage": "Tafadhali chagua lugha ya CV yako.",
+  "stepAccount": "Akaunti",
+  "stepYourCv": "CV yako",
+  "stepDone": "Imekamilika",
+  "orUseEmail": "au tumia barua pepe",
+  "doThisLater": "Nitafanya hii baadaye",
+  "makeCvEntrySubtitle": "Jibu maswali machache nasi tunakuandikia",
+  "cvaReplaceTitle": "Kubadilisha taarifa za wasifu wako?",
+  "cvaReplaceMessage": "CV tutakayoiandika itachukua nafasi ya kazi, elimu, ujuzi na lugha zilizopo sasa kwenye wasifu huu.",
+  "cvaYearStarted": "Mwaka uliyoanza",
+  "cvaDesignTitle": "Chagua muundo",
+  "cvaDesignHint": "Chagua muundo na rangi ya CV yako. Unaweza kubadilisha baadaye.",
+  "cvaDesignDone": "Nimemaliza",
+  "cvColour": "Rangi",
+  "cvThemeSaveFailed": "Hatukuweza kuhifadhi chaguo lako. Tafadhali jaribu tena.",
+  "cvaSaveAndDesign": "Hifadhi na uchague muundo",
   "keepBrowsing": "Endelea kuvinjari",
   "openInBrowser": "Fungua kwenye kivinjari",
   "goBackTooltip": "Rudi nyuma",

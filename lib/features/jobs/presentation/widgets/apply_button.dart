@@ -1,3 +1,4 @@
+import '../../../../core/widgets/sign_in_required.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -138,6 +139,9 @@ class ApplyButton extends StatelessWidget {
   Widget _buildEligibilityButton(BuildContext context, ApplyEligibilityReady state) {
     if (state.eligible) {
       return _buildApplyNowButton(context);
+    } else if (state.details.cvLocked) {
+      // The CV came from the CV assistant and is locked until a plan is bought.
+      return _buildLockedCvButton(context);
     } else if ((state.details.reason ?? '').toLowerCase().contains('closed')) {
       // The server says the job is closed; there is no profile problem to report.
       return _buildClosedButton(context);
@@ -175,6 +179,31 @@ class ApplyButton extends StatelessWidget {
         ],
       );
     }
+  }
+
+  /// The CV is a locked assistant draft: applying needs a plan, as on the website.
+  Widget _buildLockedCvButton(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          height: 56.0,
+          child: ElevatedButton.icon(
+            onPressed: () => context.push(AppRouter.unlockCvPlansPath),
+            icon: const Icon(Icons.lock_outline),
+            label: Text(context.l10n.unlockCvToApply, style: const TextStyle(fontSize: 16)),
+            style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16.0)),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          context.l10n.cvLockedExplanation,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
+        ),
+      ],
+    );
   }
 
   /// Build submitting button
@@ -317,35 +346,6 @@ class ApplyButton extends StatelessWidget {
     );
   }
 
-  /// Show login dialog
-  void _showLoginDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.loginRequiredTitle),
-        content: Text(context.l10n.loginRequiredMessage),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-            child: Text(context.l10n.cancel),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-              // Navigate to login screen
-              // TODO: Implement navigation to login screen
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Navigation to login screen will be implemented in the future'),
-                ),
-              );
-            },
-            child: Text(context.l10n.loginLabel),
-          ),
-        ],
-      ),
-    );
-  }
+  /// Asks a guest to sign in or create an account.
+  void _showLoginDialog(BuildContext context) => showSignInRequired(context);
 }

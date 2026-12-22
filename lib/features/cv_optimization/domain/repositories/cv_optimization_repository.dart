@@ -15,7 +15,7 @@ abstract class CvOptimizationRepository {
   Future<void> deleteOptimization(int id);
 
   // Subscription & Payment
-  Future<List<SubscriptionPlan>> getSubscriptionPlans();
+  Future<List<SubscriptionPlan>> getSubscriptionPlans({String? feature});
   Future<Map<String, dynamic>> initiatePayment({
     required int planId,
     required String fromUrl,

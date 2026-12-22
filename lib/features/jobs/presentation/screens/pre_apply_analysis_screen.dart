@@ -175,7 +175,8 @@ class _PreApplyAnalysisView extends StatelessWidget {
   Widget _buildResults(BuildContext context, PreApplyAnalysis analysis) {
     final reasoning = analysis.shortlistReasoning.trim();
     final summary = analysis.screeningSummary.trim();
-    final improvements = [...analysis.cons, ...analysis.improvementTips];
+    // The server lists each fix both as a weakness and as a tip; show every line once.
+    final improvements = uniqueLines([...analysis.cons, ...analysis.improvementTips]);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
@@ -479,4 +480,13 @@ String localizedLikelihood(AppLocalizations l10n, String value) {
     default:
       return value;
   }
+}
+
+/// The lines in order, without repeats (ignoring case and surrounding spaces) or blanks.
+List<String> uniqueLines(Iterable<String> lines) {
+  final seen = <String>{};
+  return [
+    for (final line in lines)
+      if (line.trim().isNotEmpty && seen.add(line.trim().toLowerCase())) line,
+  ];
 }

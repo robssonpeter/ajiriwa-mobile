@@ -98,7 +98,7 @@ class CvOptimizationBloc extends Bloc<CvOptimizationEvent, CvOptimizationState> 
       LoadSubscriptionPlans event, Emitter<CvOptimizationState> emit) async {
     emit(SubscriptionPlansLoading());
     try {
-      final plans = await repository.getSubscriptionPlans();
+      final plans = await repository.getSubscriptionPlans(feature: event.feature);
       emit(SubscriptionPlansLoaded(plans));
     } catch (e) {
       emit(PaymentError(_readable(e)));

@@ -66,8 +66,11 @@ class CvOptimizationDataSourceImpl implements CvOptimizationDataSource {
   }
 
   @override
-  Future<List<SubscriptionPlanModel>> getSubscriptionPlans() async {
-    final response = await apiClient.get('/subscription/plans');
+  Future<List<SubscriptionPlanModel>> getSubscriptionPlans({String? feature}) async {
+    final response = await apiClient.get(
+      '/subscription/plans',
+      queryParameters: feature == null ? null : {'feature': feature},
+    );
     List<dynamic> data;
     if (response is List<dynamic>) {
       data = response;
