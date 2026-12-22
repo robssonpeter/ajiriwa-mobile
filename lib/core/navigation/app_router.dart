@@ -212,128 +212,130 @@ class AppRouter {
                 name: profile,
                 builder: (context, state) => const ProfileScreen(),
               ),
-
-              // Resume editing routes
-              // Main resume edit route (redirects to personal by default)
-              GoRoute(
-                path: resumeEditPath,
-                name: resumeEdit,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditScreen(),
-                  );
-                },
-              ),
-
-              // Personal information edit route
-              GoRoute(
-                path: resumeEditPersonalPath,
-                name: resumeEditPersonal,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditPersonalScreen(),
-                  );
-                },
-              ),
-
-              // Career information edit route
-              GoRoute(
-                path: resumeEditCareerPath,
-                name: resumeEditCareer,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditCareerScreen(),
-                  );
-                },
-              ),
-
-              // Experience edit route
-              GoRoute(
-                path: resumeEditExperiencePath,
-                name: resumeEditExperience,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditExperienceScreen(),
-                  );
-                },
-              ),
-
-              // Education edit route
-              GoRoute(
-                path: resumeEditEducationPath,
-                name: resumeEditEducation,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditEducationScreen(),
-                  );
-                },
-              ),
-
-              // Language edit route
-              GoRoute(
-                path: resumeEditLanguagePath,
-                name: resumeEditLanguage,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditLanguageScreen(),
-                  );
-                },
-              ),
-
-              // Skills edit route
-              GoRoute(
-                path: resumeEditSkillsPath,
-                name: resumeEditSkills,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditSkillsScreen(),
-                  );
-                },
-              ),
-
-              // Awards edit route
-              GoRoute(
-                path: resumeEditAwardsPath,
-                name: resumeEditAwards,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditAwardsScreen(),
-                  );
-                },
-              ),
-
-              // Reference edit route
-              GoRoute(
-                path: resumeEditReferencePath,
-                name: resumeEditReference,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditReferenceScreen(),
-                  );
-                },
-              ),
-
-              // Resume view route
-              GoRoute(
-                path: resumeViewPath,
-                name: resumeView,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeViewScreen(),
-                  );
-                },
-              ),
             ],
+          ),
+          // The Profile Builder and the resume view are not tabs. Keeping them outside the tab
+          // group lets any screen open them (Apply's Preview, the analysis' Add skills, Profile),
+          // which a page inside the group cannot do from outside it.
+          // Resume editing routes
+          // Main resume edit route (redirects to personal by default)
+          GoRoute(
+            path: resumeEditPath,
+            name: resumeEdit,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditScreen(),
+              );
+            },
+          ),
+
+          // Personal information edit route
+          GoRoute(
+            path: resumeEditPersonalPath,
+            name: resumeEditPersonal,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditPersonalScreen(),
+              );
+            },
+          ),
+
+          // Career information edit route
+          GoRoute(
+            path: resumeEditCareerPath,
+            name: resumeEditCareer,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditCareerScreen(),
+              );
+            },
+          ),
+
+          // Experience edit route
+          GoRoute(
+            path: resumeEditExperiencePath,
+            name: resumeEditExperience,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditExperienceScreen(),
+              );
+            },
+          ),
+
+          // Education edit route
+          GoRoute(
+            path: resumeEditEducationPath,
+            name: resumeEditEducation,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditEducationScreen(),
+              );
+            },
+          ),
+
+          // Language edit route
+          GoRoute(
+            path: resumeEditLanguagePath,
+            name: resumeEditLanguage,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditLanguageScreen(),
+              );
+            },
+          ),
+
+          // Skills edit route
+          GoRoute(
+            path: resumeEditSkillsPath,
+            name: resumeEditSkills,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditSkillsScreen(),
+              );
+            },
+          ),
+
+          // Awards edit route
+          GoRoute(
+            path: resumeEditAwardsPath,
+            name: resumeEditAwards,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditAwardsScreen(),
+              );
+            },
+          ),
+
+          // Reference edit route
+          GoRoute(
+            path: resumeEditReferencePath,
+            name: resumeEditReference,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditReferenceScreen(),
+              );
+            },
+          ),
+
+          // Resume view route
+          GoRoute(
+            path: resumeViewPath,
+            name: resumeView,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeViewScreen(),
+              );
+            },
           ),
           // Authentication routes (outside the main shell)
           GoRoute(

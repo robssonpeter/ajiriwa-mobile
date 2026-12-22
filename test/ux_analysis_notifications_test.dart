@@ -40,6 +40,20 @@ class _FakeAnalysisBloc extends Bloc<PreApplyEvent, PreApplyState> implements Pr
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+const _repeating = PreApplyAnalysis(
+  score: 55,
+  screeningSummary: 'x',
+  matchedKeywords: [],
+  missingKeywords: [],
+  rankingScore: 6,
+  shortlistLikelihood: 'Medium',
+  shortlistReasoning: 'x',
+  improvementTips: ['Add numbers', 'Mention React'],
+  pros: [],
+  cons: ['Add numbers', 'mention react ', 'No degree'],
+  recommendation: 'Moderate',
+);
+
 const _analysis = PreApplyAnalysis(
   score: 55,
   screeningSummary: 'Same sentence.',
@@ -138,5 +152,12 @@ void main() {
 
       expect(result, PreApplyAction.writeCoverLetter);
     });
+  });
+
+  test('each improvement is listed once, even when it is both a weakness and a tip', () {
+    final lines = uniqueLines([..._repeating.cons, ..._repeating.improvementTips]);
+
+    expect(lines, ['Add numbers', 'mention react ', 'No degree']);
+    expect(uniqueLines(['', '  ', 'A', 'a']), ['A']);
   });
 }
