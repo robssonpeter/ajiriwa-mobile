@@ -1532,5 +1532,11 @@
   "cvaDesignDone": "Done",
   "cvColour": "Colour",
   "cvThemeSaveFailed": "Couldn't save your choice. Please try again.",
-  "cvaSaveAndDesign": "Save and choose a design"
+  "cvaSaveAndDesign": "Save and choose a design",
+  "keepBrowsing": "Keep browsing",
+  "openInBrowser": "Open in browser",
+  "goBackTooltip": "Back",
+  "goForwardTooltip": "Forward",
+  "reloadTooltip": "Reload",
+  "closeTooltip": "Close"
 }

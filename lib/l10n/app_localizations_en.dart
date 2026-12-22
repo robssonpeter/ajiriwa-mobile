@@ -3094,4 +3094,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cvaSaveAndDesign => 'Save and choose a design';
+
+  @override
+  String get keepBrowsing => 'Keep browsing';
+
+  @override
+  String get openInBrowser => 'Open in browser';
+
+  @override
+  String get goBackTooltip => 'Back';
+
+  @override
+  String get goForwardTooltip => 'Forward';
+
+  @override
+  String get reloadTooltip => 'Reload';
+
+  @override
+  String get closeTooltip => 'Close';
 }

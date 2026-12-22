@@ -5605,6 +5605,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save and choose a design'**
   String get cvaSaveAndDesign;
+
+  /// No description provided for @keepBrowsing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep browsing'**
+  String get keepBrowsing;
+
+  /// No description provided for @openInBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in browser'**
+  String get openInBrowser;
+
+  /// No description provided for @goBackTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get goBackTooltip;
+
+  /// No description provided for @goForwardTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Forward'**
+  String get goForwardTooltip;
+
+  /// No description provided for @reloadTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get reloadTooltip;
+
+  /// No description provided for @closeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get closeTooltip;
 }
 
 class _AppLocalizationsDelegate

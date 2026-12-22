@@ -993,5 +993,11 @@
   "cvaDesignDone": "Nimemaliza",
   "cvColour": "Rangi",
   "cvThemeSaveFailed": "Hatukuweza kuhifadhi chaguo lako. Tafadhali jaribu tena.",
-  "cvaSaveAndDesign": "Hifadhi na uchague muundo"
+  "cvaSaveAndDesign": "Hifadhi na uchague muundo",
+  "keepBrowsing": "Endelea kuvinjari",
+  "openInBrowser": "Fungua kwenye kivinjari",
+  "goBackTooltip": "Rudi nyuma",
+  "goForwardTooltip": "Mbele",
+  "reloadTooltip": "Pakia upya",
+  "closeTooltip": "Funga"
 }
