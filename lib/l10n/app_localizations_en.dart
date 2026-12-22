@@ -3061,4 +3061,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get doThisLater => 'I\'ll do this later';
+
+  @override
+  String get makeCvEntrySubtitle => 'Answer a few questions and we write it';
+
+  @override
+  String get cvaReplaceTitle => 'Replace what is in your profile?';
+
+  @override
+  String get cvaReplaceMessage =>
+      'The CV we write will replace the work, education, skills and languages now in this profile.';
+
+  @override
+  String get cvaYearStarted => 'Year started';
 }

@@ -1,3 +1,4 @@
+import '../../../cv_assistant/presentation/start_cv_assistant.dart';
 import '../../../../core/widgets/language_choice.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
@@ -254,6 +255,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
         icon: Icons.edit_outlined,
         title: context.l10n.editResume,
         onTap: () => context.pushNamed(AppRouter.resumeEdit),
+      ),
+      _menuTile(
+        icon: Icons.auto_awesome_outlined,
+        title: context.l10n.makeCvForMe,
+        subtitle: context.l10n.makeCvEntrySubtitle,
+        onTap: () => startCvAssistant(context),
       ),
       _menuTile(
         icon: Icons.upload_file_outlined,

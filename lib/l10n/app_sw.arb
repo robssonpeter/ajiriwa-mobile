@@ -983,5 +983,9 @@
   "stepYourCv": "CV yako",
   "stepDone": "Imekamilika",
   "orUseEmail": "au tumia barua pepe",
-  "doThisLater": "Nitafanya hii baadaye"
+  "doThisLater": "Nitafanya hii baadaye",
+  "makeCvEntrySubtitle": "Jibu maswali machache nasi tunakuandikia",
+  "cvaReplaceTitle": "Kubadilisha taarifa za wasifu wako?",
+  "cvaReplaceMessage": "CV tutakayoiandika itachukua nafasi ya kazi, elimu, ujuzi na lugha zilizopo sasa kwenye wasifu huu.",
+  "cvaYearStarted": "Mwaka uliyoanza"
 }

@@ -5545,6 +5545,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I\'ll do this later'**
   String get doThisLater;
+
+  /// No description provided for @makeCvEntrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer a few questions and we write it'**
+  String get makeCvEntrySubtitle;
+
+  /// No description provided for @cvaReplaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace what is in your profile?'**
+  String get cvaReplaceTitle;
+
+  /// No description provided for @cvaReplaceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The CV we write will replace the work, education, skills and languages now in this profile.'**
+  String get cvaReplaceMessage;
+
+  /// No description provided for @cvaYearStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Year started'**
+  String get cvaYearStarted;
 }
 
 class _AppLocalizationsDelegate

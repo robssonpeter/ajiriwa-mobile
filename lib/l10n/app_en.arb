@@ -1522,5 +1522,9 @@
   "stepYourCv": "Your CV",
   "stepDone": "Done",
   "orUseEmail": "or use your email",
-  "doThisLater": "I'll do this later"
+  "doThisLater": "I'll do this later",
+  "makeCvEntrySubtitle": "Answer a few questions and we write it",
+  "cvaReplaceTitle": "Replace what is in your profile?",
+  "cvaReplaceMessage": "The CV we write will replace the work, education, skills and languages now in this profile.",
+  "cvaYearStarted": "Year started"
 }

@@ -622,6 +622,13 @@ class _StudyStep extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               TextFormField(
+                initialValue: edu.startYear,
+                keyboardType: TextInputType.number,
+                onChanged: (v) => edu.startYear = v,
+                decoration: _decoration(l10n.cvaYearStarted),
+              ),
+              const SizedBox(height: 12),
+              TextFormField(
                 initialValue: edu.year,
                 enabled: !edu.currentlyStudying,
                 keyboardType: TextInputType.number,
