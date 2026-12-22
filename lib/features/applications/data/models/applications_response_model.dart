@@ -62,23 +62,24 @@ class ApplicationsResponseModel {
   /// Create an ApplicationsResponseModel from JSON
   factory ApplicationsResponseModel.fromJson(Map<String, dynamic> json) {
     return ApplicationsResponseModel(
-      currentPage: json['current_page'] as int,
-      applications: (json['data'] as List)
+      currentPage: (json['current_page'] as num?)?.toInt() ?? 1,
+      applications: ((json['data'] as List?) ?? const [])
           .map((app) => ApplicationModel.fromJson(app as Map<String, dynamic>))
           .toList(),
-      firstPageUrl: json['first_page_url'] as String,
-      from: json['from'] as int,
-      lastPage: json['last_page'] as int,
-      lastPageUrl: json['last_page_url'] as String,
-      links: (json['links'] as List)
+      firstPageUrl: json['first_page_url'] as String? ?? '',
+      // Laravel sends null for from/to when there are no results
+      from: (json['from'] as num?)?.toInt() ?? 0,
+      lastPage: (json['last_page'] as num?)?.toInt() ?? 1,
+      lastPageUrl: json['last_page_url'] as String? ?? '',
+      links: ((json['links'] as List?) ?? const [])
           .map((link) => PaginationLinkModel.fromJson(link as Map<String, dynamic>))
           .toList(),
       nextPageUrl: json['next_page_url'] as String?,
-      path: json['path'] as String,
-      perPage: json['per_page'] as int,
+      path: json['path'] as String? ?? '',
+      perPage: (json['per_page'] as num?)?.toInt() ?? 10,
       prevPageUrl: json['prev_page_url'] as String?,
-      to: json['to'] as int,
-      total: json['total'] as int,
+      to: (json['to'] as num?)?.toInt() ?? 0,
+      total: (json['total'] as num?)?.toInt() ?? 0,
     );
   }
 
