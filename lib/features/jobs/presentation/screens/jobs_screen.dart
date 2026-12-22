@@ -1,3 +1,6 @@
+import '../../../../core/l10n/time_ago.dart';
+import '../../../../core/l10n/closing_text.dart';
+import '../../../../core/l10n/locale_controller.dart';
 import '../../../../core/widgets/slow_loading_notice.dart';
 import 'package:flutter/material.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -69,11 +72,11 @@ class _JobsScreenState extends State<JobsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Browse Jobs'),
+        title: Text(context.l10n.browseJobsTitle),
         actions: [
           IconButton(
             icon: const Icon(Icons.notifications_none),
-            tooltip: 'Job alerts',
+            tooltip: context.l10n.jobAlertsTooltip,
             onPressed: _openJobAlerts,
           ),
           IconButton(
@@ -96,7 +99,7 @@ class _JobsScreenState extends State<JobsScreen> {
             child: TextField(
               controller: _searchController,
               decoration: InputDecoration(
-                hintText: 'Search jobs...',
+                hintText: context.l10n.searchJobsHint,
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: ValueListenableBuilder<TextEditingValue>(
                   valueListenable: _searchController,
@@ -127,7 +130,7 @@ class _JobsScreenState extends State<JobsScreen> {
                       child: TextButton.icon(
                         onPressed: _openJobAlerts,
                         icon: const Icon(Icons.notifications_active_outlined, size: 18),
-                        label: const Text('Alert me to jobs like these'),
+                        label: Text(context.l10n.alertMeToJobs),
                       ),
                     ),
                   ),
@@ -177,7 +180,7 @@ class _JobsScreenState extends State<JobsScreen> {
                             // Reload jobs without filters
                             context.read<JobsBloc>().add(ClearFiltersEvent());
                           },
-                          child: const Text('Clear'),
+                          child: Text(context.l10n.clear),
                         ),
                       ),
                       const SizedBox(width: 16),
@@ -195,7 +198,7 @@ class _JobsScreenState extends State<JobsScreen> {
                               maxSalary: _maxSalary,
                             ));
                           },
-                          child: const Text('Apply'),
+                          child: Text(context.l10n.apply),
                         ),
                       ),
                     ],
@@ -242,12 +245,13 @@ class _JobsScreenState extends State<JobsScreen> {
               listener: (context, state) {
                 // Show error message when job save/unsave fails
                 if (state is JobSaveErrorState) {
-                  final action = state.wasSaving ? 'saving' : 'unsaving';
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('Error $action job: ${state.message}'),
+                      content: Text(state.wasSaving
+                          ? context.l10n.errorSavingJob(state.message)
+                          : context.l10n.errorUnsavingJob(state.message)),
                       action: SnackBarAction(
-                        label: 'Retry',
+                        label: context.l10n.retry,
                         onPressed: () {
                           // Retry the operation
                           context.read<JobsBloc>().add(
@@ -266,10 +270,10 @@ class _JobsScreenState extends State<JobsScreen> {
                 else if (state is JobSavedSuccessState) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('${state.jobTitle} added to saved jobs'),
+                      content: Text(context.l10n.jobAddedToSaved(state.jobTitle)),
                       backgroundColor: Colors.green,
                       action: SnackBarAction(
-                        label: 'View Saved',
+                        label: context.l10n.viewSaved,
                         textColor: Colors.white,
                         onPressed: () {
                           // Navigate to saved jobs screen
@@ -284,9 +288,9 @@ class _JobsScreenState extends State<JobsScreen> {
                 else if (state is JobUnsavedSuccessState) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('${state.jobTitle} removed from saved jobs'),
+                      content: Text(context.l10n.jobRemovedFromSaved(state.jobTitle)),
                       action: SnackBarAction(
-                        label: 'Undo',
+                        label: context.l10n.undo,
                         onPressed: () {
                           // Undo the unsave operation
                           context.read<JobsBloc>().add(
@@ -324,7 +328,7 @@ class _JobsScreenState extends State<JobsScreen> {
                     return Column(
                       children: [
                         OfflineBanner(
-                          message: "You're offline. Showing the jobs from your last visit.",
+                          message: context.l10n.offlineJobs,
                           onRetry: () => context.read<JobsBloc>().add(const LoadJobsEvent()),
                         ),
                         Expanded(child: _buildJobsList(state)),
@@ -358,8 +362,8 @@ class _JobsScreenState extends State<JobsScreen> {
     final allJobs = [...state.sponsoredJobs, ...state.jobs];
 
     if (allJobs.isEmpty) {
-      return const Center(
-        child: Text('No jobs found'),
+      return Center(
+        child: Text(context.l10n.noJobsFound),
       );
     }
 
@@ -397,7 +401,7 @@ class _JobsScreenState extends State<JobsScreen> {
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Job details not available')),
+        SnackBar(content: Text(context.l10n.jobDetailsUnavailable)),
       );
     }
   }
@@ -510,11 +514,11 @@ class _JobsScreenState extends State<JobsScreen> {
                 children: [
                   if (job.location.isNotEmpty) _buildJobDetail(Icons.location_on_outlined, job.location),
                   if (job.jobType.isNotEmpty) _buildJobDetail(Icons.work_outline, job.jobType),
-                  if (job.postedTimeago.isNotEmpty) _buildJobDetail(Icons.schedule, job.postedTimeago),
+                  if (job.postedTimeago.isNotEmpty) _buildJobDetail(Icons.schedule, localizeTimeAgo(context.l10n, job.postedTimeago)),
                   if (closingInfo(job.deadline) case final closing?)
                     _buildJobDetail(
                       Icons.event_outlined,
-                      closing.text,
+                      localizedClosing(context.l10n, closing, Localizations.localeOf(context).languageCode),
                       color: closing.urgent ? AppTheme.dangerText : null,
                     ),
                   if (job.isApplied)
@@ -561,7 +565,7 @@ class _JobsScreenState extends State<JobsScreen> {
     if (filters.containsKey('query') && filters['query'] != null) {
       chips.add(
         Chip(
-          label: Text('Search: ${filters['query']}'),
+          label: Text(context.l10n.filterSearch('${filters['query']}')),
           deleteIcon: const Icon(Icons.close, size: 16),
           onDeleted: () {
             setState(() {
@@ -577,7 +581,7 @@ class _JobsScreenState extends State<JobsScreen> {
     if (filters.containsKey('location') && filters['location'] != null) {
       chips.add(
         Chip(
-          label: Text('Location: ${filters['location']}'),
+          label: Text(context.l10n.filterLocation('${filters['location']}')),
           deleteIcon: const Icon(Icons.close, size: 16),
           onDeleted: () {
             setState(() {
@@ -593,7 +597,7 @@ class _JobsScreenState extends State<JobsScreen> {
     if (filters.containsKey('job_type') && filters['job_type'] != null) {
       chips.add(
         Chip(
-          label: Text('Type: ${filters['job_type']}'),
+          label: Text(context.l10n.filterType('${filters['job_type']}')),
           deleteIcon: const Icon(Icons.close, size: 16),
           onDeleted: () {
             setState(() {
@@ -609,7 +613,7 @@ class _JobsScreenState extends State<JobsScreen> {
     if (filters.containsKey('category') && filters['category'] != null) {
       chips.add(
         Chip(
-          label: Text('Category: ${filters['category']}'),
+          label: Text(context.l10n.filterCategory('${filters['category']}')),
           deleteIcon: const Icon(Icons.close, size: 16),
           onDeleted: () {
             setState(() {
@@ -625,7 +629,7 @@ class _JobsScreenState extends State<JobsScreen> {
     if (filters.containsKey('industry') && filters['industry'] != null) {
       chips.add(
         Chip(
-          label: Text('Industry: ${filters['industry']}'),
+          label: Text(context.l10n.filterIndustry('${filters['industry']}')),
           deleteIcon: const Icon(Icons.close, size: 16),
           onDeleted: () {
             setState(() {
@@ -647,14 +651,14 @@ class _JobsScreenState extends State<JobsScreen> {
       if (minSalary != null && maxSalary != null) {
         salaryText = '$minSalary - $maxSalary';
       } else if (minSalary != null) {
-        salaryText = 'Min: $minSalary';
+        salaryText = context.l10n.salaryMin('$minSalary');
       } else if (maxSalary != null) {
-        salaryText = 'Max: $maxSalary';
+        salaryText = context.l10n.salaryMax('$maxSalary');
       }
 
       chips.add(
         Chip(
-          label: Text('Salary: $salaryText'),
+          label: Text(context.l10n.filterSalary(salaryText)),
           deleteIcon: const Icon(Icons.close, size: 16),
           onDeleted: () {
             setState(() {
@@ -671,7 +675,7 @@ class _JobsScreenState extends State<JobsScreen> {
     if (chips.isNotEmpty) {
       chips.add(
         ActionChip(
-          label: const Text('Clear All'),
+          label: Text(context.l10n.clearAll),
           avatar: const Icon(Icons.clear_all, size: 16),
           onPressed: () {
             setState(() {
@@ -710,10 +714,10 @@ class _JobsScreenState extends State<JobsScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Filter by Location'),
+        title: Text(context.l10n.filterByLocation),
         content: TextField(
-          decoration: const InputDecoration(
-            hintText: 'Enter location',
+          decoration: InputDecoration(
+            hintText: context.l10n.enterLocation,
           ),
           onChanged: (value) {
             setState(() {
@@ -724,14 +728,14 @@ class _JobsScreenState extends State<JobsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(context);
               // Apply the location filter
             },
-            child: const Text('Apply'),
+            child: Text(context.l10n.apply),
           ),
         ],
       ),
@@ -745,7 +749,7 @@ class _JobsScreenState extends State<JobsScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Filter by Job Type'),
+        title: Text(context.l10n.filterByJobType),
         content: SizedBox(
           width: double.maxFinite,
           child: ListView.builder(
@@ -770,7 +774,7 @@ class _JobsScreenState extends State<JobsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
         ],
       ),
@@ -787,7 +791,7 @@ class _JobsScreenState extends State<JobsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Close'),
+            child: Text(context.l10n.close),
           ),
         ],
       ),
@@ -799,14 +803,14 @@ class _JobsScreenState extends State<JobsScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Filter by Salary'),
+        title: Text(context.l10n.filterBySalary),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
-              decoration: const InputDecoration(
-                labelText: 'Minimum Salary',
-                hintText: 'Enter minimum salary',
+              decoration: InputDecoration(
+                labelText: context.l10n.minimumSalary,
+                hintText: context.l10n.enterMinimumSalary,
               ),
               keyboardType: TextInputType.number,
               onChanged: (value) {
@@ -823,9 +827,9 @@ class _JobsScreenState extends State<JobsScreen> {
             ),
             const SizedBox(height: 16),
             TextField(
-              decoration: const InputDecoration(
-                labelText: 'Maximum Salary',
-                hintText: 'Enter maximum salary',
+              decoration: InputDecoration(
+                labelText: context.l10n.maximumSalary,
+                hintText: context.l10n.enterMaximumSalary,
               ),
               keyboardType: TextInputType.number,
               onChanged: (value) {
@@ -845,14 +849,14 @@ class _JobsScreenState extends State<JobsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(context);
               // Apply the salary filter
             },
-            child: const Text('Apply'),
+            child: Text(context.l10n.apply),
           ),
         ],
       ),

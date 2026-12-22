@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import '../widgets/first_run_checklist.dart';
 import '../../../../core/widgets/slow_loading_notice.dart';
 import 'package:flutter/material.dart';
@@ -24,9 +25,9 @@ class DashboardScreen extends StatefulWidget {
 class _DashboardScreenState extends State<DashboardScreen> {
   String _getGreeting() {
     final hour = DateTime.now().hour;
-    if (hour < 12) return 'Good Morning';
-    if (hour < 17) return 'Good Afternoon';
-    return 'Good Evening';
+    if (hour < 12) return context.l10n.greetingMorning;
+    if (hour < 17) return context.l10n.greetingAfternoon;
+    return context.l10n.greetingEvening;
   }
 
   @override
@@ -122,12 +123,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Recommended for You',
+                        context.l10n.recommendedForYou,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       TextButton(
                         onPressed: () => context.goNamed('jobs'),
-                        child: const Text('See All'),
+                        child: Text(context.l10n.seeAll),
                       ),
                     ],
                   ),
@@ -176,7 +177,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   Row(
                     children: [
                       Text(
-                        'Applications',
+                        context.l10n.navApplications,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       if (dashboard.totalApplicationsCount > 0) ...[
@@ -202,7 +203,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                   TextButton(
                     onPressed: () => context.goNamed('applications'),
-                    child: const Text('View All'),
+                    child: Text(context.l10n.viewAll),
                   ),
                 ],
               ),
@@ -277,7 +278,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ),
               // Notification bell with unread count
               IconButton(
-                tooltip: 'Notifications',
+                tooltip: context.l10n.notifications,
                 onPressed: () async {
                   await context.pushNamed(AppRouter.notifications);
                   // Refresh the unread badge after reading some.
@@ -357,7 +358,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 size: 14, color: AppTheme.primaryColor),
             const SizedBox(width: 6),
             Text(
-              selected?['label'] ?? 'Default CV',
+              selected?['label'] ?? context.l10n.defaultCv,
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
@@ -392,7 +393,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
           const SizedBox(width: 8),
           Text(
-            'Profile ${pc.percentage}% complete — tap to finish',
+            context.l10n.profileCompleteNudge(pc.percentage),
             style: TextStyle(
               fontSize: 12,
               color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -437,7 +438,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('Switch Profile',
+              Text(context.l10n.switchProfile,
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
               const SizedBox(height: 16),
               Flexible(
@@ -513,14 +514,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   size: 40, color: Theme.of(context).colorScheme.outlineVariant),
               const SizedBox(height: 12),
               Text(
-                'No recommendations yet',
+                context.l10n.noRecommendationsTitle,
                 style: TextStyle(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                     fontWeight: FontWeight.w500),
               ),
               const SizedBox(height: 4),
               Text(
-                'Complete your profile to get matches',
+                context.l10n.noRecommendationsMessage,
                 style:
                     TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
@@ -630,7 +631,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   /// Applied > Closing soon (≤5d) > New (posted ≤7d) > null
   _JobBadge? _jobBadge(RecommendedJob job) {
     if (job.isApplied) {
-      return _JobBadge('Applied', Colors.blue);
+      return _JobBadge(context.l10n.statusApplied, Colors.blue);
     }
     if (job.deadline.isNotEmpty) {
       try {
@@ -638,7 +639,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         final daysLeft = deadline.difference(DateTime.now()).inDays;
         if (daysLeft >= 0 && daysLeft <= 5) {
           final color = daysLeft <= 2 ? Colors.red : Colors.orange;
-          final label = daysLeft == 0 ? 'Last day' : '${daysLeft}d left';
+          final label = daysLeft == 0 ? context.l10n.badgeLastDay : context.l10n.daysLeft(daysLeft);
           return _JobBadge(label, color);
         }
       } catch (_) {}
@@ -647,7 +648,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       try {
         final posted = DateTime.parse(job.postedAt!);
         final daysAgo = DateTime.now().difference(posted).inDays;
-        if (daysAgo <= 7) return _JobBadge('New', AppTheme.primaryColor);
+        if (daysAgo <= 7) return _JobBadge(context.l10n.badgeNew, AppTheme.primaryColor);
       } catch (_) {}
     }
     return null;
@@ -667,7 +668,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           Icon(Icons.send_outlined, size: 36, color: Theme.of(context).colorScheme.outlineVariant),
           const SizedBox(height: 12),
           Text(
-            'No applications yet',
+            context.l10n.noApplicationsTitle,
             style: TextStyle(
               fontWeight: FontWeight.w600,
               color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -675,7 +676,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Start applying to jobs above to track your progress here.',
+            context.l10n.noApplicationsMessage,
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
           ),
@@ -735,7 +736,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    application.job?.title ?? 'Job no longer available',
+                    application.job?.title ?? context.l10n.jobNoLongerAvailable,
                     style: const TextStyle(
                         fontWeight: FontWeight.w700, fontSize: 15),
                     maxLines: 1,
@@ -802,7 +803,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               onPressed: () =>
                   context.read<DashboardBloc>().add(LoadDashboardEvent()),
               icon: const Icon(Icons.refresh_rounded),
-              label: const Text('Try Again'),
+              label: Text(context.l10n.tryAgain),
             ),
           ],
         ),
@@ -915,10 +916,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
     try {
       final date = DateTime.parse(dateStr);
       final diff = DateTime.now().difference(date).inDays;
-      if (diff == 0) return 'Today';
-      if (diff == 1) return 'Yesterday';
-      if (diff < 7) return '$diff days ago';
-      if (diff < 30) return '${(diff / 7).floor()} weeks ago';
+      if (diff == 0) return context.l10n.today;
+      if (diff == 1) return context.l10n.yesterday;
+      if (diff < 7) return context.l10n.timeAgoDays(diff);
+      if (diff < 30) return context.l10n.timeAgoWeeks((diff / 7).floor());
       return '${date.day}/${date.month}/${date.year}';
     } catch (_) {
       return dateStr;
@@ -928,12 +929,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
   Widget _buildAutoApplyCard(BuildContext context, Dashboard dashboard) {
     final scheme = Theme.of(context).colorScheme;
     final enabled = dashboard.autoApplySettings?.enabled ?? false;
-    final title = enabled ? 'Auto-Apply is on' : 'Let Auto-Apply send applications for you';
+    final l10n = context.l10n;
+    final title = enabled ? l10n.autoApplyOnTitle : l10n.autoApplyOffTitle;
     final detail = enabled
-        ? (dashboard.autoAppliedCount > 0
-            ? 'Sent ${dashboard.autoAppliedCount} for you so far'
-            : "We'll apply to matching jobs for you")
-        : 'Set it up once and it applies to matching jobs.';
+        ? (dashboard.autoAppliedCount > 0 ? l10n.autoApplySent(dashboard.autoAppliedCount) : l10n.autoApplyWaiting)
+        : l10n.autoApplySetupHint;
 
     return Card(
       child: InkWell(
@@ -955,7 +955,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ],
                 ),
               ),
-              Text(enabled ? 'Manage' : 'Set up',
+              Text(enabled ? l10n.manage : l10n.setUp,
                   style: TextStyle(color: scheme.secondary, fontWeight: FontWeight.w700)),
               Icon(Icons.chevron_right, color: scheme.secondary),
             ],
@@ -967,9 +967,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Widget _buildDraftsNudge(BuildContext context, int count) {
     final scheme = Theme.of(context).colorScheme;
-    final text = count == 1
-        ? 'You have 1 application you have not finished.'
-        : 'You have $count applications you have not finished.';
+    final text = context.l10n.unfinishedCount(count);
 
     return Card(
       child: InkWell(
@@ -983,7 +981,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               const SizedBox(width: 12),
               Expanded(child: Text(text, style: const TextStyle(fontWeight: FontWeight.w600))),
               const SizedBox(width: 8),
-              Text('Continue', style: TextStyle(color: scheme.secondary, fontWeight: FontWeight.w700)),
+              Text(context.l10n.continueLabel, style: TextStyle(color: scheme.secondary, fontWeight: FontWeight.w700)),
               Icon(Icons.chevron_right, color: scheme.secondary),
             ],
           ),

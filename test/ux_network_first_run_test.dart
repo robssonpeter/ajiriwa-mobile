@@ -9,6 +9,7 @@ import 'package:ajiriwa/features/jobs/data/models/jobs_response_model.dart';
 import 'package:ajiriwa/features/jobs/data/repositories/job_repository_impl.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'helpers/localized_app.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _Net implements NetworkInfo {
@@ -123,8 +124,8 @@ void main() {
   group('SlowLoadingNotice', () {
     testWidgets('says nothing at first, then offers to try again', (tester) async {
       var retried = false;
-      await tester.pumpWidget(MaterialApp(
-        home: Scaffold(
+      await tester.pumpWidget(localizedApp(
+        Scaffold(
           body: SlowLoadingNotice(
             delay: const Duration(seconds: 10),
             onRetry: () => retried = true,
@@ -146,8 +147,8 @@ void main() {
 
   group('FirstRunChecklist', () {
     Future<void> pump(WidgetTester tester, {bool profile = false, bool alert = false, List<String>? taps}) {
-      return tester.pumpWidget(MaterialApp(
-        home: Scaffold(
+      return tester.pumpWidget(localizedApp(
+        Scaffold(
           body: FirstRunChecklist(
             profileDone: profile,
             alertDone: alert,
