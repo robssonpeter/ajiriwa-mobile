@@ -14,6 +14,10 @@ class ScreenSecurity {
 
   static const _channel = MethodChannel('net.ajiriwa.app/screen_security');
 
+  /// Test builds only: `--dart-define=ALLOW_SCREENSHOTS=true` leaves the protection off so the
+  /// protected screens can be captured while testing. Ignored unless the app is a debug build.
+  static const bool _allowForTesting = bool.fromEnvironment('ALLOW_SCREENSHOTS');
+
   static int _holders = 0;
 
   /// How many screens currently ask for protection.
@@ -33,6 +37,7 @@ class ScreenSecurity {
 
   static Future<void> _apply(bool secure) async {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
+    if (kDebugMode && _allowForTesting) return;
     try {
       await _channel.invokeMethod<void>('setSecure', {'secure': secure});
     } on MissingPluginException {

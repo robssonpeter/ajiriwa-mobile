@@ -1,3 +1,4 @@
+import '../../../../core/error/exceptions.dart';
 import '../../domain/utils/cv_colors.dart';
 import '../../../../core/platform/screen_security.dart';
 import '../../../cv_assistant/presentation/cv_locked_dialog.dart';
@@ -624,7 +625,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         setState(() => _colors = [for (final c in theme['colors'] as List) if (c is String) c]);
       }
     } catch (e) {
-      debugPrint('Could not save the CV theme: $e');
+      debugPrint('Could not save the CV theme: ${e is ServerException ? e.message : e}');
       if (mounted) _showErrorSnackBar(context.l10n.cvThemeSaveFailed);
     }
   }
