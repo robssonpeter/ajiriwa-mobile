@@ -1,3 +1,5 @@
+import '../../../../core/l10n/time_ago.dart';
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -74,16 +76,16 @@ class _NotificationsViewState extends State<_NotificationsView> {
               Text(n.title, style: Theme.of(ctx).textTheme.titleMedium),
               const SizedBox(height: 4),
               Text(
-                _NotificationTile._ago(n.createdAt),
+                localizedAgo(ctx.l10n, n.createdAt),
                 style: TextStyle(fontSize: 12, color: Theme.of(ctx).colorScheme.onSurfaceVariant),
               ),
               const SizedBox(height: 14),
               SelectableText(
-                n.message.isEmpty ? 'No further details.' : n.message,
+                n.message.isEmpty ? context.l10n.noFurtherDetails : n.message,
                 style: const TextStyle(fontSize: 15, height: 1.45),
               ),
               const SizedBox(height: 20),
-              ElevatedButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close')),
+              ElevatedButton(onPressed: () => Navigator.pop(ctx), child: Text(context.l10n.close)),
             ],
           ),
         ),
@@ -95,14 +97,14 @@ class _NotificationsViewState extends State<_NotificationsView> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Notifications'),
+        title: Text(context.l10n.notifications),
         actions: [
           BlocBuilder<NotificationsBloc, NotificationsState>(
             builder: (context, state) {
               final hasUnread = state is NotificationsLoaded && state.unreadCount > 0;
               return TextButton(
                 onPressed: hasUnread ? () => context.read<NotificationsBloc>().add(MarkAllNotificationsReadEvent()) : null,
-                child: const Text('Mark all read'),
+                child: Text(context.l10n.markAllRead),
               );
             },
           ),
@@ -116,18 +118,18 @@ class _NotificationsViewState extends State<_NotificationsView> {
           if (state is NotificationsError) {
             return EmptyState(
               icon: Icons.cloud_off_outlined,
-              title: "Couldn't load notifications",
+              title: context.l10n.couldntLoadNotifications,
               message: state.message,
-              actionLabel: 'Try again',
+              actionLabel: context.l10n.tryAgain,
               onAction: () => context.read<NotificationsBloc>().add(LoadNotificationsEvent()),
             );
           }
           final loaded = state as NotificationsLoaded;
           if (loaded.items.isEmpty) {
-            return const EmptyState(
+            return EmptyState(
               icon: Icons.notifications_none,
-              title: "You're all caught up",
-              message: 'Updates about your applications, interviews and job alerts will show up here.',
+              title: context.l10n.allCaughtUp,
+              message: context.l10n.allCaughtUpMessage,
             );
           }
           return RefreshIndicator(
@@ -178,16 +180,6 @@ class _NotificationTile extends StatelessWidget {
     return Icons.notifications_none;
   }
 
-  static String _ago(DateTime? time) {
-    if (time == null) return '';
-    final diff = DateTime.now().difference(time);
-    if (diff.inMinutes < 1) return 'just now';
-    if (diff.inHours < 1) return '${diff.inMinutes}m ago';
-    if (diff.inDays < 1) return '${diff.inHours}h ago';
-    if (diff.inDays < 7) return '${diff.inDays}d ago';
-    return '${time.day}/${time.month}/${time.year}';
-  }
-
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -234,7 +226,7 @@ class _NotificationTile extends StatelessWidget {
                     ],
                     const SizedBox(height: 6),
                     Text(
-                      _ago(notification.createdAt),
+                      localizedAgo(context.l10n, notification.createdAt),
                       style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant),
                     ),
                   ],

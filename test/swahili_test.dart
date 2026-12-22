@@ -2,6 +2,8 @@ import 'package:ajiriwa/core/l10n/closing_text.dart';
 import 'package:ajiriwa/core/l10n/locale_controller.dart';
 import 'package:ajiriwa/core/utils/deadline.dart';
 import 'package:ajiriwa/core/widgets/slow_loading_notice.dart';
+import 'package:ajiriwa/core/widgets/unsaved_changes_guard.dart';
+import 'package:ajiriwa/features/auto_apply/domain/entities/match_style.dart';
 import 'package:ajiriwa/features/jobs/presentation/screens/pre_apply_analysis_screen.dart';
 import 'package:ajiriwa/features/jobs/presentation/widgets/apply_cv_card.dart';
 import 'package:ajiriwa/features/dashboard/presentation/widgets/first_run_checklist.dart';
@@ -206,6 +208,47 @@ void main() {
       expect(find.text('CV utakayotuma'), findsOneWidget);
       expect(find.text('Hakiki'), findsOneWidget);
       expect(find.text('Badilisha'), findsOneWidget);
+    });
+  });
+
+  group('phase 4 (Auto-Apply, alerts, settings)', () {
+    test('match styles have a Swahili name and description', () {
+      expect(MatchStyle.precise.localizedLabel(sw), 'Sahihi');
+      expect(MatchStyle.balanced.localizedLabel(sw), 'Wastani');
+      expect(MatchStyle.broad.localizedLabel(sw), 'Pana');
+      expect(MatchStyle.balanced.localizedDescription(en), isNot(MatchStyle.balanced.localizedDescription(sw)));
+    });
+
+    test('moments in time read as time ago in the chosen language', () {
+      final now = DateTime(2026, 12, 21, 12);
+      expect(localizedAgo(sw, now.subtract(const Duration(seconds: 20)), now: now), 'sasa hivi');
+      expect(localizedAgo(sw, now.subtract(const Duration(minutes: 5)), now: now), 'dakika 5 zilizopita');
+      expect(localizedAgo(sw, now.subtract(const Duration(hours: 3)), now: now), 'saa 3 zilizopita');
+      expect(localizedAgo(en, now.subtract(const Duration(days: 2)), now: now), '2 days ago');
+      expect(localizedAgo(sw, now.subtract(const Duration(days: 30)), now: now), '21/11/2026');
+      expect(localizedAgo(sw, null), '');
+    });
+
+    test('settings texts carry their values', () {
+      expect(sw.aaOnDescription(10), contains('10'));
+      expect(sw.deleteAlertConfirm('Kazi za IT'), 'Futa "Kazi za IT"?');
+    });
+
+    testWidgets('the discard prompt is in Swahili', (tester) async {
+      await tester.pumpWidget(localizedApp(
+        Builder(
+          builder: (context) => Scaffold(
+            body: ElevatedButton(onPressed: () => confirmDiscardChanges(context), child: const Text('go')),
+          ),
+        ),
+        locale: const Locale('sw'),
+      ));
+      await tester.tap(find.text('go'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Acha mabadiliko?'), findsOneWidget);
+      expect(find.text('Endelea kuhariri'), findsOneWidget);
+      expect(find.text('Acha'), findsOneWidget);
     });
   });
 }

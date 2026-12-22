@@ -7,6 +7,7 @@ import 'package:ajiriwa/features/job_alerts/presentation/screens/job_alerts_scre
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'helpers/localized_app.dart';
 
 class _FakeAlertsBloc extends Bloc<JobAlertsEvent, JobAlertsState> implements JobAlertsBloc {
   _FakeAlertsBloc() : super(const JobAlertsLoaded([])) {
@@ -24,8 +25,8 @@ void main() {
   });
 
   testWidgets('a search turns into a new alert with its words filled in', (tester) async {
-    await tester.pumpWidget(const MaterialApp(
-      home: JobAlertsScreen(prefill: JobAlertPrefill(keywords: 'driver', location: 'Arusha')),
+    await tester.pumpWidget(localizedApp(
+      const JobAlertsScreen(prefill: JobAlertPrefill(keywords: 'driver', location: 'Arusha')),
     ));
     await tester.pumpAndSettle();
 
@@ -35,7 +36,7 @@ void main() {
   });
 
   testWidgets('without a search the screen opens normally, with no form', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: JobAlertsScreen()));
+    await tester.pumpWidget(localizedApp(const JobAlertsScreen()));
     await tester.pumpAndSettle();
 
     expect(find.text('Keywords'), findsNothing);

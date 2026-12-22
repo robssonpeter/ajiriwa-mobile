@@ -856,4 +856,351 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get thisJob => 'kazi hii';
+
+  @override
+  String get preferences => 'Mapendeleo';
+
+  @override
+  String get aaPreferencesLocked =>
+      'Utaweza kuweka haya Auto-Apply ikiwashwa kwenye akaunti yako.';
+
+  @override
+  String get recentlyApplied => 'Zilizoombwa hivi karibuni';
+
+  @override
+  String get aaNothingYet =>
+      'Bado hakuna. Tutaorodhesha hapa kila kazi tunayokuombea.';
+
+  @override
+  String get aaTurnOnHint =>
+      'Washa kuomba kiotomatiki na kazi tunazokuombea zitaonekana hapa.';
+
+  @override
+  String get notSwitchedOn => 'Huduma hii haijawashwa kwenye akaunti yako.';
+
+  @override
+  String get aaOffDescription =>
+      'Imezimwa. Iwashe nasi tutakuombea kazi zinazokufaa.';
+
+  @override
+  String get last7Days => 'Siku 7 zilizopita';
+
+  @override
+  String get total => 'Jumla';
+
+  @override
+  String get matchStyle => 'Kiwango cha kulingana';
+
+  @override
+  String get matchStyleQuestion =>
+      'Kazi ilingane kiasi gani na wasifu wako kabla hatujaomba?';
+
+  @override
+  String get jobPreferences => 'Mapendeleo ya kazi';
+
+  @override
+  String get jobTitles => 'Majina ya kazi';
+
+  @override
+  String get leaveEmptyAll => 'Acha wazi ili kuomba zote.';
+
+  @override
+  String get locations => 'Maeneo';
+
+  @override
+  String get locationExample => 'mfano: Dar es Salaam';
+
+  @override
+  String get leaveEmptyLocations => 'Acha wazi ili kuomba maeneo yote.';
+
+  @override
+  String get industries => 'Sekta';
+
+  @override
+  String get leaveEmptyIndustries => 'Acha wazi ili kuomba sekta zote.';
+
+  @override
+  String get remoteJobsOnly => 'Kazi za mtandaoni pekee';
+
+  @override
+  String get filters => 'Vichujio';
+
+  @override
+  String get filtersSubtitle => 'Kampuni na maneno ya kujumuisha au kuruka';
+
+  @override
+  String get excludedCompanies => 'Kampuni zilizoondolewa';
+
+  @override
+  String get companyExample => 'mfano: Acme Corp';
+
+  @override
+  String get weSkipCompanies => 'Tunaruka kazi za kampuni hizi.';
+
+  @override
+  String get keywordsInclude => 'Maneno ya kujumuisha';
+
+  @override
+  String get onlyApplyContaining =>
+      'Omba kazi ambazo maelezo yake yana maneno haya tu.';
+
+  @override
+  String get keywordsExclude => 'Maneno ya kuondoa';
+
+  @override
+  String get skipContaining =>
+      'Ruka kazi ambazo maelezo yake yana maneno haya.';
+
+  @override
+  String get maxPerDay => 'Idadi ya juu kwa siku';
+
+  @override
+  String get tailorCv => 'Rekebisha CV yangu kwa kila kazi';
+
+  @override
+  String get tailorCvHint =>
+      'AI hurekebisha maneno ya CV yako kulingana na kila kazi kabla ya kuomba.';
+
+  @override
+  String get coverLetterInstructions => 'Maelekezo ya barua ya maombi';
+
+  @override
+  String get coverLetterInstructionsHint =>
+      'Mtindo, sauti, au mambo ya kusisitiza';
+
+  @override
+  String get sendFollowUp => 'Tuma ukumbusho';
+
+  @override
+  String get followUpAfter => 'Kumbusha baada ya';
+
+  @override
+  String get save => 'Hifadhi';
+
+  @override
+  String get add => 'Ongeza';
+
+  @override
+  String get activateAutoApply => 'Washa kuomba kiotomatiki';
+
+  @override
+  String get activateIntro =>
+      'Maswali mawili mafupi tu. Unaweza kubadilisha haya wakati wowote.';
+
+  @override
+  String get whatRoles => 'Unatafuta kazi za aina gani?';
+
+  @override
+  String get weWillPrioritise =>
+      'Tutapa kipaumbele kazi zenye majina kama haya. Acha wazi ili kuomba zote.';
+
+  @override
+  String get activate => 'Washa';
+
+  @override
+  String get matchBefore => 'Kazi zilingane kiasi gani kabla hatujaomba?';
+
+  @override
+  String get aaSent => 'Imetumwa';
+
+  @override
+  String get aaUnderReview => 'Inakaguliwa';
+
+  @override
+  String get aaInterview => 'Usaili';
+
+  @override
+  String get matchPrecise => 'Sahihi';
+
+  @override
+  String get matchPreciseDescription =>
+      'Zinazolingana karibu kabisa tu. Maombi machache yaliyolengwa sana.';
+
+  @override
+  String get matchBalanced => 'Wastani';
+
+  @override
+  String get matchBalancedDescription =>
+      'Zinazolingana vizuri katika fani yako — mchanganyiko mzuri wa ubora na wingi.';
+
+  @override
+  String get matchBroad => 'Pana';
+
+  @override
+  String get matchBroadDescription =>
+      'Pamoja na kazi zinazohusiana kwa karibu. Maombi mengi zaidi.';
+
+  @override
+  String get newAlertTooltip => 'Arifa mpya';
+
+  @override
+  String get newAlert => 'Arifa mpya';
+
+  @override
+  String get noAlertsTitle => 'Bado hakuna arifa za kazi';
+
+  @override
+  String get noAlertsMessage =>
+      'Tengeneza arifa nasi tutakujulisha kazi zinazokufaa zikitangazwa.';
+
+  @override
+  String get createAlert => 'Tengeneza arifa';
+
+  @override
+  String get remote => 'Mtandaoni';
+
+  @override
+  String get edit => 'Hariri';
+
+  @override
+  String get delete => 'Futa';
+
+  @override
+  String get deleteAlert => 'Futa arifa';
+
+  @override
+  String get editJobAlert => 'Hariri arifa ya kazi';
+
+  @override
+  String get createJobAlert => 'Tengeneza arifa ya kazi';
+
+  @override
+  String get alertName => 'Jina la arifa *';
+
+  @override
+  String get alertNameHint => 'mfano: Kazi za IT jijini Dar';
+
+  @override
+  String get nameRequired => 'Jina linahitajika';
+
+  @override
+  String get keywords => 'Maneno muhimu';
+
+  @override
+  String get keywordsHint => 'Tenganisha maneno kwa koma';
+
+  @override
+  String get locationLabel => 'Eneo';
+
+  @override
+  String get remoteOnly => 'Mtandaoni pekee';
+
+  @override
+  String get updateAlert => 'Sasisha arifa';
+
+  @override
+  String get couldntLoadSettings => 'Hatukuweza kupakia mipangilio yako.';
+
+  @override
+  String get saved => 'Imehifadhiwa';
+
+  @override
+  String get couldntSaveThat => 'Imeshindwa kuhifadhi. Tafadhali jaribu tena.';
+
+  @override
+  String get nsIntro =>
+      'Chagua arifa zipi zitumwe kwenye simu yako. Zote bado zitaonekana kwenye orodha ya arifa.';
+
+  @override
+  String get nsJobAlertsSub => 'Kazi mpya zinazolingana na wasifu wako';
+
+  @override
+  String get applicationUpdates => 'Taarifa za maombi';
+
+  @override
+  String get nsApplicationUpdatesSub => 'Mabadiliko kwenye maombi yako ya kazi';
+
+  @override
+  String get messages => 'Ujumbe';
+
+  @override
+  String get nsMessagesSub => 'Ujumbe mpya kutoka kwa waajiri';
+
+  @override
+  String get passwordUpdated => 'Nenosiri limebadilishwa';
+
+  @override
+  String get updateYourPassword => 'Badilisha nenosiri lako';
+
+  @override
+  String get currentPassword => 'Nenosiri la sasa';
+
+  @override
+  String get enterCurrentPassword => 'Tafadhali weka nenosiri lako la sasa';
+
+  @override
+  String get newPassword => 'Nenosiri jipya';
+
+  @override
+  String get enterNewPassword => 'Tafadhali weka nenosiri jipya';
+
+  @override
+  String get passwordMin8 => 'Nenosiri lazima liwe na angalau herufi 8';
+
+  @override
+  String get confirmNewPassword => 'Thibitisha nenosiri jipya';
+
+  @override
+  String get confirmYourPassword => 'Tafadhali thibitisha nenosiri lako jipya';
+
+  @override
+  String get passwordsDontMatch => 'Manenosiri hayalingani';
+
+  @override
+  String get updatePassword => 'Badilisha nenosiri';
+
+  @override
+  String get noFurtherDetails => 'Hakuna maelezo zaidi.';
+
+  @override
+  String get markAllRead => 'Weka zote kama zimesomwa';
+
+  @override
+  String get couldntLoadNotifications => 'Imeshindwa kupakia arifa';
+
+  @override
+  String get allCaughtUp => 'Umeshapata taarifa zote';
+
+  @override
+  String get allCaughtUpMessage =>
+      'Taarifa kuhusu maombi yako, usaili na arifa za kazi zitaonekana hapa.';
+
+  @override
+  String get savedJobs => 'Kazi zilizohifadhiwa';
+
+  @override
+  String get salaryNotSpecified => 'Mshahara haujatajwa';
+
+  @override
+  String get viewDetails => 'Tazama maelezo';
+
+  @override
+  String get noSavedTitle => 'Bado hakuna kazi zilizohifadhiwa';
+
+  @override
+  String get noSavedMessage =>
+      'Gusa alama ya hifadhi kwenye kazi yoyote ili iwe hapa kwa baadaye.';
+
+  @override
+  String get discardChangesTitle => 'Acha mabadiliko?';
+
+  @override
+  String get discardChangesMessage =>
+      'Una mabadiliko ambayo hayajahifadhiwa. Ukiondoka sasa, yatapotea.';
+
+  @override
+  String get keepEditing => 'Endelea kuhariri';
+
+  @override
+  String get discard => 'Acha';
+
+  @override
+  String aaOnDescription(int count) {
+    return 'Imewashwa. Tunaomba kazi zinazolingana na mapendeleo yako, hadi $count kwa siku.';
+  }
+
+  @override
+  String deleteAlertConfirm(String name) {
+    return 'Futa \"$name\"?';
+  }
 }

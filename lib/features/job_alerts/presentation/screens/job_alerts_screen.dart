@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import '../../../dashboard/presentation/widgets/first_run_checklist.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -88,11 +89,11 @@ class _JobAlertsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Job Alerts'),
+        title: Text(context.l10n.jobAlerts),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),
-            tooltip: 'New alert',
+            tooltip: context.l10n.newAlertTooltip,
             onPressed: () => _showAlertForm(context, null),
           ),
         ],
@@ -148,7 +149,7 @@ class _JobAlertsView extends StatelessWidget {
           return FloatingActionButton.extended(
             onPressed: () => _showAlertForm(context, null),
             icon: const Icon(Icons.add),
-            label: const Text('New Alert'),
+            label: Text(context.l10n.newAlert),
             backgroundColor: AppTheme.primaryDeep,
           );
         },
@@ -166,9 +167,9 @@ class _JobAlertsView extends StatelessWidget {
   Widget _buildEmpty(BuildContext context) {
     return EmptyState(
       icon: Icons.notifications_active_outlined,
-      title: 'No job alerts yet',
-      message: "Create an alert and we'll notify you when matching jobs are posted.",
-      actionLabel: 'Create Alert',
+      title: context.l10n.noAlertsTitle,
+      message: context.l10n.noAlertsMessage,
+      actionLabel: context.l10n.createAlert,
       onAction: () => _showAlertForm(context, null),
     );
   }
@@ -228,7 +229,7 @@ class _AlertCard extends StatelessWidget {
                 if (alert.jobTypeName != null)
                   _Chip(Icons.work, alert.jobTypeName!),
                 if (alert.isRemote)
-                  _Chip(Icons.wifi, 'Remote'),
+                  _Chip(Icons.wifi, context.l10n.remote),
               ],
             ),
             const SizedBox(height: 12),
@@ -238,13 +239,13 @@ class _AlertCard extends StatelessWidget {
                 TextButton.icon(
                   onPressed: () => _showEdit(context),
                   icon: const Icon(Icons.edit, size: 16),
-                  label: const Text('Edit'),
+                  label: Text(context.l10n.edit),
                 ),
                 const SizedBox(width: 8),
                 TextButton.icon(
                   onPressed: () => _confirmDelete(context),
                   icon: const Icon(Icons.delete, size: 16, color: Colors.red),
-                  label: const Text('Delete', style: TextStyle(color: Colors.red)),
+                  label: Text(context.l10n.delete, style: TextStyle(color: Colors.red)),
                 ),
               ],
             ),
@@ -273,19 +274,19 @@ class _AlertCard extends StatelessWidget {
     showDialog(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Delete Alert'),
+        title: Text(context.l10n.deleteAlert),
         content: Text('Delete "${alert.name}"?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(dialogContext);
               context.read<JobAlertsBloc>().add(DeleteJobAlertEvent(alert.id));
             },
-            child: const Text('Delete', style: TextStyle(color: Colors.red)),
+            child: Text(context.l10n.delete, style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -360,43 +361,43 @@ class _AlertFormState extends State<_AlertForm> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              isEditing ? 'Edit Job Alert' : 'Create Job Alert',
+              isEditing ? context.l10n.editJobAlert : context.l10n.createJobAlert,
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
             TextFormField(
               controller: _nameCtrl,
-              decoration: const InputDecoration(
-                labelText: 'Alert Name *',
-                hintText: 'e.g. Software Jobs in Dar',
+              decoration: InputDecoration(
+                labelText: context.l10n.alertName,
+                hintText: context.l10n.alertNameHint,
                 border: OutlineInputBorder(),
               ),
               validator: (v) =>
-                  (v == null || v.trim().isEmpty) ? 'Name is required' : null,
+                  (v == null || v.trim().isEmpty) ? context.l10n.nameRequired : null,
             ),
             const SizedBox(height: 12),
             TextFormField(
               controller: _keywordsCtrl,
-              decoration: const InputDecoration(
-                labelText: 'Keywords',
+              decoration: InputDecoration(
+                labelText: context.l10n.keywords,
                 hintText: 'e.g. Flutter, Laravel, Python',
                 border: OutlineInputBorder(),
-                helperText: 'Separate multiple keywords with commas',
+                helperText: context.l10n.keywordsHint,
               ),
             ),
             const SizedBox(height: 12),
             TextFormField(
               controller: _locationCtrl,
-              decoration: const InputDecoration(
-                labelText: 'Location',
-                hintText: 'e.g. Dar es Salaam',
+              decoration: InputDecoration(
+                labelText: context.l10n.locationLabel,
+                hintText: context.l10n.locationExample,
                 border: OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 12),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Remote only'),
+              title: Text(context.l10n.remoteOnly),
               value: _isRemote,
               activeColor: AppTheme.primaryColor,
               onChanged: (v) => setState(() => _isRemote = v),
@@ -409,7 +410,7 @@ class _AlertFormState extends State<_AlertForm> {
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 14),
               ),
-              child: Text(isEditing ? 'Update Alert' : 'Create Alert'),
+              child: Text(isEditing ? context.l10n.updateAlert : context.l10n.createAlert),
             ),
           ],
         ),

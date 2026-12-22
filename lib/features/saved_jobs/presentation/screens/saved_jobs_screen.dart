@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -23,7 +24,7 @@ class SavedJobsScreen extends StatelessWidget {
       create: (_) => sl<SavedJobsBloc>()..add(LoadSavedJobsEvent()),
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Saved Jobs'),
+          title: Text(context.l10n.savedJobs),
           actions: [
             IconButton(
               icon: const Icon(Icons.search),
@@ -62,7 +63,7 @@ class SavedJobsScreen extends StatelessWidget {
                   onPressed: () {
                     context.read<SavedJobsBloc>().add(LoadSavedJobsEvent());
                   },
-                  child: const Text('Retry'),
+                  child: Text(context.l10n.retry),
                 ),
               ],
             ),
@@ -96,9 +97,9 @@ class SavedJobsScreen extends StatelessWidget {
                   context.read<SavedJobsBloc>().add(RemoveFromSavedJobsEvent(jobId: job.id));
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
-                      content: Text('${job.title} removed from saved jobs'),
+                      content: Text(context.l10n.jobRemovedFromSaved(job.title)),
                       action: SnackBarAction(
-                        label: 'Undo',
+                        label: context.l10n.undo,
                         onPressed: () {
                           // Reload saved jobs for now
                           context.read<SavedJobsBloc>().add(LoadSavedJobsEvent());
@@ -120,8 +121,8 @@ class SavedJobsScreen extends StatelessWidget {
                       } else {
                         // Show error message if slug is not available
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Job details not available'),
+                          SnackBar(
+                            content: Text(context.l10n.jobDetailsUnavailable),
                           ),
                         );
                       }
@@ -176,9 +177,9 @@ class SavedJobsScreen extends StatelessWidget {
                                   context.read<SavedJobsBloc>().add(RemoveFromSavedJobsEvent(jobId: job.id));
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
-                                      content: Text('${job.title} removed from saved jobs'),
+                                      content: Text(context.l10n.jobRemovedFromSaved(job.title)),
                                       action: SnackBarAction(
-                                        label: 'Undo',
+                                        label: context.l10n.undo,
                                         onPressed: () {
                                           // Reload saved jobs for now
                                           context.read<SavedJobsBloc>().add(LoadSavedJobsEvent());
@@ -205,7 +206,7 @@ class SavedJobsScreen extends StatelessWidget {
                                 Icons.attach_money, 
                                 job.minSalary != null && job.maxSalary != null
                                     ? '\$${job.minSalary}k - \$${job.maxSalary}k'
-                                    : 'Salary not specified'
+                                    : context.l10n.salaryNotSpecified
                               ),
                               const SizedBox(width: 16),
                               _buildJobDetail(context, Icons.access_time, job.timeAgo),
@@ -226,13 +227,13 @@ class SavedJobsScreen extends StatelessWidget {
                                     } else {
                                       // Show error message if slug is not available
                                       ScaffoldMessenger.of(context).showSnackBar(
-                                        const SnackBar(
-                                          content: Text('Job details not available'),
+                                        SnackBar(
+                                          content: Text(context.l10n.jobDetailsUnavailable),
                                         ),
                                       );
                                     }
                                   },
-                                  child: const Text('View Details'),
+                                  child: Text(context.l10n.viewDetails),
                                 ),
                               ),
                               const SizedBox(width: 16),
@@ -260,13 +261,13 @@ class SavedJobsScreen extends StatelessWidget {
                                     } else {
                                       // Show error message if slug is not available
                                       ScaffoldMessenger.of(context).showSnackBar(
-                                        const SnackBar(
-                                          content: Text('Job details not available'),
+                                        SnackBar(
+                                          content: Text(context.l10n.jobDetailsUnavailable),
                                         ),
                                       );
                                     }
                                   },
-                                  child: const Text('Apply Now'),
+                                  child: Text(context.l10n.applyNow),
                                 ),
                               ),
                             ],
@@ -304,9 +305,9 @@ class SavedJobsScreen extends StatelessWidget {
   Widget _buildEmptyState(BuildContext context) {
     return EmptyState(
       icon: Icons.bookmark_border,
-      title: 'No saved jobs yet',
-      message: 'Tap the bookmark on any job to keep it here for later.',
-      actionLabel: 'Browse Jobs',
+      title: context.l10n.noSavedTitle,
+      message: context.l10n.noSavedMessage,
+      actionLabel: context.l10n.browseJobs,
       onAction: () => context.goNamed(AppRouter.jobs),
     );
   }

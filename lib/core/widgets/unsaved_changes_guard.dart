@@ -1,25 +1,26 @@
+import '../l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 
 /// Asks whether to throw away edits. Returns true only if the user chooses to discard.
 Future<bool> confirmDiscardChanges(
   BuildContext context, {
-  String title = 'Discard changes?',
-  String message = "You have changes that haven't been saved. If you leave now, they will be lost.",
+  String? title,
+  String? message,
 }) async {
   final discard = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: Text(title),
-      content: Text(message),
+      title: Text(title ?? context.l10n.discardChangesTitle),
+      content: Text(message ?? context.l10n.discardChangesMessage),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('Keep editing'),
+          child: Text(context.l10n.keepEditing),
         ),
         TextButton(
           onPressed: () => Navigator.pop(ctx, true),
           style: TextButton.styleFrom(foregroundColor: Theme.of(ctx).colorScheme.error),
-          child: const Text('Discard'),
+          child: Text(context.l10n.discard),
         ),
       ],
     ),

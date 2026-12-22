@@ -1,3 +1,6 @@
+import '../../../../l10n/app_localizations.dart';
+import '../../../../core/l10n/time_ago.dart';
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -71,8 +74,8 @@ class _AutoApplyView extends StatelessWidget {
                       shape: const Border(),
                       collapsedShape: const Border(),
                       leading: const Icon(Icons.lock_outline_rounded),
-                      title: const Text('Preferences'),
-                      subtitle: const Text('You can set these once Auto-Apply is on for your account.'),
+                      title: Text(context.l10n.preferences),
+                      subtitle: Text(context.l10n.aaPreferencesLocked),
                       children: [
                         IgnorePointer(
                           child: Opacity(
@@ -88,7 +91,7 @@ class _AutoApplyView extends StatelessWidget {
                   const SizedBox(height: 12),
                   _SettingsCard(status: loaded.status, saving: loaded.saving),
                   const SizedBox(height: 20),
-                  Text('Recently applied', style: Theme.of(context).textTheme.titleMedium),
+                  Text(context.l10n.recentlyApplied, style: Theme.of(context).textTheme.titleMedium),
                   const SizedBox(height: 8),
                 ],
                 if (!loaded.status.canAutoApply && !loaded.status.config.enabled)
@@ -98,8 +101,8 @@ class _AutoApplyView extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 24),
                     child: Text(
                       loaded.status.config.enabled
-                          ? "Nothing yet. We'll list every job we apply to for you here."
-                          : 'Turn on Auto-Apply and the jobs we apply to will appear here.',
+                          ? context.l10n.aaNothingYet
+                          : context.l10n.aaTurnOnHint,
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
                     ),
@@ -168,10 +171,10 @@ class _StatusCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               locked
-                  ? "This isn't switched on for your account."
+                  ? context.l10n.notSwitchedOn
                   : config.enabled
-                      ? 'On. We apply to jobs that match your preferences, up to ${config.maxApplicationsPerDay} a day.'
-                      : 'Off. Turn it on and we apply to matching jobs for you.',
+                      ? context.l10n.aaOnDescription(config.maxApplicationsPerDay)
+                      : context.l10n.aaOffDescription,
               style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
           ],
@@ -190,11 +193,11 @@ class _StatsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(child: _Stat(label: 'Today', value: stats.appliedToday)),
+        Expanded(child: _Stat(label: context.l10n.today, value: stats.appliedToday)),
         const SizedBox(width: 8),
-        Expanded(child: _Stat(label: 'Last 7 days', value: stats.appliedLast7Days)),
+        Expanded(child: _Stat(label: context.l10n.last7Days, value: stats.appliedLast7Days)),
         const SizedBox(width: 8),
-        Expanded(child: _Stat(label: 'Total', value: stats.appliedTotal)),
+        Expanded(child: _Stat(label: context.l10n.total, value: stats.appliedTotal)),
       ],
     );
   }
@@ -242,10 +245,10 @@ class _SettingsCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const _SectionTitle('Match style'),
+            _SectionTitle(context.l10n.matchStyle),
             const SizedBox(height: 4),
             Text(
-              'How closely should a job match your profile before we apply?',
+              context.l10n.matchStyleQuestion,
               style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 13),
             ),
             const SizedBox(height: 10),
@@ -254,34 +257,34 @@ class _SettingsCard extends StatelessWidget {
               onChanged: (style) => save(AutoApplyPatch(matchStyle: style)),
             ),
             const SizedBox(height: 24),
-            const _SectionTitle('Job preferences'),
+            _SectionTitle(context.l10n.jobPreferences),
             const SizedBox(height: 12),
             _ChipEditor(
-              title: 'Job titles',
+              title: context.l10n.jobTitles,
               hint: 'e.g. Accountant',
-              help: 'Leave empty to apply to all.',
+              help: context.l10n.leaveEmptyAll,
               values: config.preferredJobTitles,
               onChanged: (v) => save(AutoApplyPatch(preferredJobTitles: v)),
             ),
             const SizedBox(height: 16),
             _ChipEditor(
-              title: 'Locations',
-              hint: 'e.g. Dar es Salaam',
-              help: 'Leave empty to apply to all locations.',
+              title: context.l10n.locations,
+              hint: context.l10n.locationExample,
+              help: context.l10n.leaveEmptyLocations,
               values: config.preferredLocations,
               onChanged: (v) => save(AutoApplyPatch(preferredLocations: v)),
             ),
             const SizedBox(height: 16),
             _ChipEditor(
-              title: 'Industries',
+              title: context.l10n.industries,
               hint: 'e.g. Technology',
-              help: 'Leave empty to apply to all industries.',
+              help: context.l10n.leaveEmptyIndustries,
               values: config.preferredIndustries,
               onChanged: (v) => save(AutoApplyPatch(preferredIndustries: v)),
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Remote jobs only'),
+              title: Text(context.l10n.remoteJobsOnly),
               value: config.applyToRemoteOnly,
               onChanged: saving ? null : (v) => save(AutoApplyPatch(applyToRemoteOnly: v)),
             ),
@@ -290,30 +293,30 @@ class _SettingsCard extends StatelessWidget {
               child: ExpansionTile(
                 tilePadding: EdgeInsets.zero,
                 childrenPadding: EdgeInsets.zero,
-                title: const Text('Filters', style: TextStyle(fontWeight: FontWeight.w600)),
-                subtitle: const Text('Companies and keywords to include or skip'),
+                title: Text(context.l10n.filters, style: TextStyle(fontWeight: FontWeight.w600)),
+                subtitle: Text(context.l10n.filtersSubtitle),
                 children: [
                   const SizedBox(height: 8),
                   _ChipEditor(
-                    title: 'Excluded companies',
-                    hint: 'e.g. Acme Corp',
-                    help: 'We skip jobs from these companies.',
+                    title: context.l10n.excludedCompanies,
+                    hint: context.l10n.companyExample,
+                    help: context.l10n.weSkipCompanies,
                     values: config.excludedCompanies,
                     onChanged: (v) => save(AutoApplyPatch(excludedCompanies: v)),
                   ),
                   const SizedBox(height: 16),
                   _ChipEditor(
-                    title: 'Keywords to include',
+                    title: context.l10n.keywordsInclude,
                     hint: 'e.g. senior',
-                    help: 'Only apply to jobs whose description contains these words.',
+                    help: context.l10n.onlyApplyContaining,
                     values: config.keywords,
                     onChanged: (v) => save(AutoApplyPatch(keywords: v)),
                   ),
                   const SizedBox(height: 16),
                   _ChipEditor(
-                    title: 'Keywords to exclude',
+                    title: context.l10n.keywordsExclude,
                     hint: 'e.g. internship',
-                    help: 'Skip jobs whose description contains these words.',
+                    help: context.l10n.skipContaining,
                     values: config.excludedKeywords,
                     onChanged: (v) => save(AutoApplyPatch(excludedKeywords: v)),
                   ),
@@ -322,10 +325,10 @@ class _SettingsCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            const _SectionTitle('Applications'),
+            _SectionTitle(context.l10n.navApplications),
             const SizedBox(height: 8),
             _SliderTile(
-              label: 'Maximum per day',
+              label: context.l10n.maxPerDay,
               value: config.maxApplicationsPerDay,
               min: 1,
               max: 20,
@@ -335,27 +338,27 @@ class _SettingsCard extends StatelessWidget {
             if (status.canOptimizeCv)
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Tailor my CV for each job'),
-                subtitle: const Text("AI adjusts your CV's wording to each job before applying."),
+                title: Text(context.l10n.tailorCv),
+                subtitle: Text(context.l10n.tailorCvHint),
                 value: config.optimizeCv,
                 onChanged: saving ? null : (v) => save(AutoApplyPatch(optimizeCv: v)),
               ),
             _TextSetting(
-              label: 'Cover letter instructions',
-              hint: 'Tone, style, or points to emphasise',
+              label: context.l10n.coverLetterInstructions,
+              hint: context.l10n.coverLetterInstructionsHint,
               value: config.coverLetterInstructions,
               maxLength: 1000,
               onSave: (v) => save(AutoApplyPatch(coverLetterInstructions: v)),
             ),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Send a follow-up'),
+              title: Text(context.l10n.sendFollowUp),
               value: config.sendFollowUp,
               onChanged: saving ? null : (v) => save(AutoApplyPatch(sendFollowUp: v)),
             ),
             if (config.sendFollowUp)
               _SliderTile(
-                label: 'Follow up after',
+                label: context.l10n.followUpAfter,
                 value: config.followUpDays,
                 min: 1,
                 max: 30,
@@ -421,7 +424,7 @@ class _MatchStylePicker extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              Text(style.label, style: const TextStyle(fontWeight: FontWeight.w600)),
+                              Text(style.localizedLabel(context.l10n), style: const TextStyle(fontWeight: FontWeight.w600)),
                               if (style.recommended) ...[
                                 const SizedBox(width: 8),
                                 Container(
@@ -439,7 +442,7 @@ class _MatchStylePicker extends StatelessWidget {
                             ],
                           ),
                           const SizedBox(height: 2),
-                          Text(style.description, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 13)),
+                          Text(style.localizedDescription(context.l10n), style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 13)),
                         ],
                       ),
                     ),
@@ -476,22 +479,22 @@ class _ActivationSheetState extends State<_ActivationSheet> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('Activate Auto-Apply', style: Theme.of(context).textTheme.titleLarge),
+            Text(context.l10n.activateAutoApply, style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 4),
             Text(
-              'Two quick questions and you are done. You can change these any time.',
+              context.l10n.activateIntro,
               style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 20),
             _ChipEditor(
-              title: 'What kind of roles are you looking for?',
+              title: context.l10n.whatRoles,
               hint: 'e.g. Accountant',
-              help: "We'll prioritise jobs with titles like these. Leave empty to apply to all.",
+              help: context.l10n.weWillPrioritise,
               values: _titles,
               onChanged: (v) => setState(() => _titles = v),
             ),
             const SizedBox(height: 20),
-            const Text('How closely should jobs match before we apply?'),
+            Text(context.l10n.matchBefore),
             const SizedBox(height: 10),
             _MatchStylePicker(selected: _style, onChanged: (s) => setState(() => _style = s)),
             const SizedBox(height: 8),
@@ -502,7 +505,7 @@ class _ActivationSheetState extends State<_ActivationSheet> {
                   context,
                   AutoApplyPatch(enabled: true, preferredJobTitles: _titles, matchStyle: _style),
                 ),
-                child: const Text('Activate'),
+                child: Text(context.l10n.activate),
               ),
             ),
           ],
@@ -638,7 +641,7 @@ class _TextSettingState extends State<_TextSetting> {
                   FocusScope.of(context).unfocus();
                   widget.onSave(_controller.text.trim());
                 },
-                child: const Text('Save'),
+                child: Text(context.l10n.save),
               ),
             ),
         ],
@@ -677,8 +680,8 @@ class _ChipEditor extends StatelessWidget {
           onSubmitted: (v) => Navigator.pop(ctx, v),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-          TextButton(onPressed: () => Navigator.pop(ctx, controller.text), child: const Text('Add')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(context.l10n.cancel)),
+          TextButton(onPressed: () => Navigator.pop(ctx, controller.text), child: Text(context.l10n.add)),
         ],
       ),
     );
@@ -707,7 +710,7 @@ class _ChipEditor extends StatelessWidget {
               ),
             ActionChip(
               avatar: const Icon(Icons.add, size: 18),
-              label: const Text('Add'),
+              label: Text(context.l10n.add),
               onPressed: () => _add(context),
             ),
           ],
@@ -726,15 +729,16 @@ class _AppliedJobTile extends StatelessWidget {
 
   const _AppliedJobTile({required this.job});
 
-  static const _labels = {
-    'sent': 'Sent',
-    'under_review': 'Under review',
-    'shortlisted': 'Shortlisted',
-    'interview_scheduled': 'Interview',
-    'interviewed': 'Interviewed',
-    'selected': 'Selected',
-    'rejected': 'Rejected',
-  };
+  static String _statusLabel(AppLocalizations l10n, String status) => switch (status) {
+        'sent' => l10n.aaSent,
+        'under_review' => l10n.aaUnderReview,
+        'shortlisted' => l10n.statusShortlisted,
+        'interview_scheduled' => l10n.aaInterview,
+        'interviewed' => l10n.statusInterviewed,
+        'selected' => l10n.statusSelected,
+        'rejected' => l10n.statusRejected,
+        _ => status,
+      };
 
   static const _colors = {
     'sent': Colors.blue,
@@ -746,22 +750,12 @@ class _AppliedJobTile extends StatelessWidget {
     'rejected': Colors.red,
   };
 
-  static String _ago(DateTime? time) {
-    if (time == null) return '';
-    final diff = DateTime.now().difference(time);
-    if (diff.inMinutes < 1) return 'just now';
-    if (diff.inHours < 1) return '${diff.inMinutes}m ago';
-    if (diff.inDays < 1) return '${diff.inHours}h ago';
-    if (diff.inDays < 7) return '${diff.inDays}d ago';
-    return '${time.day}/${time.month}/${time.year}';
-  }
-
   @override
   Widget build(BuildContext context) {
     final color = _colors[job.status] ?? Theme.of(context).colorScheme.onSurfaceVariant;
     final details = [
       if (job.company != null && job.company!.isNotEmpty) job.company!,
-      _ago(job.appliedAt),
+      localizedAgo(context.l10n, job.appliedAt),
     ].where((e) => e.isNotEmpty).join(' · ');
 
     return Card(
@@ -775,7 +769,7 @@ class _AppliedJobTile extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
           ),
           child: Text(
-            _labels[job.status] ?? job.status,
+            _statusLabel(context.l10n, job.status),
             style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w600),
           ),
         ),
@@ -803,7 +797,7 @@ class _ErrorView extends StatelessWidget {
           children: [
             Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 12),
-            ElevatedButton(onPressed: onRetry, child: const Text('Try again')),
+            ElevatedButton(onPressed: onRetry, child: Text(context.l10n.tryAgain)),
           ],
         ),
       ),
