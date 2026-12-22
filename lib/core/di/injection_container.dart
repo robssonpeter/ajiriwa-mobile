@@ -1,3 +1,4 @@
+import '../../features/interviews/data/interviews_api.dart';
 import '../l10n/locale_controller.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
@@ -267,6 +268,8 @@ Future<void> init() async {
       return _MockNetworkInfo();
     }
   });
+
+  sl.registerLazySingleton(() => InterviewsApi(apiClient: sl()));
 
   sl.registerLazySingleton(
     () => ApiClient(
