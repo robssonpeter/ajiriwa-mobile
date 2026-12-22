@@ -3153,4 +3153,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get errSocialCancelled => 'Umeghairi kuingia.';
+
+  @override
+  String get continueWithLinkedIn => 'Endelea na LinkedIn';
 }

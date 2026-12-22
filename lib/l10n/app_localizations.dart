@@ -5719,6 +5719,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign-in was cancelled.'**
   String get errSocialCancelled;
+
+  /// No description provided for @continueWithLinkedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with LinkedIn'**
+  String get continueWithLinkedIn;
 }
 
 class _AppLocalizationsDelegate

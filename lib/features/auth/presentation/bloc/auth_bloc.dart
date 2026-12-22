@@ -25,6 +25,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<RegisterEvent>(_onRegister);
     on<LoginWithGoogleEvent>(_onLoginWithGoogle);
     on<LoginWithAppleEvent>(_onLoginWithApple);
+    on<LoginWithLinkedInEvent>(_onLoginWithLinkedIn);
     on<LogoutEvent>(_onLogout);
     on<ForgotPasswordEvent>(_onForgotPassword);
     on<SwitchCandidateEvent>(_onSwitchCandidate);
@@ -133,6 +134,19 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   ) async {
     emit(AuthLoading());
     final result = await authRepository.loginWithApple();
+    result.fold(
+      (failure) => emit(AuthError(failure.toString())),
+      (user) => emit(Authenticated(user)),
+    );
+  }
+
+  /// Handle login with LinkedIn event
+  Future<void> _onLoginWithLinkedIn(
+    LoginWithLinkedInEvent event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(AuthLoading());
+    final result = await authRepository.loginWithLinkedIn();
     result.fold(
       (failure) => emit(AuthError(failure.toString())),
       (user) => emit(Authenticated(user)),

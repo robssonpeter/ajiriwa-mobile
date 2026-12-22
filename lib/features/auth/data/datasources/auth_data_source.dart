@@ -22,6 +22,9 @@ abstract class AuthDataSource {
   /// Login with Apple
   Future<UserModel> loginWithApple();
 
+  /// Login with LinkedIn (the website's LinkedIn login in the system browser, then a one-time code)
+  Future<UserModel> loginWithLinkedIn();
+
   /// Logout the current user
   Future<void> logout();
 

@@ -25,6 +25,9 @@ abstract class AuthRepository {
   /// Login with Apple
   Future<Either<Failure, User>> loginWithApple();
 
+  /// Login with LinkedIn
+  Future<Either<Failure, User>> loginWithLinkedIn();
+
   /// Logout the current user
   Future<Either<Failure, void>> logout();
 

@@ -111,6 +111,24 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<Either<Failure, User>> loginWithLinkedIn() async {
+    if (await networkInfo.isConnected) {
+      try {
+        final user = await remoteDataSource.loginWithLinkedIn();
+        return Right(user);
+      } on ServerException catch (e) {
+        return Left(ServerFailure(e.message));
+      } on AuthException catch (e) {
+        return Left(AuthFailure(e.message));
+      } catch (e) {
+        return const Left(ServerFailure('An unexpected error occurred'));
+      }
+    } else {
+      return const Left(NetworkFailure('No internet connection'));
+    }
+  }
+
+  @override
   Future<Either<Failure, void>> logout() async {
     if (await networkInfo.isConnected) {
       try {
