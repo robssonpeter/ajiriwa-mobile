@@ -7,7 +7,6 @@ import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../auth/presentation/bloc/auth_state.dart';
 import '../../domain/entities/cv_optimization.dart';
 import '../../../payments/presentation/unlock_feature.dart';
-import '../../../payments/presentation/upgrade_access.dart';
 import '../bloc/cv_optimization_bloc.dart';
 import '../bloc/cv_optimization_event.dart';
 import '../bloc/cv_optimization_state.dart';
@@ -506,35 +505,17 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
     );
   }
 
+  /// One line: the button above is the only thing to do here, so nothing else competes with it.
   Widget _buildEmptyState() {
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                color: AppTheme.primaryColor.withOpacity(0.08),
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(Icons.auto_fix_high_rounded, size: 48, color: AppTheme.primaryColor),
-            ),
-            const SizedBox(height: 20),
-            const Text('No optimizations yet',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Color(0xFF1A1A2E))),
-            const SizedBox(height: 8),
-            Text(
-              widget.jobId != null
-                  ? 'Optimize your CV for this job to increase your chances of getting hired.'
-                  : 'Browse jobs and optimize your CV for specific positions.',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.5),
-            ),
-            const SizedBox(height: 24),
-            UpgradeButton(inAppLabel: 'View Subscription Plans', onInApp: _openPlans),
-          ],
+        child: Text(
+          widget.jobId != null
+              ? 'Your tailored CVs for this job will appear here.'
+              : 'Open a job and tap "Optimize CV for this Job" to tailor your CV to it.',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 15, color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.5),
         ),
       ),
     );

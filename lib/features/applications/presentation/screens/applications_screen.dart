@@ -1,3 +1,4 @@
+import '../../../../core/widgets/slow_loading_notice.dart';
 import 'package:flutter/material.dart';
 import '../../domain/utils/application_status.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -54,9 +55,15 @@ class ApplicationsScreen extends StatelessWidget {
         if (state is ApplicationsInitial) {
           // Trigger loading if in initial state
           context.read<ApplicationsBloc>().add(const LoadApplicationsEvent());
-          return _buildSkeletonApplicationsList();
+          return SlowLoadingNotice(
+            onRetry: () => context.read<ApplicationsBloc>().add(const LoadApplicationsEvent()),
+            child: _buildSkeletonApplicationsList(),
+          );
         } else if (state is ApplicationsLoading) {
-          return _buildSkeletonApplicationsList();
+          return SlowLoadingNotice(
+            onRetry: () => context.read<ApplicationsBloc>().add(const LoadApplicationsEvent()),
+            child: _buildSkeletonApplicationsList(),
+          );
         } else if (state is ApplicationsError) {
           return Center(
             child: Column(

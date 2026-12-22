@@ -1,3 +1,5 @@
+import '../widgets/first_run_checklist.dart';
+import '../../../../core/widgets/slow_loading_notice.dart';
 import 'package:flutter/material.dart';
 import '../../../applications/domain/utils/application_status.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -61,7 +63,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 child: BlocBuilder<DashboardBloc, DashboardState>(
                   builder: (context, state) {
                     if (state is DashboardLoading || state is DashboardInitial) {
-                      return _buildSkeleton();
+                      return SlowLoadingNotice(
+                        onRetry: () => context.read<DashboardBloc>().add(LoadDashboardEvent()),
+                        child: _buildSkeleton(),
+                      );
                     } else if (state is DashboardLoaded) {
                       return _buildContent(context, authState.user, state.dashboard);
                     } else if (state is DashboardError) {
@@ -133,6 +138,24 @@ class _DashboardScreenState extends State<DashboardScreen> {
               ],
             ),
           ),
+
+          // First steps for someone who has not applied yet
+          if (dashboard.totalApplicationsCount == 0 && dashboard.openDraftCount == 0)
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                child: FutureBuilder<bool>(
+                  future: FirstRunProgress.hasCreatedAlert(),
+                  builder: (context, snapshot) => FirstRunChecklist(
+                    profileDone: dashboard.profileCompletion.percentage >= 100,
+                    alertDone: snapshot.data ?? false,
+                    onProfile: () => context.pushNamed(AppRouter.resumeEdit),
+                    onAlert: () => context.pushNamed(AppRouter.jobAlerts),
+                    onApply: () => context.goNamed(AppRouter.jobs),
+                  ),
+                ),
+              ),
+            ),
 
           // Drafts that can still be finished
           if (dashboard.openDraftCount > 0)

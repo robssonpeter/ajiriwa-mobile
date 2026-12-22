@@ -1,3 +1,4 @@
+import '../jobs_cache.dart';
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../core/utils/app_logger.dart';
@@ -39,6 +40,17 @@ class JobDataSourceImpl implements JobDataSource {
       } else {
         throw ServerException('Failed to load job details');
       }
+    }
+  }
+
+  @override
+  Future<JobsResponseModel?> getCachedJobs() async {
+    final cached = await JobsCache.read();
+    if (cached == null) return null;
+    try {
+      return JobsResponseModel.fromJson(cached);
+    } catch (_) {
+      return null;
     }
   }
 
@@ -104,10 +116,25 @@ class JobDataSourceImpl implements JobDataSource {
         throw ServerException('Response size exceeds limit');
       }
 
+      if (JobsCache.isFirstPage(
+        query: query,
+        location: location,
+        jobType: jobType,
+        category: category,
+        industry: industry,
+        minSalary: minSalary,
+        maxSalary: maxSalary,
+        page: page,
+      )) {
+        await JobsCache.save(Map<String, dynamic>.from(response as Map));
+      }
+
       return JobsResponseModel.fromJson(response);
     } catch (e, stackTrace) {
       appLogger.e('Jobs Data Source Error', error: e, stackTrace: stackTrace);
-      if (e is ServerException) {
+      // A network problem is passed on as one, so the repository can fall back to the jobs kept
+      // on the phone.
+      if (e is ServerException || e is NetworkException) {
         throw e;
       } else {
         throw ServerException('Failed to load jobs. Original error: ${e.runtimeType}');
