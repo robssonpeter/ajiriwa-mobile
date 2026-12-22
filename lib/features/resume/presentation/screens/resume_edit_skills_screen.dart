@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import '../../../../core/widgets/unsaved_changes_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -73,7 +74,7 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                           Icon(Icons.star_outline, color: primary),
                           const SizedBox(width: 8),
                           Text(
-                            existing == null ? 'Add Skill' : 'Edit Skill',
+                            existing == null ? context.l10n.addSkill : context.l10n.editSkill,
                             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: primary),
                           ),
                         ],
@@ -89,20 +90,20 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                           children: [
                             TextFormField(
                               controller: nameCtrl,
-                              decoration: const InputDecoration(
-                                labelText: 'Skill Name *',
+                              decoration: InputDecoration(
+                                labelText: context.l10n.skillNameLabel,
                                 prefixIcon: Icon(Icons.star_outline),
-                                hintText: 'e.g. Flutter, Python, Project Management',
+                                hintText: context.l10n.skillNameHint,
                               ),
-                              validator: (v) => (v == null || v.isEmpty) ? 'Required' : null,
+                              validator: (v) => (v == null || v.isEmpty) ? context.l10n.required : null,
                               textCapitalization: TextCapitalization.words,
                             ),
                             const SizedBox(height: 12),
                             if (_skillLevels.isNotEmpty)
                               DropdownButtonFormField<int>(
                                 value: selectedLevelId,
-                                decoration: const InputDecoration(
-                                  labelText: 'Proficiency Level',
+                                decoration: InputDecoration(
+                                  labelText: context.l10n.proficiencyLevel,
                                   prefixIcon: Icon(Icons.bar_chart_outlined),
                                 ),
                                 isExpanded: true,
@@ -116,7 +117,7 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                                 onChanged: (v) => setSheetState(() => selectedLevelId = v),
                               ),
                             if (_skillLevels.isNotEmpty) const SizedBox(height: 12),
-                            Text('Rating: $rating / 5', style: TextStyle(color: primary, fontWeight: FontWeight.w600, fontSize: 13)),
+                            Text(context.l10n.ratingOutOf(rating), style: TextStyle(color: primary, fontWeight: FontWeight.w600, fontSize: 13)),
                             Slider(
                               value: rating.toDouble(),
                               min: 1, max: 5, divisions: 4,
@@ -147,7 +148,7 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                               icon: isSaving
                                   ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
                                   : const Icon(Icons.save_outlined),
-                              label: Text(isSaving ? 'Saving...' : 'Save Skill'),
+                              label: Text(isSaving ? 'Saving...' : context.l10n.saveSkill),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: primary,
                                 foregroundColor: Colors.white,
@@ -165,7 +166,7 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                                         _confirmDelete(context, existing);
                                       },
                                 icon: const Icon(Icons.delete_outline),
-                                label: const Text('Remove skill'),
+                                label: Text(context.l10n.removeSkill),
                                 style: TextButton.styleFrom(
                                   foregroundColor: Theme.of(ctx3).colorScheme.error,
                                   minimumSize: const Size(double.infinity, 48),
@@ -192,16 +193,16 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        title: const Text('Delete Skill'),
-        content: Text('Remove "${skill.name}"?'),
+        title: Text(context.l10n.deleteSkill),
+        content: Text(context.l10n.removeNamed(skill.name)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(context.l10n.cancel)),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               resumeBloc.add(DeleteSkill(skillId: skill.id!, candidateId: _candidateId));
             },
-            child: const Text('Delete', style: TextStyle(color: Colors.red)),
+            child: Text(context.l10n.delete, style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -230,7 +231,7 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('Profile Builder'),
+        title: Text(context.l10n.profileBuilder),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.goNamed(AppRouter.resumeEditEducation),
@@ -276,21 +277,21 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
             });
           } else if (state is SkillAdded) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: const Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text('Skill added!')]),
+              content: Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text(context.l10n.skillAdded)]),
               backgroundColor: primary, behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ));
             resumeBloc.add(const GetResumeSection(section: 'skills'));
           } else if (state is SkillUpdated) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: const Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text('Skill updated!')]),
+              content: Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text(context.l10n.skillUpdated)]),
               backgroundColor: primary, behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ));
             resumeBloc.add(const GetResumeSection(section: 'skills'));
           } else if (state is SkillDeleted) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: const Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text('Skill removed!')]),
+              content: Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text(context.l10n.skillRemoved)]),
               backgroundColor: primary, behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ));
@@ -315,10 +316,10 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                 child: ListView(
                   padding: const EdgeInsets.only(bottom: 100),
                   children: [
-                    const ResumeSectionHeader(
-                      title: 'Skills',
+                    ResumeSectionHeader(
+                      title: context.l10n.sectionSkills,
                       icon: Icons.star_outline,
-                      subtitle: 'Highlight your key professional skills',
+                      subtitle: context.l10n.skillsSub,
                     ),
 
                     if (_skills.isEmpty)
@@ -327,12 +328,12 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                           children: [
                             Icon(Icons.star_border_outlined, size: 48, color: Theme.of(context).colorScheme.onSurfaceVariant),
                             const SizedBox(height: 12),
-                            Text('No skills added yet', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w500)),
+                            Text(context.l10n.noSkillsTitle, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w500)),
                             const SizedBox(height: 16),
                             OutlinedButton.icon(
                               onPressed: () => _showSkillSheet(context),
                               icon: const Icon(Icons.add),
-                              label: const Text('Add Skill'),
+                              label: Text(context.l10n.addSkill),
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: primary, side: BorderSide(color: primary),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -376,7 +377,7 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                         child: Text(
-                          'Tap a skill to change it or remove it',
+                          context.l10n.skillsTapHint,
                           style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 14),
                           textAlign: TextAlign.center,
                         ),
@@ -388,7 +389,7 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                         child: OutlinedButton.icon(
                           onPressed: () => _showSkillSheet(context),
                           icon: const Icon(Icons.add),
-                          label: const Text('Add Skill'),
+                          label: Text(context.l10n.addSkill),
                         ),
                       ),
                   ],

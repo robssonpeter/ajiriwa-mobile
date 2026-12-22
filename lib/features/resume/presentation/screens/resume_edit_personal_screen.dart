@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import '../../domain/utils/gender.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -118,7 +119,7 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
         child: Scaffold(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           appBar: AppBar(
-            title: const Text('Profile Builder'),
+            title: Text(context.l10n.profileBuilder),
             leading: IconButton(
               icon: const Icon(Icons.arrow_back),
               onPressed: _goBack,
@@ -176,11 +177,11 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
               } else if (state is PersonalUpdated) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: const Row(
+                    content: Row(
                       children: [
                         Icon(Icons.check_circle, color: Colors.white, size: 18),
                         SizedBox(width: 8),
-                        Text('Personal information saved!'),
+                        Text(context.l10n.personalSaved),
                       ],
                     ),
                     backgroundColor: primary,
@@ -219,10 +220,10 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                       onChanged: _markDirty,
                       child: ListView(
                         children: [
-                          const ResumeSectionHeader(
-                            title: 'Personal Information',
+                          ResumeSectionHeader(
+                            title: context.l10n.personalInformation,
                             icon: Icons.person_outline,
-                            subtitle: 'Your basic contact and identity details',
+                            subtitle: context.l10n.personalSub,
                           ),
 
                           ResumeSectionCard(
@@ -233,14 +234,14 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                                     Expanded(
                                       child: TextFormField(
                                         controller: _firstNameController,
-                                        decoration: const InputDecoration(
-                                          labelText: 'First Name *',
+                                        decoration: InputDecoration(
+                                          labelText: context.l10n.firstNameLabel,
                                           prefixIcon:
                                               Icon(Icons.badge_outlined),
                                         ),
                                         validator: (v) =>
                                             (v == null || v.isEmpty)
-                                                ? 'Required'
+                                                ? context.l10n.required
                                                 : null,
                                         textCapitalization:
                                             TextCapitalization.words,
@@ -250,12 +251,12 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                                     Expanded(
                                       child: TextFormField(
                                         controller: _lastNameController,
-                                        decoration: const InputDecoration(
-                                          labelText: 'Last Name *',
+                                        decoration: InputDecoration(
+                                          labelText: context.l10n.lastNameLabel,
                                         ),
                                         validator: (v) =>
                                             (v == null || v.isEmpty)
-                                                ? 'Required'
+                                                ? context.l10n.required
                                                 : null,
                                         textCapitalization:
                                             TextCapitalization.words,
@@ -266,17 +267,17 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                                 const SizedBox(height: 14),
                                 TextFormField(
                                   controller: _headlineController,
-                                  decoration: const InputDecoration(
-                                    labelText: 'Professional Title / Headline',
+                                  decoration: InputDecoration(
+                                    labelText: context.l10n.headline,
                                     prefixIcon: Icon(Icons.work_outline),
-                                    hintText: 'e.g. Senior Software Engineer',
+                                    hintText: context.l10n.headlineHint,
                                   ),
                                 ),
                                 const SizedBox(height: 14),
                                 TextFormField(
                                   controller: _phoneController,
-                                  decoration: const InputDecoration(
-                                    labelText: 'Phone Number',
+                                  decoration: InputDecoration(
+                                    labelText: context.l10n.phoneNumber,
                                     prefixIcon: Icon(Icons.phone_outlined),
                                   ),
                                   keyboardType: TextInputType.phone,
@@ -285,10 +286,10 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                             ),
                           ),
 
-                          const ResumeSectionHeader(
-                            title: 'Location',
+                          ResumeSectionHeader(
+                            title: context.l10n.locationLabel,
                             icon: Icons.location_on_outlined,
-                            subtitle: 'Where are you based?',
+                            subtitle: context.l10n.whereBased,
                           ),
 
                           ResumeSectionCard(
@@ -296,8 +297,8 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                               children: [
                                 TextFormField(
                                   controller: _addressController,
-                                  decoration: const InputDecoration(
-                                    labelText: 'Address',
+                                  decoration: InputDecoration(
+                                    labelText: context.l10n.address,
                                     prefixIcon: Icon(Icons.home_outlined),
                                   ),
                                 ),
@@ -311,8 +312,8 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                                               _selectedCountry)
                                           ? _selectedCountry
                                           : null),
-                                  decoration: const InputDecoration(
-                                    labelText: 'Country',
+                                  decoration: InputDecoration(
+                                    labelText: context.l10n.country,
                                     prefixIcon: Icon(Icons.flag_outlined),
                                   ),
                                   isExpanded: true,
@@ -343,10 +344,10 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                             ),
                           ),
 
-                          const ResumeSectionHeader(
-                            title: 'Personal Details',
+                          ResumeSectionHeader(
+                            title: context.l10n.personalDetails,
                             icon: Icons.person_pin_outlined,
-                            subtitle: 'Optional demographic information',
+                            subtitle: context.l10n.optionalDemographic,
                           ),
 
                           ResumeSectionCard(
@@ -355,18 +356,18 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                                 DropdownButtonFormField<String>(
                                   value: _selectedGender == null
                                       ? null
-                                      : (const ['male', 'female'].contains(_selectedGender)
+                                      : (['male', 'female'].contains(_selectedGender)
                                           ? _selectedGender
                                           : null),
-                                  decoration: const InputDecoration(
-                                    labelText: 'Gender',
+                                  decoration: InputDecoration(
+                                    labelText: context.l10n.gender,
                                     prefixIcon: Icon(Icons.wc_outlined),
                                   ),
-                                  items: const [
+                                  items: [
                                     DropdownMenuItem(
-                                        value: 'male', child: Text('Male')),
+                                        value: 'male', child: Text(context.l10n.male)),
                                     DropdownMenuItem(
-                                        value: 'female', child: Text('Female')),
+                                        value: 'female', child: Text(context.l10n.female)),
                                   ],
                                   onChanged: (v) => setState(() {
                                     _selectedGender = v;
@@ -392,8 +393,8 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                                   },
                                   child: AbsorbPointer(
                                     child: TextFormField(
-                                      decoration: const InputDecoration(
-                                        labelText: 'Date of Birth',
+                                      decoration: InputDecoration(
+                                        labelText: context.l10n.dateOfBirth,
                                         prefixIcon: Icon(Icons.cake_outlined),
                                         suffixIcon:
                                             Icon(Icons.calendar_today_outlined),
@@ -426,7 +427,7 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                                     )
                                   : const Icon(Icons.save_outlined),
                               label: Text(
-                                  _isSaving ? 'Saving...' : 'Save & Continue'),
+                                  _isSaving ? context.l10n.saving : context.l10n.saveAndContinue),
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: primary,
                                 foregroundColor: Colors.white,

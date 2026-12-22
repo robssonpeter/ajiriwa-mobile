@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -121,7 +122,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       if (!hasConnectivity) {
         setState(() {
           _hasError = true;
-          _errorMessage = 'No internet connection. Please check your network settings and try again.';
+          _errorMessage = context.l10n.noInternetCheck;
           _isLoading = false;
         });
         return;
@@ -134,7 +135,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       if (token == null) {
         setState(() {
           _hasError = true;
-          _errorMessage = 'Authentication token not found. Please log in again.';
+          _errorMessage = context.l10n.authTokenMissing;
           _isLoading = false;
         });
         return;
@@ -190,18 +191,18 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         _hasError = true;
 
         if (e is SocketException) {
-          _errorMessage = 'Network error: Unable to connect to server. Please check your internet connection.';
+          _errorMessage = context.l10n.resumeNetworkError;
         } else if (e is TimeoutException) {
-          _errorMessage = 'Request timed out. The server is taking too long to respond.';
+          _errorMessage = context.l10n.resumeTimeout;
         } else if (e.toString().contains('401')) {
-          _errorMessage = 'Authentication error: Your session has expired. Please log in again.';
+          _errorMessage = context.l10n.sessionExpired;
           sl<ApiClient>().deleteToken();
         } else if (e.toString().contains('403')) {
-          _errorMessage = 'Access denied: You do not have permission to view this resume.';
+          _errorMessage = context.l10n.accessDenied;
         } else if (e.toString().contains('404')) {
-          _errorMessage = 'Resume not found: The requested resume does not exist.';
+          _errorMessage = context.l10n.resumeNotFound;
         } else if (e.toString().contains('500')) {
-          _errorMessage = 'Server error: Something went wrong on our servers. Please try again later.';
+          _errorMessage = context.l10n.serverError;
         } else {
           _errorMessage = 'Error loading resume: ${e.toString()}';
         }
@@ -217,7 +218,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
     if (_isLoading) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
+      SnackBar(
         content: Row(
           children: [
             CircularProgressIndicator(
@@ -225,7 +226,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
               strokeWidth: 2.0,
             ),
             SizedBox(width: 16),
-            Text('Checking resume status...'),
+            Text(context.l10n.checkingResumeStatus),
           ],
         ),
         duration: Duration(seconds: 2),
@@ -235,7 +236,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
     try {
       final hasConnectivity = await _checkConnectivity();
       if (!hasConnectivity) {
-        _showErrorSnackBar('No internet connection. Please check your network settings.');
+        _showErrorSnackBar(context.l10n.noInternetCheck);
         return;
       }
 
@@ -243,7 +244,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       final token = await apiClient.getToken();
 
       if (token == null) {
-        _showErrorSnackBar('Authentication token not found. Please log in again.');
+        _showErrorSnackBar(context.l10n.authTokenMissing);
         return;
       }
 
@@ -263,7 +264,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
           _startDownloadPolling(token);
         }
       } else {
-        _showErrorSnackBar('Could not check resume status. Please try again.');
+        _showErrorSnackBar(context.l10n.couldNotCheckStatus);
       }
     } catch (e) {
       _showErrorSnackBar('Error: ${e.toString()}');
@@ -286,7 +287,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
 
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
+      SnackBar(
         content: Row(
           children: [
             CircularProgressIndicator(
@@ -294,7 +295,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
               strokeWidth: 2.0,
             ),
             SizedBox(width: 16),
-            Text('Preparing your resume PDF...'),
+            Text(context.l10n.preparingPdf),
           ],
         ),
         duration: Duration(minutes: 1),
@@ -305,7 +306,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       _downloadTries++;
       if (_downloadTries >= _maxDownloadTries) {
         _stopPolling();
-        _showErrorSnackBar('Resume preparation is taking longer than expected. Please try again in a moment.');
+        _showErrorSnackBar(context.l10n.pdfTakingLong);
         return;
       }
 
@@ -350,13 +351,13 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       if (await canLaunchUrl(downloadUrl)) {
         await launchUrl(downloadUrl, mode: LaunchMode.externalApplication);
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Resume download started'),
+          SnackBar(
+            content: Text(context.l10n.downloadStarted),
             backgroundColor: Colors.green,
           ),
         );
       } else {
-        _showErrorSnackBar('Could not start download. Please try again later.');
+        _showErrorSnackBar(context.l10n.couldNotStartDownload);
       }
     } catch (e) {
       _showErrorSnackBar('Error starting download: ${e.toString()}');
@@ -419,12 +420,12 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('My Resume'),
+          title: Text(context.l10n.myResume),
           actions: [
             IconButton(
               icon: const Icon(Icons.refresh),
               onPressed: _fetchResumeHtml,
-              tooltip: 'Refresh',
+              tooltip: context.l10n.refresh,
             ),
           ],
         ),
@@ -447,7 +448,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
             ),
             const SizedBox(height: 16),
             Text(
-              'Error loading resume',
+              context.l10n.errorLoadingResume,
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 8),
@@ -463,7 +464,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
             ElevatedButton.icon(
               onPressed: _fetchResumeHtml,
               icon: const Icon(Icons.refresh),
-              label: const Text('Retry'),
+              label: Text(context.l10n.retry),
             ),
           ],
         ),
@@ -510,7 +511,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
               child: ElevatedButton.icon(
                 onPressed: _downloadResume,
                 icon: const Icon(Icons.download),
-                label: const Text('Download'),
+                label: Text(context.l10n.download),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 12),
                 ),
@@ -521,7 +522,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
               child: OutlinedButton.icon(
                 onPressed: _showThemeSelectionDialog,
                 icon: const Icon(Icons.color_lens),
-                label: const Text('Change Theme'),
+                label: Text(context.l10n.changeTheme),
                 style: OutlinedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 12),
                 ),
@@ -614,7 +615,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
                     Icon(Icons.color_lens_outlined, color: primary, size: 22),
                     const SizedBox(width: 8),
                     Text(
-                      'Choose CV Theme',
+                      context.l10n.chooseCvTheme,
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -623,7 +624,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
                     ),
                     const Spacer(),
                     Text(
-                      '${_templates.length} themes',
+                      context.l10n.themesCount(_templates.length),
                       style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
                     ),
                   ],
@@ -769,7 +770,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         children: [
           Icon(Icons.description_outlined, size: 36, color: primary.withOpacity(0.3)),
           const SizedBox(height: 4),
-          Text('Preview', style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+          Text(context.l10n.preview, style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
         ],
       ),
     );

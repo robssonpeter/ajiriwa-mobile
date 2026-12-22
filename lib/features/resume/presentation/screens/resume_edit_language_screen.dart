@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import '../../../../core/widgets/unsaved_changes_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -76,7 +77,7 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
                           Icon(Icons.language_outlined, color: primary),
                           const SizedBox(width: 8),
                           Text(
-                            existing == null ? 'Add Language' : 'Edit Language',
+                            existing == null ? context.l10n.addLanguage : context.l10n.editLanguage,
                             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: primary),
                           ),
                         ],
@@ -93,20 +94,20 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
                             children: [
                               TextFormField(
                                 controller: nameCtrl,
-                                decoration: const InputDecoration(
-                                  labelText: 'Language *',
+                                decoration: InputDecoration(
+                                  labelText: context.l10n.languageNameLabel,
                                   prefixIcon: Icon(Icons.language_outlined),
-                                  hintText: 'e.g. English, French, Swahili',
+                                  hintText: context.l10n.languageNameHint,
                                 ),
-                                validator: (v) => (v == null || v.isEmpty) ? 'Required' : null,
+                                validator: (v) => (v == null || v.isEmpty) ? context.l10n.required : null,
                                 textCapitalization: TextCapitalization.words,
                               ),
                               const SizedBox(height: 12),
                               if (_languageLevels.isNotEmpty)
                                 DropdownButtonFormField<int>(
                                   value: selectedLevelId,
-                                  decoration: const InputDecoration(
-                                    labelText: 'Overall Level',
+                                  decoration: InputDecoration(
+                                    labelText: context.l10n.overallLevel,
                                     prefixIcon: Icon(Icons.bar_chart_outlined),
                                   ),
                                   isExpanded: true,
@@ -120,12 +121,12 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
                                   onChanged: (v) => setSheetState(() => selectedLevelId = v),
                                 ),
                               if (_languageLevels.isNotEmpty) const SizedBox(height: 16),
-                              Text('Proficiency Breakdown', style: TextStyle(fontWeight: FontWeight.w600, color: primary, fontSize: 13)),
+                              Text(context.l10n.proficiencyBreakdown, style: TextStyle(fontWeight: FontWeight.w600, color: primary, fontSize: 13)),
                               const SizedBox(height: 8),
-                              _buildSkillSlider('Listening', listening, primary, (v) => setSheetState(() => listening = v)),
-                              _buildSkillSlider('Speaking', speaking, primary, (v) => setSheetState(() => speaking = v)),
-                              _buildSkillSlider('Reading', reading, primary, (v) => setSheetState(() => reading = v)),
-                              _buildSkillSlider('Writing', writing, primary, (v) => setSheetState(() => writing = v)),
+                              _buildSkillSlider(context.l10n.listening, listening, primary, (v) => setSheetState(() => listening = v)),
+                              _buildSkillSlider(context.l10n.speaking, speaking, primary, (v) => setSheetState(() => speaking = v)),
+                              _buildSkillSlider(context.l10n.reading, reading, primary, (v) => setSheetState(() => reading = v)),
+                              _buildSkillSlider(context.l10n.writing, writing, primary, (v) => setSheetState(() => writing = v)),
                               const SizedBox(height: 16),
                               ElevatedButton.icon(
                                 onPressed: isSaving
@@ -152,7 +153,7 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
                                 icon: isSaving
                                     ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
                                     : const Icon(Icons.save_outlined),
-                                label: Text(isSaving ? 'Saving...' : 'Save Language'),
+                                label: Text(isSaving ? 'Saving...' : context.l10n.saveLanguage),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: primary,
                                   foregroundColor: Colors.white,
@@ -202,16 +203,16 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        title: const Text('Delete Language'),
-        content: Text('Remove "${lang.name}"?'),
+        title: Text(context.l10n.deleteLanguage),
+        content: Text(context.l10n.removeNamed(lang.name)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(context.l10n.cancel)),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               resumeBloc.add(DeleteLanguage(languageId: lang.id!, candidateId: _candidateId));
             },
-            child: const Text('Delete', style: TextStyle(color: Colors.red)),
+            child: Text(context.l10n.delete, style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -240,7 +241,7 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('Profile Builder'),
+        title: Text(context.l10n.profileBuilder),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.goNamed(AppRouter.resumeEditSkills),
@@ -288,21 +289,21 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
             });
           } else if (state is LanguageAdded) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: const Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text('Language added!')]),
+              content: Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text(context.l10n.languageAdded)]),
               backgroundColor: primary, behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ));
             resumeBloc.add(const GetResumeSection(section: 'language'));
           } else if (state is LanguageUpdated) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: const Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text('Language updated!')]),
+              content: Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text(context.l10n.languageUpdated)]),
               backgroundColor: primary, behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ));
             resumeBloc.add(const GetResumeSection(section: 'language'));
           } else if (state is LanguageDeleted) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: const Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text('Language removed!')]),
+              content: Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text(context.l10n.languageRemoved)]),
               backgroundColor: primary, behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ));
@@ -327,10 +328,10 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
                 child: ListView(
                   padding: const EdgeInsets.only(bottom: 100),
                   children: [
-                    const ResumeSectionHeader(
-                      title: 'Languages',
+                    ResumeSectionHeader(
+                      title: context.l10n.sectionLanguages,
                       icon: Icons.language_outlined,
-                      subtitle: 'Languages you speak and your proficiency',
+                      subtitle: context.l10n.languagesSub,
                     ),
 
                     if (_languages.isEmpty)
@@ -339,12 +340,12 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
                           children: [
                             Icon(Icons.language_outlined, size: 48, color: Theme.of(context).colorScheme.onSurfaceVariant),
                             const SizedBox(height: 12),
-                            Text('No languages added yet', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w500)),
+                            Text(context.l10n.noLanguagesTitle, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w500)),
                             const SizedBox(height: 16),
                             OutlinedButton.icon(
                               onPressed: () => _showLanguageSheet(context),
                               icon: const Icon(Icons.add),
-                              label: const Text('Add Language'),
+                              label: Text(context.l10n.addLanguage),
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: primary, side: BorderSide(color: primary),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -390,8 +391,8 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
                                       if (v == 'delete') _confirmDelete(context, lang);
                                     },
                                     itemBuilder: (_) => [
-                                      const PopupMenuItem(value: 'edit', child: Row(children: [Icon(Icons.edit_outlined, size: 16), SizedBox(width: 8), Text('Edit')])),
-                                      const PopupMenuItem(value: 'delete', child: Row(children: [Icon(Icons.delete_outline, size: 16, color: Colors.red), SizedBox(width: 8), Text('Delete', style: TextStyle(color: Colors.red))])),
+                                      PopupMenuItem(value: 'edit', child: Row(children: [Icon(Icons.edit_outlined, size: 16), SizedBox(width: 8), Text(context.l10n.edit)])),
+                                      PopupMenuItem(value: 'delete', child: Row(children: [Icon(Icons.delete_outline, size: 16, color: Colors.red), SizedBox(width: 8), Text(context.l10n.delete, style: TextStyle(color: Colors.red))])),
                                     ],
                                   ),
                                 ],
@@ -402,10 +403,10 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
                                 const SizedBox(height: 10),
                                 Row(
                                   children: [
-                                    Expanded(child: _buildMiniSkill('Listening', lang.listening ?? 0, primary)),
-                                    Expanded(child: _buildMiniSkill('Speaking', lang.speaking ?? 0, primary)),
-                                    Expanded(child: _buildMiniSkill('Reading', lang.reading ?? 0, primary)),
-                                    Expanded(child: _buildMiniSkill('Writing', lang.writing ?? 0, primary)),
+                                    Expanded(child: _buildMiniSkill(context.l10n.listening, lang.listening ?? 0, primary)),
+                                    Expanded(child: _buildMiniSkill(context.l10n.speaking, lang.speaking ?? 0, primary)),
+                                    Expanded(child: _buildMiniSkill(context.l10n.reading, lang.reading ?? 0, primary)),
+                                    Expanded(child: _buildMiniSkill(context.l10n.writing, lang.writing ?? 0, primary)),
                                   ],
                                 ),
                               ],
@@ -420,7 +421,7 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
                         child: OutlinedButton.icon(
                           onPressed: () => _showLanguageSheet(context),
                           icon: const Icon(Icons.add),
-                          label: const Text('Add Language'),
+                          label: Text(context.l10n.addLanguage),
                         ),
                       ),
                   ],

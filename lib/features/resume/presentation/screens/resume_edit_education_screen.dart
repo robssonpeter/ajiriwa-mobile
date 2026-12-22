@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import '../../../../core/widgets/unsaved_changes_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -65,7 +66,7 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
       }
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to fetch AI suggestions: $e'), backgroundColor: Colors.red),
+        SnackBar(content: Text(context.l10n.aiFetchFailed('$e')), backgroundColor: Colors.red),
       );
     } finally {
       setLoading(false);
@@ -89,8 +90,8 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'AI Education Suggestions',
+                  Text(
+                    context.l10n.aiEducationSuggestions,
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   IconButton(
@@ -100,7 +101,7 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                 ],
               ),
               Text(
-                'Choose a refined description for your education.',
+                context.l10n.chooseRefinedEducation,
                 style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
               const SizedBox(height: 20),
@@ -186,7 +187,7 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                               Icon(Icons.school_outlined, color: primary),
                               const SizedBox(width: 8),
                               Text(
-                                existing == null ? 'Add Education' : 'Edit Education',
+                                existing == null ? context.l10n.addEducation : context.l10n.editEducation,
                                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: primary),
                               ),
                             ],
@@ -203,7 +204,7 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                             icon: isAiLoading 
                                 ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
                                 : const Icon(Icons.auto_awesome, size: 16),
-                            label: const Text('AI Suggestions', style: TextStyle(fontSize: 12)),
+                            label: Text(context.l10n.aiSuggestions, style: TextStyle(fontSize: 12)),
                             style: TextButton.styleFrom(foregroundColor: primary),
                           ),
                         ],
@@ -219,28 +220,28 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                             children: [
                               TextFormField(
                                 controller: institutionCtrl,
-                                decoration: const InputDecoration(
-                                  labelText: 'Institution / School *',
+                                decoration: InputDecoration(
+                                  labelText: context.l10n.institutionLabel,
                                   prefixIcon: Icon(Icons.account_balance_outlined),
                                 ),
-                                validator: (v) => (v == null || v.isEmpty) ? 'Required' : null,
+                                validator: (v) => (v == null || v.isEmpty) ? context.l10n.required : null,
                                 textCapitalization: TextCapitalization.words,
                               ),
                               const SizedBox(height: 12),
                               TextFormField(
                                 controller: degreeCtrl,
-                                decoration: const InputDecoration(
-                                  labelText: 'Degree / Qualification *',
+                                decoration: InputDecoration(
+                                  labelText: context.l10n.degreeLabel,
                                   prefixIcon: Icon(Icons.workspace_premium_outlined),
                                 ),
-                                validator: (v) => (v == null || v.isEmpty) ? 'Required' : null,
+                                validator: (v) => (v == null || v.isEmpty) ? context.l10n.required : null,
                                 textCapitalization: TextCapitalization.words,
                               ),
                               const SizedBox(height: 12),
                               TextFormField(
                                 controller: fieldCtrl,
-                                decoration: const InputDecoration(
-                                  labelText: 'Field of Study',
+                                decoration: InputDecoration(
+                                  labelText: context.l10n.fieldOfStudy,
                                   prefixIcon: Icon(Icons.book_outlined),
                                 ),
                                 textCapitalization: TextCapitalization.words,
@@ -249,8 +250,8 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                               if (_educationLevels.isNotEmpty)
                                 DropdownButtonFormField<int>(
                                   value: selectedLevelId,
-                                  decoration: const InputDecoration(
-                                    labelText: 'Education Level',
+                                  decoration: InputDecoration(
+                                    labelText: context.l10n.educationLevel,
                                     prefixIcon: Icon(Icons.bar_chart_outlined),
                                   ),
                                   isExpanded: true,
@@ -267,23 +268,23 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                               // Start Year
                               TextFormField(
                                 initialValue: startYear?.toString() ?? '',
-                                decoration: const InputDecoration(
-                                  labelText: 'Start Year *',
+                                decoration: InputDecoration(
+                                  labelText: context.l10n.startYearLabel,
                                   prefixIcon: Icon(Icons.calendar_today_outlined),
                                   hintText: 'e.g. 2018',
                                 ),
                                 keyboardType: TextInputType.number,
                                 validator: (v) {
-                                  if (v == null || v.isEmpty) return 'Required';
+                                  if (v == null || v.isEmpty) return context.l10n.required;
                                   final y = int.tryParse(v);
-                                  if (y == null || y < 1900 || y > currentYear) return 'Enter a valid year';
+                                  if (y == null || y < 1900 || y > currentYear) return context.l10n.enterValidYear;
                                   return null;
                                 },
                                 onChanged: (v) => startYear = int.tryParse(v),
                               ),
                               const SizedBox(height: 8),
                               SwitchListTile(
-                                title: const Text('Currently studying here', style: TextStyle(fontSize: 14)),
+                                title: Text(context.l10n.currentlyStudying, style: TextStyle(fontSize: 14)),
                                 value: isCurrent,
                                 activeColor: primary,
                                 contentPadding: EdgeInsets.zero,
@@ -295,18 +296,18 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                               if (!isCurrent) ...[
                                 TextFormField(
                                   initialValue: endYear?.toString() ?? '',
-                                  decoration: const InputDecoration(
-                                    labelText: 'End Year *',
+                                  decoration: InputDecoration(
+                                    labelText: context.l10n.endYearLabel,
                                     prefixIcon: Icon(Icons.calendar_today_outlined),
                                     hintText: 'e.g. 2022',
                                   ),
                                   keyboardType: TextInputType.number,
                                   validator: (v) {
                                     if (!isCurrent) {
-                                      if (v == null || v.isEmpty) return 'Required';
+                                      if (v == null || v.isEmpty) return context.l10n.required;
                                       final y = int.tryParse(v);
-                                      if (y == null || y < 1900 || y > currentYear + 10) return 'Enter a valid year';
-                                      if (startYear != null && y < startYear!) return 'Must be after start year';
+                                      if (y == null || y < 1900 || y > currentYear + 10) return context.l10n.enterValidYear;
+                                      if (startYear != null && y < startYear!) return context.l10n.mustBeAfterStart;
                                     }
                                     return null;
                                   },
@@ -316,8 +317,8 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                               ],
                               TextFormField(
                                 controller: achCtrl,
-                                decoration: const InputDecoration(
-                                  labelText: 'Achievements / Description',
+                                decoration: InputDecoration(
+                                  labelText: context.l10n.achievementsDescription,
                                   prefixIcon: Icon(Icons.notes_outlined),
                                   alignLabelWithHint: true,
                                 ),
@@ -352,7 +353,7 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                                 icon: isSaving
                                     ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
                                     : const Icon(Icons.save_outlined),
-                                label: Text(isSaving ? 'Saving...' : 'Save Education'),
+                                label: Text(isSaving ? 'Saving...' : context.l10n.saveEducation),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: primary,
                                   foregroundColor: Colors.white,
@@ -381,16 +382,16 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        title: const Text('Delete Education'),
-        content: Text('Remove "${edu.degree}" from ${edu.institution}?'),
+        title: Text(context.l10n.deleteEducation),
+        content: Text(context.l10n.removeEducationConfirm(edu.degree, edu.institution)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(context.l10n.cancel)),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               resumeBloc.add(DeleteEducation(educationId: edu.id!, candidateId: _candidateId));
             },
-            child: const Text('Delete', style: TextStyle(color: Colors.red)),
+            child: Text(context.l10n.delete, style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -404,7 +405,7 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('Profile Builder'),
+        title: Text(context.l10n.profileBuilder),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.goNamed(AppRouter.resumeEditExperience),
@@ -443,21 +444,21 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
             });
           } else if (state is EducationAdded) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: const Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text('Education added!')]),
+              content: Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text(context.l10n.educationAdded)]),
               backgroundColor: primary, behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ));
             resumeBloc.add(const GetResumeSection(section: 'education'));
           } else if (state is EducationUpdated) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: const Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text('Education updated!')]),
+              content: Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text(context.l10n.educationUpdated)]),
               backgroundColor: primary, behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ));
             resumeBloc.add(const GetResumeSection(section: 'education'));
           } else if (state is EducationDeleted) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: const Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text('Education removed!')]),
+              content: Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text(context.l10n.educationRemoved)]),
               backgroundColor: primary, behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ));
@@ -482,10 +483,10 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                 child: ListView(
                   padding: const EdgeInsets.only(bottom: 100),
                   children: [
-                    const ResumeSectionHeader(
-                      title: 'Education',
+                    ResumeSectionHeader(
+                      title: context.l10n.sectionEducation,
                       icon: Icons.school_outlined,
-                      subtitle: 'Your academic qualifications and training',
+                      subtitle: context.l10n.educationSub,
                     ),
 
                     if (_educations.isEmpty)
@@ -494,15 +495,15 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                           children: [
                             Icon(Icons.school_outlined, size: 48, color: Theme.of(context).colorScheme.onSurfaceVariant),
                             const SizedBox(height: 12),
-                            Text('No education added yet', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w500)),
+                            Text(context.l10n.noEducationTitle, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w500)),
                             const SizedBox(height: 4),
-                            Text('Tap the button below to add your qualifications',
+                            Text(context.l10n.noEducationHint,
                                 style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12), textAlign: TextAlign.center),
                             const SizedBox(height: 16),
                             OutlinedButton.icon(
                               onPressed: () => _showEducationSheet(context),
                               icon: const Icon(Icons.add),
-                              label: const Text('Add Education'),
+                              label: Text(context.l10n.addEducation),
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: primary, side: BorderSide(color: primary),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -513,7 +514,7 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                       )
                     else
                       ..._educations.map((edu) {
-                        final endStr = edu.isCurrent ? 'Present' : (edu.endDate ?? '');
+                        final endStr = edu.isCurrent ? context.l10n.present : (edu.endDate ?? '');
                         return Container(
                           margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                           decoration: BoxDecoration(
@@ -556,8 +557,8 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                                     if (v == 'delete') _confirmDelete(context, edu);
                                   },
                                   itemBuilder: (_) => [
-                                    const PopupMenuItem(value: 'edit', child: Row(children: [Icon(Icons.edit_outlined, size: 16), SizedBox(width: 8), Text('Edit')])),
-                                    const PopupMenuItem(value: 'delete', child: Row(children: [Icon(Icons.delete_outline, size: 16, color: Colors.red), SizedBox(width: 8), Text('Delete', style: TextStyle(color: Colors.red))])),
+                                    PopupMenuItem(value: 'edit', child: Row(children: [Icon(Icons.edit_outlined, size: 16), SizedBox(width: 8), Text(context.l10n.edit)])),
+                                    PopupMenuItem(value: 'delete', child: Row(children: [Icon(Icons.delete_outline, size: 16, color: Colors.red), SizedBox(width: 8), Text(context.l10n.delete, style: TextStyle(color: Colors.red))])),
                                   ],
                                 ),
                               ],
@@ -572,7 +573,7 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                         child: OutlinedButton.icon(
                           onPressed: () => _showEducationSheet(context),
                           icon: const Icon(Icons.add),
-                          label: const Text('Add Education'),
+                          label: Text(context.l10n.addEducation),
                         ),
                       ),
                   ],

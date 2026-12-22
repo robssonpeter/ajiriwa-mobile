@@ -1203,4 +1203,598 @@ class AppLocalizationsSw extends AppLocalizations {
   String deleteAlertConfirm(String name) {
     return 'Futa \"$name\"?';
   }
+
+  @override
+  String get sectionPersonalInfo => 'Taarifa binafsi';
+
+  @override
+  String get sectionCareerObjective => 'Lengo la kazi';
+
+  @override
+  String get sectionExperience => 'Uzoefu';
+
+  @override
+  String get sectionEducation => 'Elimu';
+
+  @override
+  String get sectionSkills => 'Ujuzi';
+
+  @override
+  String get sectionLanguages => 'Lugha';
+
+  @override
+  String get sectionCertifications => 'Vyeti na tuzo';
+
+  @override
+  String get sectionReferees => 'Wadhamini';
+
+  @override
+  String get sections => 'Sehemu';
+
+  @override
+  String get profileBuilder => 'Kujenga wasifu';
+
+  @override
+  String get previous => 'Nyuma';
+
+  @override
+  String get next => 'Mbele';
+
+  @override
+  String get required => 'Inahitajika';
+
+  @override
+  String get country => 'Nchi';
+
+  @override
+  String get present => 'Hadi sasa';
+
+  @override
+  String get current => 'Sasa';
+
+  @override
+  String get personalSaved => 'Taarifa binafsi zimehifadhiwa!';
+
+  @override
+  String get personalSub => 'Mawasiliano na utambulisho wako wa msingi';
+
+  @override
+  String get firstNameLabel => 'Jina la kwanza *';
+
+  @override
+  String get lastNameLabel => 'Jina la mwisho *';
+
+  @override
+  String get headline => 'Cheo cha kitaaluma';
+
+  @override
+  String get headlineHint => 'mfano: Mhandisi Mwandamizi wa Programu';
+
+  @override
+  String get phoneNumber => 'Namba ya simu';
+
+  @override
+  String get whereBased => 'Unaishi wapi?';
+
+  @override
+  String get address => 'Anwani';
+
+  @override
+  String get personalDetails => 'Taarifa za ziada';
+
+  @override
+  String get optionalDemographic => 'Taarifa za hiari kukuhusu';
+
+  @override
+  String get gender => 'Jinsia';
+
+  @override
+  String get male => 'Mwanaume';
+
+  @override
+  String get female => 'Mwanamke';
+
+  @override
+  String get dateOfBirth => 'Tarehe ya kuzaliwa';
+
+  @override
+  String get professionalSuggestions => 'Mapendekezo ya kitaaluma';
+
+  @override
+  String get tapOptionYouLike =>
+      'Gusa chaguo unalopenda. Unaweza kulihariri baadaye.';
+
+  @override
+  String get personaliseThis => 'Libinafsishe';
+
+  @override
+  String get useThis => 'Tumia hili';
+
+  @override
+  String get refineSuggestion => 'Boresha pendekezo';
+
+  @override
+  String get provideDetails =>
+      'Toa maelezo machache zaidi ili kubinafsisha lengo hili:';
+
+  @override
+  String get complete => 'Kamilisha';
+
+  @override
+  String get careerSaved => 'Lengo la kazi limehifadhiwa!';
+
+  @override
+  String get careerObjectiveSub =>
+      'Muhtasari mfupi wa malengo yako ya kitaaluma';
+
+  @override
+  String get careerHint =>
+      'Andika muhtasari wenye mvuto unaoonyesha ujuzi, uzoefu na malengo yako ya kazi.';
+
+  @override
+  String get getSuggestions => 'Pata mapendekezo';
+
+  @override
+  String get careerPlaceholder =>
+      'Andika lengo lako la kazi au muhtasari wako hapa...';
+
+  @override
+  String get aiExperienceSuggestions => 'Mapendekezo ya AI ya uzoefu';
+
+  @override
+  String get chooseRefinedRole =>
+      'Chagua maelezo yaliyoboreshwa ya nafasi yako.';
+
+  @override
+  String get addWorkExperience => 'Ongeza uzoefu wa kazi';
+
+  @override
+  String get editWorkExperience => 'Hariri uzoefu wa kazi';
+
+  @override
+  String get jobTitleLabel => 'Cheo cha kazi *';
+
+  @override
+  String get companyLabel => 'Kampuni *';
+
+  @override
+  String get startDateLabel => 'Tarehe ya kuanza *';
+
+  @override
+  String get endDateLabel => 'Tarehe ya kuisha *';
+
+  @override
+  String get currentlyWorkHere => 'Ninafanya kazi hapa sasa';
+
+  @override
+  String get description => 'Maelezo';
+
+  @override
+  String get saveExperience => 'Hifadhi uzoefu';
+
+  @override
+  String get deleteExperience => 'Futa uzoefu';
+
+  @override
+  String get experienceAdded => 'Uzoefu umeongezwa!';
+
+  @override
+  String get experienceUpdated => 'Uzoefu umesasishwa!';
+
+  @override
+  String get experienceRemoved => 'Uzoefu umeondolewa!';
+
+  @override
+  String get workExperience => 'Uzoefu wa kazi';
+
+  @override
+  String get workExperienceSub => 'Ongeza historia yako ya kazi';
+
+  @override
+  String get noExperienceTitle => 'Bado hujaongeza uzoefu wa kazi';
+
+  @override
+  String get noExperienceHint =>
+      'Gusa kitufe hapa chini kuongeza uzoefu wako wa kwanza';
+
+  @override
+  String get addExperience => 'Ongeza uzoefu';
+
+  @override
+  String get aiEducationSuggestions => 'Mapendekezo ya AI ya elimu';
+
+  @override
+  String get chooseRefinedEducation =>
+      'Chagua maelezo yaliyoboreshwa ya elimu yako.';
+
+  @override
+  String get addEducation => 'Ongeza elimu';
+
+  @override
+  String get editEducation => 'Hariri elimu';
+
+  @override
+  String get institutionLabel => 'Taasisi / Shule *';
+
+  @override
+  String get degreeLabel => 'Shahada / Sifa *';
+
+  @override
+  String get fieldOfStudy => 'Fani ya masomo';
+
+  @override
+  String get educationLevel => 'Kiwango cha elimu';
+
+  @override
+  String get startYearLabel => 'Mwaka wa kuanza *';
+
+  @override
+  String get endYearLabel => 'Mwaka wa kuhitimu *';
+
+  @override
+  String get enterValidYear => 'Weka mwaka sahihi';
+
+  @override
+  String get currentlyStudying => 'Ninasoma hapa sasa';
+
+  @override
+  String get mustBeAfterStart => 'Lazima uwe baada ya mwaka wa kuanza';
+
+  @override
+  String get saveEducation => 'Hifadhi elimu';
+
+  @override
+  String get deleteEducation => 'Futa elimu';
+
+  @override
+  String get educationAdded => 'Elimu imeongezwa!';
+
+  @override
+  String get educationUpdated => 'Elimu imesasishwa!';
+
+  @override
+  String get educationRemoved => 'Elimu imeondolewa!';
+
+  @override
+  String get educationSub => 'Sifa zako za kitaaluma na mafunzo';
+
+  @override
+  String get noEducationTitle => 'Bado hujaongeza elimu';
+
+  @override
+  String get noEducationHint => 'Gusa kitufe hapa chini kuongeza sifa zako';
+
+  @override
+  String get addSkill => 'Ongeza ujuzi';
+
+  @override
+  String get editSkill => 'Hariri ujuzi';
+
+  @override
+  String get skillNameLabel => 'Jina la ujuzi *';
+
+  @override
+  String get skillNameHint => 'mfano: Flutter, Python, Usimamizi wa Miradi';
+
+  @override
+  String get proficiencyLevel => 'Kiwango cha ujuzi';
+
+  @override
+  String get saveSkill => 'Hifadhi ujuzi';
+
+  @override
+  String get removeSkill => 'Ondoa ujuzi';
+
+  @override
+  String get deleteSkill => 'Futa ujuzi';
+
+  @override
+  String get skillAdded => 'Ujuzi umeongezwa!';
+
+  @override
+  String get skillUpdated => 'Ujuzi umesasishwa!';
+
+  @override
+  String get skillRemoved => 'Ujuzi umeondolewa!';
+
+  @override
+  String get skillsSub => 'Onyesha ujuzi wako muhimu wa kitaaluma';
+
+  @override
+  String get noSkillsTitle => 'Bado hujaongeza ujuzi';
+
+  @override
+  String get skillsTapHint => 'Gusa ujuzi ili kuubadilisha au kuuondoa';
+
+  @override
+  String get addLanguage => 'Ongeza lugha';
+
+  @override
+  String get editLanguage => 'Hariri lugha';
+
+  @override
+  String get languageNameLabel => 'Lugha *';
+
+  @override
+  String get overallLevel => 'Kiwango cha jumla';
+
+  @override
+  String get proficiencyBreakdown => 'Kiwango kwa kila ujuzi';
+
+  @override
+  String get listening => 'Kusikiliza';
+
+  @override
+  String get speaking => 'Kuzungumza';
+
+  @override
+  String get reading => 'Kusoma';
+
+  @override
+  String get writing => 'Kuandika';
+
+  @override
+  String get saveLanguage => 'Hifadhi lugha';
+
+  @override
+  String get deleteLanguage => 'Futa lugha';
+
+  @override
+  String get languageAdded => 'Lugha imeongezwa!';
+
+  @override
+  String get languageUpdated => 'Lugha imesasishwa!';
+
+  @override
+  String get languageRemoved => 'Lugha imeondolewa!';
+
+  @override
+  String get languagesSub => 'Lugha unazozungumza na kiwango chako';
+
+  @override
+  String get noLanguagesTitle => 'Bado hujaongeza lugha';
+
+  @override
+  String get addCertificationAward => 'Ongeza cheti / tuzo';
+
+  @override
+  String get editCertificationAward => 'Hariri cheti / tuzo';
+
+  @override
+  String get awardNameLabel => 'Jina la tuzo / cheti *';
+
+  @override
+  String get issuerLabel => 'Taasisi iliyotoa *';
+
+  @override
+  String get dateIssued => 'Tarehe ya kutolewa';
+
+  @override
+  String get industry => 'Sekta';
+
+  @override
+  String get currentAttachment => 'Kiambatisho cha sasa';
+
+  @override
+  String get chooseFile => 'Chagua faili';
+
+  @override
+  String get changeFile => 'Badilisha faili';
+
+  @override
+  String get deleteAward => 'Futa tuzo';
+
+  @override
+  String get certificationAdded => 'Cheti kimeongezwa!';
+
+  @override
+  String get certificationUpdated => 'Cheti kimesasishwa!';
+
+  @override
+  String get certificationRemoved => 'Cheti kimeondolewa!';
+
+  @override
+  String get certificationsSub => 'Vyeti vya kitaaluma, tuzo na mafanikio';
+
+  @override
+  String get noCertificationsTitle => 'Bado hujaongeza vyeti';
+
+  @override
+  String get noCertificationsHint => 'Ongeza vyeti na tuzo zako za kitaaluma';
+
+  @override
+  String get addCertification => 'Ongeza cheti';
+
+  @override
+  String get addReferee => 'Ongeza mdhamini';
+
+  @override
+  String get editReferee => 'Hariri mdhamini';
+
+  @override
+  String get fullNameLabel => 'Jina kamili *';
+
+  @override
+  String get positionLabel => 'Nafasi / Cheo *';
+
+  @override
+  String get refCompanyLabel => 'Kampuni / Taasisi *';
+
+  @override
+  String get email => 'Barua pepe';
+
+  @override
+  String get phone => 'Simu';
+
+  @override
+  String get relationship => 'Uhusiano';
+
+  @override
+  String get relationshipHint => 'mfano: Meneja wa zamani, Mfanyakazi mwenzako';
+
+  @override
+  String get saveReferee => 'Hifadhi mdhamini';
+
+  @override
+  String get deleteReferee => 'Futa mdhamini';
+
+  @override
+  String get refereeAdded => 'Mdhamini ameongezwa!';
+
+  @override
+  String get refereeUpdated => 'Mdhamini amesasishwa!';
+
+  @override
+  String get refereeRemoved => 'Mdhamini ameondolewa!';
+
+  @override
+  String get refereesSub => 'Watu wa kitaaluma wanaoweza kukuthibitisha';
+
+  @override
+  String get noRefereesTitle => 'Bado hujaongeza wadhamini';
+
+  @override
+  String get noRefereesHint =>
+      'Ongeza watu wa kitaaluma wanaoweza kuthibitisha kazi yako';
+
+  @override
+  String get doneViewProfile => 'Nimemaliza – Tazama wasifu';
+
+  @override
+  String get refresh => 'Onyesha upya';
+
+  @override
+  String get errorLoadingResume => 'Imeshindwa kupakia CV';
+
+  @override
+  String get download => 'Pakua';
+
+  @override
+  String get changeTheme => 'Badilisha muundo';
+
+  @override
+  String get chooseCvTheme => 'Chagua muundo wa CV';
+
+  @override
+  String get noInternetCheck =>
+      'Huna mtandao. Angalia mipangilio ya mtandao kisha ujaribu tena.';
+
+  @override
+  String get authTokenMissing =>
+      'Kumbukumbu ya kuingia haijapatikana. Tafadhali ingia tena.';
+
+  @override
+  String get resumeNetworkError =>
+      'Hitilafu ya mtandao: imeshindwa kuunganisha na seva. Angalia mtandao wako.';
+
+  @override
+  String get resumeTimeout => 'Muda umeisha. Seva inachelewa kujibu.';
+
+  @override
+  String get sessionExpired => 'Kikao chako kimeisha. Tafadhali ingia tena.';
+
+  @override
+  String get accessDenied => 'Hairuhusiwi: huna ruhusa ya kuona CV hii.';
+
+  @override
+  String get resumeNotFound => 'CV haijapatikana.';
+
+  @override
+  String get serverError =>
+      'Hitilafu ya seva: kuna tatizo upande wetu. Tafadhali jaribu tena baadaye.';
+
+  @override
+  String get checkingResumeStatus => 'Inakagua hali ya CV...';
+
+  @override
+  String get couldNotCheckStatus =>
+      'Imeshindwa kukagua hali ya CV. Tafadhali jaribu tena.';
+
+  @override
+  String get preparingPdf => 'Inaandaa PDF ya CV yako...';
+
+  @override
+  String get pdfTakingLong =>
+      'Maandalizi ya CV yanachukua muda mrefu kuliko ilivyotarajiwa. Tafadhali jaribu tena baadaye kidogo.';
+
+  @override
+  String get downloadStarted => 'Upakuaji wa CV umeanza';
+
+  @override
+  String get couldNotStartDownload =>
+      'Imeshindwa kuanza kupakua. Tafadhali jaribu tena baadaye.';
+
+  @override
+  String stepOf(int current, int total) {
+    return 'Hatua $current kati ya $total';
+  }
+
+  @override
+  String fetchSuggestionsFailed(String error) {
+    return 'Imeshindwa kupata mapendekezo: $error';
+  }
+
+  @override
+  String completeTemplateFailed(String error) {
+    return 'Imeshindwa kukamilisha kiolezo: $error';
+  }
+
+  @override
+  String aiFetchFailed(String error) {
+    return 'Imeshindwa kupata mapendekezo ya AI: $error';
+  }
+
+  @override
+  String ratingOutOf(int rating) {
+    return 'Kiwango: $rating / 5';
+  }
+
+  @override
+  String themesCount(int count) {
+    return 'Miundo $count';
+  }
+
+  @override
+  String get descriptionOptional => 'Maelezo (si lazima)';
+
+  @override
+  String get attachmentOptional => 'Kiambatisho (si lazima)';
+
+  @override
+  String get certificationsAndAwards => 'Vyeti na tuzo';
+
+  @override
+  String get saving => 'Inahifadhi...';
+
+  @override
+  String get saveAndContinue => 'Hifadhi na uendelee';
+
+  @override
+  String get aiSuggestions => 'Mapendekezo ya AI';
+
+  @override
+  String get achievementsDescription => 'Mafanikio / Maelezo';
+
+  @override
+  String get languageNameHint => 'mfano: Kiingereza, Kifaransa, Kiswahili';
+
+  @override
+  String removeNamed(String name) {
+    return 'Ondoa \"$name\"?';
+  }
+
+  @override
+  String optionNumber(int n) {
+    return 'Chaguo $n';
+  }
+
+  @override
+  String removeEducationConfirm(String degree, String institution) {
+    return 'Ondoa \"$degree\" kutoka $institution?';
+  }
+
+  @override
+  String removeExperienceConfirm(String title, String company) {
+    return 'Ondoa \"$title\" katika $company?';
+  }
 }

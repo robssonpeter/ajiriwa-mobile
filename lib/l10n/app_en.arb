@@ -667,5 +667,270 @@
         "type": "String"
       }
     }
+  },
+  "sectionPersonalInfo": "Personal Info",
+  "sectionCareerObjective": "Career Objective",
+  "sectionExperience": "Experience",
+  "sectionEducation": "Education",
+  "sectionSkills": "Skills",
+  "sectionLanguages": "Languages",
+  "sectionCertifications": "Certifications",
+  "sectionReferees": "Referees",
+  "sections": "Sections",
+  "profileBuilder": "Profile Builder",
+  "previous": "Previous",
+  "next": "Next",
+  "required": "Required",
+  "country": "Country",
+  "present": "Present",
+  "current": "Current",
+  "personalSaved": "Personal information saved!",
+  "personalSub": "Your basic contact and identity details",
+  "firstNameLabel": "First Name *",
+  "lastNameLabel": "Last Name *",
+  "headline": "Professional Title / Headline",
+  "headlineHint": "e.g. Senior Software Engineer",
+  "phoneNumber": "Phone Number",
+  "whereBased": "Where are you based?",
+  "address": "Address",
+  "personalDetails": "Personal Details",
+  "optionalDemographic": "Optional demographic information",
+  "gender": "Gender",
+  "male": "Male",
+  "female": "Female",
+  "dateOfBirth": "Date of Birth",
+  "professionalSuggestions": "Professional Suggestions",
+  "tapOptionYouLike": "Tap the option you like. You can edit it afterwards.",
+  "personaliseThis": "Personalise this",
+  "useThis": "Use this",
+  "refineSuggestion": "Refine Suggestion",
+  "provideDetails": "Provide a few more details to personalize this objective:",
+  "complete": "Complete",
+  "careerSaved": "Career objective saved!",
+  "careerObjectiveSub": "A brief summary of your professional goals",
+  "careerHint": "Write a compelling summary that highlights your skills, experience, and career goals.",
+  "getSuggestions": "Get Suggestions",
+  "careerPlaceholder": "Write your career objective or personal summary here...",
+  "aiExperienceSuggestions": "AI Experience Suggestions",
+  "chooseRefinedRole": "Choose a refined description for your role.",
+  "addWorkExperience": "Add Work Experience",
+  "editWorkExperience": "Edit Work Experience",
+  "jobTitleLabel": "Job Title *",
+  "companyLabel": "Company *",
+  "startDateLabel": "Start Date *",
+  "endDateLabel": "End Date *",
+  "currentlyWorkHere": "I currently work here",
+  "description": "Description",
+  "saveExperience": "Save Experience",
+  "deleteExperience": "Delete Experience",
+  "experienceAdded": "Experience added!",
+  "experienceUpdated": "Experience updated!",
+  "experienceRemoved": "Experience removed!",
+  "workExperience": "Work Experience",
+  "workExperienceSub": "Add your professional work history",
+  "noExperienceTitle": "No work experience added yet",
+  "noExperienceHint": "Tap the button below to add your first experience",
+  "addExperience": "Add Experience",
+  "aiEducationSuggestions": "AI Education Suggestions",
+  "chooseRefinedEducation": "Choose a refined description for your education.",
+  "addEducation": "Add Education",
+  "editEducation": "Edit Education",
+  "institutionLabel": "Institution / School *",
+  "degreeLabel": "Degree / Qualification *",
+  "fieldOfStudy": "Field of Study",
+  "educationLevel": "Education Level",
+  "startYearLabel": "Start Year *",
+  "endYearLabel": "End Year *",
+  "enterValidYear": "Enter a valid year",
+  "currentlyStudying": "Currently studying here",
+  "mustBeAfterStart": "Must be after start year",
+  "saveEducation": "Save Education",
+  "deleteEducation": "Delete Education",
+  "educationAdded": "Education added!",
+  "educationUpdated": "Education updated!",
+  "educationRemoved": "Education removed!",
+  "educationSub": "Your academic qualifications and training",
+  "noEducationTitle": "No education added yet",
+  "noEducationHint": "Tap the button below to add your qualifications",
+  "addSkill": "Add Skill",
+  "editSkill": "Edit Skill",
+  "skillNameLabel": "Skill Name *",
+  "skillNameHint": "e.g. Flutter, Python, Project Management",
+  "proficiencyLevel": "Proficiency Level",
+  "saveSkill": "Save Skill",
+  "removeSkill": "Remove skill",
+  "deleteSkill": "Delete Skill",
+  "skillAdded": "Skill added!",
+  "skillUpdated": "Skill updated!",
+  "skillRemoved": "Skill removed!",
+  "skillsSub": "Highlight your key professional skills",
+  "noSkillsTitle": "No skills added yet",
+  "skillsTapHint": "Tap a skill to change it or remove it",
+  "addLanguage": "Add Language",
+  "editLanguage": "Edit Language",
+  "languageNameLabel": "Language *",
+  "overallLevel": "Overall Level",
+  "proficiencyBreakdown": "Proficiency Breakdown",
+  "listening": "Listening",
+  "speaking": "Speaking",
+  "reading": "Reading",
+  "writing": "Writing",
+  "saveLanguage": "Save Language",
+  "deleteLanguage": "Delete Language",
+  "languageAdded": "Language added!",
+  "languageUpdated": "Language updated!",
+  "languageRemoved": "Language removed!",
+  "languagesSub": "Languages you speak and your proficiency",
+  "noLanguagesTitle": "No languages added yet",
+  "addCertificationAward": "Add Certification / Award",
+  "editCertificationAward": "Edit Certification / Award",
+  "awardNameLabel": "Award / Certification Name *",
+  "issuerLabel": "Issuing Organisation *",
+  "dateIssued": "Date Issued",
+  "industry": "Industry",
+  "currentAttachment": "Current Attachment",
+  "chooseFile": "Choose File",
+  "changeFile": "Change File",
+  "deleteAward": "Delete Award",
+  "certificationAdded": "Certification added!",
+  "certificationUpdated": "Certification updated!",
+  "certificationRemoved": "Certification removed!",
+  "certificationsSub": "Professional certifications, awards and achievements",
+  "noCertificationsTitle": "No certifications added yet",
+  "noCertificationsHint": "Add your professional certifications and awards",
+  "addCertification": "Add Certification",
+  "addReferee": "Add Referee",
+  "editReferee": "Edit Referee",
+  "fullNameLabel": "Full Name *",
+  "positionLabel": "Position / Title *",
+  "refCompanyLabel": "Company / Organisation *",
+  "email": "Email",
+  "phone": "Phone",
+  "relationship": "Relationship",
+  "relationshipHint": "e.g. Former Manager, Colleague",
+  "saveReferee": "Save Referee",
+  "deleteReferee": "Delete Referee",
+  "refereeAdded": "Referee added!",
+  "refereeUpdated": "Referee updated!",
+  "refereeRemoved": "Referee removed!",
+  "refereesSub": "Professional references who can vouch for you",
+  "noRefereesTitle": "No referees added yet",
+  "noRefereesHint": "Add professional references who can vouch for your work",
+  "doneViewProfile": "Done – View Profile",
+  "refresh": "Refresh",
+  "errorLoadingResume": "Error loading resume",
+  "download": "Download",
+  "changeTheme": "Change Theme",
+  "chooseCvTheme": "Choose CV Theme",
+  "noInternetCheck": "No internet connection. Please check your network settings and try again.",
+  "authTokenMissing": "Authentication token not found. Please log in again.",
+  "resumeNetworkError": "Network error: Unable to connect to server. Please check your internet connection.",
+  "resumeTimeout": "Request timed out. The server is taking too long to respond.",
+  "sessionExpired": "Authentication error: Your session has expired. Please log in again.",
+  "accessDenied": "Access denied: You do not have permission to view this resume.",
+  "resumeNotFound": "Resume not found: The requested resume does not exist.",
+  "serverError": "Server error: Something went wrong on our servers. Please try again later.",
+  "checkingResumeStatus": "Checking resume status...",
+  "couldNotCheckStatus": "Could not check resume status. Please try again.",
+  "preparingPdf": "Preparing your resume PDF...",
+  "pdfTakingLong": "Resume preparation is taking longer than expected. Please try again in a moment.",
+  "downloadStarted": "Resume download started",
+  "couldNotStartDownload": "Could not start download. Please try again later.",
+  "stepOf": "Step {current} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "fetchSuggestionsFailed": "Failed to fetch suggestions: {error}",
+  "@fetchSuggestionsFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "completeTemplateFailed": "Failed to complete template: {error}",
+  "@completeTemplateFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "aiFetchFailed": "Failed to fetch AI suggestions: {error}",
+  "@aiFetchFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "ratingOutOf": "Rating: {rating} / 5",
+  "@ratingOutOf": {
+    "placeholders": {
+      "rating": {
+        "type": "int"
+      }
+    }
+  },
+  "themesCount": "{count} themes",
+  "@themesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "descriptionOptional": "Description (optional)",
+  "attachmentOptional": "Attachment (Optional)",
+  "certificationsAndAwards": "Certifications & Awards",
+  "saving": "Saving...",
+  "saveAndContinue": "Save & Continue",
+  "aiSuggestions": "AI Suggestions",
+  "achievementsDescription": "Achievements / Description",
+  "languageNameHint": "e.g. English, French, Swahili",
+  "removeNamed": "Remove \"{name}\"?",
+  "@removeNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "optionNumber": "Option {n}",
+  "@optionNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "removeEducationConfirm": "Remove \"{degree}\" from {institution}?",
+  "@removeEducationConfirm": {
+    "placeholders": {
+      "degree": {
+        "type": "String"
+      },
+      "institution": {
+        "type": "String"
+      }
+    }
+  },
+  "removeExperienceConfirm": "Remove \"{title}\" at {company}?",
+  "@removeExperienceConfirm": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
   }
 }
