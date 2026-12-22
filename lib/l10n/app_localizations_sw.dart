@@ -2477,4 +2477,20 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get errUnexpected => 'Kuna tatizo lisilotarajiwa';
+
+  @override
+  String get sortedForYou => 'Zinazokufaa zaidi kwanza';
+
+  @override
+  String get signInToContinue => 'Ingia ili uendelee';
+
+  @override
+  String get signInToContinueMessage =>
+      'Fungua akaunti bila malipo au ingia ili uombe kazi, uzihifadhi na uweke arifa.';
+
+  @override
+  String get browseWithoutSignIn => 'Angalia kazi bila kuingia';
+
+  @override
+  String get signInToApply => 'Ingia ili uombe';
 }

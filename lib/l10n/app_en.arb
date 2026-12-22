@@ -1268,5 +1268,10 @@
   "errBadRequest": "Bad request",
   "errValidation": "Validation failed",
   "errPaymentRequired": "Payment required",
-  "errUnexpected": "An unexpected error occurred"
+  "errUnexpected": "An unexpected error occurred",
+  "sortedForYou": "Most relevant to you first",
+  "signInToContinue": "Sign in to continue",
+  "signInToContinueMessage": "Create a free account or sign in to apply for jobs, save them and set alerts.",
+  "browseWithoutSignIn": "Browse jobs without signing in",
+  "signInToApply": "Sign in to apply"
 }

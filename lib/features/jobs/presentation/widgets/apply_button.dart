@@ -1,3 +1,4 @@
+import '../../../../core/widgets/sign_in_required.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -317,35 +318,6 @@ class ApplyButton extends StatelessWidget {
     );
   }
 
-  /// Show login dialog
-  void _showLoginDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(context.l10n.loginRequiredTitle),
-        content: Text(context.l10n.loginRequiredMessage),
-        actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-            child: Text(context.l10n.cancel),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-              // Navigate to login screen
-              // TODO: Implement navigation to login screen
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Navigation to login screen will be implemented in the future'),
-                ),
-              );
-            },
-            child: Text(context.l10n.loginLabel),
-          ),
-        ],
-      ),
-    );
-  }
+  /// Asks a guest to sign in or create an account.
+  void _showLoginDialog(BuildContext context) => showSignInRequired(context);
 }
