@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -25,8 +24,6 @@ class _NotificationSettingsScreenState
   bool _applicationUpdates = true;
   bool _messages = true;
 
-  // Last values known to be saved, to tell whether anything changed.
-  Map<String, bool> _saved = const {};
   bool _isLoading = true;
   bool _isSaving = false;
   String? _loadError;
@@ -36,9 +33,6 @@ class _NotificationSettingsScreenState
         'application_updates': _applicationUpdates,
         'messages': _messages,
       };
-
-  bool get _dirty =>
-      !_isLoading && _loadError == null && !mapEquals(_current, _saved);
 
   @override
   void initState() {
@@ -50,7 +44,6 @@ class _NotificationSettingsScreenState
     _jobAlerts = values['job_alerts'] ?? true;
     _applicationUpdates = values['application_updates'] ?? true;
     _messages = values['messages'] ?? true;
-    _saved = Map.of(_current);
   }
 
   Future<void> _loadSettings() async {
@@ -74,8 +67,13 @@ class _NotificationSettingsScreenState
     }
   }
 
-  Future<void> _saveSettings() async {
-    setState(() => _isSaving = true);
+  /// A switch saves the moment it is tapped. If the server cannot be reached the switch goes
+  /// back to where it was, so what the screen shows is always what is saved.
+  Future<void> _toggle(void Function(bool) set, bool previous, bool value) async {
+    setState(() {
+      set(value);
+      _isSaving = true;
+    });
     try {
       final values = await sl<NotificationPreferencesApi>().save(_current);
       if (!mounted) return;
@@ -83,16 +81,18 @@ class _NotificationSettingsScreenState
         _apply(values);
         _isSaving = false;
       });
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Notification settings saved')),
-      );
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(content: Text('Saved'), duration: Duration(seconds: 1)));
     } catch (_) {
       if (!mounted) return;
-      setState(() => _isSaving = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-            content: Text("Couldn't save your settings. Please try again.")),
-      );
+      setState(() {
+        set(previous);
+        _isSaving = false;
+      });
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(content: Text("Couldn't save that. Please try again.")));
     }
   }
 
@@ -135,7 +135,7 @@ class _NotificationSettingsScreenState
                               title: 'Job Alerts',
                               subtitle: 'New jobs that match your profile',
                               value: _jobAlerts,
-                              onChanged: (v) => setState(() => _jobAlerts = v),
+                              onChanged: (v) => _toggle((x) => _jobAlerts = x, _jobAlerts, v),
                             ),
                             const Divider(indent: 72),
                             _buildNotificationOption(
@@ -143,8 +143,7 @@ class _NotificationSettingsScreenState
                               title: 'Application Updates',
                               subtitle: 'Changes to your job applications',
                               value: _applicationUpdates,
-                              onChanged: (v) =>
-                                  setState(() => _applicationUpdates = v),
+                              onChanged: (v) => _toggle((x) => _applicationUpdates = x, _applicationUpdates, v),
                             ),
                             const Divider(indent: 72),
                             _buildNotificationOption(
@@ -152,25 +151,9 @@ class _NotificationSettingsScreenState
                               title: 'Messages',
                               subtitle: 'New messages from employers',
                               value: _messages,
-                              onChanged: (v) => setState(() => _messages = v),
+                              onChanged: (v) => _toggle((x) => _messages = x, _messages, v),
                             ),
                           ],
-                        ),
-                      ),
-                      const SizedBox(height: 32),
-                      SizedBox(
-                        width: double.infinity,
-                        child: ElevatedButton(
-                          onPressed:
-                              _dirty && !_isSaving ? _saveSettings : null,
-                          child: _isSaving
-                              ? const SizedBox(
-                                  height: 22,
-                                  width: 22,
-                                  child: CircularProgressIndicator(
-                                      strokeWidth: 2.5, color: Colors.white),
-                                )
-                              : const Text('Save Settings'),
                         ),
                       ),
                     ],
@@ -199,7 +182,7 @@ class _NotificationSettingsScreenState
       title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
       subtitle: Text(subtitle),
       value: value,
-      onChanged: onChanged,
+      onChanged: _isSaving ? null : onChanged,
     );
   }
 }

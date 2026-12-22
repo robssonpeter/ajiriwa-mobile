@@ -108,7 +108,7 @@ Future<void> _showInfo(
               ),
               const SizedBox(height: 14),
               Text(
-                "$featureName isn't included in your current plan.",
+                "$featureName isn't switched on for your account.",
                 textAlign: TextAlign.center,
                 style: Theme.of(ctx).textTheme.titleMedium,
               ),
