@@ -72,7 +72,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
     _webViewController = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(Colors.white)
-      ..enableZoom(false)
+      ..enableZoom(true)
       ..setNavigationDelegate(
         NavigationDelegate(
           onPageStarted: (String url) {
@@ -167,8 +167,10 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         'Accept': 'text/html',
       };
 
-      // Use the provided template key or the current one
-      final template = templateKey ?? _currentTemplateKey;
+      // Only name a template when the person has just chosen one. Otherwise the server draws the
+      // template saved on the profile; naming 'material' here (the default before the profile's own
+      // template had loaded) showed Material whatever was saved.
+      final template = templateKey;
 
       // Update the current template key if a new one is provided
       if (templateKey != null) {
@@ -180,10 +182,12 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       // CRITICAL: Disable pagination for mobile app
       final uri = Uri.parse('${ApiClient.baseUrl}/my-resume/render').replace(
         queryParameters: {
-          'template': template,
+          if (template != null) 'template': template,
           'paginate': '0', // Disable pagination for mobile
           'mobile_app': '1', // Flag to indicate mobile app request
-          'scale': '200', // Convert to string to avoid type error
+          // 100 = the template's own fit-to-width. 200 doubled it on top of that: only fluid templates
+          // (Material) coped, the fixed-page ones were cropped.
+          'scale': '100',
         },
       );
 
