@@ -3060,4 +3060,17 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get doThisLater => 'Nitafanya hii baadaye';
+
+  @override
+  String get makeCvEntrySubtitle => 'Jibu maswali machache nasi tunakuandikia';
+
+  @override
+  String get cvaReplaceTitle => 'Kubadilisha taarifa za wasifu wako?';
+
+  @override
+  String get cvaReplaceMessage =>
+      'CV tutakayoiandika itachukua nafasi ya kazi, elimu, ujuzi na lugha zilizopo sasa kwenye wasifu huu.';
+
+  @override
+  String get cvaYearStarted => 'Mwaka uliyoanza';
 }

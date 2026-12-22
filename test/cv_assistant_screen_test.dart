@@ -138,6 +138,22 @@ void main() {
     expect(api.sent, isNull);
   });
 
+  testWidgets('education asks when it started, so the CV does not invent a year', (tester) async {
+    await open(tester);
+    for (var i = 0; i < 3; i++) {
+      await tapText(tester, 'Next');
+    }
+
+    expect(find.text('Year started'), findsOneWidget);
+    expect(find.text('Year finished'), findsOneWidget);
+
+    await tester.enterText(find.widgetWithText(TextFormField, 'Year started'), '2018');
+    await tester.enterText(find.widgetWithText(TextFormField, 'School or college'), 'IFM');
+    await tapText(tester, 'Next');
+    await tapText(tester, 'Back');
+    expect(find.text('2018'), findsOneWidget);
+  });
+
   testWidgets('the person writes in Swahili, picks an English CV, and both reach the writer', (tester) async {
     await open(tester);
 
