@@ -2583,4 +2583,197 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInToApply => 'Sign in to apply';
+
+  @override
+  String get makeCvForMe => 'Make my CV for me';
+
+  @override
+  String get makeCvDescription =>
+      'Tell us a little about yourself and we\'ll write a professional CV for you.';
+
+  @override
+  String get cvaStepAbout => 'About you';
+
+  @override
+  String get cvaStepWork => 'Work';
+
+  @override
+  String get cvaStepStudy => 'Education';
+
+  @override
+  String get cvaStepSkills => 'Skills';
+
+  @override
+  String get cvaFirstName => 'First name';
+
+  @override
+  String get cvaLastName => 'Last name';
+
+  @override
+  String get cvaPhone => 'Phone';
+
+  @override
+  String get cvaEmail => 'Email';
+
+  @override
+  String get cvaLocation => 'Where you live';
+
+  @override
+  String get cvaJobTitle => 'The job you do or want';
+
+  @override
+  String get cvaJobTitleHint => 'e.g. Accountant';
+
+  @override
+  String get cvaObjective => 'What kind of job are you looking for?';
+
+  @override
+  String get cvaObjectiveHint => 'One or two sentences are enough';
+
+  @override
+  String get cvaWorkIntro =>
+      'Add the jobs you have done, newest first. No experience yet? Skip this step.';
+
+  @override
+  String get cvaCompany => 'Employer';
+
+  @override
+  String get cvaRole => 'Your job title';
+
+  @override
+  String get cvaStarted => 'Started';
+
+  @override
+  String get cvaStartedHint => 'e.g. March 2021';
+
+  @override
+  String get cvaEnded => 'Ended';
+
+  @override
+  String get cvaStillWorking => 'I still work here';
+
+  @override
+  String get cvaDidWhat => 'What did you do there?';
+
+  @override
+  String get cvaDidWhatHint =>
+      'Write it simply. We\'ll make it sound professional.';
+
+  @override
+  String get cvaAddJob => 'Add a job';
+
+  @override
+  String get cvaStudyIntro => 'Add your schools and training, latest first.';
+
+  @override
+  String get cvaSchool => 'School or college';
+
+  @override
+  String get cvaQualification => 'What you studied';
+
+  @override
+  String get cvaQualificationHint => 'e.g. Diploma in Accounting';
+
+  @override
+  String get cvaYearDone => 'Year finished';
+
+  @override
+  String get cvaStillStudying => 'I\'m still studying';
+
+  @override
+  String get cvaAddSchool => 'Add education';
+
+  @override
+  String get cvaSkillsIntro => 'Type a skill or language and tap Add.';
+
+  @override
+  String get cvaSkillsLabel => 'Skills';
+
+  @override
+  String get cvaLanguagesLabel => 'Languages you speak';
+
+  @override
+  String get cvaAdd => 'Add';
+
+  @override
+  String get cvaRemove => 'Remove';
+
+  @override
+  String get cvaNeedName => 'Please add your first and last name.';
+
+  @override
+  String get cvaNeedSomething =>
+      'Add at least one job, school or skill so we have something to write about.';
+
+  @override
+  String get cvaNext => 'Next';
+
+  @override
+  String get cvaBack => 'Back';
+
+  @override
+  String get cvaWriteMyCv => 'Write my CV';
+
+  @override
+  String get cvaWriting => 'Writing your CV…';
+
+  @override
+  String get cvaWritingWait => 'This can take up to a minute.';
+
+  @override
+  String get cvaQuestionsTitle => 'A few quick questions';
+
+  @override
+  String get cvaQuestionsIntro => 'Your answers will make your CV stronger.';
+
+  @override
+  String get cvaYourAnswer => 'Your answer';
+
+  @override
+  String get cvaSendAnswers => 'Update my CV';
+
+  @override
+  String get cvaSkipQuestions => 'Skip the questions';
+
+  @override
+  String get cvaReadyTitle => 'Your CV is ready';
+
+  @override
+  String get cvaReadyIntro =>
+      'Read it through. You can change anything later in your profile.';
+
+  @override
+  String get cvaSummary => 'Summary';
+
+  @override
+  String get cvaWorkHeading => 'Work experience';
+
+  @override
+  String get cvaEducationHeading => 'Education';
+
+  @override
+  String get cvaSaveToProfile => 'Save to my profile';
+
+  @override
+  String get cvaStartOver => 'Start again';
+
+  @override
+  String get cvaSaved => 'Your CV is saved to your profile.';
+
+  @override
+  String get cvaSavedDraft =>
+      'Your CV is saved as a draft. Choose a plan to unlock it and apply with it.';
+
+  @override
+  String get cvaChoosePlan => 'Choose a plan';
+
+  @override
+  String get cvaGoToDashboard => 'Go to my dashboard';
+
+  @override
+  String get cvaSaveFailed => 'We couldn\'t save your CV. Please try again.';
+
+  @override
+  String get cvaBuildFailed =>
+      'We couldn\'t write your CV just now. Please try again.';
 }
