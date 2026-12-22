@@ -1,3 +1,4 @@
+import '../../domain/utils/gender.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -166,10 +167,7 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                         _countries.keys.any((k) => k.toUpperCase() == 'TZ')) {
                       _selectedCountry = 'TZ';
                     }
-                    final gender = personal['gender'];
-                    _selectedGender = gender != null
-                        ? (gender == 1 ? 'male' : 'female')
-                        : null;
+                    _selectedGender = genderFromServer(personal['gender']);
                     final dob = personal['dob'] as String?;
                     _selectedDateOfBirth =
                         dob != null ? DateTime.tryParse(dob) : null;
@@ -357,12 +355,7 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                                 DropdownButtonFormField<String>(
                                   value: _selectedGender == null
                                       ? null
-                                      : (const [
-                                          'male',
-                                          'female',
-                                          'other',
-                                          'prefer_not_to_say'
-                                        ].contains(_selectedGender)
+                                      : (const ['male', 'female'].contains(_selectedGender)
                                           ? _selectedGender
                                           : null),
                                   decoration: const InputDecoration(
@@ -374,11 +367,6 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                                         value: 'male', child: Text('Male')),
                                     DropdownMenuItem(
                                         value: 'female', child: Text('Female')),
-                                    DropdownMenuItem(
-                                        value: 'other', child: Text('Other')),
-                                    DropdownMenuItem(
-                                        value: 'prefer_not_to_say',
-                                        child: Text('Prefer not to say')),
                                   ],
                                   onChanged: (v) => setState(() {
                                     _selectedGender = v;
