@@ -1,3 +1,5 @@
+import '../../../../l10n/app_localizations.dart';
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shimmer/shimmer.dart';
@@ -6,7 +8,7 @@ import '../../../../../core/navigation/app_router.dart';
 /// Section definition for resume edit navigation
 class _ResumeSection {
   final String routeName;
-  final String label;
+  final String Function(AppLocalizations) label;
   final IconData icon;
 
   const _ResumeSection({
@@ -16,15 +18,15 @@ class _ResumeSection {
   });
 }
 
-const _sections = [
-  _ResumeSection(routeName: AppRouter.resumeEditPersonal, label: 'Personal Info', icon: Icons.person_outline),
-  _ResumeSection(routeName: AppRouter.resumeEditCareer, label: 'Career Objective', icon: Icons.flag_outlined),
-  _ResumeSection(routeName: AppRouter.resumeEditExperience, label: 'Experience', icon: Icons.work_outline),
-  _ResumeSection(routeName: AppRouter.resumeEditEducation, label: 'Education', icon: Icons.school_outlined),
-  _ResumeSection(routeName: AppRouter.resumeEditSkills, label: 'Skills', icon: Icons.star_outline),
-  _ResumeSection(routeName: AppRouter.resumeEditLanguage, label: 'Languages', icon: Icons.language_outlined),
-  _ResumeSection(routeName: AppRouter.resumeEditAwards, label: 'Certifications', icon: Icons.workspace_premium_outlined),
-  _ResumeSection(routeName: AppRouter.resumeEditReference, label: 'Referees', icon: Icons.people_outline),
+final _sections = [
+  _ResumeSection(routeName: AppRouter.resumeEditPersonal, label: (l) => l.sectionPersonalInfo, icon: Icons.person_outline),
+  _ResumeSection(routeName: AppRouter.resumeEditCareer, label: (l) => l.sectionCareerObjective, icon: Icons.flag_outlined),
+  _ResumeSection(routeName: AppRouter.resumeEditExperience, label: (l) => l.sectionExperience, icon: Icons.work_outline),
+  _ResumeSection(routeName: AppRouter.resumeEditEducation, label: (l) => l.sectionEducation, icon: Icons.school_outlined),
+  _ResumeSection(routeName: AppRouter.resumeEditSkills, label: (l) => l.sectionSkills, icon: Icons.star_outline),
+  _ResumeSection(routeName: AppRouter.resumeEditLanguage, label: (l) => l.sectionLanguages, icon: Icons.language_outlined),
+  _ResumeSection(routeName: AppRouter.resumeEditAwards, label: (l) => l.sectionCertifications, icon: Icons.workspace_premium_outlined),
+  _ResumeSection(routeName: AppRouter.resumeEditReference, label: (l) => l.sectionReferees, icon: Icons.people_outline),
 ];
 
 /// A widget that provides navigation between resume edit screens via a drawer
@@ -46,7 +48,7 @@ class ResumeEditNavigationWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       icon: const Icon(Icons.menu),
-      tooltip: 'Sections',
+      tooltip: context.l10n.sections,
       onPressed: () => _showSectionDrawer(context),
     );
   }
@@ -85,7 +87,7 @@ class ResumeEditNavigationWidget extends StatelessWidget {
                     Icon(Icons.edit_note, color: primary, size: 22),
                     const SizedBox(width: 8),
                     Text(
-                      'Profile Builder',
+                      context.l10n.profileBuilder,
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: primary,
@@ -117,7 +119,7 @@ class ResumeEditNavigationWidget extends StatelessWidget {
                       ),
                     ),
                     title: Text(
-                      section.label,
+                      section.label(context.l10n),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         fontWeight: isActive ? FontWeight.bold : FontWeight.normal,
                         color: isActive ? primary : null,
@@ -168,7 +170,7 @@ class ResumeSectionProgressBar extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                currentIndex >= 0 ? _sections[currentIndex].label : 'Edit Profile',
+                currentIndex >= 0 ? _sections[currentIndex].label(context.l10n) : context.l10n.editProfile,
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -176,7 +178,7 @@ class ResumeSectionProgressBar extends StatelessWidget {
                 ),
               ),
               Text(
-                'Step ${currentIndex + 1} of $total',
+                context.l10n.stepOf(currentIndex + 1, total),
                 style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.secondary, fontWeight: FontWeight.w600),
               ),
             ],
@@ -310,7 +312,7 @@ class ResumeNavButtons extends StatelessWidget {
               child: OutlinedButton.icon(
                 onPressed: () => context.goNamed(prevRoute!),
                 icon: const Icon(Icons.arrow_back, size: 16),
-                label: const Text('Previous'),
+                label: Text(context.l10n.previous),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: primary,
                   side: BorderSide(color: primary),
@@ -325,7 +327,7 @@ class ResumeNavButtons extends StatelessWidget {
               child: ElevatedButton.icon(
                 onPressed: isSaving ? null : () => context.goNamed(nextRoute!),
                 icon: const Icon(Icons.arrow_forward, size: 16),
-                label: const Text('Next'),
+                label: Text(context.l10n.next),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: primary,
                   foregroundColor: Colors.white,

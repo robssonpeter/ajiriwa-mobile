@@ -1204,4 +1204,603 @@ class AppLocalizationsEn extends AppLocalizations {
   String deleteAlertConfirm(String name) {
     return 'Delete \"$name\"?';
   }
+
+  @override
+  String get sectionPersonalInfo => 'Personal Info';
+
+  @override
+  String get sectionCareerObjective => 'Career Objective';
+
+  @override
+  String get sectionExperience => 'Experience';
+
+  @override
+  String get sectionEducation => 'Education';
+
+  @override
+  String get sectionSkills => 'Skills';
+
+  @override
+  String get sectionLanguages => 'Languages';
+
+  @override
+  String get sectionCertifications => 'Certifications';
+
+  @override
+  String get sectionReferees => 'Referees';
+
+  @override
+  String get sections => 'Sections';
+
+  @override
+  String get profileBuilder => 'Profile Builder';
+
+  @override
+  String get previous => 'Previous';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get required => 'Required';
+
+  @override
+  String get country => 'Country';
+
+  @override
+  String get present => 'Present';
+
+  @override
+  String get current => 'Current';
+
+  @override
+  String get personalSaved => 'Personal information saved!';
+
+  @override
+  String get personalSub => 'Your basic contact and identity details';
+
+  @override
+  String get firstNameLabel => 'First Name *';
+
+  @override
+  String get lastNameLabel => 'Last Name *';
+
+  @override
+  String get headline => 'Professional Title / Headline';
+
+  @override
+  String get headlineHint => 'e.g. Senior Software Engineer';
+
+  @override
+  String get phoneNumber => 'Phone Number';
+
+  @override
+  String get whereBased => 'Where are you based?';
+
+  @override
+  String get address => 'Address';
+
+  @override
+  String get personalDetails => 'Personal Details';
+
+  @override
+  String get optionalDemographic => 'Optional demographic information';
+
+  @override
+  String get gender => 'Gender';
+
+  @override
+  String get male => 'Male';
+
+  @override
+  String get female => 'Female';
+
+  @override
+  String get dateOfBirth => 'Date of Birth';
+
+  @override
+  String get professionalSuggestions => 'Professional Suggestions';
+
+  @override
+  String get tapOptionYouLike =>
+      'Tap the option you like. You can edit it afterwards.';
+
+  @override
+  String get personaliseThis => 'Personalise this';
+
+  @override
+  String get useThis => 'Use this';
+
+  @override
+  String get refineSuggestion => 'Refine Suggestion';
+
+  @override
+  String get provideDetails =>
+      'Provide a few more details to personalize this objective:';
+
+  @override
+  String get complete => 'Complete';
+
+  @override
+  String get careerSaved => 'Career objective saved!';
+
+  @override
+  String get careerObjectiveSub => 'A brief summary of your professional goals';
+
+  @override
+  String get careerHint =>
+      'Write a compelling summary that highlights your skills, experience, and career goals.';
+
+  @override
+  String get getSuggestions => 'Get Suggestions';
+
+  @override
+  String get careerPlaceholder =>
+      'Write your career objective or personal summary here...';
+
+  @override
+  String get aiExperienceSuggestions => 'AI Experience Suggestions';
+
+  @override
+  String get chooseRefinedRole => 'Choose a refined description for your role.';
+
+  @override
+  String get addWorkExperience => 'Add Work Experience';
+
+  @override
+  String get editWorkExperience => 'Edit Work Experience';
+
+  @override
+  String get jobTitleLabel => 'Job Title *';
+
+  @override
+  String get companyLabel => 'Company *';
+
+  @override
+  String get startDateLabel => 'Start Date *';
+
+  @override
+  String get endDateLabel => 'End Date *';
+
+  @override
+  String get currentlyWorkHere => 'I currently work here';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get saveExperience => 'Save Experience';
+
+  @override
+  String get deleteExperience => 'Delete Experience';
+
+  @override
+  String get experienceAdded => 'Experience added!';
+
+  @override
+  String get experienceUpdated => 'Experience updated!';
+
+  @override
+  String get experienceRemoved => 'Experience removed!';
+
+  @override
+  String get workExperience => 'Work Experience';
+
+  @override
+  String get workExperienceSub => 'Add your professional work history';
+
+  @override
+  String get noExperienceTitle => 'No work experience added yet';
+
+  @override
+  String get noExperienceHint =>
+      'Tap the button below to add your first experience';
+
+  @override
+  String get addExperience => 'Add Experience';
+
+  @override
+  String get aiEducationSuggestions => 'AI Education Suggestions';
+
+  @override
+  String get chooseRefinedEducation =>
+      'Choose a refined description for your education.';
+
+  @override
+  String get addEducation => 'Add Education';
+
+  @override
+  String get editEducation => 'Edit Education';
+
+  @override
+  String get institutionLabel => 'Institution / School *';
+
+  @override
+  String get degreeLabel => 'Degree / Qualification *';
+
+  @override
+  String get fieldOfStudy => 'Field of Study';
+
+  @override
+  String get educationLevel => 'Education Level';
+
+  @override
+  String get startYearLabel => 'Start Year *';
+
+  @override
+  String get endYearLabel => 'End Year *';
+
+  @override
+  String get enterValidYear => 'Enter a valid year';
+
+  @override
+  String get currentlyStudying => 'Currently studying here';
+
+  @override
+  String get mustBeAfterStart => 'Must be after start year';
+
+  @override
+  String get saveEducation => 'Save Education';
+
+  @override
+  String get deleteEducation => 'Delete Education';
+
+  @override
+  String get educationAdded => 'Education added!';
+
+  @override
+  String get educationUpdated => 'Education updated!';
+
+  @override
+  String get educationRemoved => 'Education removed!';
+
+  @override
+  String get educationSub => 'Your academic qualifications and training';
+
+  @override
+  String get noEducationTitle => 'No education added yet';
+
+  @override
+  String get noEducationHint =>
+      'Tap the button below to add your qualifications';
+
+  @override
+  String get addSkill => 'Add Skill';
+
+  @override
+  String get editSkill => 'Edit Skill';
+
+  @override
+  String get skillNameLabel => 'Skill Name *';
+
+  @override
+  String get skillNameHint => 'e.g. Flutter, Python, Project Management';
+
+  @override
+  String get proficiencyLevel => 'Proficiency Level';
+
+  @override
+  String get saveSkill => 'Save Skill';
+
+  @override
+  String get removeSkill => 'Remove skill';
+
+  @override
+  String get deleteSkill => 'Delete Skill';
+
+  @override
+  String get skillAdded => 'Skill added!';
+
+  @override
+  String get skillUpdated => 'Skill updated!';
+
+  @override
+  String get skillRemoved => 'Skill removed!';
+
+  @override
+  String get skillsSub => 'Highlight your key professional skills';
+
+  @override
+  String get noSkillsTitle => 'No skills added yet';
+
+  @override
+  String get skillsTapHint => 'Tap a skill to change it or remove it';
+
+  @override
+  String get addLanguage => 'Add Language';
+
+  @override
+  String get editLanguage => 'Edit Language';
+
+  @override
+  String get languageNameLabel => 'Language *';
+
+  @override
+  String get overallLevel => 'Overall Level';
+
+  @override
+  String get proficiencyBreakdown => 'Proficiency Breakdown';
+
+  @override
+  String get listening => 'Listening';
+
+  @override
+  String get speaking => 'Speaking';
+
+  @override
+  String get reading => 'Reading';
+
+  @override
+  String get writing => 'Writing';
+
+  @override
+  String get saveLanguage => 'Save Language';
+
+  @override
+  String get deleteLanguage => 'Delete Language';
+
+  @override
+  String get languageAdded => 'Language added!';
+
+  @override
+  String get languageUpdated => 'Language updated!';
+
+  @override
+  String get languageRemoved => 'Language removed!';
+
+  @override
+  String get languagesSub => 'Languages you speak and your proficiency';
+
+  @override
+  String get noLanguagesTitle => 'No languages added yet';
+
+  @override
+  String get addCertificationAward => 'Add Certification / Award';
+
+  @override
+  String get editCertificationAward => 'Edit Certification / Award';
+
+  @override
+  String get awardNameLabel => 'Award / Certification Name *';
+
+  @override
+  String get issuerLabel => 'Issuing Organisation *';
+
+  @override
+  String get dateIssued => 'Date Issued';
+
+  @override
+  String get industry => 'Industry';
+
+  @override
+  String get currentAttachment => 'Current Attachment';
+
+  @override
+  String get chooseFile => 'Choose File';
+
+  @override
+  String get changeFile => 'Change File';
+
+  @override
+  String get deleteAward => 'Delete Award';
+
+  @override
+  String get certificationAdded => 'Certification added!';
+
+  @override
+  String get certificationUpdated => 'Certification updated!';
+
+  @override
+  String get certificationRemoved => 'Certification removed!';
+
+  @override
+  String get certificationsSub =>
+      'Professional certifications, awards and achievements';
+
+  @override
+  String get noCertificationsTitle => 'No certifications added yet';
+
+  @override
+  String get noCertificationsHint =>
+      'Add your professional certifications and awards';
+
+  @override
+  String get addCertification => 'Add Certification';
+
+  @override
+  String get addReferee => 'Add Referee';
+
+  @override
+  String get editReferee => 'Edit Referee';
+
+  @override
+  String get fullNameLabel => 'Full Name *';
+
+  @override
+  String get positionLabel => 'Position / Title *';
+
+  @override
+  String get refCompanyLabel => 'Company / Organisation *';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get phone => 'Phone';
+
+  @override
+  String get relationship => 'Relationship';
+
+  @override
+  String get relationshipHint => 'e.g. Former Manager, Colleague';
+
+  @override
+  String get saveReferee => 'Save Referee';
+
+  @override
+  String get deleteReferee => 'Delete Referee';
+
+  @override
+  String get refereeAdded => 'Referee added!';
+
+  @override
+  String get refereeUpdated => 'Referee updated!';
+
+  @override
+  String get refereeRemoved => 'Referee removed!';
+
+  @override
+  String get refereesSub => 'Professional references who can vouch for you';
+
+  @override
+  String get noRefereesTitle => 'No referees added yet';
+
+  @override
+  String get noRefereesHint =>
+      'Add professional references who can vouch for your work';
+
+  @override
+  String get doneViewProfile => 'Done – View Profile';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get errorLoadingResume => 'Error loading resume';
+
+  @override
+  String get download => 'Download';
+
+  @override
+  String get changeTheme => 'Change Theme';
+
+  @override
+  String get chooseCvTheme => 'Choose CV Theme';
+
+  @override
+  String get noInternetCheck =>
+      'No internet connection. Please check your network settings and try again.';
+
+  @override
+  String get authTokenMissing =>
+      'Authentication token not found. Please log in again.';
+
+  @override
+  String get resumeNetworkError =>
+      'Network error: Unable to connect to server. Please check your internet connection.';
+
+  @override
+  String get resumeTimeout =>
+      'Request timed out. The server is taking too long to respond.';
+
+  @override
+  String get sessionExpired =>
+      'Authentication error: Your session has expired. Please log in again.';
+
+  @override
+  String get accessDenied =>
+      'Access denied: You do not have permission to view this resume.';
+
+  @override
+  String get resumeNotFound =>
+      'Resume not found: The requested resume does not exist.';
+
+  @override
+  String get serverError =>
+      'Server error: Something went wrong on our servers. Please try again later.';
+
+  @override
+  String get checkingResumeStatus => 'Checking resume status...';
+
+  @override
+  String get couldNotCheckStatus =>
+      'Could not check resume status. Please try again.';
+
+  @override
+  String get preparingPdf => 'Preparing your resume PDF...';
+
+  @override
+  String get pdfTakingLong =>
+      'Resume preparation is taking longer than expected. Please try again in a moment.';
+
+  @override
+  String get downloadStarted => 'Resume download started';
+
+  @override
+  String get couldNotStartDownload =>
+      'Could not start download. Please try again later.';
+
+  @override
+  String stepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String fetchSuggestionsFailed(String error) {
+    return 'Failed to fetch suggestions: $error';
+  }
+
+  @override
+  String completeTemplateFailed(String error) {
+    return 'Failed to complete template: $error';
+  }
+
+  @override
+  String aiFetchFailed(String error) {
+    return 'Failed to fetch AI suggestions: $error';
+  }
+
+  @override
+  String ratingOutOf(int rating) {
+    return 'Rating: $rating / 5';
+  }
+
+  @override
+  String themesCount(int count) {
+    return '$count themes';
+  }
+
+  @override
+  String get descriptionOptional => 'Description (optional)';
+
+  @override
+  String get attachmentOptional => 'Attachment (Optional)';
+
+  @override
+  String get certificationsAndAwards => 'Certifications & Awards';
+
+  @override
+  String get saving => 'Saving...';
+
+  @override
+  String get saveAndContinue => 'Save & Continue';
+
+  @override
+  String get aiSuggestions => 'AI Suggestions';
+
+  @override
+  String get achievementsDescription => 'Achievements / Description';
+
+  @override
+  String get languageNameHint => 'e.g. English, French, Swahili';
+
+  @override
+  String removeNamed(String name) {
+    return 'Remove \"$name\"?';
+  }
+
+  @override
+  String optionNumber(int n) {
+    return 'Option $n';
+  }
+
+  @override
+  String removeEducationConfirm(String degree, String institution) {
+    return 'Remove \"$degree\" from $institution?';
+  }
+
+  @override
+  String removeExperienceConfirm(String title, String company) {
+    return 'Remove \"$title\" at $company?';
+  }
 }

@@ -1,7 +1,9 @@
 import 'package:ajiriwa/core/l10n/closing_text.dart';
 import 'package:ajiriwa/core/l10n/locale_controller.dart';
 import 'package:ajiriwa/core/utils/deadline.dart';
+import 'package:ajiriwa/core/navigation/app_router.dart';
 import 'package:ajiriwa/core/widgets/slow_loading_notice.dart';
+import 'package:ajiriwa/features/resume/presentation/widgets/resume_edit_navigation_widget.dart';
 import 'package:ajiriwa/core/widgets/unsaved_changes_guard.dart';
 import 'package:ajiriwa/features/auto_apply/domain/entities/match_style.dart';
 import 'package:ajiriwa/features/jobs/presentation/screens/pre_apply_analysis_screen.dart';
@@ -249,6 +251,36 @@ void main() {
       expect(find.text('Acha mabadiliko?'), findsOneWidget);
       expect(find.text('Endelea kuhariri'), findsOneWidget);
       expect(find.text('Acha'), findsOneWidget);
+    });
+  });
+
+  group('phase 5 (resume builder)', () {
+    testWidgets('the section list is in Swahili', (tester) async {
+      await tester.pumpWidget(localizedApp(
+        Scaffold(
+          appBar: AppBar(actions: [ResumeEditNavigationWidget(currentScreen: AppRouter.resumeEditPersonal)]),
+        ),
+        locale: const Locale('sw'),
+      ));
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
+
+      for (final name in ['Taarifa binafsi', 'Lengo la kazi', 'Uzoefu', 'Elimu', 'Ujuzi', 'Lugha', 'Vyeti na tuzo', 'Wadhamini']) {
+        expect(find.text(name), findsWidgets, reason: name);
+      }
+    });
+
+    test('confirmations name the thing being removed', () {
+      expect(sw.removeNamed('Python'), 'Ondoa "Python"?');
+      expect(sw.removeEducationConfirm('BBA', 'Okan'), 'Ondoa "BBA" kutoka Okan?');
+      expect(sw.removeExperienceConfirm('Meneja', 'Acme'), 'Ondoa "Meneja" katika Acme?');
+      expect(sw.stepOf(3, 8), 'Hatua 3 kati ya 8');
+      expect(sw.themesCount(15), 'Miundo 15');
+    });
+
+    test('gender offers exactly two words', () {
+      expect(sw.male, 'Mwanaume');
+      expect(sw.female, 'Mwanamke');
     });
   });
 }

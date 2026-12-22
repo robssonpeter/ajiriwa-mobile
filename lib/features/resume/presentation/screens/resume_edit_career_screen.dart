@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -78,7 +79,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
         _showError(response['error']);
       }
     } catch (e) {
-      _showError('Failed to fetch suggestions: $e');
+      _showError(context.l10n.fetchSuggestionsFailed('$e'));
     } finally {
       setState(() => _isLoadingSuggestions = false);
     }
@@ -107,8 +108,8 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'Professional Suggestions',
+                  Text(
+                    context.l10n.professionalSuggestions,
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   IconButton(
@@ -118,7 +119,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                 ],
               ),
               Text(
-                'Tap the option you like. You can edit it afterwards.',
+                context.l10n.tapOptionYouLike,
                 style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
               const SizedBox(height: 16),
@@ -163,7 +164,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                                       borderRadius: BorderRadius.circular(20),
                                     ),
                                     child: Text(
-                                      'Option ${index + 1}',
+                                      context.l10n.optionNumber(index + 1),
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w800,
@@ -187,8 +188,8 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                                 children: [
                                   Text(
                                     needsAnswers
-                                        ? 'Personalise this'
-                                        : 'Use this',
+                                        ? context.l10n.personaliseThis
+                                        : context.l10n.useThis,
                                     style: TextStyle(
                                       fontWeight: FontWeight.w800,
                                       color: Theme.of(context).colorScheme.secondary,
@@ -223,13 +224,13 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: const Text('Refine Suggestion'),
+          title: Text(context.l10n.refineSuggestion),
           content: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
-                    'Provide a few more details to personalize this objective:'),
+                Text(
+                    context.l10n.provideDetails),
                 const SizedBox(height: 16),
                 ...List.generate(questions.length, (index) {
                   return Padding(
@@ -249,7 +250,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.cancel),
             ),
             ElevatedButton(
               onPressed: () async {
@@ -257,7 +258,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                 Navigator.pop(context);
                 _completeTemplate(template, answers);
               },
-              child: const Text('Complete'),
+              child: Text(context.l10n.complete),
             ),
           ],
         );
@@ -282,7 +283,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
         _showError(response['error']);
       }
     } catch (e) {
-      _showError('Failed to complete template: $e');
+      _showError(context.l10n.completeTemplateFailed('$e'));
     } finally {
       setState(() => _isLoadingSuggestions = false);
     }
@@ -300,7 +301,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
       child: Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         appBar: AppBar(
-          title: const Text('Profile Builder'),
+          title: Text(context.l10n.profileBuilder),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: _goBack,
@@ -337,11 +338,11 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
             } else if (state is CareerUpdated) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: const Row(
+                  content: Row(
                     children: [
                       Icon(Icons.check_circle, color: Colors.white, size: 18),
                       SizedBox(width: 8),
-                      Text('Career objective saved!'),
+                      Text(context.l10n.careerSaved),
                     ],
                   ),
                   backgroundColor: primary,
@@ -377,10 +378,10 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                 Expanded(
                   child: ListView(
                     children: [
-                      const ResumeSectionHeader(
-                        title: 'Career Objective',
+                      ResumeSectionHeader(
+                        title: context.l10n.sectionCareerObjective,
                         icon: Icons.flag_outlined,
-                        subtitle: 'A brief summary of your professional goals',
+                        subtitle: context.l10n.careerObjectiveSub,
                       ),
                       ResumeSectionCard(
                         padding: const EdgeInsets.all(12),
@@ -392,7 +393,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                               children: [
                                 Expanded(
                                   child: Text(
-                                    'Write a compelling summary that highlights your skills, experience, and career goals.',
+                                    context.l10n.careerHint,
                                     style: TextStyle(
                                       fontSize: 12,
                                       color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -411,7 +412,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                                               strokeWidth: 2))
                                       : const Icon(Icons.auto_awesome,
                                           size: 16),
-                                  label: const Text('Get Suggestions',
+                                  label: Text(context.l10n.getSuggestions,
                                       style: TextStyle(fontSize: 12)),
                                   style: TextButton.styleFrom(
                                       foregroundColor: primary),
@@ -426,7 +427,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                               minLines: 8,
                               decoration: InputDecoration(
                                 hintText:
-                                    'Write your career objective or personal summary here...',
+                                    context.l10n.careerPlaceholder,
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8),
                                   borderSide:
@@ -464,7 +465,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                                 )
                               : const Icon(Icons.save_outlined),
                           label:
-                              Text(_isSaving ? 'Saving...' : 'Save & Continue'),
+                              Text(_isSaving ? context.l10n.saving : context.l10n.saveAndContinue),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: primary,
                             foregroundColor: Colors.white,

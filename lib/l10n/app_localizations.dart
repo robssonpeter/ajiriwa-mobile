@@ -2143,6 +2143,1122 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete \"{name}\"?'**
   String deleteAlertConfirm(String name);
+
+  /// No description provided for @sectionPersonalInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Info'**
+  String get sectionPersonalInfo;
+
+  /// No description provided for @sectionCareerObjective.
+  ///
+  /// In en, this message translates to:
+  /// **'Career Objective'**
+  String get sectionCareerObjective;
+
+  /// No description provided for @sectionExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get sectionExperience;
+
+  /// No description provided for @sectionEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get sectionEducation;
+
+  /// No description provided for @sectionSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get sectionSkills;
+
+  /// No description provided for @sectionLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages'**
+  String get sectionLanguages;
+
+  /// No description provided for @sectionCertifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Certifications'**
+  String get sectionCertifications;
+
+  /// No description provided for @sectionReferees.
+  ///
+  /// In en, this message translates to:
+  /// **'Referees'**
+  String get sectionReferees;
+
+  /// No description provided for @sections.
+  ///
+  /// In en, this message translates to:
+  /// **'Sections'**
+  String get sections;
+
+  /// No description provided for @profileBuilder.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile Builder'**
+  String get profileBuilder;
+
+  /// No description provided for @previous.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previous;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @required.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get required;
+
+  /// No description provided for @country.
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get country;
+
+  /// No description provided for @present.
+  ///
+  /// In en, this message translates to:
+  /// **'Present'**
+  String get present;
+
+  /// No description provided for @current.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get current;
+
+  /// No description provided for @personalSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal information saved!'**
+  String get personalSaved;
+
+  /// No description provided for @personalSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your basic contact and identity details'**
+  String get personalSub;
+
+  /// No description provided for @firstNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'First Name *'**
+  String get firstNameLabel;
+
+  /// No description provided for @lastNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Name *'**
+  String get lastNameLabel;
+
+  /// No description provided for @headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional Title / Headline'**
+  String get headline;
+
+  /// No description provided for @headlineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Senior Software Engineer'**
+  String get headlineHint;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get phoneNumber;
+
+  /// No description provided for @whereBased.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you based?'**
+  String get whereBased;
+
+  /// No description provided for @address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get address;
+
+  /// No description provided for @personalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Details'**
+  String get personalDetails;
+
+  /// No description provided for @optionalDemographic.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional demographic information'**
+  String get optionalDemographic;
+
+  /// No description provided for @gender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get gender;
+
+  /// No description provided for @male.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get male;
+
+  /// No description provided for @female.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get female;
+
+  /// No description provided for @dateOfBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of Birth'**
+  String get dateOfBirth;
+
+  /// No description provided for @professionalSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional Suggestions'**
+  String get professionalSuggestions;
+
+  /// No description provided for @tapOptionYouLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the option you like. You can edit it afterwards.'**
+  String get tapOptionYouLike;
+
+  /// No description provided for @personaliseThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalise this'**
+  String get personaliseThis;
+
+  /// No description provided for @useThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this'**
+  String get useThis;
+
+  /// No description provided for @refineSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Refine Suggestion'**
+  String get refineSuggestion;
+
+  /// No description provided for @provideDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Provide a few more details to personalize this objective:'**
+  String get provideDetails;
+
+  /// No description provided for @complete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get complete;
+
+  /// No description provided for @careerSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Career objective saved!'**
+  String get careerSaved;
+
+  /// No description provided for @careerObjectiveSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A brief summary of your professional goals'**
+  String get careerObjectiveSub;
+
+  /// No description provided for @careerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a compelling summary that highlights your skills, experience, and career goals.'**
+  String get careerHint;
+
+  /// No description provided for @getSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Suggestions'**
+  String get getSuggestions;
+
+  /// No description provided for @careerPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your career objective or personal summary here...'**
+  String get careerPlaceholder;
+
+  /// No description provided for @aiExperienceSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Experience Suggestions'**
+  String get aiExperienceSuggestions;
+
+  /// No description provided for @chooseRefinedRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a refined description for your role.'**
+  String get chooseRefinedRole;
+
+  /// No description provided for @addWorkExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Work Experience'**
+  String get addWorkExperience;
+
+  /// No description provided for @editWorkExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Work Experience'**
+  String get editWorkExperience;
+
+  /// No description provided for @jobTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Job Title *'**
+  String get jobTitleLabel;
+
+  /// No description provided for @companyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Company *'**
+  String get companyLabel;
+
+  /// No description provided for @startDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Date *'**
+  String get startDateLabel;
+
+  /// No description provided for @endDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'End Date *'**
+  String get endDateLabel;
+
+  /// No description provided for @currentlyWorkHere.
+  ///
+  /// In en, this message translates to:
+  /// **'I currently work here'**
+  String get currentlyWorkHere;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get description;
+
+  /// No description provided for @saveExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Experience'**
+  String get saveExperience;
+
+  /// No description provided for @deleteExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Experience'**
+  String get deleteExperience;
+
+  /// No description provided for @experienceAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience added!'**
+  String get experienceAdded;
+
+  /// No description provided for @experienceUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience updated!'**
+  String get experienceUpdated;
+
+  /// No description provided for @experienceRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience removed!'**
+  String get experienceRemoved;
+
+  /// No description provided for @workExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Work Experience'**
+  String get workExperience;
+
+  /// No description provided for @workExperienceSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your professional work history'**
+  String get workExperienceSub;
+
+  /// No description provided for @noExperienceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No work experience added yet'**
+  String get noExperienceTitle;
+
+  /// No description provided for @noExperienceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the button below to add your first experience'**
+  String get noExperienceHint;
+
+  /// No description provided for @addExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Experience'**
+  String get addExperience;
+
+  /// No description provided for @aiEducationSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Education Suggestions'**
+  String get aiEducationSuggestions;
+
+  /// No description provided for @chooseRefinedEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a refined description for your education.'**
+  String get chooseRefinedEducation;
+
+  /// No description provided for @addEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Education'**
+  String get addEducation;
+
+  /// No description provided for @editEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Education'**
+  String get editEducation;
+
+  /// No description provided for @institutionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Institution / School *'**
+  String get institutionLabel;
+
+  /// No description provided for @degreeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Degree / Qualification *'**
+  String get degreeLabel;
+
+  /// No description provided for @fieldOfStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Field of Study'**
+  String get fieldOfStudy;
+
+  /// No description provided for @educationLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Education Level'**
+  String get educationLevel;
+
+  /// No description provided for @startYearLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Year *'**
+  String get startYearLabel;
+
+  /// No description provided for @endYearLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'End Year *'**
+  String get endYearLabel;
+
+  /// No description provided for @enterValidYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid year'**
+  String get enterValidYear;
+
+  /// No description provided for @currentlyStudying.
+  ///
+  /// In en, this message translates to:
+  /// **'Currently studying here'**
+  String get currentlyStudying;
+
+  /// No description provided for @mustBeAfterStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be after start year'**
+  String get mustBeAfterStart;
+
+  /// No description provided for @saveEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Education'**
+  String get saveEducation;
+
+  /// No description provided for @deleteEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Education'**
+  String get deleteEducation;
+
+  /// No description provided for @educationAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Education added!'**
+  String get educationAdded;
+
+  /// No description provided for @educationUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Education updated!'**
+  String get educationUpdated;
+
+  /// No description provided for @educationRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Education removed!'**
+  String get educationRemoved;
+
+  /// No description provided for @educationSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your academic qualifications and training'**
+  String get educationSub;
+
+  /// No description provided for @noEducationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No education added yet'**
+  String get noEducationTitle;
+
+  /// No description provided for @noEducationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the button below to add your qualifications'**
+  String get noEducationHint;
+
+  /// No description provided for @addSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Skill'**
+  String get addSkill;
+
+  /// No description provided for @editSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Skill'**
+  String get editSkill;
+
+  /// No description provided for @skillNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill Name *'**
+  String get skillNameLabel;
+
+  /// No description provided for @skillNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Flutter, Python, Project Management'**
+  String get skillNameHint;
+
+  /// No description provided for @proficiencyLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficiency Level'**
+  String get proficiencyLevel;
+
+  /// No description provided for @saveSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Skill'**
+  String get saveSkill;
+
+  /// No description provided for @removeSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove skill'**
+  String get removeSkill;
+
+  /// No description provided for @deleteSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Skill'**
+  String get deleteSkill;
+
+  /// No description provided for @skillAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill added!'**
+  String get skillAdded;
+
+  /// No description provided for @skillUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill updated!'**
+  String get skillUpdated;
+
+  /// No description provided for @skillRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill removed!'**
+  String get skillRemoved;
+
+  /// No description provided for @skillsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlight your key professional skills'**
+  String get skillsSub;
+
+  /// No description provided for @noSkillsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No skills added yet'**
+  String get noSkillsTitle;
+
+  /// No description provided for @skillsTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a skill to change it or remove it'**
+  String get skillsTapHint;
+
+  /// No description provided for @addLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Language'**
+  String get addLanguage;
+
+  /// No description provided for @editLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Language'**
+  String get editLanguage;
+
+  /// No description provided for @languageNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Language *'**
+  String get languageNameLabel;
+
+  /// No description provided for @overallLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall Level'**
+  String get overallLevel;
+
+  /// No description provided for @proficiencyBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficiency Breakdown'**
+  String get proficiencyBreakdown;
+
+  /// No description provided for @listening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening'**
+  String get listening;
+
+  /// No description provided for @speaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking'**
+  String get speaking;
+
+  /// No description provided for @reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get reading;
+
+  /// No description provided for @writing.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing'**
+  String get writing;
+
+  /// No description provided for @saveLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Language'**
+  String get saveLanguage;
+
+  /// No description provided for @deleteLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Language'**
+  String get deleteLanguage;
+
+  /// No description provided for @languageAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Language added!'**
+  String get languageAdded;
+
+  /// No description provided for @languageUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Language updated!'**
+  String get languageUpdated;
+
+  /// No description provided for @languageRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Language removed!'**
+  String get languageRemoved;
+
+  /// No description provided for @languagesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages you speak and your proficiency'**
+  String get languagesSub;
+
+  /// No description provided for @noLanguagesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No languages added yet'**
+  String get noLanguagesTitle;
+
+  /// No description provided for @addCertificationAward.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Certification / Award'**
+  String get addCertificationAward;
+
+  /// No description provided for @editCertificationAward.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Certification / Award'**
+  String get editCertificationAward;
+
+  /// No description provided for @awardNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Award / Certification Name *'**
+  String get awardNameLabel;
+
+  /// No description provided for @issuerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Issuing Organisation *'**
+  String get issuerLabel;
+
+  /// No description provided for @dateIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Date Issued'**
+  String get dateIssued;
+
+  /// No description provided for @industry.
+  ///
+  /// In en, this message translates to:
+  /// **'Industry'**
+  String get industry;
+
+  /// No description provided for @currentAttachment.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Attachment'**
+  String get currentAttachment;
+
+  /// No description provided for @chooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose File'**
+  String get chooseFile;
+
+  /// No description provided for @changeFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Change File'**
+  String get changeFile;
+
+  /// No description provided for @deleteAward.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Award'**
+  String get deleteAward;
+
+  /// No description provided for @certificationAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Certification added!'**
+  String get certificationAdded;
+
+  /// No description provided for @certificationUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Certification updated!'**
+  String get certificationUpdated;
+
+  /// No description provided for @certificationRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Certification removed!'**
+  String get certificationRemoved;
+
+  /// No description provided for @certificationsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional certifications, awards and achievements'**
+  String get certificationsSub;
+
+  /// No description provided for @noCertificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No certifications added yet'**
+  String get noCertificationsTitle;
+
+  /// No description provided for @noCertificationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your professional certifications and awards'**
+  String get noCertificationsHint;
+
+  /// No description provided for @addCertification.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Certification'**
+  String get addCertification;
+
+  /// No description provided for @addReferee.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Referee'**
+  String get addReferee;
+
+  /// No description provided for @editReferee.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Referee'**
+  String get editReferee;
+
+  /// No description provided for @fullNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name *'**
+  String get fullNameLabel;
+
+  /// No description provided for @positionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Position / Title *'**
+  String get positionLabel;
+
+  /// No description provided for @refCompanyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Company / Organisation *'**
+  String get refCompanyLabel;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get phone;
+
+  /// No description provided for @relationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship'**
+  String get relationship;
+
+  /// No description provided for @relationshipHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Former Manager, Colleague'**
+  String get relationshipHint;
+
+  /// No description provided for @saveReferee.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Referee'**
+  String get saveReferee;
+
+  /// No description provided for @deleteReferee.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Referee'**
+  String get deleteReferee;
+
+  /// No description provided for @refereeAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Referee added!'**
+  String get refereeAdded;
+
+  /// No description provided for @refereeUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Referee updated!'**
+  String get refereeUpdated;
+
+  /// No description provided for @refereeRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Referee removed!'**
+  String get refereeRemoved;
+
+  /// No description provided for @refereesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional references who can vouch for you'**
+  String get refereesSub;
+
+  /// No description provided for @noRefereesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No referees added yet'**
+  String get noRefereesTitle;
+
+  /// No description provided for @noRefereesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add professional references who can vouch for your work'**
+  String get noRefereesHint;
+
+  /// No description provided for @doneViewProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Done – View Profile'**
+  String get doneViewProfile;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @errorLoadingResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Error loading resume'**
+  String get errorLoadingResume;
+
+  /// No description provided for @download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get download;
+
+  /// No description provided for @changeTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Theme'**
+  String get changeTheme;
+
+  /// No description provided for @chooseCvTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose CV Theme'**
+  String get chooseCvTheme;
+
+  /// No description provided for @noInternetCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Please check your network settings and try again.'**
+  String get noInternetCheck;
+
+  /// No description provided for @authTokenMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication token not found. Please log in again.'**
+  String get authTokenMissing;
+
+  /// No description provided for @resumeNetworkError.
+  ///
+  /// In en, this message translates to:
+  /// **'Network error: Unable to connect to server. Please check your internet connection.'**
+  String get resumeNetworkError;
+
+  /// No description provided for @resumeTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Request timed out. The server is taking too long to respond.'**
+  String get resumeTimeout;
+
+  /// No description provided for @sessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication error: Your session has expired. Please log in again.'**
+  String get sessionExpired;
+
+  /// No description provided for @accessDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Access denied: You do not have permission to view this resume.'**
+  String get accessDenied;
+
+  /// No description provided for @resumeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume not found: The requested resume does not exist.'**
+  String get resumeNotFound;
+
+  /// No description provided for @serverError.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error: Something went wrong on our servers. Please try again later.'**
+  String get serverError;
+
+  /// No description provided for @checkingResumeStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking resume status...'**
+  String get checkingResumeStatus;
+
+  /// No description provided for @couldNotCheckStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check resume status. Please try again.'**
+  String get couldNotCheckStatus;
+
+  /// No description provided for @preparingPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your resume PDF...'**
+  String get preparingPdf;
+
+  /// No description provided for @pdfTakingLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume preparation is taking longer than expected. Please try again in a moment.'**
+  String get pdfTakingLong;
+
+  /// No description provided for @downloadStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume download started'**
+  String get downloadStarted;
+
+  /// No description provided for @couldNotStartDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start download. Please try again later.'**
+  String get couldNotStartDownload;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String stepOf(int current, int total);
+
+  /// No description provided for @fetchSuggestionsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to fetch suggestions: {error}'**
+  String fetchSuggestionsFailed(String error);
+
+  /// No description provided for @completeTemplateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to complete template: {error}'**
+  String completeTemplateFailed(String error);
+
+  /// No description provided for @aiFetchFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to fetch AI suggestions: {error}'**
+  String aiFetchFailed(String error);
+
+  /// No description provided for @ratingOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating: {rating} / 5'**
+  String ratingOutOf(int rating);
+
+  /// No description provided for @themesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} themes'**
+  String themesCount(int count);
+
+  /// No description provided for @descriptionOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get descriptionOptional;
+
+  /// No description provided for @attachmentOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Attachment (Optional)'**
+  String get attachmentOptional;
+
+  /// No description provided for @certificationsAndAwards.
+  ///
+  /// In en, this message translates to:
+  /// **'Certifications & Awards'**
+  String get certificationsAndAwards;
+
+  /// No description provided for @saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving...'**
+  String get saving;
+
+  /// No description provided for @saveAndContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & Continue'**
+  String get saveAndContinue;
+
+  /// No description provided for @aiSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Suggestions'**
+  String get aiSuggestions;
+
+  /// No description provided for @achievementsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Achievements / Description'**
+  String get achievementsDescription;
+
+  /// No description provided for @languageNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. English, French, Swahili'**
+  String get languageNameHint;
+
+  /// No description provided for @removeNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove \"{name}\"?'**
+  String removeNamed(String name);
+
+  /// No description provided for @optionNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Option {n}'**
+  String optionNumber(int n);
+
+  /// No description provided for @removeEducationConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove \"{degree}\" from {institution}?'**
+  String removeEducationConfirm(String degree, String institution);
+
+  /// No description provided for @removeExperienceConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove \"{title}\" at {company}?'**
+  String removeExperienceConfirm(String title, String company);
 }
 
 class _AppLocalizationsDelegate

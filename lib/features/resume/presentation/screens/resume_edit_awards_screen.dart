@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import '../../../../core/widgets/unsaved_changes_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -83,7 +84,7 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                           Icon(Icons.workspace_premium_outlined, color: primary),
                           const SizedBox(width: 8),
                           Text(
-                            existing == null ? 'Add Certification / Award' : 'Edit Certification / Award',
+                            existing == null ? context.l10n.addCertificationAward : context.l10n.editCertificationAward,
                             style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: primary),
                           ),
                         ],
@@ -99,21 +100,21 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                             children: [
                               TextFormField(
                                 controller: nameCtrl,
-                                decoration: const InputDecoration(
-                                  labelText: 'Award / Certification Name *',
+                                decoration: InputDecoration(
+                                  labelText: context.l10n.awardNameLabel,
                                   prefixIcon: Icon(Icons.workspace_premium_outlined),
                                 ),
-                                validator: (v) => (v == null || v.isEmpty) ? 'Required' : null,
+                                validator: (v) => (v == null || v.isEmpty) ? context.l10n.required : null,
                                 textCapitalization: TextCapitalization.words,
                               ),
                               const SizedBox(height: 12),
                               TextFormField(
                                 controller: issuerCtrl,
-                                decoration: const InputDecoration(
-                                  labelText: 'Issuing Organisation *',
+                                decoration: InputDecoration(
+                                  labelText: context.l10n.issuerLabel,
                                   prefixIcon: Icon(Icons.business_outlined),
                                 ),
-                                validator: (v) => (v == null || v.isEmpty) ? 'Required' : null,
+                                validator: (v) => (v == null || v.isEmpty) ? context.l10n.required : null,
                                 textCapitalization: TextCapitalization.words,
                               ),
                               const SizedBox(height: 12),
@@ -130,8 +131,8 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                                 },
                                 child: AbsorbPointer(
                                   child: TextFormField(
-                                    decoration: const InputDecoration(
-                                      labelText: 'Date Issued',
+                                    decoration: InputDecoration(
+                                      labelText: context.l10n.dateIssued,
                                       prefixIcon: Icon(Icons.calendar_today_outlined),
                                       suffixIcon: Icon(Icons.calendar_today_outlined),
                                     ),
@@ -149,8 +150,8 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                                   value: selectedCountry == null
                                       ? null
                                       : (_countries.keys.any((k) => k.toUpperCase() == selectedCountry) ? selectedCountry : null),
-                                  decoration: const InputDecoration(
-                                    labelText: 'Country',
+                                  decoration: InputDecoration(
+                                    labelText: context.l10n.country,
                                     prefixIcon: Icon(Icons.flag_outlined),
                                   ),
                                   isExpanded: true,
@@ -169,8 +170,8 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                               if (_industries.isNotEmpty)
                                 DropdownButtonFormField<int>(
                                   value: selectedIndustryId,
-                                  decoration: const InputDecoration(
-                                    labelText: 'Industry',
+                                  decoration: InputDecoration(
+                                    labelText: context.l10n.industry,
                                     prefixIcon: Icon(Icons.category_outlined),
                                   ),
                                   isExpanded: true,
@@ -186,8 +187,8 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                               if (_industries.isNotEmpty) const SizedBox(height: 12),
                               TextFormField(
                                 controller: descCtrl,
-                                decoration: const InputDecoration(
-                                  labelText: 'Description (optional)',
+                                decoration: InputDecoration(
+                                  labelText: context.l10n.descriptionOptional,
                                   prefixIcon: Icon(Icons.notes_outlined),
                                   alignLabelWithHint: true,
                                 ),
@@ -201,7 +202,7 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                                   Icon(Icons.attach_file, size: 20, color: Theme.of(context).colorScheme.onSurfaceVariant),
                                   const SizedBox(width: 8),
                                   Text(
-                                    'Attachment (Optional)',
+                                    context.l10n.attachmentOptional,
                                     style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600,
@@ -226,7 +227,7 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                                       const SizedBox(width: 8),
                                       Expanded(
                                         child: Text(
-                                          pickedFileName ?? 'Current Attachment',
+                                          pickedFileName ?? context.l10n.currentAttachment,
                                           style: const TextStyle(fontSize: 13),
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
@@ -258,7 +259,7 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                                   }
                                 },
                                 icon: const Icon(Icons.upload_file),
-                                label: Text(pickedFileName == null ? 'Choose File' : 'Change File'),
+                                label: Text(pickedFileName == null ? context.l10n.chooseFile : context.l10n.changeFile),
                                 style: OutlinedButton.styleFrom(
                                   minimumSize: const Size(double.infinity, 45),
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -293,7 +294,7 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                                 icon: isSaving
                                     ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
                                     : const Icon(Icons.save_outlined),
-                                label: Text(isSaving ? 'Saving...' : 'Save'),
+                                label: Text(isSaving ? 'Saving...' : context.l10n.save),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: primary,
                                   foregroundColor: Colors.white,
@@ -322,16 +323,16 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        title: const Text('Delete Award'),
-        content: Text('Remove "${award.name}"?'),
+        title: Text(context.l10n.deleteAward),
+        content: Text(context.l10n.removeNamed(award.name)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(context.l10n.cancel)),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               resumeBloc.add(DeleteAward(awardId: award.id!, candidateId: _candidateId));
             },
-            child: const Text('Delete', style: TextStyle(color: Colors.red)),
+            child: Text(context.l10n.delete, style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -345,7 +346,7 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('Profile Builder'),
+        title: Text(context.l10n.profileBuilder),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.goNamed(AppRouter.resumeEditLanguage),
@@ -385,21 +386,21 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
             });
           } else if (state is AwardAdded) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: const Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text('Certification added!')]),
+              content: Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text(context.l10n.certificationAdded)]),
               backgroundColor: primary, behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ));
             resumeBloc.add(const GetResumeSection(section: 'awards'));
           } else if (state is AwardUpdated) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: const Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text('Certification updated!')]),
+              content: Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text(context.l10n.certificationUpdated)]),
               backgroundColor: primary, behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ));
             resumeBloc.add(const GetResumeSection(section: 'awards'));
           } else if (state is AwardDeleted) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: const Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text('Certification removed!')]),
+              content: Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text(context.l10n.certificationRemoved)]),
               backgroundColor: primary, behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ));
@@ -424,10 +425,10 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                 child: ListView(
                   padding: const EdgeInsets.only(bottom: 100),
                   children: [
-                    const ResumeSectionHeader(
-                      title: 'Certifications & Awards',
+                    ResumeSectionHeader(
+                      title: context.l10n.certificationsAndAwards,
                       icon: Icons.workspace_premium_outlined,
-                      subtitle: 'Professional certifications, awards and achievements',
+                      subtitle: context.l10n.certificationsSub,
                     ),
 
                     if (_awards.isEmpty)
@@ -436,16 +437,16 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                           children: [
                             Icon(Icons.workspace_premium_outlined, size: 48, color: Theme.of(context).colorScheme.onSurfaceVariant),
                             const SizedBox(height: 12),
-                            Text('No certifications added yet',
+                            Text(context.l10n.noCertificationsTitle,
                                 style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w500)),
                             const SizedBox(height: 4),
-                            Text('Add your professional certifications and awards',
+                            Text(context.l10n.noCertificationsHint,
                                 style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12), textAlign: TextAlign.center),
                             const SizedBox(height: 16),
                             OutlinedButton.icon(
                               onPressed: () => _showAwardSheet(context),
                               icon: const Icon(Icons.add),
-                              label: const Text('Add Certification'),
+                              label: Text(context.l10n.addCertification),
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: primary, side: BorderSide(color: primary),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -519,8 +520,8 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                                     if (v == 'delete') _confirmDelete(context, award);
                                   },
                                   itemBuilder: (_) => [
-                                    const PopupMenuItem(value: 'edit', child: Row(children: [Icon(Icons.edit_outlined, size: 16), SizedBox(width: 8), Text('Edit')])),
-                                    const PopupMenuItem(value: 'delete', child: Row(children: [Icon(Icons.delete_outline, size: 16, color: Colors.red), SizedBox(width: 8), Text('Delete', style: TextStyle(color: Colors.red))])),
+                                    PopupMenuItem(value: 'edit', child: Row(children: [Icon(Icons.edit_outlined, size: 16), SizedBox(width: 8), Text(context.l10n.edit)])),
+                                    PopupMenuItem(value: 'delete', child: Row(children: [Icon(Icons.delete_outline, size: 16, color: Colors.red), SizedBox(width: 8), Text(context.l10n.delete, style: TextStyle(color: Colors.red))])),
                                   ],
                                 ),
                               ],
@@ -535,7 +536,7 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                         child: OutlinedButton.icon(
                           onPressed: () => _showAwardSheet(context),
                           icon: const Icon(Icons.add),
-                          label: const Text('Add Certification'),
+                          label: Text(context.l10n.addCertification),
                         ),
                       ),
                   ],

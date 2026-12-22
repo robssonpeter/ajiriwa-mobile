@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import '../../../../core/widgets/unsaved_changes_guard.dart';
 import 'package:flutter/material.dart';
 import '../../domain/utils/experience_order.dart';
@@ -65,7 +66,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
       }
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Failed to fetch AI suggestions: $e'), backgroundColor: Colors.red),
+        SnackBar(content: Text(context.l10n.aiFetchFailed('$e')), backgroundColor: Colors.red),
       );
     } finally {
       setLoading(false);
@@ -89,8 +90,8 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'AI Experience Suggestions',
+                  Text(
+                    context.l10n.aiExperienceSuggestions,
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   IconButton(
@@ -100,7 +101,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                 ],
               ),
               Text(
-                'Choose a refined description for your role.',
+                context.l10n.chooseRefinedRole,
                 style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
               const SizedBox(height: 20),
@@ -192,7 +193,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                                 Icon(Icons.work_outline, color: primary),
                                 const SizedBox(width: 8),
                                 Text(
-                                  existing == null ? 'Add Work Experience' : 'Edit Work Experience',
+                                  existing == null ? context.l10n.addWorkExperience : context.l10n.editWorkExperience,
                                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: primary),
                                 ),
                               ],
@@ -208,7 +209,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                               icon: isAiLoading 
                                   ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
                                   : const Icon(Icons.auto_awesome, size: 16),
-                              label: const Text('AI Suggestions', style: TextStyle(fontSize: 12)),
+                              label: Text(context.l10n.aiSuggestions, style: TextStyle(fontSize: 12)),
                               style: TextButton.styleFrom(foregroundColor: primary),
                             ),
                           ],
@@ -224,21 +225,21 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                               children: [
                                 TextFormField(
                                   controller: jobTitleCtrl,
-                                  decoration: const InputDecoration(
-                                    labelText: 'Job Title *',
+                                  decoration: InputDecoration(
+                                    labelText: context.l10n.jobTitleLabel,
                                     prefixIcon: Icon(Icons.badge_outlined),
                                   ),
-                                  validator: (v) => (v == null || v.isEmpty) ? 'Required' : null,
+                                  validator: (v) => (v == null || v.isEmpty) ? context.l10n.required : null,
                                   textCapitalization: TextCapitalization.words,
                                 ),
                                 const SizedBox(height: 12),
                                 TextFormField(
                                   controller: companyCtrl,
-                                  decoration: const InputDecoration(
-                                    labelText: 'Company *',
+                                  decoration: InputDecoration(
+                                    labelText: context.l10n.companyLabel,
                                     prefixIcon: Icon(Icons.business_outlined),
                                   ),
-                                  validator: (v) => (v == null || v.isEmpty) ? 'Required' : null,
+                                  validator: (v) => (v == null || v.isEmpty) ? context.l10n.required : null,
                                   textCapitalization: TextCapitalization.words,
                                 ),
                                 const SizedBox(height: 12),
@@ -246,8 +247,8 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                                   value: _countries.isEmpty || selectedCountry == null
                                       ? null
                                       : (_countries.keys.any((k) => k.toUpperCase() == selectedCountry) ? selectedCountry : null),
-                                  decoration: const InputDecoration(
-                                    labelText: 'Country',
+                                  decoration: InputDecoration(
+                                    labelText: context.l10n.country,
                                     prefixIcon: Icon(Icons.flag_outlined),
                                   ),
                                   isExpanded: true,
@@ -276,20 +277,20 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                                   },
                                   child: AbsorbPointer(
                                     child: TextFormField(
-                                      decoration: const InputDecoration(
-                                        labelText: 'Start Date *',
+                                      decoration: InputDecoration(
+                                        labelText: context.l10n.startDateLabel,
                                         prefixIcon: Icon(Icons.calendar_today_outlined),
                                       ),
                                       controller: TextEditingController(
                                         text: startDate != null ? DateFormat('MMM yyyy').format(startDate!) : '',
                                       ),
-                                      validator: (_) => startDate == null ? 'Required' : null,
+                                      validator: (_) => startDate == null ? context.l10n.required : null,
                                     ),
                                   ),
                                 ),
                                 const SizedBox(height: 8),
                                 SwitchListTile(
-                                  title: const Text('I currently work here', style: TextStyle(fontSize: 14)),
+                                  title: Text(context.l10n.currentlyWorkHere, style: TextStyle(fontSize: 14)),
                                   value: isCurrent,
                                   activeColor: primary,
                                   contentPadding: EdgeInsets.zero,
@@ -311,14 +312,14 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                                     },
                                     child: AbsorbPointer(
                                       child: TextFormField(
-                                        decoration: const InputDecoration(
-                                          labelText: 'End Date *',
+                                        decoration: InputDecoration(
+                                          labelText: context.l10n.endDateLabel,
                                           prefixIcon: Icon(Icons.calendar_today_outlined),
                                         ),
                                         controller: TextEditingController(
                                           text: endDate != null ? DateFormat('MMM yyyy').format(endDate!) : '',
                                         ),
-                                        validator: (_) => (!isCurrent && endDate == null) ? 'Required' : null,
+                                        validator: (_) => (!isCurrent && endDate == null) ? context.l10n.required : null,
                                       ),
                                     ),
                                   ),
@@ -326,8 +327,8 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                                 ],
                                 TextFormField(
                                   controller: descCtrl,
-                                  decoration: const InputDecoration(
-                                    labelText: 'Description',
+                                  decoration: InputDecoration(
+                                    labelText: context.l10n.description,
                                     prefixIcon: Icon(Icons.notes_outlined),
                                     alignLabelWithHint: true,
                                   ),
@@ -361,7 +362,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                                   icon: isSaving
                                       ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
                                       : const Icon(Icons.save_outlined),
-                                  label: Text(isSaving ? 'Saving...' : 'Save Experience'),
+                                  label: Text(isSaving ? 'Saving...' : context.l10n.saveExperience),
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: primary,
                                     foregroundColor: Colors.white,
@@ -391,16 +392,16 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-        title: const Text('Delete Experience'),
-        content: Text('Remove "${exp.jobTitle}" at ${exp.company}?'),
+        title: Text(context.l10n.deleteExperience),
+        content: Text(context.l10n.removeExperienceConfirm(exp.jobTitle, exp.company)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(context.l10n.cancel)),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               resumeBloc.add(DeleteExperience(experienceId: exp.id!, candidateId: _candidateId));
             },
-            child: const Text('Delete', style: TextStyle(color: Colors.red)),
+            child: Text(context.l10n.delete, style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -414,7 +415,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: const Text('Profile Builder'),
+        title: Text(context.l10n.profileBuilder),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.goNamed(AppRouter.resumeEditCareer),
@@ -455,21 +456,21 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
             });
           } else if (state is ExperienceAdded) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: const Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text('Experience added!')]),
+              content: Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text(context.l10n.experienceAdded)]),
               backgroundColor: primary, behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ));
             resumeBloc.add(const GetResumeSection(section: 'experience'));
           } else if (state is ExperienceUpdated) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: const Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text('Experience updated!')]),
+              content: Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text(context.l10n.experienceUpdated)]),
               backgroundColor: primary, behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ));
             resumeBloc.add(const GetResumeSection(section: 'experience'));
           } else if (state is ExperienceDeleted) {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-              content: const Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text('Experience removed!')]),
+              content: Row(children: [Icon(Icons.check_circle, color: Colors.white, size: 18), SizedBox(width: 8), Text(context.l10n.experienceRemoved)]),
               backgroundColor: primary, behavior: SnackBarBehavior.floating,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
             ));
@@ -494,10 +495,10 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                 child: ListView(
                   padding: const EdgeInsets.only(bottom: 100),
                   children: [
-                    const ResumeSectionHeader(
-                      title: 'Work Experience',
+                    ResumeSectionHeader(
+                      title: context.l10n.workExperience,
                       icon: Icons.work_outline,
-                      subtitle: 'Add your professional work history',
+                      subtitle: context.l10n.workExperienceSub,
                     ),
 
                     if (_experiences.isEmpty)
@@ -506,16 +507,16 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                           children: [
                             Icon(Icons.work_off_outlined, size: 48, color: Theme.of(context).colorScheme.onSurfaceVariant),
                             const SizedBox(height: 12),
-                            Text('No work experience added yet',
+                            Text(context.l10n.noExperienceTitle,
                                 style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.w500)),
                             const SizedBox(height: 4),
-                            Text('Tap the button below to add your first experience',
+                            Text(context.l10n.noExperienceHint,
                                 style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12), textAlign: TextAlign.center),
                             const SizedBox(height: 16),
                             OutlinedButton.icon(
                               onPressed: () => _showExperienceSheet(context),
                               icon: const Icon(Icons.add),
-                              label: const Text('Add Experience'),
+                              label: Text(context.l10n.addExperience),
                               style: OutlinedButton.styleFrom(
                                 foregroundColor: primary,
                                 side: BorderSide(color: primary),
@@ -537,7 +538,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                         String endStr = '';
                         try {
                           if (exp.startDate.isNotEmpty) startStr = DateFormat('MMM yyyy').format(DateTime.parse(exp.startDate));
-                          endStr = exp.isCurrent ? 'Present' : (exp.endDate != null && exp.endDate!.isNotEmpty ? DateFormat('MMM yyyy').format(DateTime.parse(exp.endDate!)) : '');
+                          endStr = exp.isCurrent ? context.l10n.present : (exp.endDate != null && exp.endDate!.isNotEmpty ? DateFormat('MMM yyyy').format(DateTime.parse(exp.endDate!)) : '');
                         } catch (_) {}
 
                         return Container(
@@ -575,8 +576,8 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                                         if (v == 'delete') _confirmDelete(context, exp);
                                       },
                                       itemBuilder: (_) => [
-                                        const PopupMenuItem(value: 'edit', child: Row(children: [Icon(Icons.edit_outlined, size: 16), SizedBox(width: 8), Text('Edit')])),
-                                        const PopupMenuItem(value: 'delete', child: Row(children: [Icon(Icons.delete_outline, size: 16, color: Colors.red), SizedBox(width: 8), Text('Delete', style: TextStyle(color: Colors.red))])),
+                                        PopupMenuItem(value: 'edit', child: Row(children: [Icon(Icons.edit_outlined, size: 16), SizedBox(width: 8), Text(context.l10n.edit)])),
+                                        PopupMenuItem(value: 'delete', child: Row(children: [Icon(Icons.delete_outline, size: 16, color: Colors.red), SizedBox(width: 8), Text(context.l10n.delete, style: TextStyle(color: Colors.red))])),
                                       ],
                                     ),
                                   ],
@@ -601,7 +602,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                                     child: Container(
                                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                                       decoration: BoxDecoration(color: primary.withOpacity(0.1), borderRadius: BorderRadius.circular(20)),
-                                      child: Text('Current', style: TextStyle(color: primary, fontSize: 12, fontWeight: FontWeight.w600)),
+                                      child: Text(context.l10n.current, style: TextStyle(color: primary, fontSize: 12, fontWeight: FontWeight.w600)),
                                     ),
                                   ),
                               ],
@@ -616,7 +617,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                         child: OutlinedButton.icon(
                           onPressed: () => _showExperienceSheet(context),
                           icon: const Icon(Icons.add),
-                          label: const Text('Add Experience'),
+                          label: Text(context.l10n.addExperience),
                         ),
                       ),
                   ],
