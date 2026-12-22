@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -51,8 +52,8 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
       listener: (context, state) {
         if (state is PasswordChanged) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Password updated successfully'),
+            SnackBar(
+              content: Text(context.l10n.passwordUpdated),
               backgroundColor: Colors.green,
             ),
           );
@@ -73,7 +74,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
         },
         child: Scaffold(
         appBar: AppBar(
-          title: const Text('Change Password'),
+          title: Text(context.l10n.changePassword),
           leading: IconButton(
             icon: const Icon(Icons.arrow_back),
             onPressed: _leave,
@@ -90,7 +91,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Update your password',
+                      context.l10n.updateYourPassword,
                       style: TextStyle(fontSize: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
                     ),
                     const SizedBox(height: 24),
@@ -99,7 +100,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     TextFormField(
                       controller: _oldPasswordController,
                       decoration: InputDecoration(
-                        labelText: 'Current Password',
+                        labelText: context.l10n.currentPassword,
                         border: const OutlineInputBorder(),
                         suffixIcon: IconButton(
                           icon: Icon(_obscureOldPassword
@@ -112,7 +113,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       obscureText: _obscureOldPassword,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter your current password';
+                          return context.l10n.enterCurrentPassword;
                         }
                         return null;
                       },
@@ -123,7 +124,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     TextFormField(
                       controller: _newPasswordController,
                       decoration: InputDecoration(
-                        labelText: 'New Password',
+                        labelText: context.l10n.newPassword,
                         border: const OutlineInputBorder(),
                         suffixIcon: IconButton(
                           icon: Icon(_obscureNewPassword
@@ -136,10 +137,10 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       obscureText: _obscureNewPassword,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Please enter a new password';
+                          return context.l10n.enterNewPassword;
                         }
                         if (value.length < 8) {
-                          return 'Password must be at least 8 characters';
+                          return context.l10n.passwordMin8;
                         }
                         return null;
                       },
@@ -150,7 +151,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                     TextFormField(
                       controller: _confirmPasswordController,
                       decoration: InputDecoration(
-                        labelText: 'Confirm New Password',
+                        labelText: context.l10n.confirmNewPassword,
                         border: const OutlineInputBorder(),
                         suffixIcon: IconButton(
                           icon: Icon(_obscureConfirmPassword
@@ -164,10 +165,10 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       obscureText: _obscureConfirmPassword,
                       validator: (value) {
                         if (value == null || value.isEmpty) {
-                          return 'Please confirm your new password';
+                          return context.l10n.confirmYourPassword;
                         }
                         if (value != _newPasswordController.text) {
-                          return 'Passwords do not match';
+                          return context.l10n.passwordsDontMatch;
                         }
                         return null;
                       },
@@ -184,7 +185,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                                 width: 20,
                                 child: CircularProgressIndicator(strokeWidth: 2),
                               )
-                            : const Text('Update Password'),
+                            : Text(context.l10n.updatePassword),
                       ),
                     ),
                   ],

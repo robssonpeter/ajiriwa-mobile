@@ -63,7 +63,7 @@ void main() {
     testWidgets('a switch saves the moment it is tapped and there is no Save button', (tester) async {
       final api = _FakePrefs();
       sl.registerSingleton<NotificationPreferencesApi>(api);
-      await tester.pumpWidget(const MaterialApp(home: NotificationSettingsScreen()));
+      await tester.pumpWidget(localizedApp(const NotificationSettingsScreen()));
       await tester.pumpAndSettle();
 
       expect(find.text('Save Settings'), findsNothing);
@@ -79,7 +79,7 @@ void main() {
     testWidgets('a switch goes back when the save fails', (tester) async {
       final api = _FakePrefs()..failSaves = true;
       sl.registerSingleton<NotificationPreferencesApi>(api);
-      await tester.pumpWidget(const MaterialApp(home: NotificationSettingsScreen()));
+      await tester.pumpWidget(localizedApp(const NotificationSettingsScreen()));
       await tester.pumpAndSettle();
 
       await tester.tap(find.byType(Switch).first);

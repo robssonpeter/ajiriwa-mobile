@@ -1,10 +1,14 @@
 import 'package:ajiriwa/core/widgets/unsaved_changes_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'helpers/localized_app.dart';
 
 /// Opens a page with a sheet-style form; returns after the sheet route is pushed.
 Future<void> _openForm(WidgetTester tester) async {
   await tester.pumpWidget(MaterialApp(
+    locale: const Locale('en'),
+    localizationsDelegates: testLocalizationsDelegates,
+    supportedLocales: testSupportedLocales,
     home: Builder(
       builder: (context) => Scaffold(
         body: Center(

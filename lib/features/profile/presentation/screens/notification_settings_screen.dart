@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -62,7 +63,7 @@ class _NotificationSettingsScreenState
       if (!mounted) return;
       setState(() {
         _isLoading = false;
-        _loadError = "We couldn't load your settings.";
+        _loadError = context.l10n.couldntLoadSettings;
       });
     }
   }
@@ -83,7 +84,7 @@ class _NotificationSettingsScreenState
       });
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(content: Text('Saved'), duration: Duration(seconds: 1)));
+        ..showSnackBar(SnackBar(content: Text(context.l10n.saved), duration: Duration(seconds: 1)));
     } catch (_) {
       if (!mounted) return;
       setState(() {
@@ -92,7 +93,7 @@ class _NotificationSettingsScreenState
       });
       ScaffoldMessenger.of(context)
         ..hideCurrentSnackBar()
-        ..showSnackBar(const SnackBar(content: Text("Couldn't save that. Please try again.")));
+        ..showSnackBar(SnackBar(content: Text(context.l10n.couldntSaveThat)));
     }
   }
 
@@ -100,7 +101,7 @@ class _NotificationSettingsScreenState
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Notification Settings'),
+        title: Text(context.l10n.notificationSettings),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.goNamed(AppRouter.profile),
@@ -112,7 +113,7 @@ class _NotificationSettingsScreenState
               ? EmptyState(
                   icon: Icons.cloud_off_outlined,
                   title: _loadError!,
-                  actionLabel: 'Try again',
+                  actionLabel: context.l10n.tryAgain,
                   onAction: _loadSettings,
                 )
               : SingleChildScrollView(
@@ -121,7 +122,7 @@ class _NotificationSettingsScreenState
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Choose which updates are sent to your phone. Everything still appears in your notifications list.',
+                        context.l10n.nsIntro,
                         style: TextStyle(
                             fontSize: 15, color: Theme.of(context).colorScheme.onSurfaceVariant),
                       ),
@@ -132,24 +133,24 @@ class _NotificationSettingsScreenState
                           children: [
                             _buildNotificationOption(
                               icon: Icons.notifications_active_outlined,
-                              title: 'Job Alerts',
-                              subtitle: 'New jobs that match your profile',
+                              title: context.l10n.jobAlerts,
+                              subtitle: context.l10n.nsJobAlertsSub,
                               value: _jobAlerts,
                               onChanged: (v) => _toggle((x) => _jobAlerts = x, _jobAlerts, v),
                             ),
                             const Divider(indent: 72),
                             _buildNotificationOption(
                               icon: Icons.description_outlined,
-                              title: 'Application Updates',
-                              subtitle: 'Changes to your job applications',
+                              title: context.l10n.applicationUpdates,
+                              subtitle: context.l10n.nsApplicationUpdatesSub,
                               value: _applicationUpdates,
                               onChanged: (v) => _toggle((x) => _applicationUpdates = x, _applicationUpdates, v),
                             ),
                             const Divider(indent: 72),
                             _buildNotificationOption(
                               icon: Icons.chat_bubble_outline,
-                              title: 'Messages',
-                              subtitle: 'New messages from employers',
+                              title: context.l10n.messages,
+                              subtitle: context.l10n.nsMessagesSub,
                               value: _messages,
                               onChanged: (v) => _toggle((x) => _messages = x, _messages, v),
                             ),

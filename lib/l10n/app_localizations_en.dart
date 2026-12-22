@@ -857,4 +857,351 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get thisJob => 'this job';
+
+  @override
+  String get preferences => 'Preferences';
+
+  @override
+  String get aaPreferencesLocked =>
+      'You can set these once Auto-Apply is on for your account.';
+
+  @override
+  String get recentlyApplied => 'Recently applied';
+
+  @override
+  String get aaNothingYet =>
+      'Nothing yet. We\'ll list every job we apply to for you here.';
+
+  @override
+  String get aaTurnOnHint =>
+      'Turn on Auto-Apply and the jobs we apply to will appear here.';
+
+  @override
+  String get notSwitchedOn => 'This isn\'t switched on for your account.';
+
+  @override
+  String get aaOffDescription =>
+      'Off. Turn it on and we apply to matching jobs for you.';
+
+  @override
+  String get last7Days => 'Last 7 days';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get matchStyle => 'Match style';
+
+  @override
+  String get matchStyleQuestion =>
+      'How closely should a job match your profile before we apply?';
+
+  @override
+  String get jobPreferences => 'Job preferences';
+
+  @override
+  String get jobTitles => 'Job titles';
+
+  @override
+  String get leaveEmptyAll => 'Leave empty to apply to all.';
+
+  @override
+  String get locations => 'Locations';
+
+  @override
+  String get locationExample => 'e.g. Dar es Salaam';
+
+  @override
+  String get leaveEmptyLocations => 'Leave empty to apply to all locations.';
+
+  @override
+  String get industries => 'Industries';
+
+  @override
+  String get leaveEmptyIndustries => 'Leave empty to apply to all industries.';
+
+  @override
+  String get remoteJobsOnly => 'Remote jobs only';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String get filtersSubtitle => 'Companies and keywords to include or skip';
+
+  @override
+  String get excludedCompanies => 'Excluded companies';
+
+  @override
+  String get companyExample => 'e.g. Acme Corp';
+
+  @override
+  String get weSkipCompanies => 'We skip jobs from these companies.';
+
+  @override
+  String get keywordsInclude => 'Keywords to include';
+
+  @override
+  String get onlyApplyContaining =>
+      'Only apply to jobs whose description contains these words.';
+
+  @override
+  String get keywordsExclude => 'Keywords to exclude';
+
+  @override
+  String get skipContaining =>
+      'Skip jobs whose description contains these words.';
+
+  @override
+  String get maxPerDay => 'Maximum per day';
+
+  @override
+  String get tailorCv => 'Tailor my CV for each job';
+
+  @override
+  String get tailorCvHint =>
+      'AI adjusts your CV\'s wording to each job before applying.';
+
+  @override
+  String get coverLetterInstructions => 'Cover letter instructions';
+
+  @override
+  String get coverLetterInstructionsHint =>
+      'Tone, style, or points to emphasise';
+
+  @override
+  String get sendFollowUp => 'Send a follow-up';
+
+  @override
+  String get followUpAfter => 'Follow up after';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get activateAutoApply => 'Activate Auto-Apply';
+
+  @override
+  String get activateIntro =>
+      'Two quick questions and you are done. You can change these any time.';
+
+  @override
+  String get whatRoles => 'What kind of roles are you looking for?';
+
+  @override
+  String get weWillPrioritise =>
+      'We\'ll prioritise jobs with titles like these. Leave empty to apply to all.';
+
+  @override
+  String get activate => 'Activate';
+
+  @override
+  String get matchBefore => 'How closely should jobs match before we apply?';
+
+  @override
+  String get aaSent => 'Sent';
+
+  @override
+  String get aaUnderReview => 'Under review';
+
+  @override
+  String get aaInterview => 'Interview';
+
+  @override
+  String get matchPrecise => 'Precise';
+
+  @override
+  String get matchPreciseDescription =>
+      'Only near-perfect fits. Fewer, highly targeted applications.';
+
+  @override
+  String get matchBalanced => 'Balanced';
+
+  @override
+  String get matchBalancedDescription =>
+      'Strong matches in your field — a good mix of quality and volume.';
+
+  @override
+  String get matchBroad => 'Broad';
+
+  @override
+  String get matchBroadDescription =>
+      'Also include closely related roles. The most applications.';
+
+  @override
+  String get newAlertTooltip => 'New alert';
+
+  @override
+  String get newAlert => 'New Alert';
+
+  @override
+  String get noAlertsTitle => 'No job alerts yet';
+
+  @override
+  String get noAlertsMessage =>
+      'Create an alert and we\'ll notify you when matching jobs are posted.';
+
+  @override
+  String get createAlert => 'Create Alert';
+
+  @override
+  String get remote => 'Remote';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get deleteAlert => 'Delete Alert';
+
+  @override
+  String get editJobAlert => 'Edit Job Alert';
+
+  @override
+  String get createJobAlert => 'Create Job Alert';
+
+  @override
+  String get alertName => 'Alert Name *';
+
+  @override
+  String get alertNameHint => 'e.g. Software Jobs in Dar';
+
+  @override
+  String get nameRequired => 'Name is required';
+
+  @override
+  String get keywords => 'Keywords';
+
+  @override
+  String get keywordsHint => 'Separate multiple keywords with commas';
+
+  @override
+  String get locationLabel => 'Location';
+
+  @override
+  String get remoteOnly => 'Remote only';
+
+  @override
+  String get updateAlert => 'Update Alert';
+
+  @override
+  String get couldntLoadSettings => 'We couldn\'t load your settings.';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get couldntSaveThat => 'Couldn\'t save that. Please try again.';
+
+  @override
+  String get nsIntro =>
+      'Choose which updates are sent to your phone. Everything still appears in your notifications list.';
+
+  @override
+  String get nsJobAlertsSub => 'New jobs that match your profile';
+
+  @override
+  String get applicationUpdates => 'Application Updates';
+
+  @override
+  String get nsApplicationUpdatesSub => 'Changes to your job applications';
+
+  @override
+  String get messages => 'Messages';
+
+  @override
+  String get nsMessagesSub => 'New messages from employers';
+
+  @override
+  String get passwordUpdated => 'Password updated successfully';
+
+  @override
+  String get updateYourPassword => 'Update your password';
+
+  @override
+  String get currentPassword => 'Current Password';
+
+  @override
+  String get enterCurrentPassword => 'Please enter your current password';
+
+  @override
+  String get newPassword => 'New Password';
+
+  @override
+  String get enterNewPassword => 'Please enter a new password';
+
+  @override
+  String get passwordMin8 => 'Password must be at least 8 characters';
+
+  @override
+  String get confirmNewPassword => 'Confirm New Password';
+
+  @override
+  String get confirmYourPassword => 'Please confirm your new password';
+
+  @override
+  String get passwordsDontMatch => 'Passwords do not match';
+
+  @override
+  String get updatePassword => 'Update Password';
+
+  @override
+  String get noFurtherDetails => 'No further details.';
+
+  @override
+  String get markAllRead => 'Mark all read';
+
+  @override
+  String get couldntLoadNotifications => 'Couldn\'t load notifications';
+
+  @override
+  String get allCaughtUp => 'You\'re all caught up';
+
+  @override
+  String get allCaughtUpMessage =>
+      'Updates about your applications, interviews and job alerts will show up here.';
+
+  @override
+  String get savedJobs => 'Saved Jobs';
+
+  @override
+  String get salaryNotSpecified => 'Salary not specified';
+
+  @override
+  String get viewDetails => 'View Details';
+
+  @override
+  String get noSavedTitle => 'No saved jobs yet';
+
+  @override
+  String get noSavedMessage =>
+      'Tap the bookmark on any job to keep it here for later.';
+
+  @override
+  String get discardChangesTitle => 'Discard changes?';
+
+  @override
+  String get discardChangesMessage =>
+      'You have changes that haven\'t been saved. If you leave now, they will be lost.';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String aaOnDescription(int count) {
+    return 'On. We apply to jobs that match your preferences, up to $count a day.';
+  }
+
+  @override
+  String deleteAlertConfirm(String name) {
+    return 'Delete \"$name\"?';
+  }
 }

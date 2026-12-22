@@ -6,6 +6,7 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'helpers/localized_app.dart';
 import 'package:go_router/go_router.dart';
 
 class _FakeAuth extends Bloc<AuthEvent, AuthState> implements AuthBloc {
@@ -26,7 +27,12 @@ Future<void> _open(WidgetTester tester) async {
       ),
     ],
   );
-  await tester.pumpWidget(MaterialApp.router(routerConfig: router));
+  await tester.pumpWidget(MaterialApp.router(
+    routerConfig: router,
+    locale: const Locale('en'),
+    localizationsDelegates: testLocalizationsDelegates,
+    supportedLocales: testSupportedLocales,
+  ));
   router.push('/change');
   await tester.pumpAndSettle();
 }

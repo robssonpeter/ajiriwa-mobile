@@ -1,3 +1,5 @@
+import '../../../../l10n/app_localizations.dart';
+
 /// How closely a job must match before Auto-Apply applies.
 ///
 /// Mirrors resources/js/Utils/autoApplyMatchStyles.js on the web. Raw percentages are never
@@ -25,4 +27,19 @@ enum MatchStyle {
     if (percentage >= 40) return MatchStyle.balanced;
     return MatchStyle.broad;
   }
+}
+
+/// The style's name and description in the app's language.
+extension MatchStyleText on MatchStyle {
+  String localizedLabel(AppLocalizations l10n) => switch (this) {
+        MatchStyle.precise => l10n.matchPrecise,
+        MatchStyle.balanced => l10n.matchBalanced,
+        MatchStyle.broad => l10n.matchBroad,
+      };
+
+  String localizedDescription(AppLocalizations l10n) => switch (this) {
+        MatchStyle.precise => l10n.matchPreciseDescription,
+        MatchStyle.balanced => l10n.matchBalancedDescription,
+        MatchStyle.broad => l10n.matchBroadDescription,
+      };
 }

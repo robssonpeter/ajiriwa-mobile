@@ -1495,6 +1495,654 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'this job'**
   String get thisJob;
+
+  /// No description provided for @preferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get preferences;
+
+  /// No description provided for @aaPreferencesLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'You can set these once Auto-Apply is on for your account.'**
+  String get aaPreferencesLocked;
+
+  /// No description provided for @recentlyApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently applied'**
+  String get recentlyApplied;
+
+  /// No description provided for @aaNothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet. We\'ll list every job we apply to for you here.'**
+  String get aaNothingYet;
+
+  /// No description provided for @aaTurnOnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Auto-Apply and the jobs we apply to will appear here.'**
+  String get aaTurnOnHint;
+
+  /// No description provided for @notSwitchedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'This isn\'t switched on for your account.'**
+  String get notSwitchedOn;
+
+  /// No description provided for @aaOffDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. Turn it on and we apply to matching jobs for you.'**
+  String get aaOffDescription;
+
+  /// No description provided for @last7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days'**
+  String get last7Days;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @matchStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match style'**
+  String get matchStyle;
+
+  /// No description provided for @matchStyleQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How closely should a job match your profile before we apply?'**
+  String get matchStyleQuestion;
+
+  /// No description provided for @jobPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Job preferences'**
+  String get jobPreferences;
+
+  /// No description provided for @jobTitles.
+  ///
+  /// In en, this message translates to:
+  /// **'Job titles'**
+  String get jobTitles;
+
+  /// No description provided for @leaveEmptyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to apply to all.'**
+  String get leaveEmptyAll;
+
+  /// No description provided for @locations.
+  ///
+  /// In en, this message translates to:
+  /// **'Locations'**
+  String get locations;
+
+  /// No description provided for @locationExample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Dar es Salaam'**
+  String get locationExample;
+
+  /// No description provided for @leaveEmptyLocations.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to apply to all locations.'**
+  String get leaveEmptyLocations;
+
+  /// No description provided for @industries.
+  ///
+  /// In en, this message translates to:
+  /// **'Industries'**
+  String get industries;
+
+  /// No description provided for @leaveEmptyIndustries.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to apply to all industries.'**
+  String get leaveEmptyIndustries;
+
+  /// No description provided for @remoteJobsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote jobs only'**
+  String get remoteJobsOnly;
+
+  /// No description provided for @filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filters;
+
+  /// No description provided for @filtersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Companies and keywords to include or skip'**
+  String get filtersSubtitle;
+
+  /// No description provided for @excludedCompanies.
+  ///
+  /// In en, this message translates to:
+  /// **'Excluded companies'**
+  String get excludedCompanies;
+
+  /// No description provided for @companyExample.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Acme Corp'**
+  String get companyExample;
+
+  /// No description provided for @weSkipCompanies.
+  ///
+  /// In en, this message translates to:
+  /// **'We skip jobs from these companies.'**
+  String get weSkipCompanies;
+
+  /// No description provided for @keywordsInclude.
+  ///
+  /// In en, this message translates to:
+  /// **'Keywords to include'**
+  String get keywordsInclude;
+
+  /// No description provided for @onlyApplyContaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Only apply to jobs whose description contains these words.'**
+  String get onlyApplyContaining;
+
+  /// No description provided for @keywordsExclude.
+  ///
+  /// In en, this message translates to:
+  /// **'Keywords to exclude'**
+  String get keywordsExclude;
+
+  /// No description provided for @skipContaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip jobs whose description contains these words.'**
+  String get skipContaining;
+
+  /// No description provided for @maxPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum per day'**
+  String get maxPerDay;
+
+  /// No description provided for @tailorCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Tailor my CV for each job'**
+  String get tailorCv;
+
+  /// No description provided for @tailorCvHint.
+  ///
+  /// In en, this message translates to:
+  /// **'AI adjusts your CV\'s wording to each job before applying.'**
+  String get tailorCvHint;
+
+  /// No description provided for @coverLetterInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover letter instructions'**
+  String get coverLetterInstructions;
+
+  /// No description provided for @coverLetterInstructionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tone, style, or points to emphasise'**
+  String get coverLetterInstructionsHint;
+
+  /// No description provided for @sendFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a follow-up'**
+  String get sendFollowUp;
+
+  /// No description provided for @followUpAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow up after'**
+  String get followUpAfter;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get add;
+
+  /// No description provided for @activateAutoApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate Auto-Apply'**
+  String get activateAutoApply;
+
+  /// No description provided for @activateIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Two quick questions and you are done. You can change these any time.'**
+  String get activateIntro;
+
+  /// No description provided for @whatRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of roles are you looking for?'**
+  String get whatRoles;
+
+  /// No description provided for @weWillPrioritise.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll prioritise jobs with titles like these. Leave empty to apply to all.'**
+  String get weWillPrioritise;
+
+  /// No description provided for @activate.
+  ///
+  /// In en, this message translates to:
+  /// **'Activate'**
+  String get activate;
+
+  /// No description provided for @matchBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'How closely should jobs match before we apply?'**
+  String get matchBefore;
+
+  /// No description provided for @aaSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get aaSent;
+
+  /// No description provided for @aaUnderReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Under review'**
+  String get aaUnderReview;
+
+  /// No description provided for @aaInterview.
+  ///
+  /// In en, this message translates to:
+  /// **'Interview'**
+  String get aaInterview;
+
+  /// No description provided for @matchPrecise.
+  ///
+  /// In en, this message translates to:
+  /// **'Precise'**
+  String get matchPrecise;
+
+  /// No description provided for @matchPreciseDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Only near-perfect fits. Fewer, highly targeted applications.'**
+  String get matchPreciseDescription;
+
+  /// No description provided for @matchBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get matchBalanced;
+
+  /// No description provided for @matchBalancedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong matches in your field — a good mix of quality and volume.'**
+  String get matchBalancedDescription;
+
+  /// No description provided for @matchBroad.
+  ///
+  /// In en, this message translates to:
+  /// **'Broad'**
+  String get matchBroad;
+
+  /// No description provided for @matchBroadDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Also include closely related roles. The most applications.'**
+  String get matchBroadDescription;
+
+  /// No description provided for @newAlertTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'New alert'**
+  String get newAlertTooltip;
+
+  /// No description provided for @newAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'New Alert'**
+  String get newAlert;
+
+  /// No description provided for @noAlertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No job alerts yet'**
+  String get noAlertsTitle;
+
+  /// No description provided for @noAlertsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an alert and we\'ll notify you when matching jobs are posted.'**
+  String get noAlertsMessage;
+
+  /// No description provided for @createAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Alert'**
+  String get createAlert;
+
+  /// No description provided for @remote.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote'**
+  String get remote;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @deleteAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Alert'**
+  String get deleteAlert;
+
+  /// No description provided for @editJobAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Job Alert'**
+  String get editJobAlert;
+
+  /// No description provided for @createJobAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Job Alert'**
+  String get createJobAlert;
+
+  /// No description provided for @alertName.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert Name *'**
+  String get alertName;
+
+  /// No description provided for @alertNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Software Jobs in Dar'**
+  String get alertNameHint;
+
+  /// No description provided for @nameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get nameRequired;
+
+  /// No description provided for @keywords.
+  ///
+  /// In en, this message translates to:
+  /// **'Keywords'**
+  String get keywords;
+
+  /// No description provided for @keywordsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate multiple keywords with commas'**
+  String get keywordsHint;
+
+  /// No description provided for @locationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get locationLabel;
+
+  /// No description provided for @remoteOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote only'**
+  String get remoteOnly;
+
+  /// No description provided for @updateAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Alert'**
+  String get updateAlert;
+
+  /// No description provided for @couldntLoadSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load your settings.'**
+  String get couldntLoadSettings;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get saved;
+
+  /// No description provided for @couldntSaveThat.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save that. Please try again.'**
+  String get couldntSaveThat;
+
+  /// No description provided for @nsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which updates are sent to your phone. Everything still appears in your notifications list.'**
+  String get nsIntro;
+
+  /// No description provided for @nsJobAlertsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'New jobs that match your profile'**
+  String get nsJobAlertsSub;
+
+  /// No description provided for @applicationUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Application Updates'**
+  String get applicationUpdates;
+
+  /// No description provided for @nsApplicationUpdatesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes to your job applications'**
+  String get nsApplicationUpdatesSub;
+
+  /// No description provided for @messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get messages;
+
+  /// No description provided for @nsMessagesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'New messages from employers'**
+  String get nsMessagesSub;
+
+  /// No description provided for @passwordUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated successfully'**
+  String get passwordUpdated;
+
+  /// No description provided for @updateYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Update your password'**
+  String get updateYourPassword;
+
+  /// No description provided for @currentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Password'**
+  String get currentPassword;
+
+  /// No description provided for @enterCurrentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your current password'**
+  String get enterCurrentPassword;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New Password'**
+  String get newPassword;
+
+  /// No description provided for @enterNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a new password'**
+  String get enterNewPassword;
+
+  /// No description provided for @passwordMin8.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters'**
+  String get passwordMin8;
+
+  /// No description provided for @confirmNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm New Password'**
+  String get confirmNewPassword;
+
+  /// No description provided for @confirmYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your new password'**
+  String get confirmYourPassword;
+
+  /// No description provided for @passwordsDontMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordsDontMatch;
+
+  /// No description provided for @updatePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Password'**
+  String get updatePassword;
+
+  /// No description provided for @noFurtherDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'No further details.'**
+  String get noFurtherDetails;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get markAllRead;
+
+  /// No description provided for @couldntLoadNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load notifications'**
+  String get couldntLoadNotifications;
+
+  /// No description provided for @allCaughtUp.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all caught up'**
+  String get allCaughtUp;
+
+  /// No description provided for @allCaughtUpMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates about your applications, interviews and job alerts will show up here.'**
+  String get allCaughtUpMessage;
+
+  /// No description provided for @savedJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Jobs'**
+  String get savedJobs;
+
+  /// No description provided for @salaryNotSpecified.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary not specified'**
+  String get salaryNotSpecified;
+
+  /// No description provided for @viewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View Details'**
+  String get viewDetails;
+
+  /// No description provided for @noSavedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved jobs yet'**
+  String get noSavedTitle;
+
+  /// No description provided for @noSavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bookmark on any job to keep it here for later.'**
+  String get noSavedMessage;
+
+  /// No description provided for @discardChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get discardChangesTitle;
+
+  /// No description provided for @discardChangesMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You have changes that haven\'t been saved. If you leave now, they will be lost.'**
+  String get discardChangesMessage;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditing;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @aaOnDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'On. We apply to jobs that match your preferences, up to {count} a day.'**
+  String aaOnDescription(int count);
+
+  /// No description provided for @deleteAlertConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\"?'**
+  String deleteAlertConfirm(String name);
 }
 
 class _AppLocalizationsDelegate

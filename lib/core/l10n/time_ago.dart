@@ -26,3 +26,14 @@ String localizeTimeAgo(AppLocalizations l10n, String text) {
     _ => l10n.timeAgoYears(count),
   };
 }
+
+/// "just now", "5 minutes ago", ... for a moment in time; an older date is shown as d/m/y.
+String localizedAgo(AppLocalizations l10n, DateTime? time, {DateTime? now}) {
+  if (time == null) return '';
+  final diff = (now ?? DateTime.now()).difference(time);
+  if (diff.inMinutes < 1) return l10n.timeAgoJustNow;
+  if (diff.inHours < 1) return l10n.timeAgoMinutes(diff.inMinutes);
+  if (diff.inDays < 1) return l10n.timeAgoHours(diff.inHours);
+  if (diff.inDays < 7) return l10n.timeAgoDays(diff.inDays);
+  return '${time.day}/${time.month}/${time.year}';
+}
