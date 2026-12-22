@@ -2482,6 +2482,620 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errUnexpected => 'An unexpected error occurred';
 
   @override
+  String get myInterviews => 'My Interviews';
+
+  @override
+  String get interviewsUpcoming => 'Upcoming';
+
+  @override
+  String get interviewsAwaitingDetails => 'Waiting for details';
+
+  @override
+  String get interviewsPast => 'Past';
+
+  @override
+  String get noInterviewsTitle => 'No interviews yet';
+
+  @override
+  String get noInterviewsMessage =>
+      'When an employer invites you to an interview, it will show up here.';
+
+  @override
+  String get interviewToday => 'Today';
+
+  @override
+  String get interviewTomorrow => 'Tomorrow';
+
+  @override
+  String get interviewConfirmAttend => 'Confirm I\'ll attend';
+
+  @override
+  String get interviewConfirming => 'Confirming…';
+
+  @override
+  String get interviewConfirmed => 'You\'ve confirmed you\'ll attend';
+
+  @override
+  String get interviewPrepare => 'Prepare';
+
+  @override
+  String get interviewPrepTitle => 'Prepare for your interview';
+
+  @override
+  String get interviewPrepMaking => 'Making your preparation tips…';
+
+  @override
+  String get interviewPrepTips => 'Tips';
+
+  @override
+  String get interviewPrepLikely => 'Questions they may ask';
+
+  @override
+  String get interviewPrepAsk => 'Questions you can ask';
+
+  @override
+  String get interviewPrepRefresh => 'Make new tips';
+
+  @override
+  String get interviewJoin => 'Join meeting';
+
+  @override
+  String get interviewTypeFaceToFace => 'Face to face';
+
+  @override
+  String get interviewTypePhone => 'Phone';
+
+  @override
+  String get interviewTypeVirtual => 'Online';
+
+  @override
+  String get interviewDateFromEmail =>
+      'Date read from the employer\'s email. Place or link not confirmed on Ajiriwa.';
+
+  @override
+  String get interviewDetailsPending =>
+      'Invited. The employer hasn\'t sent a date yet.';
+
+  @override
+  String get interviewSelfReported =>
+      'You told us you were invited. We have no date from the employer.';
+
+  @override
+  String get interviewViewApplication => 'View application';
+
+  @override
+  String interviewInDays(int days) {
+    return 'In $days days';
+  }
+
+  @override
+  String get sortedForYou => 'Most relevant to you first';
+
+  @override
+  String get signInToContinue => 'Sign in to continue';
+
+  @override
+  String get signInToContinueMessage =>
+      'Create a free account or sign in to apply for jobs, save them and set alerts.';
+
+  @override
+  String get browseWithoutSignIn => 'Browse jobs without signing in';
+
+  @override
+  String get signInToApply => 'Sign in to apply';
+
+  @override
+  String get makeCvForMe => 'Make my CV for me';
+
+  @override
+  String get makeCvDescription =>
+      'Tell us a little about yourself and we\'ll write a professional CV for you.';
+
+  @override
+  String get cvaStepAbout => 'About you';
+
+  @override
+  String get cvaStepWork => 'Work';
+
+  @override
+  String get cvaStepStudy => 'Education';
+
+  @override
+  String get cvaStepSkills => 'Skills';
+
+  @override
+  String get cvaFirstName => 'First name';
+
+  @override
+  String get cvaLastName => 'Last name';
+
+  @override
+  String get cvaPhone => 'Phone';
+
+  @override
+  String get cvaEmail => 'Email';
+
+  @override
+  String get cvaLocation => 'Where you live';
+
+  @override
+  String get cvaJobTitle => 'The job you do or want';
+
+  @override
+  String get cvaJobTitleHint => 'e.g. Accountant';
+
+  @override
+  String get cvaObjective => 'What kind of job are you looking for?';
+
+  @override
+  String get cvaObjectiveHint => 'One or two sentences are enough';
+
+  @override
+  String get cvaWorkIntro =>
+      'Add the jobs you have done, newest first. No experience yet? Skip this step.';
+
+  @override
+  String get cvaCompany => 'Employer';
+
+  @override
+  String get cvaRole => 'Your job title';
+
+  @override
+  String get cvaStarted => 'Started';
+
+  @override
+  String get cvaStartedHint => 'e.g. March 2021';
+
+  @override
+  String get cvaEnded => 'Ended';
+
+  @override
+  String get cvaStillWorking => 'I still work here';
+
+  @override
+  String get cvaDidWhat => 'What did you do there?';
+
+  @override
+  String get cvaDidWhatHint =>
+      'Write it simply. We\'ll make it sound professional.';
+
+  @override
+  String get cvaAddJob => 'Add a job';
+
+  @override
+  String get cvaStudyIntro => 'Add your schools and training, latest first.';
+
+  @override
+  String get cvaSchool => 'School or college';
+
+  @override
+  String get cvaQualification => 'What you studied';
+
+  @override
+  String get cvaQualificationHint => 'e.g. Diploma in Accounting';
+
+  @override
+  String get cvaYearDone => 'Year finished';
+
+  @override
+  String get cvaStillStudying => 'I\'m still studying';
+
+  @override
+  String get cvaAddSchool => 'Add education';
+
+  @override
+  String get cvaSkillsIntro => 'Type a skill or language and tap Add.';
+
+  @override
+  String get cvaSkillsLabel => 'Skills';
+
+  @override
+  String get cvaLanguagesLabel => 'Languages you speak';
+
+  @override
+  String get cvaAdd => 'Add';
+
+  @override
+  String get cvaRemove => 'Remove';
+
+  @override
+  String get cvaNeedName => 'Please add your first and last name.';
+
+  @override
+  String get cvaNeedSomething =>
+      'Tell us about yourself, or add a job, school or skill, so we have something to write about.';
+
+  @override
+  String get cvaNext => 'Next';
+
+  @override
+  String get cvaBack => 'Back';
+
+  @override
+  String get cvaWriteMyCv => 'Write my CV';
+
+  @override
+  String get cvaWriting => 'Writing your CV…';
+
+  @override
+  String get cvaWritingWait => 'This can take up to a minute.';
+
+  @override
+  String get cvaQuestionsTitle => 'A few quick questions';
+
+  @override
+  String get cvaQuestionsIntro => 'Your answers will make your CV stronger.';
+
+  @override
+  String get cvaYourAnswer => 'Your answer';
+
+  @override
+  String get cvaSendAnswers => 'Update my CV';
+
+  @override
+  String get cvaSkipQuestions => 'Skip the questions';
+
+  @override
+  String get cvaReadyTitle => 'Your CV is ready';
+
+  @override
+  String get cvaReadyIntro =>
+      'Read it through. You can change anything later in your profile.';
+
+  @override
+  String get cvaSummary => 'Summary';
+
+  @override
+  String get cvaWorkHeading => 'Work experience';
+
+  @override
+  String get cvaEducationHeading => 'Education';
+
+  @override
+  String get cvaSaveToProfile => 'Save to my profile';
+
+  @override
+  String get cvaStartOver => 'Start again';
+
+  @override
+  String get cvaSaved => 'Your CV is saved to your profile.';
+
+  @override
+  String get cvaSavedDraft =>
+      'Your CV is saved as a draft. Choose a plan to unlock it and apply with it.';
+
+  @override
+  String get cvaChoosePlan => 'Choose a plan';
+
+  @override
+  String get cvaGoToDashboard => 'Go to my dashboard';
+
+  @override
+  String get cvaSaveFailed => 'We couldn\'t save your CV. Please try again.';
+
+  @override
+  String get cvaBuildFailed =>
+      'We couldn\'t write your CV just now. Please try again.';
+
+  @override
+  String get makeCvBadge => 'We write it for you';
+
+  @override
+  String get myAssessments => 'My Assessments';
+
+  @override
+  String get assessmentsToDo => 'To do';
+
+  @override
+  String get assessmentsDone => 'Done';
+
+  @override
+  String get assessmentsMissed => 'Expired';
+
+  @override
+  String get noAssessmentsTitle => 'No assessments yet';
+
+  @override
+  String get noAssessmentsMessage =>
+      'When an employer sends you a timed assessment, it will show up here.';
+
+  @override
+  String get assessmentContinue => 'Continue';
+
+  @override
+  String get assessmentStart => 'Start assessment';
+
+  @override
+  String assessmentQuestionsCount(int count) {
+    return '$count questions';
+  }
+
+  @override
+  String assessmentMinutes(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String assessmentPassMark(int percent) {
+    return 'Pass mark: $percent%';
+  }
+
+  @override
+  String assessmentDueBy(String date) {
+    return 'Complete it by $date';
+  }
+
+  @override
+  String get assessmentInstructionsTitle => 'Before you start';
+
+  @override
+  String get assessmentRulesTitle => 'How it works';
+
+  @override
+  String get assessmentRuleTimer =>
+      'The clock starts when you tap Start and cannot be paused, even if you close the app.';
+
+  @override
+  String get assessmentRuleLeave =>
+      'Leaving the app during the test is recorded and shown to the employer. Too many times ends the test.';
+
+  @override
+  String get assessmentRuleSaved => 'Your answers are saved as you go.';
+
+  @override
+  String get assessmentStartFailed =>
+      'We couldn\'t start the assessment. Check your connection and try again.';
+
+  @override
+  String assessmentQuestionOf(int current, int total) {
+    return 'Question $current of $total';
+  }
+
+  @override
+  String get assessmentRequired => 'Required';
+
+  @override
+  String assessmentPoints(int points) {
+    return '$points pts';
+  }
+
+  @override
+  String get assessmentTypeAnswer => 'Type your answer';
+
+  @override
+  String get assessmentFileNotSupported =>
+      'File answers can\'t be given in the app. You can skip this question.';
+
+  @override
+  String get assessmentPrevious => 'Previous';
+
+  @override
+  String get assessmentNext => 'Next';
+
+  @override
+  String get assessmentSubmit => 'Submit';
+
+  @override
+  String get assessmentSubmitTitle => 'Submit your answers?';
+
+  @override
+  String assessmentSubmitAnswered(int answered, int total) {
+    return 'You answered $answered of $total questions. You can\'t change them after submitting.';
+  }
+
+  @override
+  String assessmentSubmitMissing(int missing) {
+    return '$missing required questions have no answer yet.';
+  }
+
+  @override
+  String get assessmentKeepGoing => 'Keep going';
+
+  @override
+  String get assessmentSubmitting => 'Submitting your answers…';
+
+  @override
+  String get assessmentSubmitFailed =>
+      'We couldn\'t submit. Check your connection and try again. Your time is still running.';
+
+  @override
+  String get assessmentLeaveTitle => 'Leave the test?';
+
+  @override
+  String get assessmentLeaveMessage =>
+      'The clock keeps running and leaving is recorded. You can come back to it from My Assessments.';
+
+  @override
+  String get assessmentLeave => 'Leave';
+
+  @override
+  String get assessmentSubmittedTitle => 'Assessment submitted';
+
+  @override
+  String get assessmentSubmittedMessage =>
+      'The employer will see your answers.';
+
+  @override
+  String get assessmentTimeUp => 'Time is up. Your answers were submitted.';
+
+  @override
+  String get assessmentEndedLeaving =>
+      'The test was ended because you left the app too many times. Your answers were submitted.';
+
+  @override
+  String assessmentScore(int percent) {
+    return 'Your score: $percent%';
+  }
+
+  @override
+  String get assessmentPassed => 'You passed';
+
+  @override
+  String get assessmentNotPassed => 'You did not reach the pass mark';
+
+  @override
+  String get assessmentBackToList => 'Back to my assessments';
+
+  @override
+  String get assessmentStatusPending => 'Not started';
+
+  @override
+  String get assessmentStatusInProgress => 'In progress';
+
+  @override
+  String get assessmentStatusExpired => 'Expired';
+
+  @override
+  String get assessmentStatusCompleted => 'Submitted';
+
+  @override
+  String get unlockCvToApply => 'Unlock your CV to apply';
+
+  @override
+  String get cvLockedExplanation =>
+      'A CV made with the CV assistant is unlocked when you choose a plan.';
+
+  @override
+  String get cvLockedTitle => 'Your CV is locked';
+
+  @override
+  String get cvLockedDownloadMessage =>
+      'A CV made with the CV assistant is unlocked when you choose a plan. Then you can download it and apply with it.';
+
+  @override
+  String get cvaStepDetails => 'Your details';
+
+  @override
+  String get cvaStepReferees => 'Referees';
+
+  @override
+  String get cvaStepLanguage => 'Language';
+
+  @override
+  String get cvaMiddleName => 'Middle name (optional)';
+
+  @override
+  String get cvaStoryTitle => 'Tell us about yourself';
+
+  @override
+  String get cvaStoryIntro =>
+      'Write freely, in Swahili or English. The more you tell us, the better your CV will be.';
+
+  @override
+  String get cvaStoryIdeasHeading => 'You could talk about:';
+
+  @override
+  String get cvaStoryIdea1 => 'Who you are and the work you do or want to do';
+
+  @override
+  String get cvaStoryIdea2 => 'What you are good at';
+
+  @override
+  String get cvaStoryIdea3 => 'What you have achieved and are proud of';
+
+  @override
+  String get cvaStoryIdea4 => 'Where you want to be in a few years';
+
+  @override
+  String get cvaStoryIdea5 =>
+      'The kind of job and workplace you are looking for';
+
+  @override
+  String get cvaStoryLabel => 'About me';
+
+  @override
+  String get cvaStoryHint => 'Start writing here…';
+
+  @override
+  String get cvaRefIntro =>
+      'Add people who can speak well of your work. You can skip this.';
+
+  @override
+  String get cvaRefName => 'Name';
+
+  @override
+  String get cvaRefPosition => 'Their job title';
+
+  @override
+  String get cvaRefCompany => 'Where they work';
+
+  @override
+  String get cvaRefPhone => 'Phone';
+
+  @override
+  String get cvaAddReferee => 'Add a referee';
+
+  @override
+  String get cvaLangTitle => 'Which language should your CV be in?';
+
+  @override
+  String get cvaLangIntro =>
+      'You can tell us about yourself in Swahili and still get an English CV, or the other way round.';
+
+  @override
+  String get cvaLangSwahili => 'Kiswahili';
+
+  @override
+  String get cvaLangSwahiliDesc => 'Your CV is written in Swahili';
+
+  @override
+  String get cvaLangEnglish => 'English';
+
+  @override
+  String get cvaLangEnglishDesc => 'Your CV is written in English';
+
+  @override
+  String get cvaNeedLanguage => 'Please choose the language of your CV.';
+
+  @override
+  String get stepAccount => 'Account';
+
+  @override
+  String get stepYourCv => 'Your CV';
+
+  @override
+  String get stepDone => 'Done';
+
+  @override
+  String get orUseEmail => 'or use your email';
+
+  @override
+  String get doThisLater => 'I\'ll do this later';
+
+  @override
+  String get makeCvEntrySubtitle => 'Answer a few questions and we write it';
+
+  @override
+  String get cvaReplaceTitle => 'Replace what is in your profile?';
+
+  @override
+  String get cvaReplaceMessage =>
+      'The CV we write will replace the work, education, skills and languages now in this profile.';
+
+  @override
+  String get cvaYearStarted => 'Year started';
+
+  @override
+  String get cvaDesignTitle => 'Choose a design';
+
+  @override
+  String get cvaDesignHint =>
+      'Pick a design and a colour for your CV. You can change them later.';
+
+  @override
+  String get cvaDesignDone => 'Done';
+
+  @override
+  String get cvColour => 'Colour';
+
+  @override
+  String get cvThemeSaveFailed =>
+      'Couldn\'t save your choice. Please try again.';
+
+  @override
+  String get cvaSaveAndDesign => 'Save and choose a design';
+
+  @override
   String get keepBrowsing => 'Keep browsing';
 
   @override

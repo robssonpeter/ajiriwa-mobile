@@ -1,7 +1,12 @@
+import '../../features/assessments/presentation/assessment_take_screen.dart';
+import '../../features/assessments/presentation/assessments_screen.dart';
+import '../../features/cv_assistant/presentation/cv_assistant_screen.dart';
+import 'guest_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/interviews/presentation/interviews_screen.dart';
 import '../../features/auth/presentation/bloc/bloc.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
@@ -88,6 +93,8 @@ class AppRouter {
   static const String jobsPath = '/jobs';
   static const String jobViewPath = '/job/:slug';
   static const String applicationsPath = '/applications';
+  static const String interviewsPath = '/interviews';
+  static const String assessmentsPath = '/assessments';
   static const String applicationViewPath = '/application/:id';
   static const String savedJobsPath = '/saved-jobs';
   static const String profilePath = '/profile';
@@ -106,18 +113,23 @@ class AppRouter {
   static const String resumeEditAwardsPath = '/resume/edit/awards';
   static const String resumeEditReferencePath = '/resume/edit/reference';
   static const String resumeViewPath = '/resume/view';
+  static const String resumeDesignPath = '/resume/design';
 
   // Settings route paths
   static const String notificationSettingsPath = '/settings/notifications';
   static const String changePasswordPath = '/settings/change-password';
   static const String cvOptimizationPath = '/cv-optimization';
   static const String subscriptionPath = '/subscription';
+
+  /// The plans that unlock a CV the CV assistant wrote (the cheapest one is only listed for this)
+  static const String unlockCvPlansPath = '/subscription?feature=cv_assistant';
   static const String jobAlertsPath = '/job-alerts';
   static const String autoApplyPath = '/auto-apply';
   static const String notificationsPath = '/notifications';
   static const String preApplyAnalysisPath = '/pre-apply-analysis';
   static const String onboardingChoicePath = '/onboarding/cv-choice';
   static const String onboardingUploadPath = '/onboarding/cv-upload';
+  static const String onboardingAssistantPath = '/onboarding/cv-assistant';
   static const String onboardingSuccessPath = '/onboarding/cv-success';
 
   // Tab indices for bottom navigation
@@ -171,6 +183,11 @@ class AppRouter {
                 name: applications,
                 builder: (context, state) => const ApplicationsScreen(),
               ),
+              // My interviews
+              GoRoute(
+                path: interviewsPath,
+                builder: (context, state) => const InterviewsScreen(),
+              ),
               // Applications tab
               GoRoute(
                 path: applicationViewPath,
@@ -199,128 +216,140 @@ class AppRouter {
                 name: profile,
                 builder: (context, state) => const ProfileScreen(),
               ),
-
-              // Resume editing routes
-              // Main resume edit route (redirects to personal by default)
-              GoRoute(
-                path: resumeEditPath,
-                name: resumeEdit,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditScreen(),
-                  );
-                },
-              ),
-
-              // Personal information edit route
-              GoRoute(
-                path: resumeEditPersonalPath,
-                name: resumeEditPersonal,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditPersonalScreen(),
-                  );
-                },
-              ),
-
-              // Career information edit route
-              GoRoute(
-                path: resumeEditCareerPath,
-                name: resumeEditCareer,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditCareerScreen(),
-                  );
-                },
-              ),
-
-              // Experience edit route
-              GoRoute(
-                path: resumeEditExperiencePath,
-                name: resumeEditExperience,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditExperienceScreen(),
-                  );
-                },
-              ),
-
-              // Education edit route
-              GoRoute(
-                path: resumeEditEducationPath,
-                name: resumeEditEducation,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditEducationScreen(),
-                  );
-                },
-              ),
-
-              // Language edit route
-              GoRoute(
-                path: resumeEditLanguagePath,
-                name: resumeEditLanguage,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditLanguageScreen(),
-                  );
-                },
-              ),
-
-              // Skills edit route
-              GoRoute(
-                path: resumeEditSkillsPath,
-                name: resumeEditSkills,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditSkillsScreen(),
-                  );
-                },
-              ),
-
-              // Awards edit route
-              GoRoute(
-                path: resumeEditAwardsPath,
-                name: resumeEditAwards,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditAwardsScreen(),
-                  );
-                },
-              ),
-
-              // Reference edit route
-              GoRoute(
-                path: resumeEditReferencePath,
-                name: resumeEditReference,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeEditReferenceScreen(),
-                  );
-                },
-              ),
-
-              // Resume view route
-              GoRoute(
-                path: resumeViewPath,
-                name: resumeView,
-                builder: (context, state) {
-                  return BlocProvider(
-                    create: (context) => di.sl<ResumeBloc>(),
-                    child: const ResumeViewScreen(),
-                  );
-                },
-              ),
             ],
+          ),
+          // The Profile Builder and the resume view are not tabs. Keeping them outside the tab
+          // group lets any screen open them (Apply's Preview, the analysis' Add skills, Profile),
+          // which a page inside the group cannot do from outside it.
+          // Resume editing routes
+          // Main resume edit route (redirects to personal by default)
+          GoRoute(
+            path: resumeEditPath,
+            name: resumeEdit,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditScreen(),
+              );
+            },
+          ),
+
+          // Personal information edit route
+          GoRoute(
+            path: resumeEditPersonalPath,
+            name: resumeEditPersonal,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditPersonalScreen(),
+              );
+            },
+          ),
+
+          // Career information edit route
+          GoRoute(
+            path: resumeEditCareerPath,
+            name: resumeEditCareer,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditCareerScreen(),
+              );
+            },
+          ),
+
+          // Experience edit route
+          GoRoute(
+            path: resumeEditExperiencePath,
+            name: resumeEditExperience,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditExperienceScreen(),
+              );
+            },
+          ),
+
+          // Education edit route
+          GoRoute(
+            path: resumeEditEducationPath,
+            name: resumeEditEducation,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditEducationScreen(),
+              );
+            },
+          ),
+
+          // Language edit route
+          GoRoute(
+            path: resumeEditLanguagePath,
+            name: resumeEditLanguage,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditLanguageScreen(),
+              );
+            },
+          ),
+
+          // Skills edit route
+          GoRoute(
+            path: resumeEditSkillsPath,
+            name: resumeEditSkills,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditSkillsScreen(),
+              );
+            },
+          ),
+
+          // Awards edit route
+          GoRoute(
+            path: resumeEditAwardsPath,
+            name: resumeEditAwards,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditAwardsScreen(),
+              );
+            },
+          ),
+
+          // Reference edit route
+          GoRoute(
+            path: resumeEditReferencePath,
+            name: resumeEditReference,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeEditReferenceScreen(),
+              );
+            },
+          ),
+
+          // Resume view route
+          GoRoute(
+            path: resumeViewPath,
+            name: resumeView,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeViewScreen(),
+              );
+            },
+          ),
+          // Right after the CV assistant saved a CV: pick its template and colour
+          GoRoute(
+            path: resumeDesignPath,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeViewScreen(designMode: true),
+              );
+            },
           ),
           // Authentication routes (outside the main shell)
           GoRoute(
@@ -395,7 +424,7 @@ class AppRouter {
             builder: (context, state) {
               return BlocProvider.value(
                 value: di.sl<CvOptimizationBloc>(),
-                child: const SubscriptionScreen(),
+                child: SubscriptionScreen(feature: state.uri.queryParameters['feature']),
               );
             },
           ),
@@ -440,6 +469,19 @@ class AppRouter {
               );
             },
           ),
+          // Timed assessments are full-screen, outside the tab bar, so nothing pulls the person away.
+          GoRoute(
+            path: assessmentsPath,
+            builder: (context, state) => const AssessmentsScreen(),
+          ),
+          GoRoute(
+            path: '$assessmentsPath/:token',
+            builder: (context, state) => AssessmentTakeScreen(token: state.pathParameters['token']!),
+          ),
+          GoRoute(
+            path: onboardingAssistantPath,
+            builder: (context, state) => const CvAssistantScreen(),
+          ),
           GoRoute(
             path: onboardingSuccessPath,
             name: onboardingSuccess,
@@ -478,7 +520,12 @@ class AppRouter {
 
           // Unauthenticated → login
           if (!isAuthenticated) onboardingSkipped = false;
-          if (!isAuthenticated && !isGoingToLogin && !isGoingToRegister && !isGoingToForgotPassword) {
+          // Anyone may look at jobs; everything else needs an account.
+          if (!isAuthenticated &&
+              !isGoingToLogin &&
+              !isGoingToRegister &&
+              !isGoingToForgotPassword &&
+              !isGuestBrowsable(state.matchedLocation)) {
             return loginPath;
           }
 
@@ -512,6 +559,8 @@ class AppRouter {
     if (path.startsWith('/application')) return applicationsTabIndex;
     if (path.startsWith(savedJobsPath)) return savedJobsTabIndex;
     if (path.startsWith(profilePath)) return profileTabIndex;
+    // Reached from the profile menu
+    if (path.startsWith(interviewsPath)) return profileTabIndex;
     // Resume view and edit screens belong to the Profile tab
     if (path.startsWith('/resume')) return profileTabIndex;
     return dashboardTabIndex; // Default to dashboard

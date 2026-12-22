@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/locale_controller.dart';
 import '../theme/app_theme.dart';
 
 /// A labelled segmented progress bar for multi-step flows such as sign-up and onboarding.
 class StepProgress extends StatelessWidget {
-  /// The sign-up journey: create the account, add a CV, finish.
-  static const List<String> signUpSteps = ['Account', 'Your CV', 'Done'];
-
   final int current;
-  final List<String> labels;
 
-  const StepProgress({super.key, required this.current, this.labels = signUpSteps});
+  /// Labels for the steps; the sign-up journey (account, CV, done) in the app's language when null.
+  final List<String>? stepLabels;
+
+  const StepProgress({super.key, required this.current, this.stepLabels});
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final l10n = context.l10n;
+    final labels = stepLabels ?? [l10n.stepAccount, l10n.stepYourCv, l10n.stepDone];
 
     return Row(
       children: [
