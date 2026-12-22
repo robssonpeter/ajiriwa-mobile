@@ -1,3 +1,4 @@
+import '../../../../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 import '../entities/application.dart';
@@ -45,11 +46,13 @@ Color applicationStatusColor(int? status, Color fallback) {
   }
 }
 
-/// "15 Jan" for a `YYYY-MM-DD` deadline; null when it cannot be read.
-String? formatClosingDay(String? deadline) {
+/// "15 Jan" (or "15 Mei" in Swahili) for a `YYYY-MM-DD` deadline; null when it cannot be read.
+String? formatClosingDay(String? deadline, {String languageCode = 'en'}) {
   final date = DateTime.tryParse(deadline ?? '');
   if (date == null) return null;
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const english = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const swahili = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ago', 'Sep', 'Okt', 'Nov', 'Des'];
+  final months = languageCode == 'sw' ? swahili : english;
   return '${date.day} ${months[date.month - 1]}';
 }
 
@@ -90,5 +93,50 @@ extension ApplicationClosing on Application {
   bool canStillApply({DateTime? now}) {
     if (jobOpen == false) return false;
     return !isDeadlinePassed(deadline, now: now);
+  }
+}
+
+/// The status in the app's language, from the server's status number.
+String localizedApplicationStatus(AppLocalizations l10n, int? status) {
+  switch (status) {
+    case 0:
+      return l10n.statusDraft;
+    case 1:
+      return l10n.statusApplied;
+    case 2:
+      return l10n.statusRejected;
+    case 3:
+      return l10n.statusShortlisted;
+    case 4:
+      return l10n.statusToBeInterviewed;
+    case 5:
+      return l10n.statusInterviewed;
+    case 6:
+      return l10n.statusSelected;
+    default:
+      return l10n.statusPending;
+  }
+}
+
+/// The status in the app's language, from the server's status word ("Drafted", "Applied", ...).
+String localizedApplicationStatusName(AppLocalizations l10n, String name) {
+  switch (name) {
+    case 'Drafted':
+    case 'Draft':
+      return l10n.statusDraft;
+    case 'Applied':
+      return l10n.statusApplied;
+    case 'Rejected':
+      return l10n.statusRejected;
+    case 'Shortlisted':
+      return l10n.statusShortlisted;
+    case 'To be interviewed':
+      return l10n.statusToBeInterviewed;
+    case 'Interviewed':
+      return l10n.statusInterviewed;
+    case 'Selected':
+      return l10n.statusSelected;
+    default:
+      return name;
   }
 }

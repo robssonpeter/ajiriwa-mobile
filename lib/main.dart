@@ -1,3 +1,6 @@
+import 'l10n/app_localizations.dart';
+import 'core/widgets/language_choice.dart';
+import 'core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -66,6 +69,7 @@ void main() {
     // Initialize dependencies
     await di.init();
     await di.sl<ThemeController>().load();
+    await di.sl<LocaleController>().load();
     await di.sl<AppConfig>().load();
 
     // Push notifications (no-op on platforms without Firebase config)
@@ -107,13 +111,16 @@ class AjiriwaApp extends StatelessWidget {
           push.registerDevice();
           push.openPending();
         },
-        child: ValueListenableBuilder<ThemeMode>(
+        child: ValueListenableBuilder<Locale>(
+          valueListenable: di.sl<LocaleController>(),
+          builder: (context, locale, _) => ValueListenableBuilder<ThemeMode>(
           valueListenable: di.sl<ThemeController>(),
           builder: (context, themeMode, _) => MaterialApp.router(
             title: 'Ajiriwa',
             theme: AppTheme.lightTheme(),
             darkTheme: AppTheme.darkTheme(),
             themeMode: themeMode,
+            locale: locale,
             debugShowCheckedModeBanner: false,
             routerConfig: AppRouter.router,
             builder: (context, child) {
@@ -131,7 +138,13 @@ class AjiriwaApp extends StatelessWidget {
                   systemNavigationBarIconBrightness:
                       dark ? Brightness.light : Brightness.dark,
                 ),
-                child: child ?? const SizedBox.shrink(),
+                // Until a language is picked, ask for one before anything else.
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: di.sl<LocaleController>().hasChosen,
+                  builder: (context, chosen, _) => chosen
+                      ? (child ?? const SizedBox.shrink())
+                      : LanguageChoiceScreen(controller: di.sl<LocaleController>()),
+                ),
               );
             },
             localizationsDelegates: const [
@@ -139,9 +152,11 @@ class AjiriwaApp extends StatelessWidget {
               GlobalCupertinoLocalizations.delegate,
               GlobalWidgetsLocalizations.delegate,
               FlutterQuillLocalizations.delegate,
+              AppLocalizations.delegate,
             ],
-            supportedLocales: const [Locale('en')],
+            supportedLocales: const [Locale('sw'), Locale('en')],
           ),
+        ),
         ),
       ),
     );

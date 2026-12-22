@@ -1,3 +1,5 @@
+import '../../../../core/l10n/time_ago.dart';
+import '../../../../core/l10n/locale_controller.dart';
 import '../../../../core/widgets/slow_loading_notice.dart';
 import 'package:flutter/material.dart';
 import '../../domain/utils/application_status.dart';
@@ -28,12 +30,12 @@ class ApplicationsScreen extends StatelessWidget {
         length: 3,
         child: Scaffold(
           appBar: AppBar(
-            title: const Text('My Applications'),
-            bottom: const TabBar(
+            title: Text(context.l10n.myApplications),
+            bottom: TabBar(
               tabs: [
-                Tab(text: 'All'),
-                Tab(text: 'Submitted'),
-                Tab(text: 'Drafts'),
+                Tab(text: context.l10n.tabAll),
+                Tab(text: context.l10n.tabSubmitted),
+                Tab(text: context.l10n.tabDrafts),
               ],
             ),
           ),
@@ -79,7 +81,7 @@ class ApplicationsScreen extends StatelessWidget {
                   onPressed: () {
                     context.read<ApplicationsBloc>().add(const LoadApplicationsEvent());
                   },
-                  child: const Text('Retry'),
+                  child: Text(context.l10n.retry),
                 ),
               ],
             ),
@@ -111,14 +113,14 @@ class ApplicationsScreen extends StatelessWidget {
           if (filter == 'all') {
             final groups = GroupedApplications.from(filteredApplications);
             if (groups.unfinished.isNotEmpty) {
-              rows..add('Unfinished (${groups.unfinished.length})')..addAll(groups.unfinished);
+              rows..add(context.l10n.sectionUnfinished(groups.unfinished.length))..addAll(groups.unfinished);
             }
             if (groups.submitted.isNotEmpty) {
-              if (groups.unfinished.isNotEmpty) rows.add('Submitted');
+              if (groups.unfinished.isNotEmpty) rows.add(context.l10n.sectionSubmitted);
               rows.addAll(groups.submitted);
             }
             if (groups.closedDrafts.isNotEmpty) {
-              rows..add('Closed drafts')..addAll(groups.closedDrafts);
+              rows..add(context.l10n.sectionClosedDrafts)..addAll(groups.closedDrafts);
             }
           } else {
             rows.addAll(filteredApplications);
@@ -194,14 +196,16 @@ class ApplicationsScreen extends StatelessWidget {
   Widget _buildApplicationCard(BuildContext context, Application application) {
     final isDraft = application.isDraft;
     final canContinue = isDraft && application.canStillApply() && (application.jobSlug?.isNotEmpty ?? false);
-    final closing = formatClosingDay(application.deadline);
+    final closing = formatClosingDay(application.deadline, languageCode: Localizations.localeOf(context).languageCode);
+    final l10n = context.l10n;
+    final saved = localizeTimeAgo(l10n, application.timeAgo);
     final when = isDraft
         ? (!application.canStillApply()
-            ? 'Closed · draft saved ${application.timeAgo}'
+            ? l10n.closedDraftSaved(saved)
             : closing != null
-                ? 'Closes $closing · saved ${application.timeAgo}'
-                : 'Draft saved ${application.timeAgo}')
-        : 'Applied ${application.timeAgo} · ${application.appliedOn}';
+                ? l10n.closesDraftSaved(closing, saved)
+                : l10n.draftSaved(saved))
+        : l10n.appliedWhen(saved, application.appliedOn);
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -261,7 +265,7 @@ class ApplicationsScreen extends StatelessWidget {
                         child: ElevatedButton(
                           onPressed: () => context.push('/job/${application.jobSlug}?apply=1'),
                           style: ElevatedButton.styleFrom(minimumSize: const Size(0, 40)),
-                          child: const Text('Continue'),
+                          child: Text(context.l10n.continueApplication),
                         ),
                       ),
                     ],
@@ -285,7 +289,7 @@ class ApplicationsScreen extends StatelessWidget {
         border: Border.all(color: color.withValues(alpha: 0.5)),
         borderRadius: BorderRadius.circular(20),
       ),
-      child: Text('Auto', style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w700)),
+      child: Text(context.l10n.autoTag, style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w700)),
     );
   }
 
@@ -325,7 +329,7 @@ class ApplicationsScreen extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        status == 'Drafted' ? 'Draft' : status,
+        localizedApplicationStatusName(context.l10n, status),
         style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w700),
       ),
     );
@@ -336,23 +340,23 @@ class ApplicationsScreen extends StatelessWidget {
       case 'active':
         return EmptyState(
           icon: Icons.send_outlined,
-          title: 'No submitted applications',
-          message: 'Applications you submit will show up here.',
-          actionLabel: 'Browse Jobs',
+          title: context.l10n.emptySubmittedTitle,
+          message: context.l10n.emptySubmittedMessage,
+          actionLabel: context.l10n.browseJobs,
           onAction: () => context.goNamed(AppRouter.jobs),
         );
       case 'archived':
-        return const EmptyState(
+        return EmptyState(
           icon: Icons.edit_note,
-          title: 'No drafts',
-          message: 'Applications you start but do not finish are saved here.',
+          title: context.l10n.emptyDraftsTitle,
+          message: context.l10n.emptyDraftsMessage,
         );
       default:
         return EmptyState(
           icon: Icons.description_outlined,
-          title: "You haven't applied to any jobs yet",
-          message: 'Find a job you like and apply in a few taps.',
-          actionLabel: 'Browse Jobs',
+          title: context.l10n.emptyApplicationsTitle,
+          message: context.l10n.emptyApplicationsMessage,
+          actionLabel: context.l10n.browseJobs,
           onAction: () => context.goNamed(AppRouter.jobs),
         );
     }
