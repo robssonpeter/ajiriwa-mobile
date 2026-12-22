@@ -18,7 +18,7 @@ Future<void> showCvLockedDialog(BuildContext context) {
         FilledButton(
           onPressed: () {
             Navigator.of(ctx).pop();
-            context.push(AppRouter.subscriptionPath);
+            context.push(AppRouter.unlockCvPlansPath);
           },
           child: Text(ctx.l10n.cvaChoosePlan),
         ),

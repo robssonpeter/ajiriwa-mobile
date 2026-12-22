@@ -1,4 +1,5 @@
 import 'package:ajiriwa/core/di/injection_container.dart' as di;
+import 'package:ajiriwa/core/platform/screen_security.dart';
 import 'package:ajiriwa/features/auth/domain/entities/user.dart';
 import 'package:ajiriwa/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:ajiriwa/features/auth/presentation/bloc/auth_event.dart';
@@ -61,6 +62,7 @@ void main() {
   late _FakeApi api;
 
   setUp(() async {
+    ScreenSecurity.resetForTest();
     await di.sl.reset();
     api = _FakeApi();
     di.sl.registerSingleton<CvAssistantApi>(api);
@@ -168,7 +170,9 @@ void main() {
     expect(form['referees'], hasLength(1));
 
     expect(find.text('Your CV is ready'), findsOneWidget);
+    expect(ScreenSecurity.holders, 1, reason: 'the written CV is protected from screenshots while it is on screen');
     await tapText(tester, 'Save to my profile');
+    expect(ScreenSecurity.holders, 0, reason: 'and released when the screen is left');
     expect(find.text('Your CV is saved to your profile.'), findsOneWidget);
   });
 

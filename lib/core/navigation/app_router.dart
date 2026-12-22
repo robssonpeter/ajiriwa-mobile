@@ -119,6 +119,9 @@ class AppRouter {
   static const String changePasswordPath = '/settings/change-password';
   static const String cvOptimizationPath = '/cv-optimization';
   static const String subscriptionPath = '/subscription';
+
+  /// The plans that unlock a CV the CV assistant wrote (the cheapest one is only listed for this)
+  static const String unlockCvPlansPath = '/subscription?feature=cv_assistant';
   static const String jobAlertsPath = '/job-alerts';
   static const String autoApplyPath = '/auto-apply';
   static const String notificationsPath = '/notifications';
@@ -410,7 +413,7 @@ class AppRouter {
             builder: (context, state) {
               return BlocProvider.value(
                 value: di.sl<CvOptimizationBloc>(),
-                child: const SubscriptionScreen(),
+                child: SubscriptionScreen(feature: state.uri.queryParameters['feature']),
               );
             },
           ),

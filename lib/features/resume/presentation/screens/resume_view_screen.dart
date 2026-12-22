@@ -1,3 +1,4 @@
+import '../../../../core/platform/screen_security.dart';
 import '../../../cv_assistant/presentation/cv_locked_dialog.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import 'dart:async';
@@ -40,6 +41,9 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
   // Currently selected template
   String _currentTemplateKey = 'material'; // Default template
 
+  // Whether this screen is holding the screenshot protection
+  bool _screenHeld = false;
+
   // Polling for download
   Timer? _downloadPollingTimer;
   int _downloadTries = 0;
@@ -48,6 +52,12 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
   @override
   void initState() {
     super.initState();
+
+    // A CV that is still a locked assistant draft must not be copied by screenshot either, so the
+    // screen is protected until the server says this CV can be downloaded.
+    ScreenSecurity.hold();
+    _screenHeld = true;
+    _releaseIfUnlocked();
 
     // Initialize single WebView controller
     _webViewController = WebViewController()
@@ -786,9 +796,29 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
     );
   }
 
+  /// Lifts the protection once the server confirms the CV is unlocked. If it cannot be checked, the
+  /// screen stays protected.
+  Future<void> _releaseIfUnlocked() async {
+    try {
+      final response = await sl<ApiClient>().get('/my-resume');
+      final pdf = response is Map ? response['resume_pdf'] : null;
+      if (pdf is Map && pdf['can_download'] == true) _releaseScreen();
+    } catch (_) {
+      // stay protected
+    }
+  }
+
+  void _releaseScreen() {
+    if (_screenHeld) {
+      _screenHeld = false;
+      ScreenSecurity.release();
+    }
+  }
+
   @override
   void dispose() {
     _downloadPollingTimer?.cancel();
+    _releaseScreen();
     super.dispose();
   }
 }

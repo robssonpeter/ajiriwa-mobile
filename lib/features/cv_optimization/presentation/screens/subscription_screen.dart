@@ -14,7 +14,11 @@ import '../bloc/cv_optimization_event.dart';
 import '../bloc/cv_optimization_state.dart';
 
 class SubscriptionScreen extends StatefulWidget {
-  const SubscriptionScreen({super.key});
+  /// What the plans are for: 'cv_assistant' lists every plan that unlocks a CV the assistant wrote
+  /// (including the cheapest), null the default list (CV-job optimization).
+  final String? feature;
+
+  const SubscriptionScreen({super.key, this.feature});
 
   @override
   State<SubscriptionScreen> createState() => _SubscriptionScreenState();
@@ -24,7 +28,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   @override
   void initState() {
     super.initState();
-    context.read<CvOptimizationBloc>().add(const LoadSubscriptionPlans());
+    context.read<CvOptimizationBloc>().add(LoadSubscriptionPlans(feature: widget.feature));
   }
 
   @override
@@ -308,7 +312,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             Text(message, textAlign: TextAlign.center, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
             const SizedBox(height: 16),
             ElevatedButton(
-              onPressed: () => context.read<CvOptimizationBloc>().add(const LoadSubscriptionPlans()),
+              onPressed: () => context.read<CvOptimizationBloc>().add(LoadSubscriptionPlans(feature: widget.feature)),
               style: ElevatedButton.styleFrom(backgroundColor: AppTheme.primaryDeep, foregroundColor: Colors.white),
               child: Text(context.l10n.retry),
             ),
