@@ -231,13 +231,9 @@ class _ResumeEditReferenceScreenState extends State<ResumeEditReferenceScreen> {
         ),
         actions: [ResumeEditNavigationWidget(currentScreen: AppRouter.resumeEditReference)],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _showReferenceSheet(context),
-        backgroundColor: primary,
-        foregroundColor: Colors.white,
-        icon: const Icon(Icons.add),
-        label: const Text('Add Referee'),
-      ),
+      bottomNavigationBar: SafeArea(top: false, child: ResumeNavButtons(
+                      prevRoute: AppRouter.resumeEditAwards,
+                    )),
       body: BlocConsumer<ResumeBloc, ResumeState>(
         listener: (context, state) {
           if (state is ResumeSectionLoaded) {
@@ -394,9 +390,15 @@ class _ResumeEditReferenceScreenState extends State<ResumeEditReferenceScreen> {
                         ),
                       )).toList(),
 
-                    ResumeNavButtons(
-                      prevRoute: AppRouter.resumeEditAwards,
-                    ),
+                    if (_references.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                        child: OutlinedButton.icon(
+                          onPressed: () => _showReferenceSheet(context),
+                          icon: const Icon(Icons.add),
+                          label: const Text('Add Referee'),
+                        ),
+                      ),
 
                     // Done button
                     Padding(

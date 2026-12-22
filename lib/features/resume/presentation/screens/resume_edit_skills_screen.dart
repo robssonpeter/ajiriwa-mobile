@@ -220,13 +220,10 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
         ),
         actions: [ResumeEditNavigationWidget(currentScreen: AppRouter.resumeEditSkills)],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _showSkillSheet(context),
-        backgroundColor: primary,
-        foregroundColor: Colors.white,
-        icon: const Icon(Icons.add),
-        label: const Text('Add Skill'),
-      ),
+      bottomNavigationBar: SafeArea(top: false, child: ResumeNavButtons(
+                      prevRoute: AppRouter.resumeEditEducation,
+                      nextRoute: AppRouter.resumeEditLanguage,
+                    )),
       body: BlocConsumer<ResumeBloc, ResumeState>(
         listener: (context, state) {
           if (state is ResumeSectionLoaded) {
@@ -374,10 +371,15 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                         ),
                       ),
 
-                    ResumeNavButtons(
-                      prevRoute: AppRouter.resumeEditEducation,
-                      nextRoute: AppRouter.resumeEditLanguage,
-                    ),
+                    if (_skills.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                        child: OutlinedButton.icon(
+                          onPressed: () => _showSkillSheet(context),
+                          icon: const Icon(Icons.add),
+                          label: const Text('Add Skill'),
+                        ),
+                      ),
                   ],
                 ),
               ),

@@ -32,6 +32,9 @@ class JobListing extends Equatable {
   /// Whether the user has saved this job
   final bool isSaved;
 
+  /// Closing date (`YYYY-MM-DD`), when the server sends it
+  final String? deadline;
+
   /// Constructor
   const JobListing({
     required this.id,
@@ -44,6 +47,7 @@ class JobListing extends Equatable {
     this.companyLogoUrl,
     required this.isApplied,
     required this.isSaved,
+    this.deadline,
   });
 
   @override
@@ -58,5 +62,6 @@ class JobListing extends Equatable {
         companyLogoUrl,
         isApplied,
         isSaved,
+        deadline,
       ];
 }

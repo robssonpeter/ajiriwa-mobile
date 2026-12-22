@@ -411,13 +411,10 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
         ),
         actions: [ResumeEditNavigationWidget(currentScreen: AppRouter.resumeEditEducation)],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _showEducationSheet(context),
-        backgroundColor: primary,
-        foregroundColor: Colors.white,
-        icon: const Icon(Icons.add),
-        label: const Text('Add Education'),
-      ),
+      bottomNavigationBar: SafeArea(top: false, child: ResumeNavButtons(
+                      prevRoute: AppRouter.resumeEditExperience,
+                      nextRoute: AppRouter.resumeEditSkills,
+                    )),
       body: BlocConsumer<ResumeBloc, ResumeState>(
         listener: (context, state) {
           if (state is ResumeSectionLoaded) {
@@ -569,10 +566,15 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                         );
                       }).toList(),
 
-                    ResumeNavButtons(
-                      prevRoute: AppRouter.resumeEditExperience,
-                      nextRoute: AppRouter.resumeEditSkills,
-                    ),
+                    if (_educations.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                        child: OutlinedButton.icon(
+                          onPressed: () => _showEducationSheet(context),
+                          icon: const Icon(Icons.add),
+                          label: const Text('Add Education'),
+                        ),
+                      ),
                   ],
                 ),
               ),
