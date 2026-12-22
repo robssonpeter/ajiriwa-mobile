@@ -165,7 +165,7 @@ class ApplyButton extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Your profile is $percentage% complete',
+            context.l10n.profilePercentComplete(percentage),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurfaceVariant,

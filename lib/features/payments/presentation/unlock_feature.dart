@@ -1,3 +1,4 @@
+import '../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/config/app_config.dart';
@@ -69,8 +70,8 @@ Future<bool> offerFeatureUnlock(
 
   return showPaymentSheet(
     context,
-    title: 'Unlock $featureName',
-    subtitle: jobId != null ? 'Pay once for this job. No subscription needed.' : 'Pay once. No subscription needed.',
+    title: context.l10n.unlockFeature(featureName),
+    subtitle: jobId != null ? context.l10n.payOnceForJob : context.l10n.payOnce,
     amount: price,
     start: (method, phone) => payments.buyFeature(featureKey, method, jobId: jobId, phone: phone),
     confirmPaid: () async => (await payments.quote(featureKey, jobId: jobId)).owned,
@@ -108,7 +109,7 @@ Future<void> _showInfo(
               ),
               const SizedBox(height: 14),
               Text(
-                "$featureName isn't switched on for your account.",
+                context.l10n.featureNotSwitchedOn(featureName),
                 textAlign: TextAlign.center,
                 style: Theme.of(ctx).textTheme.titleMedium,
               ),
@@ -119,12 +120,12 @@ Future<void> _showInfo(
                     Navigator.pop(ctx);
                     onUpgradeOnWeb();
                   },
-                  child: const Text('Upgrade on the website'),
+                  child: Text(context.l10n.upgradeOnWebsite),
                 ),
                 const SizedBox(height: 10),
-                OutlinedButton(onPressed: () => Navigator.pop(ctx), child: const Text('Not now')),
+                OutlinedButton(onPressed: () => Navigator.pop(ctx), child: Text(context.l10n.notNow)),
               ] else
-                ElevatedButton(onPressed: () => Navigator.pop(ctx), child: const Text('OK')),
+                ElevatedButton(onPressed: () => Navigator.pop(ctx), child: Text(context.l10n.ok)),
             ],
           ),
         ),
@@ -170,8 +171,8 @@ class _UnlockOffer extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               price == null
-                  ? "It isn't included in your current plan."
-                  : "It isn't included in your current plan. You can pay for just this one use, or get a plan.",
+                  ? context.l10n.notIncluded
+                  : context.l10n.notIncludedPayOnce,
               textAlign: TextAlign.center,
               style: TextStyle(color: scheme.onSurfaceVariant, height: 1.4),
             ),
@@ -179,13 +180,13 @@ class _UnlockOffer extends StatelessWidget {
             if (price != null) ...[
               ElevatedButton(
                 onPressed: () => Navigator.pop(context, _Choice.payOnce),
-                child: Text('Pay ${formatTzs(price!)} once'),
+                child: Text(context.l10n.payAmountOnce(formatTzs(price!))),
               ),
               const SizedBox(height: 10),
             ],
             OutlinedButton(
               onPressed: () => Navigator.pop(context, _Choice.seePlans),
-              child: const Text('See subscription plans'),
+              child: Text(context.l10n.seeSubscriptionPlans),
             ),
           ],
         ),

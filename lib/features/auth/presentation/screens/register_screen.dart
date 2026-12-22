@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'dart:io' show Platform;
 
 import 'package:flutter/gestures.dart';
@@ -104,7 +105,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     final uri = Uri.parse(url);
     if (!await launchUrl(uri, mode: LaunchMode.externalApplication) && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not open the link')),
+        SnackBar(content: Text(context.l10n.couldNotOpenLink)),
       );
     }
   }
@@ -172,10 +173,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
         key: const ValueKey('basics'),
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Create your account', style: Theme.of(context).textTheme.headlineSmall),
+          Text(context.l10n.createYourAccount, style: Theme.of(context).textTheme.headlineSmall),
           const SizedBox(height: 6),
           Text(
-            'Find and apply for jobs faster. It takes about a minute.',
+            context.l10n.registerSub,
             style: TextStyle(fontSize: 15, color: scheme.onSurfaceVariant),
           ),
           const SizedBox(height: 24),
@@ -198,12 +199,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
             textCapitalization: TextCapitalization.words,
             textInputAction: TextInputAction.next,
             autofillHints: const [AutofillHints.name],
-            decoration: const InputDecoration(
-              labelText: 'Full name',
+            decoration: InputDecoration(
+              labelText: context.l10n.fullName,
               prefixIcon: Icon(Icons.person_outline),
             ),
             validator: (value) {
-              if (value == null || value.trim().isEmpty) return 'Please enter your name';
+              if (value == null || value.trim().isEmpty) return context.l10n.pleaseEnterName;
               return null;
             },
           ),
@@ -213,31 +214,31 @@ class _RegisterScreenState extends State<RegisterScreen> {
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.done,
             autofillHints: const [AutofillHints.email],
-            decoration: const InputDecoration(
-              labelText: 'Email',
+            decoration: InputDecoration(
+              labelText: context.l10n.email,
               prefixIcon: Icon(Icons.email_outlined),
             ),
             onFieldSubmitted: (_) => _next(),
             validator: (value) {
               final email = value?.trim() ?? '';
-              if (email.isEmpty) return 'Please enter your email';
+              if (email.isEmpty) return context.l10n.pleaseEnterEmail;
               if (!RegExp(r'^[\w\-.+]+@([\w-]+\.)+[\w-]{2,}$').hasMatch(email)) {
-                return 'Please enter a valid email';
+                return context.l10n.pleaseEnterValidEmail;
               }
               return null;
             },
           ),
           const SizedBox(height: 28),
-          ElevatedButton(onPressed: _next, child: const Text('Continue')),
+          ElevatedButton(onPressed: _next, child: Text(context.l10n.continueLabel)),
           const SizedBox(height: 16),
           Wrap(
             alignment: WrapAlignment.center,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Text('Already have an account?', style: TextStyle(color: scheme.onSurfaceVariant)),
+              Text(context.l10n.alreadyHaveAccount, style: TextStyle(color: scheme.onSurfaceVariant)),
               TextButton(
                 onPressed: () => context.goNamed(AppRouter.login),
-                child: const Text('Sign in'),
+                child: Text(context.l10n.signIn),
               ),
             ],
           ),
@@ -250,7 +251,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     final scheme = Theme.of(context).colorScheme;
     final name = _firstName;
     final strength = _passwordStrength(_passwordController.text);
-    const strengthLabels = ['', 'Too weak', 'Okay', 'Good', 'Strong'];
+    final strengthLabels = ['', context.l10n.tooWeak, context.l10n.okay, context.l10n.good, context.l10n.strong];
     final strengthColors = [
       scheme.outlineVariant,
       Colors.red.shade400,
@@ -266,12 +267,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            name.isEmpty ? 'Almost there' : 'Nice to meet you, $name',
+            name.isEmpty ? context.l10n.almostThere : context.l10n.niceToMeetYou(name),
             style: Theme.of(context).textTheme.headlineSmall,
           ),
           const SizedBox(height: 6),
           Text(
-            'Add your phone number and choose a password.',
+            context.l10n.addPhoneChoosePassword,
             style: TextStyle(fontSize: 15, color: scheme.onSurfaceVariant),
           ),
           const SizedBox(height: 24),
@@ -280,16 +281,16 @@ class _RegisterScreenState extends State<RegisterScreen> {
             keyboardType: TextInputType.phone,
             textInputAction: TextInputAction.next,
             autofillHints: const [AutofillHints.telephoneNumber],
-            decoration: const InputDecoration(
-              labelText: 'Phone number',
+            decoration: InputDecoration(
+              labelText: context.l10n.phoneNumber,
               hintText: '0712 345 678',
-              helperText: 'Employers use this to reach you.',
+              helperText: context.l10n.employersUseThis,
               prefixIcon: Icon(Icons.phone_outlined),
             ),
             validator: (value) {
               final digits = (value ?? '').replaceAll(RegExp(r'\D'), '');
-              if (digits.isEmpty) return 'Please enter your phone number';
-              if (digits.length < 9) return 'That number looks too short';
+              if (digits.isEmpty) return context.l10n.pleaseEnterPhone;
+              if (digits.length < 9) return context.l10n.numberTooShort;
               return null;
             },
           ),
@@ -300,7 +301,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             textInputAction: TextInputAction.done,
             autofillHints: const [AutofillHints.newPassword],
             decoration: InputDecoration(
-              labelText: 'Password',
+              labelText: context.l10n.password,
               prefixIcon: const Icon(Icons.lock_outline),
               suffixIcon: IconButton(
                 icon: Icon(_isPasswordVisible ? Icons.visibility_outlined : Icons.visibility_off_outlined),
@@ -310,8 +311,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
             onChanged: (_) => setState(() {}),
             onFieldSubmitted: (_) => _submit(),
             validator: (value) {
-              if (value == null || value.isEmpty) return 'Please choose a password';
-              if (value.length < 8) return 'Use at least 8 characters';
+              if (value == null || value.isEmpty) return context.l10n.pleaseChoosePassword;
+              if (value.length < 8) return context.l10n.useAtLeast8;
               return null;
             },
           ),
@@ -354,22 +355,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     width: 22,
                     child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
                   )
-                : const Text('Create account'),
+                : Text(context.l10n.createAccount),
           ),
           const SizedBox(height: 16),
           Text.rich(
             TextSpan(
               style: TextStyle(fontSize: 12.5, color: scheme.onSurfaceVariant, height: 1.4),
               children: [
-                const TextSpan(text: 'By creating an account you agree to our '),
+                TextSpan(text: context.l10n.termsPrefix),
                 TextSpan(
-                  text: 'Terms',
+                  text: context.l10n.termsWord,
                   style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontWeight: FontWeight.w700),
                   recognizer: _link('https://www.ajiriwa.net/terms-of-service'),
                 ),
-                const TextSpan(text: ' and '),
+                TextSpan(text: context.l10n.termsAnd),
                 TextSpan(
-                  text: 'Privacy Policy',
+                  text: context.l10n.privacyPolicy,
                   style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontWeight: FontWeight.w700),
                   recognizer: _link('https://www.ajiriwa.net/privacy-policy'),
                 ),
@@ -394,7 +395,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             width: 20,
             errorBuilder: (_, __, ___) => const Icon(Icons.g_mobiledata, size: 22),
           ),
-          label: const Text('Continue with Google'),
+          label: Text(context.l10n.continueWithGoogle),
           onPressed: () => context.read<AuthBloc>().add(LoginWithGoogleEvent()),
           style: OutlinedButton.styleFrom(
             foregroundColor: Theme.of(context).colorScheme.onSurface,
@@ -405,7 +406,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
           const SizedBox(height: 12),
           OutlinedButton.icon(
             icon: const Icon(Icons.apple, size: 22),
-            label: const Text('Continue with Apple'),
+            label: Text(context.l10n.continueWithApple),
             onPressed: () => context.read<AuthBloc>().add(LoginWithAppleEvent()),
             style: OutlinedButton.styleFrom(
               foregroundColor: Theme.of(context).colorScheme.onSurface,

@@ -1797,4 +1797,651 @@ class AppLocalizationsSw extends AppLocalizations {
   String removeExperienceConfirm(String title, String company) {
     return 'Ondoa \"$title\" katika $company?';
   }
+
+  @override
+  String get loginButton => 'Ingia';
+
+  @override
+  String get registerButton => 'Jisajili';
+
+  @override
+  String get password => 'Nenosiri';
+
+  @override
+  String get enterEmail => 'Weka barua pepe yako';
+
+  @override
+  String get pleaseEnterEmail => 'Tafadhali weka barua pepe yako';
+
+  @override
+  String get pleaseEnterValidEmail => 'Tafadhali weka barua pepe sahihi';
+
+  @override
+  String get enterPassword => 'Weka nenosiri lako';
+
+  @override
+  String get pleaseEnterPassword => 'Tafadhali weka nenosiri lako';
+
+  @override
+  String get rememberMe => 'Nikumbuke';
+
+  @override
+  String get forgotPasswordQ => 'Umesahau nenosiri?';
+
+  @override
+  String get dontHaveAccount => 'Huna akaunti?';
+
+  @override
+  String get welcomeBack => 'Karibu tena';
+
+  @override
+  String get signInSubtitle => 'Ingia ili utafute na uombe kazi';
+
+  @override
+  String get continueWithGoogle => 'Endelea na Google';
+
+  @override
+  String get continueWithApple => 'Endelea na Apple';
+
+  @override
+  String get forgotPassword => 'Umesahau nenosiri';
+
+  @override
+  String get forgotInstructions =>
+      'Weka barua pepe yako ili upokee maelekezo ya kubadilisha nenosiri';
+
+  @override
+  String get resetPassword => 'Badilisha nenosiri';
+
+  @override
+  String get rememberPasswordQ => 'Unakumbuka nenosiri lako?';
+
+  @override
+  String get couldNotOpenLink => 'Imeshindwa kufungua kiungo';
+
+  @override
+  String get createYourAccount => 'Fungua akaunti yako';
+
+  @override
+  String get registerSub =>
+      'Tafuta na uombe kazi kwa haraka. Inachukua takriban dakika moja.';
+
+  @override
+  String get fullName => 'Jina kamili';
+
+  @override
+  String get pleaseEnterName => 'Tafadhali weka jina lako';
+
+  @override
+  String get alreadyHaveAccount => 'Tayari una akaunti?';
+
+  @override
+  String get signIn => 'Ingia';
+
+  @override
+  String get tooWeak => 'Dhaifu sana';
+
+  @override
+  String get okay => 'Sawa';
+
+  @override
+  String get good => 'Nzuri';
+
+  @override
+  String get strong => 'Imara';
+
+  @override
+  String get almostThere => 'Karibu kumaliza';
+
+  @override
+  String get addPhoneChoosePassword =>
+      'Weka namba yako ya simu na uchague nenosiri.';
+
+  @override
+  String get employersUseThis => 'Waajiri hutumia hii kukufikia.';
+
+  @override
+  String get pleaseEnterPhone => 'Tafadhali weka namba yako ya simu';
+
+  @override
+  String get numberTooShort => 'Namba hiyo inaonekana fupi sana';
+
+  @override
+  String get pleaseChoosePassword => 'Tafadhali chagua nenosiri';
+
+  @override
+  String get useAtLeast8 => 'Tumia angalau herufi 8';
+
+  @override
+  String get createAccount => 'Fungua akaunti';
+
+  @override
+  String get termsPrefix => 'Kwa kufungua akaunti unakubali ';
+
+  @override
+  String get termsWord => 'Masharti';
+
+  @override
+  String get termsAnd => ' na ';
+
+  @override
+  String get privacyPolicy => 'Sera ya Faragha';
+
+  @override
+  String get welcomeToAjiriwa => 'Karibu Ajiriwa';
+
+  @override
+  String get cvChoiceIntro =>
+      'Waajiri wanakupata kupitia CV yako. Chagua njia ya kuiongeza.';
+
+  @override
+  String get uploadMyCv => 'Pakia CV yangu';
+
+  @override
+  String get uploadDescription =>
+      'Tunaisoma na kujaza wasifu wako. Unaweza kukagua kila kitu baadaye.';
+
+  @override
+  String get fastestBadge => 'Haraka zaidi · takriban dakika 1';
+
+  @override
+  String get fillMyself => 'Nitajaza mwenyewe';
+
+  @override
+  String get fillDescription =>
+      'Jibu maswali machache rahisi, sehemu moja kwa wakati.';
+
+  @override
+  String get about5Minutes => 'Takriban dakika 5';
+
+  @override
+  String get cvPrivate =>
+      'CV yako ni siri hadi utakapoomba. Unaweza kubadilisha chochote baadaye.';
+
+  @override
+  String get allSet => 'Umekamilisha';
+
+  @override
+  String get cvReadSuccess =>
+      'Tumesoma CV yako na kujaza wasifu wako. Angalia haraka, kisha anza kutafuta kazi.';
+
+  @override
+  String get addMoreDetails =>
+      'Ongeza maelezo zaidi kwenye wasifu wako ili waajiri wakupate kwa urahisi.';
+
+  @override
+  String get reviewEditProfile => 'Kagua na hariri wasifu';
+
+  @override
+  String get uploadYourCv => 'Pakia CV yako';
+
+  @override
+  String get readItFills =>
+      'Tutaisoma na kujaza wasifu wako. Inachukua muda mfupi tu.';
+
+  @override
+  String get supportedFormats =>
+      'Miundo inayokubalika: PDF, DOC, DOCX (hadi MB 10)';
+
+  @override
+  String get readingCv => 'Inasoma CV yako…';
+
+  @override
+  String get tapToChooseCv => 'Gusa kuchagua CV yako';
+
+  @override
+  String get leavePayment => 'Kuondoka kwenye malipo?';
+
+  @override
+  String get alreadyPaidNote =>
+      'Kama umeshalipa, malipo yatawekwa kwenye akaunti yako.';
+
+  @override
+  String get stay => 'Baki';
+
+  @override
+  String get leave => 'Ondoka';
+
+  @override
+  String get securePayment => 'Malipo salama';
+
+  @override
+  String get paymentStarting => 'Inaanza malipo yako…';
+
+  @override
+  String get paymentFailedTryAgain =>
+      'Malipo hayakukamilika. Tafadhali jaribu tena.';
+
+  @override
+  String get payingFromBalance => 'Inalipa kutoka salio lako…';
+
+  @override
+  String get balanceNotConfirmed =>
+      'Malipo kutoka salio lako hayakuthibitishwa.';
+
+  @override
+  String get openingSecurePage => 'Inafungua ukurasa salama wa malipo…';
+
+  @override
+  String get paymentPageCouldNotOpen =>
+      'Ukurasa wa malipo haukuweza kufunguliwa.';
+
+  @override
+  String get enterMpesaNumber =>
+      'Weka namba yako ya simu ya M-Pesa, mfano 0712 345 678.';
+
+  @override
+  String get checkPhonePin => 'Angalia simu yako na uweke PIN yako ya M-Pesa…';
+
+  @override
+  String get paymentNotConfirmed => 'Malipo hayakuthibitishwa.';
+
+  @override
+  String get checkingPayment => 'Inakagua malipo yako…';
+
+  @override
+  String get getPaymentPrompt => 'Pata ombi la malipo kwenye simu yako';
+
+  @override
+  String get cardOrMobileMoney => 'Kadi au huduma nyingine ya pesa mtandaoni';
+
+  @override
+  String get cardSubtitle =>
+      'Visa, Mastercard na huduma nyingine za pesa mtandaoni';
+
+  @override
+  String get ajiriwaBalance => 'Salio la Ajiriwa';
+
+  @override
+  String get sendRequestToNumber => 'Tutatuma ombi la malipo kwenye namba hii.';
+
+  @override
+  String get chooseAnotherWay => 'Chagua njia nyingine ya kulipa';
+
+  @override
+  String get notHeardBack =>
+      'Bado hatujapata jibu. Kama uliweka PIN yako, malipo yako yatawekwa baada ya muda mfupi.';
+
+  @override
+  String get paymentReceived => 'Malipo yamepokelewa';
+
+  @override
+  String get payOnceForJob => 'Lipa mara moja kwa kazi hii. Huhitaji usajili.';
+
+  @override
+  String get payOnce => 'Lipa mara moja. Huhitaji usajili.';
+
+  @override
+  String get upgradeOnWebsite => 'Boresha kwenye tovuti';
+
+  @override
+  String get notNow => 'Si sasa';
+
+  @override
+  String get notIncluded => 'Haijajumuishwa kwenye mpango wako wa sasa.';
+
+  @override
+  String get notIncludedPayOnce =>
+      'Haijajumuishwa kwenye mpango wako wa sasa. Unaweza kulipia matumizi haya mara moja tu, au kuchukua mpango.';
+
+  @override
+  String get seeSubscriptionPlans => 'Angalia mipango ya usajili';
+
+  @override
+  String get couldntOpenWebsite => 'Imeshindwa kufungua tovuti.';
+
+  @override
+  String get featureCvOptimization => 'Kuboresha CV';
+
+  @override
+  String get featureAiCoverLetters => 'Barua za maombi za AI';
+
+  @override
+  String get featureAnalysis => 'Uchambuzi wa ombi';
+
+  @override
+  String get subscriptionPlans => 'Mipango ya usajili';
+
+  @override
+  String get billedMonthly => 'Hulipwa kila mwezi';
+
+  @override
+  String get unlockPremium => 'Fungua huduma za ziada';
+
+  @override
+  String get premiumHint =>
+      'Pata uboreshaji wa CV usio na kikomo, barua za maombi za AI na zaidi kwa mpango wa ziada.';
+
+  @override
+  String get paymentSuccessful => 'Malipo yamefanikiwa!';
+
+  @override
+  String get subscriptionActivated => 'Usajili wako umewashwa.';
+
+  @override
+  String get done => 'Nimemaliza';
+
+  @override
+  String get paymentPending => 'Malipo yanasubiri';
+
+  @override
+  String get loadingSecurePayment => 'Inapakia malipo salama...';
+
+  @override
+  String get exitPayment => 'Kuondoka kwenye malipo?';
+
+  @override
+  String get exitPaymentMessage =>
+      'Una uhakika unataka kuondoka? Malipo yako huenda yasikamilike.';
+
+  @override
+  String get exit => 'Ondoka';
+
+  @override
+  String get optimizationStarted =>
+      'Uboreshaji umeanza! Unaweza kuchukua takriban sekunde 30.';
+
+  @override
+  String get tailorHero => 'Rekebisha CV yako ilingane na mahitaji ya kazi';
+
+  @override
+  String get refinementHint => 'Si lazima: ongeza maelekezo ya kuboresha...';
+
+  @override
+  String get optimizeMyCv => 'Boresha CV yangu kwa kazi hii';
+
+  @override
+  String get generatePdf => 'Tengeneza PDF';
+
+  @override
+  String get statusCompleted => 'Imekamilika';
+
+  @override
+  String get statusProcessing => 'Inachakatwa';
+
+  @override
+  String get statusFailed => 'Imeshindwa';
+
+  @override
+  String get deleteOptimization => 'Futa uboreshaji';
+
+  @override
+  String get deleteOptimizationConfirm =>
+      'Una uhakika unataka kufuta uboreshaji huu wa CV?';
+
+  @override
+  String get cvEmptyForJob => 'CV ulizoboresha kwa kazi hii zitaonekana hapa.';
+
+  @override
+  String get cvEmptyGeneral =>
+      'Fungua kazi kisha gusa \"Boresha CV kwa kazi hii\" ili kurekebisha CV yako.';
+
+  @override
+  String get optimizedReady => 'CV yako iliyoboreshwa iko tayari!';
+
+  @override
+  String get tapToOpenPdf => 'Gusa hapa chini kufungua PDF';
+
+  @override
+  String get openPdf => 'Fungua PDF';
+
+  @override
+  String get aiOptimizing => 'AI inaboresha CV yako...';
+
+  @override
+  String get applicationWithdrawn => 'Ombi limeondolewa';
+
+  @override
+  String get applicationDetails => 'Maelezo ya ombi';
+
+  @override
+  String get couldntLoadApplication => 'Imeshindwa kupakia ombi hili';
+
+  @override
+  String get somethingWentWrong => 'Kuna tatizo';
+
+  @override
+  String get applicationStatusTitle => 'Hali ya ombi';
+
+  @override
+  String get draftSavedLabel => 'Rasimu imehifadhiwa';
+
+  @override
+  String get appliedOnShort => 'Uliomba tarehe';
+
+  @override
+  String get coverLetter => 'Barua ya maombi';
+
+  @override
+  String get attachedDocuments => 'Nyaraka zilizoambatishwa';
+
+  @override
+  String get statusHistory => 'Historia ya hali';
+
+  @override
+  String get processingDots => 'Inachakata...';
+
+  @override
+  String get withdrawApplication => 'Ondoa ombi';
+
+  @override
+  String get interviewFaceToFace => 'Ana kwa ana';
+
+  @override
+  String get interviewTelephone => 'Simu';
+
+  @override
+  String get interviewVirtual => 'Mtandaoni';
+
+  @override
+  String get interview => 'Usaili';
+
+  @override
+  String get interviewScheduled => 'Usaili umepangwa';
+
+  @override
+  String get virtualMeetingLink =>
+      'Kiungo cha mkutano wa mtandaoni kinapatikana';
+
+  @override
+  String get preparationTips => 'Vidokezo vya maandalizi';
+
+  @override
+  String get likelyQuestions => 'Maswali yanayoweza kuulizwa';
+
+  @override
+  String get questionsToAsk => 'Maswali ya kuuliza';
+
+  @override
+  String get refreshTips => 'Onyesha vidokezo upya';
+
+  @override
+  String get generatingTips => 'Inaandaa vidokezo vyako...';
+
+  @override
+  String get tipsIntro =>
+      'Pata vidokezo vya AI, maswali yanayoweza kuulizwa kwenye usaili, na maswali mazuri ya kumuuliza mhoji.';
+
+  @override
+  String get generatePrepTips => 'Tengeneza vidokezo';
+
+  @override
+  String get withdrawConfirm =>
+      'Una uhakika unataka kuondoa ombi lako? Kitendo hiki hakiwezi kutenduliwa.';
+
+  @override
+  String get withdraw => 'Ondoa';
+
+  @override
+  String get finishBeforeCloses => 'Kamilisha na utume kabla kazi haijafungwa.';
+
+  @override
+  String get jobClosedDraft =>
+      'Kazi hii imefungwa, kwa hiyo rasimu hii haiwezi kutumwa tena.';
+
+  @override
+  String get continueApplicationLong => 'Endelea na ombi';
+
+  @override
+  String get notSpecified => 'Haijatajwa';
+
+  @override
+  String get jobDetailsNotLoaded => 'Hitilafu: maelezo ya kazi hayajapakiwa';
+
+  @override
+  String get jobDetailsNotAvailable => 'Hitilafu: maelezo ya kazi hayapatikani';
+
+  @override
+  String get applicationUrlMissing =>
+      'Hitilafu: kiungo cha kuomba hakipatikani';
+
+  @override
+  String get jobApplicationTitle => 'Ombi la kazi';
+
+  @override
+  String get applicationInstructions => 'Maelekezo ya kuomba';
+
+  @override
+  String get followedInstructions => 'Nimefuata maelekezo';
+
+  @override
+  String get appliedViaInstructions => 'Umeomba kwa maelekezo';
+
+  @override
+  String get invalidJobId => 'Hitilafu: namba ya kazi si sahihi';
+
+  @override
+  String get applicationEmailMissing =>
+      'Hitilafu: barua pepe ya kuomba haipatikani';
+
+  @override
+  String get applicationSubmitted => 'Ombi limetumwa';
+
+  @override
+  String get applicationSubmittedSuccess =>
+      'Ombi lako limetumwa kwa mafanikio.';
+
+  @override
+  String get ok => 'Sawa';
+
+  @override
+  String get failedToLoadPage => 'Imeshindwa kupakia ukurasa';
+
+  @override
+  String get didYouApply => 'Je, umeomba?';
+
+  @override
+  String get didYouCompleteExternal =>
+      'Je, umekamilisha ombi kwenye tovuti ya nje?';
+
+  @override
+  String get noIDidnt => 'Hapana, sijaomba';
+
+  @override
+  String get yesIApplied => 'Ndiyo, nimeomba';
+
+  @override
+  String niceToMeetYou(String name) {
+    return 'Karibu, $name';
+  }
+
+  @override
+  String welcomeName(String name) {
+    return 'Karibu, $name';
+  }
+
+  @override
+  String balanceAvailable(String amount) {
+    return 'Linapatikana: $amount';
+  }
+
+  @override
+  String balanceNotEnough(String amount) {
+    return 'Halitoshi: una $amount';
+  }
+
+  @override
+  String payAmount(String amount) {
+    return 'Lipa $amount';
+  }
+
+  @override
+  String payAmountOnce(String amount) {
+    return 'Lipa $amount mara moja';
+  }
+
+  @override
+  String unlockFeature(String feature) {
+    return 'Fungua $feature';
+  }
+
+  @override
+  String featureNotSwitchedOn(String feature) {
+    return '$feature haijawashwa kwenye akaunti yako.';
+  }
+
+  @override
+  String subscribeTo(String plan) {
+    return 'Jiunge na $plan';
+  }
+
+  @override
+  String paymentStatusLater(String status) {
+    return 'Hali ya malipo yako: $status. Tafadhali angalia tena baadaye.';
+  }
+
+  @override
+  String optimizedCvVersion(int version) {
+    return 'CV iliyoboreshwa v$version';
+  }
+
+  @override
+  String cannotOpenFile(String name) {
+    return 'Haiwezi kufungua $name';
+  }
+
+  @override
+  String openUntil(String date) {
+    return 'Wazi hadi $date';
+  }
+
+  @override
+  String fromAmount(String amount) {
+    return 'Kuanzia $amount';
+  }
+
+  @override
+  String upToAmount(String amount) {
+    return 'Hadi $amount';
+  }
+
+  @override
+  String couldNotLaunch(String url) {
+    return 'Imeshindwa kufungua $url';
+  }
+
+  @override
+  String get uploading => 'Inapakia…';
+
+  @override
+  String get processingEllipsis => 'Inachakata…';
+
+  @override
+  String get aboutAjiriwaText =>
+      'Ajiriwa ni jukwaa la kazi linalounganisha wanaotafuta kazi na waajiri kote Afrika.';
+
+  @override
+  String profilePercentComplete(int percent) {
+    return 'Wasifu wako umekamilika $percent%';
+  }
+
+  @override
+  String couldNotOpenUrl(String url) {
+    return 'Imeshindwa kufungua $url';
+  }
+
+  @override
+  String statusLine(String status) {
+    return 'Hali: $status';
+  }
 }

@@ -427,7 +427,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Could not open $url')),
+        SnackBar(content: Text(context.l10n.couldNotOpenUrl(url))),
       );
     }
   }
@@ -439,8 +439,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       applicationVersion: '1.0.0',
       applicationIcon: const FlutterLogo(size: 48),
       children: [
-        const Text(
-          'Ajiriwa is a job board platform connecting job seekers with employers across Africa.',
+        Text(
+          context.l10n.aboutAjiriwaText,
         ),
         const SizedBox(height: 8),
         Text(context.l10n.visitUs),

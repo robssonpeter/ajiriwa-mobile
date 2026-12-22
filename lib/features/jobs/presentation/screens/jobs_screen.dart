@@ -339,9 +339,9 @@ class _JobsScreenState extends State<JobsScreen> {
                 } else if (state is JobsError) {
                   return EmptyState(
                     icon: Icons.cloud_off_outlined,
-                    title: "Couldn't load jobs",
-                    message: 'Check your connection and try again.',
-                    actionLabel: 'Try again',
+                    title: context.l10n.couldntLoadJobs,
+                    message: context.l10n.checkConnection,
+                    actionLabel: context.l10n.tryAgain,
                     onAction: () => context.read<JobsBloc>().add(const LoadJobsEvent()),
                   );
                 } else {
@@ -490,7 +490,7 @@ class _JobsScreenState extends State<JobsScreen> {
                       }
                       return IconButton(
                         visualDensity: VisualDensity.compact,
-                        tooltip: job.isSaved ? 'Remove from saved' : 'Save job',
+                        tooltip: job.isSaved ? context.l10n.removeFromSaved : context.l10n.saveJob,
                         icon: Icon(
                           job.isSaved ? Icons.bookmark : Icons.bookmark_border,
                           color: job.isSaved ? primary : Theme.of(context).colorScheme.onSurfaceVariant,

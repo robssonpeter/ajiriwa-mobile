@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -91,17 +92,17 @@ class _LoginScreenState extends State<LoginScreen> {
                       TextFormField(
                         controller: _emailController,
                         keyboardType: TextInputType.emailAddress,
-                        decoration: const InputDecoration(
-                          labelText: 'Email',
-                          hintText: 'Enter your email',
+                        decoration: InputDecoration(
+                          labelText: context.l10n.email,
+                          hintText: context.l10n.enterEmail,
                           prefixIcon: Icon(Icons.email_outlined),
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter your email';
+                            return context.l10n.pleaseEnterEmail;
                           }
                           if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value)) {
-                            return 'Please enter a valid email';
+                            return context.l10n.pleaseEnterValidEmail;
                           }
                           return null;
                         },
@@ -113,8 +114,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         controller: _passwordController,
                         obscureText: !_isPasswordVisible,
                         decoration: InputDecoration(
-                          labelText: 'Password',
-                          hintText: 'Enter your password',
+                          labelText: context.l10n.password,
+                          hintText: context.l10n.enterPassword,
                           prefixIcon: const Icon(Icons.lock_outline),
                           suffixIcon: IconButton(
                             icon: Icon(
@@ -131,7 +132,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Please enter your password';
+                            return context.l10n.pleaseEnterPassword;
                           }
                           return null;
                         },
@@ -152,14 +153,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                   });
                                 },
                               ),
-                              const Text('Remember me'),
+                              Text(context.l10n.rememberMe),
                             ],
                           ),
                           TextButton(
                             onPressed: () {
                               context.goNamed(AppRouter.forgotPassword);
                             },
-                            child: const Text('Forgot Password?'),
+                            child: Text(context.l10n.forgotPasswordQ),
                           ),
                         ],
                       ),
@@ -181,7 +182,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   color: Colors.white,
                                 ),
                               )
-                            : const Text('Login'),
+                            : Text(context.l10n.loginButton),
                       ),
                     ],
                   ),
@@ -212,12 +213,12 @@ class _LoginScreenState extends State<LoginScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text('Don\'t have an account?'),
+                    Text(context.l10n.dontHaveAccount),
                     TextButton(
                       onPressed: () {
                         context.goNamed(AppRouter.register);
                       },
-                      child: const Text('Register'),
+                      child: Text(context.l10n.registerButton),
                     ),
                   ],
                 ),
@@ -239,8 +240,8 @@ class _LoginScreenState extends State<LoginScreen> {
           width: 120,
         ),
         const SizedBox(height: 24),
-        const Text(
-          'Welcome back',
+        Text(
+          context.l10n.welcomeBack,
           style: TextStyle(
             fontSize: 26,
             fontWeight: FontWeight.w800,
@@ -248,7 +249,7 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
         const SizedBox(height: 8),
         Text(
-          'Sign in to find and apply for jobs',
+          context.l10n.signInSubtitle,
           style: TextStyle(
             fontSize: 16,
             color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -265,7 +266,7 @@ class _LoginScreenState extends State<LoginScreen> {
         OutlinedButton.icon(
           icon: Image.asset('assets/images/google_logo.png', height: 20, width: 20,
               errorBuilder: (_, __, ___) => const Icon(Icons.g_mobiledata, size: 22)),
-          label: const Text('Continue with Google'),
+          label: Text(context.l10n.continueWithGoogle),
           onPressed: _isLoading
               ? null
               : () => context.read<AuthBloc>().add(LoginWithGoogleEvent()),
@@ -278,7 +279,7 @@ class _LoginScreenState extends State<LoginScreen> {
           const SizedBox(height: 12),
           OutlinedButton.icon(
             icon: const Icon(Icons.apple, size: 22),
-            label: const Text('Continue with Apple'),
+            label: Text(context.l10n.continueWithApple),
             onPressed: _isLoading
                 ? null
                 : () => context.read<AuthBloc>().add(LoginWithAppleEvent()),

@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -68,7 +69,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
     final unlocked = await offerFeatureUnlock(
       context,
       featureKey: 'allow_cv_optimizations',
-      featureName: 'CV optimization',
+      featureName: context.l10n.featureCvOptimization,
       jobId: locked.retry.jobId,
       onSeePlans: _openPlans,
     );
@@ -133,8 +134,8 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
               _startPolling(state.optimization.id);
             }
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Optimization started! This may take ~30 seconds.'),
+              SnackBar(
+                content: Text(context.l10n.optimizationStarted),
                 backgroundColor: AppTheme.primaryDeep,
               ),
             );
@@ -238,13 +239,13 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
                     child: const Icon(Icons.auto_fix_high_rounded, color: Colors.white, size: 24),
                   ),
                   const SizedBox(width: 12),
-                  const Expanded(
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text('AI CV Optimizer',
                             style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700)),
-                        Text('Tailor your CV to match job requirements',
+                        Text(context.l10n.tailorHero,
                             style: TextStyle(color: Colors.white70, fontSize: 12)),
                       ],
                     ),
@@ -275,7 +276,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
           controller: _refinementController,
           style: const TextStyle(color: Color(0xFF1F2937), fontSize: 14),
           decoration: InputDecoration(
-            hintText: 'Optional: Add refinement instructions...',
+            hintText: context.l10n.refinementHint,
             hintStyle: const TextStyle(color: Color(0xFF6B7280), fontSize: 14),
             filled: true,
             fillColor: Colors.white,
@@ -298,7 +299,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
             _refinementController.clear();
           },
           icon: Icon(_lockedSeen ? Icons.lock_outline_rounded : Icons.auto_fix_high_rounded, size: 18),
-          label: const Text('Optimize My CV for this Job'),
+          label: Text(context.l10n.optimizeMyCv),
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.white,
             foregroundColor: AppTheme.primaryDeep,
@@ -371,14 +372,14 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
                   if (opt.pdfUrl != null)
                     _actionButton(
                       icon: Icons.download_rounded,
-                      label: 'Download',
+                      label: context.l10n.download,
                       color: AppTheme.primaryColor,
                       onTap: () => _downloadPdf(context, opt),
                     )
                   else
                     _actionButton(
                       icon: Icons.picture_as_pdf_rounded,
-                      label: 'Generate PDF',
+                      label: context.l10n.generatePdf,
                       color: const Color(0xFF3B82F6),
                       onTap: () => context.read<CvOptimizationBloc>().add(GeneratePdf(opt.id)),
                     ),
@@ -386,7 +387,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
                 ],
                 _actionButton(
                   icon: Icons.delete_outline_rounded,
-                  label: 'Delete',
+                  label: context.l10n.delete,
                   color: Colors.red,
                   onTap: () => _confirmDelete(context, opt.id),
                 ),
@@ -404,16 +405,16 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
     switch (status) {
       case 'completed':
         color = AppTheme.primaryColor;
-        label = 'Completed';
+        label = context.l10n.statusCompleted;
         break;
       case 'processing':
       case 'pending':
         color = const Color(0xFFF59E0B);
-        label = status == 'pending' ? 'Pending' : 'Processing';
+        label = status == 'pending' ? context.l10n.statusPending : context.l10n.statusProcessing;
         break;
       case 'failed':
         color = Colors.red;
-        label = 'Failed';
+        label = context.l10n.statusFailed;
         break;
       default:
         color = Theme.of(context).colorScheme.onSurfaceVariant;
@@ -436,7 +437,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('AI is optimizing your CV...', style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+          Text(context.l10n.aiOptimizing, style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
           const SizedBox(height: 6),
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
@@ -480,7 +481,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
   void _downloadPdf(BuildContext context, CvOptimization opt) {
     if (opt.pdfUrl == null) return;
     Navigator.of(context).push(MaterialPageRoute(
-      builder: (_) => _PdfWebViewScreen(url: opt.pdfUrl!, title: 'Optimized CV v${opt.version}'),
+      builder: (_) => _PdfWebViewScreen(url: opt.pdfUrl!, title: context.l10n.optimizedCvVersion(opt.version)),
     ));
   }
 
@@ -489,16 +490,16 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('Delete Optimization'),
-        content: const Text('Are you sure you want to delete this CV optimization?'),
+        title: Text(context.l10n.deleteOptimization),
+        content: Text(context.l10n.deleteOptimizationConfirm),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(context.l10n.cancel)),
           TextButton(
             onPressed: () {
               Navigator.pop(ctx);
               context.read<CvOptimizationBloc>().add(DeleteOptimization(id));
             },
-            child: const Text('Delete', style: TextStyle(color: Colors.red)),
+            child: Text(context.l10n.delete, style: TextStyle(color: Colors.red)),
           ),
         ],
       ),
@@ -512,8 +513,8 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
         padding: const EdgeInsets.all(32),
         child: Text(
           widget.jobId != null
-              ? 'Your tailored CVs for this job will appear here.'
-              : 'Open a job and tap "Optimize CV for this Job" to tailor your CV to it.',
+              ? context.l10n.cvEmptyForJob
+              : context.l10n.cvEmptyGeneral,
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 15, color: Theme.of(context).colorScheme.onSurfaceVariant, height: 1.5),
         ),
@@ -572,10 +573,10 @@ class _PdfWebViewScreen extends StatelessWidget {
           children: [
             const Icon(Icons.picture_as_pdf_rounded, size: 64, color: AppTheme.primaryColor),
             const SizedBox(height: 16),
-            const Text('Your optimized CV is ready!',
+            Text(context.l10n.optimizedReady,
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
             const SizedBox(height: 8),
-            Text('Tap below to open the PDF',
+            Text(context.l10n.tapToOpenPdf,
                 style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant)),
             const SizedBox(height: 24),
             ElevatedButton.icon(
@@ -584,7 +585,7 @@ class _PdfWebViewScreen extends StatelessWidget {
                 Navigator.of(context).pop();
               },
               icon: const Icon(Icons.open_in_browser_rounded),
-              label: const Text('Open PDF'),
+              label: Text(context.l10n.openPdf),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppTheme.primaryDeep,
                 foregroundColor: Colors.white,

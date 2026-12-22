@@ -275,7 +275,7 @@ class _AlertCard extends StatelessWidget {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: Text(context.l10n.deleteAlert),
-        content: Text('Delete "${alert.name}"?'),
+        content: Text(context.l10n.deleteAlertConfirm(alert.name)),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),

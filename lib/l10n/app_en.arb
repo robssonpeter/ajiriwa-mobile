@@ -932,5 +932,330 @@
         "type": "String"
       }
     }
+  },
+  "loginButton": "Login",
+  "registerButton": "Register",
+  "password": "Password",
+  "enterEmail": "Enter your email",
+  "pleaseEnterEmail": "Please enter your email",
+  "pleaseEnterValidEmail": "Please enter a valid email",
+  "enterPassword": "Enter your password",
+  "pleaseEnterPassword": "Please enter your password",
+  "rememberMe": "Remember me",
+  "forgotPasswordQ": "Forgot Password?",
+  "dontHaveAccount": "Don't have an account?",
+  "welcomeBack": "Welcome back",
+  "signInSubtitle": "Sign in to find and apply for jobs",
+  "continueWithGoogle": "Continue with Google",
+  "continueWithApple": "Continue with Apple",
+  "forgotPassword": "Forgot Password",
+  "forgotInstructions": "Enter your email to receive password reset instructions",
+  "resetPassword": "Reset Password",
+  "rememberPasswordQ": "Remember your password?",
+  "couldNotOpenLink": "Could not open the link",
+  "createYourAccount": "Create your account",
+  "registerSub": "Find and apply for jobs faster. It takes about a minute.",
+  "fullName": "Full name",
+  "pleaseEnterName": "Please enter your name",
+  "alreadyHaveAccount": "Already have an account?",
+  "signIn": "Sign in",
+  "tooWeak": "Too weak",
+  "okay": "Okay",
+  "good": "Good",
+  "strong": "Strong",
+  "almostThere": "Almost there",
+  "addPhoneChoosePassword": "Add your phone number and choose a password.",
+  "employersUseThis": "Employers use this to reach you.",
+  "pleaseEnterPhone": "Please enter your phone number",
+  "numberTooShort": "That number looks too short",
+  "pleaseChoosePassword": "Please choose a password",
+  "useAtLeast8": "Use at least 8 characters",
+  "createAccount": "Create account",
+  "termsPrefix": "By creating an account you agree to our ",
+  "termsWord": "Terms",
+  "termsAnd": " and ",
+  "privacyPolicy": "Privacy Policy",
+  "welcomeToAjiriwa": "Welcome to Ajiriwa",
+  "cvChoiceIntro": "Employers find you through your CV. Choose how you would like to add yours.",
+  "uploadMyCv": "Upload my CV",
+  "uploadDescription": "We read it and fill in your profile for you. You can review everything afterwards.",
+  "fastestBadge": "Fastest · about 1 minute",
+  "fillMyself": "I'll fill it in myself",
+  "fillDescription": "Answer a few simple questions, one section at a time.",
+  "about5Minutes": "About 5 minutes",
+  "cvPrivate": "Your CV is private until you apply. You can change anything later.",
+  "allSet": "You're all set",
+  "cvReadSuccess": "We read your CV and filled in your profile. Take a quick look, then start finding jobs.",
+  "addMoreDetails": "Add more details in your profile to increase your chances of being found by employers.",
+  "reviewEditProfile": "Review & Edit Profile",
+  "uploadYourCv": "Upload Your CV",
+  "readItFills": "We'll read it and fill in your profile. It only takes a moment.",
+  "supportedFormats": "Supported formats: PDF, DOC, DOCX (max 10 MB)",
+  "readingCv": "Reading your CV…",
+  "tapToChooseCv": "Tap to choose your CV",
+  "leavePayment": "Leave payment?",
+  "alreadyPaidNote": "If you've already paid, it will still be applied to your account.",
+  "stay": "Stay",
+  "leave": "Leave",
+  "securePayment": "Secure payment",
+  "paymentStarting": "Starting your payment…",
+  "paymentFailedTryAgain": "The payment could not be completed. Please try again.",
+  "payingFromBalance": "Paying from your balance…",
+  "balanceNotConfirmed": "Your balance payment was not confirmed.",
+  "openingSecurePage": "Opening the secure payment page…",
+  "paymentPageCouldNotOpen": "The payment page could not be opened.",
+  "enterMpesaNumber": "Enter your M-Pesa phone number, for example 0712 345 678.",
+  "checkPhonePin": "Check your phone and enter your M-Pesa PIN…",
+  "paymentNotConfirmed": "The payment was not confirmed.",
+  "checkingPayment": "Checking your payment…",
+  "getPaymentPrompt": "Get a payment prompt on your phone",
+  "cardOrMobileMoney": "Card or other mobile money",
+  "cardSubtitle": "Visa, Mastercard and other mobile money services",
+  "ajiriwaBalance": "Ajiriwa balance",
+  "sendRequestToNumber": "We'll send a payment request to this number.",
+  "chooseAnotherWay": "Choose another way to pay",
+  "notHeardBack": "We haven't heard back yet. If you entered your PIN, your payment will be applied in a moment.",
+  "paymentReceived": "Payment received",
+  "payOnceForJob": "Pay once for this job. No subscription needed.",
+  "payOnce": "Pay once. No subscription needed.",
+  "upgradeOnWebsite": "Upgrade on the website",
+  "notNow": "Not now",
+  "notIncluded": "It isn't included in your current plan.",
+  "notIncludedPayOnce": "It isn't included in your current plan. You can pay for just this one use, or get a plan.",
+  "seeSubscriptionPlans": "See subscription plans",
+  "couldntOpenWebsite": "Couldn't open the website.",
+  "featureCvOptimization": "CV optimization",
+  "featureAiCoverLetters": "AI cover letters",
+  "featureAnalysis": "Pre-application analysis",
+  "subscriptionPlans": "Subscription Plans",
+  "billedMonthly": "Billed monthly",
+  "unlockPremium": "Unlock Premium Features",
+  "premiumHint": "Get unlimited CV optimizations, AI cover letters, and more with a premium plan.",
+  "paymentSuccessful": "Payment Successful!",
+  "subscriptionActivated": "Your subscription has been activated.",
+  "done": "Done",
+  "paymentPending": "Payment Pending",
+  "loadingSecurePayment": "Loading secure payment...",
+  "exitPayment": "Exit Payment?",
+  "exitPaymentMessage": "Are you sure you want to exit? Your payment may not be completed.",
+  "exit": "Exit",
+  "optimizationStarted": "Optimization started! This may take ~30 seconds.",
+  "tailorHero": "Tailor your CV to match job requirements",
+  "refinementHint": "Optional: Add refinement instructions...",
+  "optimizeMyCv": "Optimize My CV for this Job",
+  "generatePdf": "Generate PDF",
+  "statusCompleted": "Completed",
+  "statusProcessing": "Processing",
+  "statusFailed": "Failed",
+  "deleteOptimization": "Delete Optimization",
+  "deleteOptimizationConfirm": "Are you sure you want to delete this CV optimization?",
+  "cvEmptyForJob": "Your tailored CVs for this job will appear here.",
+  "cvEmptyGeneral": "Open a job and tap \"Optimize CV for this Job\" to tailor your CV to it.",
+  "optimizedReady": "Your optimized CV is ready!",
+  "tapToOpenPdf": "Tap below to open the PDF",
+  "openPdf": "Open PDF",
+  "aiOptimizing": "AI is optimizing your CV...",
+  "applicationWithdrawn": "Application withdrawn successfully",
+  "applicationDetails": "Application Details",
+  "couldntLoadApplication": "Couldn't load this application",
+  "somethingWentWrong": "Something went wrong",
+  "applicationStatusTitle": "Application Status",
+  "draftSavedLabel": "Draft saved",
+  "appliedOnShort": "Applied on",
+  "coverLetter": "Cover Letter",
+  "attachedDocuments": "Attached Documents",
+  "statusHistory": "Status History",
+  "processingDots": "Processing...",
+  "withdrawApplication": "Withdraw Application",
+  "interviewFaceToFace": "Face to Face",
+  "interviewTelephone": "Telephone",
+  "interviewVirtual": "Virtual",
+  "interview": "Interview",
+  "interviewScheduled": "Interview Scheduled",
+  "virtualMeetingLink": "Virtual meeting link available",
+  "preparationTips": "Preparation Tips",
+  "likelyQuestions": "Likely Questions",
+  "questionsToAsk": "Questions to Ask",
+  "refreshTips": "Refresh Tips",
+  "generatingTips": "Generating personalised tips...",
+  "tipsIntro": "Get AI-powered tips, likely interview questions, and smart questions to ask the interviewer.",
+  "generatePrepTips": "Generate Prep Tips",
+  "withdrawConfirm": "Are you sure you want to withdraw your application? This action cannot be undone.",
+  "withdraw": "Withdraw",
+  "finishBeforeCloses": "Finish and submit before the job closes.",
+  "jobClosedDraft": "This job has closed, so this draft can no longer be submitted.",
+  "continueApplicationLong": "Continue application",
+  "notSpecified": "Not specified",
+  "jobDetailsNotLoaded": "Error: Job details not loaded",
+  "jobDetailsNotAvailable": "Error: Job details not available",
+  "applicationUrlMissing": "Error: Application URL not available",
+  "jobApplicationTitle": "Job Application",
+  "applicationInstructions": "Application Instructions",
+  "followedInstructions": "I followed the instructions",
+  "appliedViaInstructions": "Applied via instructions",
+  "invalidJobId": "Error: Invalid Job ID",
+  "applicationEmailMissing": "Error: Application email not available",
+  "applicationSubmitted": "Application Submitted",
+  "applicationSubmittedSuccess": "Your application has been submitted successfully.",
+  "ok": "OK",
+  "failedToLoadPage": "Failed to load webpage",
+  "didYouApply": "Did you apply?",
+  "didYouCompleteExternal": "Did you complete the application on the external website?",
+  "noIDidnt": "No, I didn't",
+  "yesIApplied": "Yes, I applied",
+  "niceToMeetYou": "Nice to meet you, {name}",
+  "@niceToMeetYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeName": "Welcome, {name}",
+  "@welcomeName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceAvailable": "Available: {amount}",
+  "@balanceAvailable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "balanceNotEnough": "Not enough: you have {amount}",
+  "@balanceNotEnough": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payAmount": "Pay {amount}",
+  "@payAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "payAmountOnce": "Pay {amount} once",
+  "@payAmountOnce": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unlockFeature": "Unlock {feature}",
+  "@unlockFeature": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "featureNotSwitchedOn": "{feature} isn't switched on for your account.",
+  "@featureNotSwitchedOn": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
+  },
+  "subscribeTo": "Subscribe to {plan}",
+  "@subscribeTo": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentStatusLater": "Your payment status: {status}. Please check back later.",
+  "@paymentStatusLater": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "optimizedCvVersion": "Optimized CV v{version}",
+  "@optimizedCvVersion": {
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "cannotOpenFile": "Cannot open {name}",
+  "@cannotOpenFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "openUntil": "Open until {date}",
+  "@openUntil": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fromAmount": "From {amount}",
+  "@fromAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "upToAmount": "Up to {amount}",
+  "@upToAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "couldNotLaunch": "Could not launch {url}",
+  "@couldNotLaunch": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "uploading": "Uploading…",
+  "processingEllipsis": "Processing…",
+  "aboutAjiriwaText": "Ajiriwa is a job board platform connecting job seekers with employers across Africa.",
+  "profilePercentComplete": "Your profile is {percent}% complete",
+  "@profilePercentComplete": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "couldNotOpenUrl": "Could not open {url}",
+  "@couldNotOpenUrl": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "statusLine": "Status: {status}",
+  "@statusLine": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
   }
 }

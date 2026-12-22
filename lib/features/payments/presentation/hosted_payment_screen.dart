@@ -1,3 +1,4 @@
+import '../../../core/l10n/locale_controller.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -66,11 +67,11 @@ class _HostedPaymentScreenState extends State<HostedPaymentScreen> {
     final leave = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Leave payment?'),
-        content: const Text("If you've already paid, it will still be applied to your account."),
+        title: Text(context.l10n.leavePayment),
+        content: Text(context.l10n.alreadyPaidNote),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Stay')),
-          TextButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Leave')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(context.l10n.stay)),
+          TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(context.l10n.leave)),
         ],
       ),
     );
@@ -86,7 +87,7 @@ class _HostedPaymentScreenState extends State<HostedPaymentScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Secure payment'),
+          title: Text(context.l10n.securePayment),
           leading: IconButton(icon: const Icon(Icons.close), onPressed: _confirmExit),
         ),
         body: Stack(

@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -166,7 +167,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
                       const Icon(Icons.error_outline, color: Colors.red, size: 48),
                       const SizedBox(height: 16),
                       Text(
-                        'Failed to load webpage',
+                        context.l10n.failedToLoadPage,
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.red),
                         textAlign: TextAlign.center,
                       ),
@@ -189,7 +190,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
                           // Reload the WebView
                           _controller.reload();
                         },
-                        child: const Text('Retry'),
+                        child: Text(context.l10n.retry),
                       ),
                     ],
                   ),
@@ -210,8 +211,8 @@ class _WebViewScreenState extends State<WebViewScreen> {
     return showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Did you apply?'),
-        content: const Text('Did you complete the application on the external website?'),
+        title: Text(context.l10n.didYouApply),
+        content: Text(context.l10n.didYouCompleteExternal),
         actions: [
           TextButton(
             onPressed: () {
@@ -223,7 +224,7 @@ class _WebViewScreenState extends State<WebViewScreen> {
             onPressed: () {
               Navigator.of(context).pop(true); // User did apply
             },
-            child: const Text('Yes, I applied'),
+            child: Text(context.l10n.yesIApplied),
           ),
         ],
       ),

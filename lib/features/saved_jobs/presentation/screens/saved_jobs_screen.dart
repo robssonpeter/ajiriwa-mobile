@@ -54,7 +54,7 @@ class SavedJobsScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  'Error: ${state.message}',
+                  context.l10n.errorWithMessage(state.message),
                   style: TextStyle(color: Colors.red.shade700),
                   textAlign: TextAlign.center,
                 ),

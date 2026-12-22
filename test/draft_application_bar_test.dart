@@ -2,6 +2,7 @@ import 'package:ajiriwa/features/applications/data/models/application_details_mo
 import 'package:ajiriwa/features/applications/presentation/widgets/draft_application_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'helpers/localized_app.dart';
 
 ApplicationJobModel _job({String? slug = 'concord-ai-job', String deadline = '2099-01-15', bool expired = false}) =>
     ApplicationJobModel.fromJson({
@@ -14,7 +15,7 @@ ApplicationJobModel _job({String? slug = 'concord-ai-job', String deadline = '20
       'type': {'id': 1, 'name': 'Full-Time'},
     });
 
-Widget _host(Widget bar) => MaterialApp(home: Scaffold(bottomNavigationBar: bar));
+Widget _host(Widget bar) => localizedApp(Scaffold(bottomNavigationBar: bar));
 
 void main() {
   testWidgets('an open draft offers Continue and hands over the job slug', (tester) async {

@@ -5,6 +5,7 @@ import 'package:ajiriwa/features/onboarding/presentation/screens/cv_choice_scree
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'helpers/localized_app.dart';
 
 // Layout is not asserted here: the test font makes every glyph one em wide, so rows that fit in
 // the real font report false overflows. Check layout on a device.
@@ -16,6 +17,9 @@ class _UnusedAuthRepository implements AuthRepository {
 }
 
 Widget _host(Widget child) => MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: testLocalizationsDelegates,
+      supportedLocales: testSupportedLocales,
       theme: ThemeData(useMaterial3: true, colorSchemeSeed: const Color(0xFF10B981)),
       home: BlocProvider<AuthBloc>.value(
         value: AuthBloc(authRepository: _UnusedAuthRepository()),
