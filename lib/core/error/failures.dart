@@ -1,3 +1,4 @@
+import '../l10n/failure_text.dart';
 import 'package:equatable/equatable.dart';
 
 /// Base class for all failures in the application
@@ -24,13 +25,13 @@ class ServerFailure extends Failure {
   const ServerFailure([this._message]) : super(const []);
 
   @override
-  String get message => _message ?? 'Server error';
+  String get message => FailureText.localize(_message ?? 'Server error');
 
   @override
   List<dynamic> get props => [_message];
 
   @override
-  String toString() => '${_message ?? 'Server error'}';
+  String toString() => FailureText.localize(_message ?? 'Server error');
 }
 
 /// Cache failure
@@ -42,13 +43,13 @@ class CacheFailure extends Failure {
   const CacheFailure([this._message]) : super(const []);
 
   @override
-  String get message => _message ?? 'Cache error';
+  String get message => FailureText.localize(_message ?? 'Cache error');
 
   @override
   List<dynamic> get props => [_message];
 
   @override
-  String toString() => '${_message ?? 'Cache error'}';
+  String toString() => FailureText.localize(_message ?? 'Cache error');
 }
 
 /// Network failure
@@ -60,13 +61,13 @@ class NetworkFailure extends Failure {
   const NetworkFailure([this._message]) : super(const []);
 
   @override
-  String get message => _message ?? 'Network error';
+  String get message => FailureText.localize(_message ?? 'Network error');
 
   @override
   List<dynamic> get props => [_message];
 
   @override
-  String toString() => '${_message ?? 'Network error'}';
+  String toString() => FailureText.localize(_message ?? 'Network error');
 }
 
 /// Authentication failure
@@ -78,13 +79,13 @@ class AuthFailure extends Failure {
   const AuthFailure([this._message]) : super(const []);
 
   @override
-  String get message => _message ?? 'Authentication error';
+  String get message => FailureText.localize(_message ?? 'Authentication error');
 
   @override
   List<dynamic> get props => [_message];
 
   @override
-  String toString() => '${_message ?? 'Authentication error'}';
+  String toString() => FailureText.localize(_message ?? 'Authentication error');
 }
 
 /// The user's plan does not include the feature they asked for.
@@ -95,7 +96,7 @@ class FeatureLockedFailure extends Failure {
   const FeatureLockedFailure([this._message = "This isn't included in your current plan."]) : super(const []);
 
   @override
-  String get message => _message;
+  String get message => FailureText.localize(_message);
 
   @override
   List<dynamic> get props => [_message];

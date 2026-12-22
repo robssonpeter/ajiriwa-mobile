@@ -4411,6 +4411,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Status: {status}'**
   String statusLine(String status);
+
+  /// No description provided for @errServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error'**
+  String get errServer;
+
+  /// No description provided for @errNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network error'**
+  String get errNetwork;
+
+  /// No description provided for @errCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Cache error'**
+  String get errCache;
+
+  /// No description provided for @errAuth.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication error'**
+  String get errAuth;
+
+  /// No description provided for @errNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get errNoInternet;
+
+  /// No description provided for @errTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection timeout'**
+  String get errTimeout;
+
+  /// No description provided for @errNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found'**
+  String get errNotFound;
+
+  /// No description provided for @errBadRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad request'**
+  String get errBadRequest;
+
+  /// No description provided for @errValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Validation failed'**
+  String get errValidation;
+
+  /// No description provided for @errPaymentRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment required'**
+  String get errPaymentRequired;
+
+  /// No description provided for @errUnexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected error occurred'**
+  String get errUnexpected;
 }
 
 class _AppLocalizationsDelegate

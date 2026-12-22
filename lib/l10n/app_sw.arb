@@ -718,5 +718,16 @@
   "aboutAjiriwaText": "Ajiriwa ni jukwaa la kazi linalounganisha wanaotafuta kazi na waajiri kote Afrika.",
   "profilePercentComplete": "Wasifu wako umekamilika {percent}%",
   "couldNotOpenUrl": "Imeshindwa kufungua {url}",
-  "statusLine": "Hali: {status}"
+  "statusLine": "Hali: {status}",
+  "errServer": "Hitilafu ya seva",
+  "errNetwork": "Hitilafu ya mtandao",
+  "errCache": "Hitilafu ya hifadhi",
+  "errAuth": "Hitilafu ya kuingia",
+  "errNoInternet": "Huna mtandao",
+  "errTimeout": "Muda wa muunganisho umeisha",
+  "errNotFound": "Haijapatikana",
+  "errBadRequest": "Ombi si sahihi",
+  "errValidation": "Taarifa si sahihi",
+  "errPaymentRequired": "Malipo yanahitajika",
+  "errUnexpected": "Kuna tatizo lisilotarajiwa"
 }

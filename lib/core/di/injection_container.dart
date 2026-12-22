@@ -272,6 +272,7 @@ Future<void> init() async {
     () => ApiClient(
       dio: sl(),
       secureStorage: sl(),
+      languageCode: () => sl<LocaleController>().value.languageCode,
     ),
   );
 

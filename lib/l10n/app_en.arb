@@ -1257,5 +1257,16 @@
         "type": "String"
       }
     }
-  }
+  },
+  "errServer": "Server error",
+  "errNetwork": "Network error",
+  "errCache": "Cache error",
+  "errAuth": "Authentication error",
+  "errNoInternet": "No internet connection",
+  "errTimeout": "Connection timeout",
+  "errNotFound": "Not found",
+  "errBadRequest": "Bad request",
+  "errValidation": "Validation failed",
+  "errPaymentRequired": "Payment required",
+  "errUnexpected": "An unexpected error occurred"
 }

@@ -1,3 +1,4 @@
+import '../l10n/failure_text.dart';
 import 'dart:async';
 
 import 'package:dio/dio.dart';
@@ -29,10 +30,15 @@ class ApiClient {
       StreamController<void>.broadcast();
   static Stream<void> get unauthorizedStream => _unauthorizedController.stream;
 
+  /// The app's language code ('sw' or 'en'), sent with every request so the server can write
+  /// its AI-generated text in it. Null sends nothing.
+  final String Function()? languageCode;
+
   /// Constructor
   ApiClient({
     required this.dio,
     required this.secureStorage,
+    this.languageCode,
   }) {
     dio.options.baseUrl = baseUrl;
     dio.options.headers = {
@@ -48,6 +54,11 @@ class ApiClient {
           final token = await secureStorage.read(key: tokenKey);
           if (token != null) {
             options.headers['Authorization'] = 'Bearer $token';
+          }
+
+          final language = languageCode?.call();
+          if (language != null && language.isNotEmpty) {
+            options.headers['X-App-Language'] = language;
           }
 
           // Add selected candidate ID if not already present in query parameters
@@ -136,7 +147,7 @@ class ApiClient {
         return response.data;
       case 400:
       case 422:
-        String errorMessage = response.statusCode == 400 ? 'Bad request' : 'Validation failed';
+        String errorMessage = response.statusCode == 400 ? FailureText.localize('Bad request') : FailureText.localize('Validation failed');
         if (response.data is Map) {
           if (response.data.containsKey('message')) {
             errorMessage = response.data['message'];
@@ -156,7 +167,7 @@ class ApiClient {
       case 401:
         throw AuthException('Unauthorized');
       case 402:
-        throw ServerException(_bodyMessage(response.data) ?? 'Payment required');
+        throw ServerException(_bodyMessage(response.data) ?? FailureText.localize('Payment required'));
       case 403:
         // The plan-gate answers differ by feature: some send can_upgrade, some an error code.
         final body = response.data;
@@ -164,14 +175,14 @@ class ApiClient {
             (body['can_upgrade'] == true ||
                 const {'subscription required', 'subscription_required'}
                     .contains(body['error']?.toString().toLowerCase()))) {
-          throw FeatureLockedException(_bodyMessage(body) ?? "This isn't included in your current plan.");
+          throw FeatureLockedException(_bodyMessage(body) ?? FailureText.localize("This isn't included in your current plan."));
         }
         throw AuthException('Forbidden');
       case 404:
-        throw ServerException('Not found');
+        throw ServerException(FailureText.localize('Not found'));
       case 500:
       default:
-        throw ServerException(_bodyMessage(response.data) ?? 'Server error');
+        throw ServerException(_bodyMessage(response.data) ?? FailureText.localize('Server error'));
     }
   }
 
@@ -193,14 +204,14 @@ class ApiClient {
     if (error.type == DioExceptionType.connectionTimeout ||
         error.type == DioExceptionType.receiveTimeout ||
         error.type == DioExceptionType.sendTimeout) {
-      return NetworkException('Connection timeout');
+      return NetworkException(FailureText.localize('Connection timeout'));
     } else if (error.type == DioExceptionType.connectionError) {
-      return NetworkException('No internet connection');
+      return NetworkException(FailureText.localize('No internet connection'));
     } else if (error.response != null) {
       try {
         final result = _handleResponse(error.response!);
         if (result == null) return ServerException('Empty response');
-        return ServerException('Server error');
+        return ServerException(FailureText.localize('Server error'));
       } catch (e) {
         if (e is ServerException) return e;
         if (e is AuthException) return e; // includes FeatureLockedException
