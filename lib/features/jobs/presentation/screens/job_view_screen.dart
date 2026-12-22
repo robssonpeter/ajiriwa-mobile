@@ -1,3 +1,4 @@
+import '../../../../core/widgets/sign_in_required.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import '../../domain/utils/job_text.dart';
@@ -59,7 +60,13 @@ class JobViewScreen extends StatelessWidget {
         icon: Icon(job.isSaved ? Icons.bookmark : Icons.bookmark_border),
         onPressed: busy
             ? null
-            : () => context.read<JobBloc>().add(ToggleJobSavedEvent(jobId: job.id, isSaved: job.isSaved)),
+            : () {
+                if (!isSignedIn(context)) {
+                  showSignInRequired(context);
+                  return;
+                }
+                context.read<JobBloc>().add(ToggleJobSavedEvent(jobId: job.id, isSaved: job.isSaved));
+              },
       ),
       IconButton(
         tooltip: context.l10n.shareJob,
@@ -127,7 +134,9 @@ class JobViewScreen extends StatelessWidget {
                                       context, jobState.jobDetails),
                                   const SizedBox(height: 8),
                                   OutlinedButton.icon(
-                                    onPressed: () => context.push(
+                                    onPressed: () => !isSignedIn(context)
+                                        ? showSignInRequired(context)
+                                        : context.push(
                                       AppRouter.cvOptimizationPath,
                                       extra: {
                                         'jobId': jobState.jobDetails.id,

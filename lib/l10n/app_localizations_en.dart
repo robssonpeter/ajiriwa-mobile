@@ -2567,4 +2567,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String interviewInDays(int days) {
     return 'In $days days';
   }
+
+  @override
+  String get sortedForYou => 'Most relevant to you first';
+
+  @override
+  String get signInToContinue => 'Sign in to continue';
+
+  @override
+  String get signInToContinueMessage =>
+      'Create a free account or sign in to apply for jobs, save them and set alerts.';
+
+  @override
+  String get browseWithoutSignIn => 'Browse jobs without signing in';
+
+  @override
+  String get signInToApply => 'Sign in to apply';
 }

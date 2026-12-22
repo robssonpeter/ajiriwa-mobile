@@ -4639,6 +4639,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In {days} days'**
   String interviewInDays(int days);
+
+  /// No description provided for @sortedForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Most relevant to you first'**
+  String get sortedForYou;
+
+  /// No description provided for @signInToContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue'**
+  String get signInToContinue;
+
+  /// No description provided for @signInToContinueMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a free account or sign in to apply for jobs, save them and set alerts.'**
+  String get signInToContinueMessage;
+
+  /// No description provided for @browseWithoutSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse jobs without signing in'**
+  String get browseWithoutSignIn;
+
+  /// No description provided for @signInToApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to apply'**
+  String get signInToApply;
 }
 
 class _AppLocalizationsDelegate

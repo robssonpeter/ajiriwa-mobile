@@ -763,5 +763,10 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sortedForYou": "Zinazokufaa zaidi kwanza",
+  "signInToContinue": "Ingia ili uendelee",
+  "signInToContinueMessage": "Fungua akaunti bila malipo au ingia ili uombe kazi, uzihifadhi na uweke arifa.",
+  "browseWithoutSignIn": "Angalia kazi bila kuingia",
+  "signInToApply": "Ingia ili uombe"
 }
