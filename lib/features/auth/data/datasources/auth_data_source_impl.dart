@@ -1,3 +1,4 @@
+import '../google_sign_in_setup.dart';
 import '../../../jobs/data/jobs_cache.dart';
 import 'dart:convert';
 
@@ -128,6 +129,8 @@ class AuthDataSourceImpl implements AuthDataSource {
   @override
   Future<UserModel> loginWithGoogle() async {
     try {
+      // 7.x will not sign anyone in before it has been initialised with the server client id
+      await GoogleSignInSetup.ensureInitialized();
       // Sign out first to force the account picker every time
       await GoogleSignIn.instance.signOut();
       final account = await GoogleSignIn.instance.authenticate();
@@ -141,7 +144,6 @@ class AuthDataSourceImpl implements AuthDataSource {
         provider: 'google',
         idToken: idToken,
         name: account.displayName,
-        email: account.email,
       );
     } on AuthException {
       rethrow;
@@ -181,7 +183,6 @@ class AuthDataSourceImpl implements AuthDataSource {
         provider: 'apple',
         idToken: identityToken,
         name: name,
-        email: credential.email,
       );
     } on AuthException {
       rethrow;
@@ -201,7 +202,6 @@ class AuthDataSourceImpl implements AuthDataSource {
     required String provider,
     required String idToken,
     String? name,
-    String? email,
   }) async {
     final response = await apiClient.post(
       '/auth/social',
@@ -209,7 +209,6 @@ class AuthDataSourceImpl implements AuthDataSource {
         'provider': provider,
         'id_token': idToken,
         if (name != null) 'name': name,
-        if (email != null) 'email': email,
       },
       headers: {'Accept': 'application/json'},
     );
