@@ -5569,6 +5569,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Year started'**
   String get cvaYearStarted;
+
+  /// No description provided for @cvaDesignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a design'**
+  String get cvaDesignTitle;
+
+  /// No description provided for @cvaDesignHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a design and a colour for your CV. You can change them later.'**
+  String get cvaDesignHint;
+
+  /// No description provided for @cvaDesignDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get cvaDesignDone;
+
+  /// No description provided for @cvColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get cvColour;
+
+  /// No description provided for @cvThemeSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your choice. Please try again.'**
+  String get cvThemeSaveFailed;
+
+  /// No description provided for @cvaSaveAndDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and choose a design'**
+  String get cvaSaveAndDesign;
 }
 
 class _AppLocalizationsDelegate

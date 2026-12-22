@@ -113,6 +113,7 @@ class AppRouter {
   static const String resumeEditAwardsPath = '/resume/edit/awards';
   static const String resumeEditReferencePath = '/resume/edit/reference';
   static const String resumeViewPath = '/resume/view';
+  static const String resumeDesignPath = '/resume/design';
 
   // Settings route paths
   static const String notificationSettingsPath = '/settings/notifications';
@@ -337,6 +338,16 @@ class AppRouter {
               return BlocProvider(
                 create: (context) => di.sl<ResumeBloc>(),
                 child: const ResumeViewScreen(),
+              );
+            },
+          ),
+          // Right after the CV assistant saved a CV: pick its template and colour
+          GoRoute(
+            path: resumeDesignPath,
+            builder: (context, state) {
+              return BlocProvider(
+                create: (context) => di.sl<ResumeBloc>(),
+                child: const ResumeViewScreen(designMode: true),
               );
             },
           ),
