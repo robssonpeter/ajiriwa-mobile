@@ -831,5 +831,121 @@
   "cvaGoToDashboard": "Nenda kwenye dashibodi",
   "cvaSaveFailed": "Hatukuweza kuhifadhi CV yako. Tafadhali jaribu tena.",
   "cvaBuildFailed": "Hatukuweza kuandika CV yako sasa hivi. Tafadhali jaribu tena.",
-  "makeCvBadge": "Tunakuandikia"
+  "makeCvBadge": "Tunakuandikia",
+  "myAssessments": "Majaribio Yangu",
+  "assessmentsToDo": "Ya kufanya",
+  "assessmentsDone": "Yaliyokamilika",
+  "assessmentsMissed": "Yaliyopita muda",
+  "noAssessmentsTitle": "Bado huna jaribio",
+  "noAssessmentsMessage": "Mwajiri akikutumia jaribio lenye muda, litaonekana hapa.",
+  "assessmentContinue": "Endelea",
+  "assessmentStart": "Anza jaribio",
+  "assessmentQuestionsCount": "Maswali {count}",
+  "assessmentMinutes": "Dakika {minutes}",
+  "assessmentPassMark": "Alama ya kufaulu: {percent}%",
+  "assessmentDueBy": "Likamilishe kabla ya {date}",
+  "assessmentInstructionsTitle": "Kabla ya kuanza",
+  "assessmentRulesTitle": "Jinsi inavyofanya kazi",
+  "assessmentRuleTimer": "Saa inaanza ukigusa Anza na haiwezi kusimamishwa, hata ukifunga programu.",
+  "assessmentRuleLeave": "Kutoka kwenye programu wakati wa jaribio kunarekodiwa na kuonyeshwa kwa mwajiri. Mara nyingi sana huhitimisha jaribio.",
+  "assessmentRuleSaved": "Majibu yako huhifadhiwa unapoendelea.",
+  "assessmentStartFailed": "Hatukuweza kuanza jaribio. Angalia mtandao wako kisha ujaribu tena.",
+  "assessmentQuestionOf": "Swali {current} kati ya {total}",
+  "assessmentRequired": "Lazima",
+  "assessmentPoints": "Alama {points}",
+  "assessmentTypeAnswer": "Andika jibu lako",
+  "assessmentFileNotSupported": "Majibu ya faili hayawezi kutolewa kwenye programu. Unaweza kuruka swali hili.",
+  "assessmentPrevious": "Lililopita",
+  "assessmentNext": "Linalofuata",
+  "assessmentSubmit": "Wasilisha",
+  "assessmentSubmitTitle": "Kuwasilisha majibu yako?",
+  "assessmentSubmitAnswered": "Umejibu maswali {answered} kati ya {total}. Huwezi kuyabadilisha baada ya kuwasilisha.",
+  "assessmentSubmitMissing": "Maswali {missing} ya lazima bado hayajajibiwa.",
+  "assessmentKeepGoing": "Endelea kujibu",
+  "assessmentSubmitting": "Inawasilisha majibu yako…",
+  "assessmentSubmitFailed": "Hatukuweza kuwasilisha. Angalia mtandao wako kisha ujaribu tena. Muda wako bado unaenda.",
+  "assessmentLeaveTitle": "Kuondoka kwenye jaribio?",
+  "assessmentLeaveMessage": "Saa inaendelea na kuondoka kunarekodiwa. Unaweza kurudi kupitia Majaribio Yangu.",
+  "assessmentLeave": "Ondoka",
+  "assessmentSubmittedTitle": "Jaribio limewasilishwa",
+  "assessmentSubmittedMessage": "Mwajiri ataona majibu yako.",
+  "assessmentTimeUp": "Muda umeisha. Majibu yako yamewasilishwa.",
+  "assessmentEndedLeaving": "Jaribio limekatishwa kwa sababu uliondoka kwenye programu mara nyingi sana. Majibu yako yamewasilishwa.",
+  "assessmentScore": "Alama yako: {percent}%",
+  "assessmentPassed": "Umefaulu",
+  "assessmentNotPassed": "Hukufikia alama ya kufaulu",
+  "assessmentBackToList": "Rudi kwenye majaribio yangu",
+  "assessmentStatusPending": "Halijaanza",
+  "assessmentStatusInProgress": "Linaendelea",
+  "assessmentStatusExpired": "Limepita muda",
+  "assessmentStatusCompleted": "Limewasilishwa",
+  "@assessmentQuestionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentPassMark": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentDueBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@assessmentQuestionOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentSubmitAnswered": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentSubmitMissing": {
+    "placeholders": {
+      "missing": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentScore": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
 }

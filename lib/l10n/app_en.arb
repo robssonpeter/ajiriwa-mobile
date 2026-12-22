@@ -1370,5 +1370,121 @@
   "cvaGoToDashboard": "Go to my dashboard",
   "cvaSaveFailed": "We couldn't save your CV. Please try again.",
   "cvaBuildFailed": "We couldn't write your CV just now. Please try again.",
-  "makeCvBadge": "We write it for you"
+  "makeCvBadge": "We write it for you",
+  "myAssessments": "My Assessments",
+  "assessmentsToDo": "To do",
+  "assessmentsDone": "Done",
+  "assessmentsMissed": "Expired",
+  "noAssessmentsTitle": "No assessments yet",
+  "noAssessmentsMessage": "When an employer sends you a timed assessment, it will show up here.",
+  "assessmentContinue": "Continue",
+  "assessmentStart": "Start assessment",
+  "assessmentQuestionsCount": "{count} questions",
+  "assessmentMinutes": "{minutes} minutes",
+  "assessmentPassMark": "Pass mark: {percent}%",
+  "assessmentDueBy": "Complete it by {date}",
+  "assessmentInstructionsTitle": "Before you start",
+  "assessmentRulesTitle": "How it works",
+  "assessmentRuleTimer": "The clock starts when you tap Start and cannot be paused, even if you close the app.",
+  "assessmentRuleLeave": "Leaving the app during the test is recorded and shown to the employer. Too many times ends the test.",
+  "assessmentRuleSaved": "Your answers are saved as you go.",
+  "assessmentStartFailed": "We couldn't start the assessment. Check your connection and try again.",
+  "assessmentQuestionOf": "Question {current} of {total}",
+  "assessmentRequired": "Required",
+  "assessmentPoints": "{points} pts",
+  "assessmentTypeAnswer": "Type your answer",
+  "assessmentFileNotSupported": "File answers can't be given in the app. You can skip this question.",
+  "assessmentPrevious": "Previous",
+  "assessmentNext": "Next",
+  "assessmentSubmit": "Submit",
+  "assessmentSubmitTitle": "Submit your answers?",
+  "assessmentSubmitAnswered": "You answered {answered} of {total} questions. You can't change them after submitting.",
+  "assessmentSubmitMissing": "{missing} required questions have no answer yet.",
+  "assessmentKeepGoing": "Keep going",
+  "assessmentSubmitting": "Submitting your answers…",
+  "assessmentSubmitFailed": "We couldn't submit. Check your connection and try again. Your time is still running.",
+  "assessmentLeaveTitle": "Leave the test?",
+  "assessmentLeaveMessage": "The clock keeps running and leaving is recorded. You can come back to it from My Assessments.",
+  "assessmentLeave": "Leave",
+  "assessmentSubmittedTitle": "Assessment submitted",
+  "assessmentSubmittedMessage": "The employer will see your answers.",
+  "assessmentTimeUp": "Time is up. Your answers were submitted.",
+  "assessmentEndedLeaving": "The test was ended because you left the app too many times. Your answers were submitted.",
+  "assessmentScore": "Your score: {percent}%",
+  "assessmentPassed": "You passed",
+  "assessmentNotPassed": "You did not reach the pass mark",
+  "assessmentBackToList": "Back to my assessments",
+  "assessmentStatusPending": "Not started",
+  "assessmentStatusInProgress": "In progress",
+  "assessmentStatusExpired": "Expired",
+  "assessmentStatusCompleted": "Submitted",
+  "@assessmentQuestionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentPassMark": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentDueBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@assessmentQuestionOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentSubmitAnswered": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentSubmitMissing": {
+    "placeholders": {
+      "missing": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentScore": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -5047,6 +5047,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We write it for you'**
   String get makeCvBadge;
+
+  /// No description provided for @myAssessments.
+  ///
+  /// In en, this message translates to:
+  /// **'My Assessments'**
+  String get myAssessments;
+
+  /// No description provided for @assessmentsToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get assessmentsToDo;
+
+  /// No description provided for @assessmentsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get assessmentsDone;
+
+  /// No description provided for @assessmentsMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get assessmentsMissed;
+
+  /// No description provided for @noAssessmentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No assessments yet'**
+  String get noAssessmentsTitle;
+
+  /// No description provided for @noAssessmentsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'When an employer sends you a timed assessment, it will show up here.'**
+  String get noAssessmentsMessage;
+
+  /// No description provided for @assessmentContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get assessmentContinue;
+
+  /// No description provided for @assessmentStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start assessment'**
+  String get assessmentStart;
+
+  /// No description provided for @assessmentQuestionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions'**
+  String assessmentQuestionsCount(int count);
+
+  /// No description provided for @assessmentMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes'**
+  String assessmentMinutes(int minutes);
+
+  /// No description provided for @assessmentPassMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass mark: {percent}%'**
+  String assessmentPassMark(int percent);
+
+  /// No description provided for @assessmentDueBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete it by {date}'**
+  String assessmentDueBy(String date);
+
+  /// No description provided for @assessmentInstructionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you start'**
+  String get assessmentInstructionsTitle;
+
+  /// No description provided for @assessmentRulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get assessmentRulesTitle;
+
+  /// No description provided for @assessmentRuleTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'The clock starts when you tap Start and cannot be paused, even if you close the app.'**
+  String get assessmentRuleTimer;
+
+  /// No description provided for @assessmentRuleLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving the app during the test is recorded and shown to the employer. Too many times ends the test.'**
+  String get assessmentRuleLeave;
+
+  /// No description provided for @assessmentRuleSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are saved as you go.'**
+  String get assessmentRuleSaved;
+
+  /// No description provided for @assessmentStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t start the assessment. Check your connection and try again.'**
+  String get assessmentStartFailed;
+
+  /// No description provided for @assessmentQuestionOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {current} of {total}'**
+  String assessmentQuestionOf(int current, int total);
+
+  /// No description provided for @assessmentRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get assessmentRequired;
+
+  /// No description provided for @assessmentPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} pts'**
+  String assessmentPoints(int points);
+
+  /// No description provided for @assessmentTypeAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your answer'**
+  String get assessmentTypeAnswer;
+
+  /// No description provided for @assessmentFileNotSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'File answers can\'t be given in the app. You can skip this question.'**
+  String get assessmentFileNotSupported;
+
+  /// No description provided for @assessmentPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get assessmentPrevious;
+
+  /// No description provided for @assessmentNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get assessmentNext;
+
+  /// No description provided for @assessmentSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get assessmentSubmit;
+
+  /// No description provided for @assessmentSubmitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit your answers?'**
+  String get assessmentSubmitTitle;
+
+  /// No description provided for @assessmentSubmitAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'You answered {answered} of {total} questions. You can\'t change them after submitting.'**
+  String assessmentSubmitAnswered(int answered, int total);
+
+  /// No description provided for @assessmentSubmitMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{missing} required questions have no answer yet.'**
+  String assessmentSubmitMissing(int missing);
+
+  /// No description provided for @assessmentKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get assessmentKeepGoing;
+
+  /// No description provided for @assessmentSubmitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting your answers…'**
+  String get assessmentSubmitting;
+
+  /// No description provided for @assessmentSubmitFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t submit. Check your connection and try again. Your time is still running.'**
+  String get assessmentSubmitFailed;
+
+  /// No description provided for @assessmentLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the test?'**
+  String get assessmentLeaveTitle;
+
+  /// No description provided for @assessmentLeaveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The clock keeps running and leaving is recorded. You can come back to it from My Assessments.'**
+  String get assessmentLeaveMessage;
+
+  /// No description provided for @assessmentLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get assessmentLeave;
+
+  /// No description provided for @assessmentSubmittedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment submitted'**
+  String get assessmentSubmittedTitle;
+
+  /// No description provided for @assessmentSubmittedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The employer will see your answers.'**
+  String get assessmentSubmittedMessage;
+
+  /// No description provided for @assessmentTimeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is up. Your answers were submitted.'**
+  String get assessmentTimeUp;
+
+  /// No description provided for @assessmentEndedLeaving.
+  ///
+  /// In en, this message translates to:
+  /// **'The test was ended because you left the app too many times. Your answers were submitted.'**
+  String get assessmentEndedLeaving;
+
+  /// No description provided for @assessmentScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Your score: {percent}%'**
+  String assessmentScore(int percent);
+
+  /// No description provided for @assessmentPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'You passed'**
+  String get assessmentPassed;
+
+  /// No description provided for @assessmentNotPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'You did not reach the pass mark'**
+  String get assessmentNotPassed;
+
+  /// No description provided for @assessmentBackToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to my assessments'**
+  String get assessmentBackToList;
+
+  /// No description provided for @assessmentStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get assessmentStatusPending;
+
+  /// No description provided for @assessmentStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get assessmentStatusInProgress;
+
+  /// No description provided for @assessmentStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get assessmentStatusExpired;
+
+  /// No description provided for @assessmentStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get assessmentStatusCompleted;
 }
 
 class _AppLocalizationsDelegate

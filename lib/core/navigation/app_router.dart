@@ -1,3 +1,5 @@
+import '../../features/assessments/presentation/assessment_take_screen.dart';
+import '../../features/assessments/presentation/assessments_screen.dart';
 import '../../features/cv_assistant/presentation/cv_assistant_screen.dart';
 import 'guest_access.dart';
 import 'package:flutter/material.dart';
@@ -92,6 +94,7 @@ class AppRouter {
   static const String jobViewPath = '/job/:slug';
   static const String applicationsPath = '/applications';
   static const String interviewsPath = '/interviews';
+  static const String assessmentsPath = '/assessments';
   static const String applicationViewPath = '/application/:id';
   static const String savedJobsPath = '/saved-jobs';
   static const String profilePath = '/profile';
@@ -449,6 +452,15 @@ class AppRouter {
                 child: CvUploadScreen(candidateId: candidateId),
               );
             },
+          ),
+          // Timed assessments are full-screen, outside the tab bar, so nothing pulls the person away.
+          GoRoute(
+            path: assessmentsPath,
+            builder: (context, state) => const AssessmentsScreen(),
+          ),
+          GoRoute(
+            path: '$assessmentsPath/:token',
+            builder: (context, state) => AssessmentTakeScreen(token: state.pathParameters['token']!),
           ),
           GoRoute(
             path: onboardingAssistantPath,
