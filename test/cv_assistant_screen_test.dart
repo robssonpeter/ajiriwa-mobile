@@ -82,7 +82,7 @@ void main() {
     await open(tester);
 
     expect(find.text('Asha'), findsOneWidget);
-    expect(find.text('Juma Hassan'), findsOneWidget);
+    expect(find.text('Hassan'), findsOneWidget, reason: 'the last name is the last word; Juma is the middle name');
     expect(find.text('asha@example.com'), findsOneWidget);
   });
 

@@ -1,6 +1,22 @@
 /// What the person tells the CV assistant: the facts it will turn into a written CV.
+/// Splits a full name into first, middle and last: "James Simon Test" is James / Simon / Test.
+({String first, String middle, String last}) splitFullName(String fullName) {
+  final parts =
+      fullName.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+  if (parts.isEmpty) return (first: '', middle: '', last: '');
+  if (parts.length == 1) return (first: parts.first, middle: '', last: '');
+  if (parts.length == 2)
+    return (first: parts.first, middle: '', last: parts.last);
+  return (
+    first: parts.first,
+    middle: parts.sublist(1, parts.length - 1).join(' '),
+    last: parts.last
+  );
+}
+
 class CvDraft {
   String firstName;
+  String middleName;
   String lastName;
   String email;
   String phone;
@@ -14,6 +30,7 @@ class CvDraft {
 
   CvDraft({
     this.firstName = '',
+    this.middleName = '',
     this.lastName = '',
     this.email = '',
     this.phone = '',
@@ -33,13 +50,15 @@ class CvDraft {
   bool get hasEnough =>
       firstName.trim().isNotEmpty &&
       lastName.trim().isNotEmpty &&
-      (experiences.any((e) => !e.isEmpty) || education.any((e) => !e.isEmpty) || skills.isNotEmpty);
+      (experiences.any((e) => !e.isEmpty) ||
+          education.any((e) => !e.isEmpty) ||
+          skills.isNotEmpty);
 
   /// The `form_data` the server's CV writer takes (the same shape the website's wizard sends).
   Map<String, dynamic> toFormData() => {
         'personal': {
           'first_name': firstName.trim(),
-          'middle_name': '',
+          'middle_name': middleName.trim(),
           'last_name': lastName.trim(),
           'email': email.trim(),
           'phone': phone.trim(),
@@ -49,10 +68,20 @@ class CvDraft {
           'marital_status': '',
         },
         'career_objective': careerObjective.trim(),
-        'experience': [for (final e in experiences) if (!e.isEmpty) e.toJson()],
-        'education': [for (final e in education) if (!e.isEmpty) e.toJson()],
-        'skills': [for (final s in skills) {'name': s, 'rating': 3}],
-        'languages': [for (final l in languages) {'name': l, 'rating': 3}],
+        'experience': [
+          for (final e in experiences)
+            if (!e.isEmpty) e.toJson()
+        ],
+        'education': [
+          for (final e in education)
+            if (!e.isEmpty) e.toJson()
+        ],
+        'skills': [
+          for (final s in skills) {'name': s, 'rating': 3}
+        ],
+        'languages': [
+          for (final l in languages) {'name': l, 'rating': 3}
+        ],
         'referees': <Map<String, dynamic>>[],
       };
 }
@@ -76,7 +105,10 @@ class ExperienceEntry {
     this.description = '',
   });
 
-  bool get isEmpty => company.trim().isEmpty && title.trim().isEmpty && description.trim().isEmpty;
+  bool get isEmpty =>
+      company.trim().isEmpty &&
+      title.trim().isEmpty &&
+      description.trim().isEmpty;
 
   Map<String, dynamic> toJson() => {
         'company': company.trim(),
@@ -120,29 +152,48 @@ class WrittenCv {
   final Map<String, dynamic> data;
   const WrittenCv(this.data);
 
-  Map<String, dynamic> get _personal => Map<String, dynamic>.from((data['personal'] as Map?) ?? const {});
+  Map<String, dynamic> get _personal =>
+      Map<String, dynamic>.from((data['personal'] as Map?) ?? const {});
 
-  String get name => [_personal['first_name'], _personal['last_name']].where((p) => p != null && '$p'.trim().isNotEmpty).join(' ');
+  String get name => [_personal['first_name'], _personal['last_name']]
+      .where((p) => p != null && '$p'.trim().isNotEmpty)
+      .join(' ');
   String get title => '${_personal['professional_title'] ?? ''}'.trim();
   String get objective => '${data['career_objective'] ?? ''}'.trim();
 
-  List<WrittenJob> get jobs => _list('experiences').map((j) => WrittenJob(
-        title: '${j['title'] ?? ''}'.trim(),
-        company: '${j['company'] ?? ''}'.trim(),
-        description: '${j['description'] ?? ''}'.trim(),
-      )).toList();
+  List<WrittenJob> get jobs => _list('experiences')
+      .map((j) => WrittenJob(
+            title: '${j['title'] ?? ''}'.trim(),
+            company: '${j['company'] ?? ''}'.trim(),
+            description: '${j['description'] ?? ''}'.trim(),
+          ))
+      .toList();
 
   List<String> get education => _list('education')
-      .map((e) => ['${e['degree_title'] ?? ''}'.trim(), '${e['institute'] ?? ''}'.trim()].where((p) => p.isNotEmpty).join(' · '))
+      .map((e) => [
+            '${e['degree_title'] ?? ''}'.trim(),
+            '${e['institute'] ?? ''}'.trim()
+          ].where((p) => p.isNotEmpty).join(' · '))
       .where((line) => line.isNotEmpty)
       .toList();
 
-  List<String> get skills => _list('skills').map((s) => '${s['name'] ?? ''}'.trim()).where((s) => s.isNotEmpty).toList();
-  List<String> get languages => _list('languages').map((s) => '${s['name'] ?? ''}'.trim()).where((s) => s.isNotEmpty).toList();
+  List<String> get skills => _list('skills')
+      .map((s) => '${s['name'] ?? ''}'.trim())
+      .where((s) => s.isNotEmpty)
+      .toList();
+  List<String> get languages => _list('languages')
+      .map((s) => '${s['name'] ?? ''}'.trim())
+      .where((s) => s.isNotEmpty)
+      .toList();
 
   List<Map<String, dynamic>> _list(String key) {
     final value = data[key];
-    return value is List ? [for (final item in value) if (item is Map) Map<String, dynamic>.from(item)] : const [];
+    return value is List
+        ? [
+            for (final item in value)
+              if (item is Map) Map<String, dynamic>.from(item)
+          ]
+        : const [];
   }
 }
 
@@ -150,7 +201,8 @@ class WrittenJob {
   final String title;
   final String company;
   final String description;
-  const WrittenJob({required this.title, required this.company, required this.description});
+  const WrittenJob(
+      {required this.title, required this.company, required this.description});
 }
 
 /// One round of the writer: the CV so far, and up to a few questions that would improve it.
@@ -159,10 +211,12 @@ class CvBuildResult {
   final List<String> questions;
   final int round;
 
-  const CvBuildResult({required this.cv, required this.questions, required this.round});
+  const CvBuildResult(
+      {required this.cv, required this.questions, required this.round});
 
   factory CvBuildResult.fromJson(Map<String, dynamic> json) => CvBuildResult(
-        cv: WrittenCv(Map<String, dynamic>.from((json['data'] as Map?) ?? const {})),
+        cv: WrittenCv(
+            Map<String, dynamic>.from((json['data'] as Map?) ?? const {})),
         questions: [
           for (final q in (json['clarifications'] as List?) ?? const [])
             if (q is String && q.trim().isNotEmpty) q.trim(),

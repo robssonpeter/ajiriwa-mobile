@@ -92,6 +92,29 @@ void main() {
     });
   });
 
+  group('splitFullName', () {
+    test('three names keep the middle one', () {
+      final n = splitFullName('James Simon Test');
+      expect((n.first, n.middle, n.last), ('James', 'Simon', 'Test'));
+    });
+
+    test('two names and one name', () {
+      expect(splitFullName('Asha Juma').last, 'Juma');
+      expect(splitFullName('Asha Juma').middle, '');
+      expect(splitFullName('Asha').last, '');
+      expect(splitFullName('  ').first, '');
+    });
+
+    test('more than three names: first, the ones between, last', () {
+      final n = splitFullName('Asha Binti Juma Hassan');
+      expect((n.first, n.middle, n.last), ('Asha', 'Binti Juma', 'Hassan'));
+    });
+
+    test('the middle name is sent to the writer', () {
+      expect(CvDraft(firstName: 'James', middleName: 'Simon', lastName: 'Test').toFormData()['personal']['middle_name'], 'Simon');
+    });
+  });
+
   group('CvBuildResult', () {
     test('reads the CV and at most three questions', () {
       final result = CvBuildResult.fromJson(written(questions: ['a?', 'b?', 'c?', 'd?', '  ']));

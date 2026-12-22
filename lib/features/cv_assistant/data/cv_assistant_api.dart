@@ -38,7 +38,12 @@ class CvAssistantApi {
   Future<CvSaveResult> save(int candidateId, WrittenCv cv) async {
     final response = await apiClient.post(
       '/cv-assistant/save',
-      data: {'cv_data': cv.data, 'candidate_id': candidateId, 'from_assistant': true, 'cv_generated_by': 'platform_ai'},
+      data: {
+        'cv_data': cv.data,
+        'candidate_id': candidateId,
+        'from_assistant': true,
+        'cv_generated_by': 'platform_ai'
+      },
     );
     final isDraft = response is Map && response['is_assistant_draft'] == true;
     return CvSaveResult(isDraft: isDraft);
