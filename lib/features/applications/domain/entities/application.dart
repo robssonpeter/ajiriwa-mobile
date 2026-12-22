@@ -37,6 +37,9 @@ class Application extends Equatable {
   /// Sent by Auto-Apply rather than by the user.
   final bool autoApplied;
 
+  /// The company's logo, when it has one.
+  final String? companyLogoUrl;
+
   /// A saved draft rather than a submitted application.
   bool get isDraft => applicationStatus == 'Drafted';
 
@@ -54,6 +57,7 @@ class Application extends Equatable {
     this.jobSlug,
     this.jobOpen,
     this.autoApplied = false,
+    this.companyLogoUrl,
   });
 
   @override
@@ -70,5 +74,6 @@ class Application extends Equatable {
     jobSlug,
     jobOpen,
     autoApplied,
+    companyLogoUrl,
   ];
 }
