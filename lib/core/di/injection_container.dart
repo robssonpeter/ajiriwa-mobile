@@ -1,3 +1,4 @@
+import '../l10n/locale_controller.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
@@ -276,6 +277,7 @@ Future<void> init() async {
 
   sl.registerLazySingleton(() => PushService(apiClient: sl()));
   sl.registerLazySingleton(() => ThemeController());
+  sl.registerLazySingleton(() => LocaleController());
   sl.registerLazySingleton(() => AppConfig(apiClient: sl()));
   sl.registerLazySingleton(() => PaymentsApi(apiClient: sl()));
   sl.registerLazySingleton(() => NotificationPreferencesApi(apiClient: sl()));

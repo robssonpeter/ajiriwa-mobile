@@ -1,3 +1,5 @@
+import '../../../../core/widgets/language_choice.dart';
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -28,7 +30,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           final user = state.user;
           return Scaffold(
             appBar: AppBar(
-              title: const Text('My Profile'),
+              title: Text(context.l10n.myProfile),
             ),
             body: SingleChildScrollView(
               padding: const EdgeInsets.all(16.0),
@@ -39,24 +41,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   const SizedBox(height: 24),
                   if (user.candidates != null &&
                       user.candidates!.length > 1) ...[
-                    _buildSectionHeader('Switch Profile'),
+                    _buildSectionHeader(context.l10n.switchProfile),
                     const SizedBox(height: 16),
                     _buildProfileSwitcher(context, user),
                     const SizedBox(height: 24),
                   ],
-                  _buildSectionHeader('My Resume'),
+                  _buildSectionHeader(context.l10n.myResume),
                   const SizedBox(height: 12),
                   _buildResumeCard(context),
                   const SizedBox(height: 24),
-                  _buildSectionHeader('Job Search'),
+                  _buildSectionHeader(context.l10n.jobSearch),
                   const SizedBox(height: 12),
                   _buildJobSearchCard(context),
                   const SizedBox(height: 24),
-                  _buildSectionHeader('Account'),
+                  _buildSectionHeader(context.l10n.account),
                   const SizedBox(height: 12),
                   _buildAccountOptions(context),
                   const SizedBox(height: 24),
-                  _buildSectionHeader('Support'),
+                  _buildSectionHeader(context.l10n.support),
                   const SizedBox(height: 12),
                   _buildSupportOptions(context),
                   const SizedBox(height: 32),
@@ -64,7 +66,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     width: double.infinity,
                     child: OutlinedButton.icon(
                       icon: const Icon(Icons.logout),
-                      label: const Text('Log out'),
+                      label: Text(context.l10n.logOut),
                       onPressed: () => _showLogoutConfirmationDialog(context),
                     ),
                   ),
@@ -75,13 +77,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
           );
         } else if (state is AuthLoading) {
           return Scaffold(
-            appBar: AppBar(title: const Text('My Profile')),
+            appBar: AppBar(title: Text(context.l10n.myProfile)),
             body: _buildProfileSkeleton(),
           );
         } else {
           Future.microtask(() => context.goNamed(AppRouter.login));
           return Scaffold(
-            appBar: AppBar(title: const Text('My Profile')),
+            appBar: AppBar(title: Text(context.l10n.myProfile)),
             body: _buildProfileSkeleton(),
           );
         }
@@ -139,7 +141,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           OutlinedButton.icon(
             style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
             icon: const Icon(Icons.edit_outlined, size: 18),
-            label: const Text('Edit Profile'),
+            label: Text(context.l10n.editProfile),
             onPressed: () => context.pushNamed(AppRouter.resumeEditPersonal),
           ),
         ],
@@ -245,17 +247,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return _menuCard([
       _menuTile(
         icon: Icons.description_outlined,
-        title: 'View Resume',
+        title: context.l10n.viewResume,
         onTap: () => context.pushNamed(AppRouter.resumeView),
       ),
       _menuTile(
         icon: Icons.edit_outlined,
-        title: 'Edit Resume',
+        title: context.l10n.editResume,
         onTap: () => context.pushNamed(AppRouter.resumeEdit),
       ),
       _menuTile(
         icon: Icons.upload_file_outlined,
-        title: 'Upload Documents',
+        title: context.l10n.uploadDocuments,
         onTap: () => context.pushNamed(AppRouter.resumeEditAwards),
       ),
     ]);
@@ -265,43 +267,54 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return _menuCard([
       _menuTile(
         icon: Icons.auto_awesome_outlined,
-        title: 'Auto-Apply',
-        subtitle: 'Apply to matching jobs automatically',
+        title: context.l10n.autoApply,
+        subtitle: context.l10n.autoApplySubtitle,
         onTap: () => context.pushNamed(AppRouter.autoApply),
       ),
       _menuTile(
         icon: Icons.notifications_active_outlined,
-        title: 'Job Alerts',
-        subtitle: 'Get notified about matching jobs',
+        title: context.l10n.jobAlerts,
+        subtitle: context.l10n.jobAlertsSubtitle,
         onTap: () => context.pushNamed(AppRouter.jobAlerts),
       ),
     ]);
   }
 
   Widget _buildAccountOptions(BuildContext context) {
+    final language = sl<LocaleController>();
+
     return _menuCard([
       _menuTile(
+        icon: Icons.translate,
+        title: context.l10n.language,
+        subtitle: language.value.languageCode == 'sw' ? 'Kiswahili' : 'English',
+        onTap: () async {
+          await _showLanguageSheet(context);
+          if (mounted) setState(() {});
+        },
+      ),
+      _menuTile(
         icon: Icons.person_outline,
-        title: 'Personal Information',
+        title: context.l10n.personalInformation,
         onTap: () => context.pushNamed(AppRouter.resumeEditPersonal),
       ),
       _menuTile(
         icon: Icons.lock_outline,
-        title: 'Change Password',
+        title: context.l10n.changePassword,
         onTap: () => context.pushNamed(AppRouter.changePassword),
       ),
       _menuTile(
         icon: Icons.notifications_none,
-        title: 'Notification Settings',
+        title: context.l10n.notificationSettings,
         onTap: () => context.pushNamed(AppRouter.notificationSettings),
       ),
       _menuTile(
         icon: Icons.brightness_6_outlined,
-        title: 'Appearance',
+        title: context.l10n.appearance,
         subtitle: switch (sl<ThemeController>().value) {
-          ThemeMode.light => 'Light',
-          ThemeMode.dark => 'Dark',
-          ThemeMode.system => 'Match my phone',
+          ThemeMode.light => context.l10n.appearanceLight,
+          ThemeMode.dark => context.l10n.appearanceDark,
+          ThemeMode.system => context.l10n.appearanceSystem,
         },
         onTap: () async {
           await _showAppearanceSheet(context);
@@ -309,6 +322,38 @@ class _ProfileScreenState extends State<ProfileScreen> {
         },
       ),
     ]);
+  }
+
+  Future<void> _showLanguageSheet(BuildContext context) {
+    final controller = sl<LocaleController>();
+
+    return showModalBottomSheet<void>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(8, 0, 8, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text('${context.l10n.language} / Language', style: Theme.of(ctx).textTheme.titleMedium),
+                ),
+              ),
+              LanguageOptions(
+                selected: controller.value,
+                onSelected: (locale) async {
+                  await controller.set(locale);
+                  if (ctx.mounted) Navigator.pop(ctx);
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Future<void> _showAppearanceSheet(BuildContext context) {
@@ -327,14 +372,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                   child: Align(
                     alignment: Alignment.centerLeft,
-                    child: Text('Appearance',
+                    child: Text(context.l10n.appearance,
                         style: Theme.of(ctx).textTheme.titleMedium),
                   ),
                 ),
-                for (final option in const [
-                  (ThemeMode.system, 'Match my phone', Icons.smartphone),
-                  (ThemeMode.light, 'Light', Icons.light_mode_outlined),
-                  (ThemeMode.dark, 'Dark', Icons.dark_mode_outlined),
+                for (final option in [
+                  (ThemeMode.system, context.l10n.appearanceSystem, Icons.smartphone),
+                  (ThemeMode.light, context.l10n.appearanceLight, Icons.light_mode_outlined),
+                  (ThemeMode.dark, context.l10n.appearanceDark, Icons.dark_mode_outlined),
                 ])
                   RadioListTile<ThemeMode>(
                     value: option.$1,
@@ -360,17 +405,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return _menuCard([
       _menuTile(
         icon: Icons.help_outline,
-        title: 'Help Center',
+        title: context.l10n.helpCenter,
         onTap: () => _launchUrl('https://ajiriwa.net/help'),
       ),
       _menuTile(
         icon: Icons.mail_outline,
-        title: 'Contact Support',
+        title: context.l10n.contactSupport,
         onTap: () => _launchUrl('mailto:support@ajiriwa.net'),
       ),
       _menuTile(
         icon: Icons.info_outline,
-        title: 'About Ajiriwa',
+        title: context.l10n.aboutAjiriwa,
         onTap: () => _showAboutDialog(context),
       ),
     ]);
@@ -398,7 +443,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           'Ajiriwa is a job board platform connecting job seekers with employers across Africa.',
         ),
         const SizedBox(height: 8),
-        const Text('Visit us at ajiriwa.net'),
+        Text(context.l10n.visitUs),
       ],
     );
   }
@@ -472,12 +517,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Log out'),
-        content: const Text('Are you sure you want to logout?'),
+        title: Text(context.l10n.logOut),
+        content: Text(context.l10n.logOutConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           ElevatedButton(
             onPressed: () {
@@ -487,7 +532,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 context.goNamed(AppRouter.login);
               });
             },
-            child: const Text('Log out'),
+            child: Text(context.l10n.logOut),
           ),
         ],
       ),
