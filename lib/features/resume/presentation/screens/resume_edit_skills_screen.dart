@@ -155,6 +155,23 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                               ),
                             ),
+                            if (existing != null) ...[
+                              const SizedBox(height: 4),
+                              TextButton.icon(
+                                onPressed: isSaving
+                                    ? null
+                                    : () {
+                                        Navigator.pop(ctx);
+                                        _confirmDelete(context, existing);
+                                      },
+                                icon: const Icon(Icons.delete_outline),
+                                label: const Text('Remove skill'),
+                                style: TextButton.styleFrom(
+                                  foregroundColor: Theme.of(ctx3).colorScheme.error,
+                                  minimumSize: const Size(double.infinity, 48),
+                                ),
+                              ),
+                            ],
                             const SizedBox(height: 8),
                           ],
                         ),
@@ -332,7 +349,6 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                           children: _skills.map((skill) {
                             return GestureDetector(
                               onTap: () => _showSkillSheet(context, existing: skill),
-                              onLongPress: () => _confirmDelete(context, skill),
                               child: Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                                 decoration: BoxDecoration(
@@ -348,11 +364,6 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                                       const SizedBox(width: 6),
                                       _buildRatingDots(skill.rating!, primary),
                                     ],
-                                    const SizedBox(width: 6),
-                                    GestureDetector(
-                                      onTap: () => _confirmDelete(context, skill),
-                                      child: Icon(Icons.close, size: 14, color: primary.withOpacity(0.6)),
-                                    ),
                                   ],
                                 ),
                               ),
@@ -365,8 +376,8 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                         child: Text(
-                          'Tap a skill to edit • Long press or tap × to delete',
-                          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 11),
+                          'Tap a skill to change it or remove it',
+                          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 14),
                           textAlign: TextAlign.center,
                         ),
                       ),

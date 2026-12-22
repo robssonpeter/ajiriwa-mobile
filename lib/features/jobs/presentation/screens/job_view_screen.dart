@@ -145,7 +145,7 @@ class JobViewScreen extends StatelessWidget {
                                           const Size(double.infinity, 46),
                                       textStyle: const TextStyle(
                                           fontWeight: FontWeight.w700,
-                                          fontSize: 14),
+                                          fontSize: 16),
                                     ),
                                   ),
                                 ],

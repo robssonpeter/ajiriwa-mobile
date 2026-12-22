@@ -76,7 +76,7 @@ class ApplyButton extends StatelessWidget {
         ),
         child: const Text(
           'View Application',
-          style: TextStyle(fontSize: 18, color: Colors.blue),
+          style: TextStyle(fontSize: 16, color: Colors.blue),
         ),
       ),
     );
@@ -95,7 +95,7 @@ class ApplyButton extends StatelessWidget {
         ),
         child: Text(
           'Closed',
-          style: TextStyle(fontSize: 18, color: Theme.of(context).colorScheme.onSurfaceVariant),
+          style: TextStyle(fontSize: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
       ),
     );
@@ -125,7 +125,7 @@ class ApplyButton extends StatelessWidget {
             SizedBox(width: 10),
             Text(
               'Checking Eligibility',
-              style: TextStyle(fontSize: 18),
+              style: TextStyle(fontSize: 16),
             ),
           ],
         ),
@@ -158,7 +158,7 @@ class ApplyButton extends StatelessWidget {
               ),
               child: Text(
                 'Complete Profile to Apply',
-                style: TextStyle(fontSize: 18, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                style: TextStyle(fontSize: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
             ),
           ),
@@ -200,7 +200,7 @@ class ApplyButton extends StatelessWidget {
             SizedBox(width: 10),
             Text(
               'Submitting Application',
-              style: TextStyle(fontSize: 18),
+              style: TextStyle(fontSize: 16),
             ),
           ],
         ),
@@ -236,7 +236,7 @@ class ApplyButton extends StatelessWidget {
             ),
             child: const Text(
               'Retry',
-              style: TextStyle(fontSize: 18),
+              style: TextStyle(fontSize: 16),
             ),
           ),
         ),
@@ -310,7 +310,7 @@ class ApplyButton extends StatelessWidget {
         ),
         child: const Text(
           'Apply Now',
-          style: TextStyle(fontSize: 18),
+          style: TextStyle(fontSize: 16),
         ),
       ),
     );

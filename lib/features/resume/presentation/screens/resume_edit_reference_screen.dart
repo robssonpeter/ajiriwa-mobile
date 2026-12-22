@@ -355,20 +355,20 @@ class _ResumeEditReferenceScreenState extends State<ResumeEditReferenceScreen> {
                                     Text(ref.name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                                     Text('${ref.position} · ${ref.company}', style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12)),
                                     if (ref.relationship != null && ref.relationship!.isNotEmpty)
-                                      Text(ref.relationship!, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 11)),
+                                      Text(ref.relationship!, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12)),
                                     const SizedBox(height: 4),
                                     Row(
                                       children: [
                                         if (ref.email != null && ref.email!.isNotEmpty) ...[
                                           Icon(Icons.email_outlined, size: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
                                           const SizedBox(width: 3),
-                                          Flexible(child: Text(ref.email!, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 11), overflow: TextOverflow.ellipsis)),
+                                          Flexible(child: Text(ref.email!, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12), overflow: TextOverflow.ellipsis)),
                                         ],
                                         if (ref.phone != null && ref.phone!.isNotEmpty) ...[
                                           const SizedBox(width: 8),
                                           Icon(Icons.phone_outlined, size: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
                                           const SizedBox(width: 3),
-                                          Text(ref.phone!, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 11)),
+                                          Text(ref.phone!, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12)),
                                         ],
                                       ],
                                     ),

@@ -601,7 +601,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                                     child: Container(
                                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                                       decoration: BoxDecoration(color: primary.withOpacity(0.1), borderRadius: BorderRadius.circular(20)),
-                                      child: Text('Current', style: TextStyle(color: primary, fontSize: 11, fontWeight: FontWeight.w600)),
+                                      child: Text('Current', style: TextStyle(color: primary, fontSize: 12, fontWeight: FontWeight.w600)),
                                     ),
                                   ),
                               ],

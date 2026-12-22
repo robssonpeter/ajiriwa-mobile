@@ -432,7 +432,7 @@ class _MatchStylePicker extends StatelessWidget {
                                   ),
                                   child: const Text(
                                     'RECOMMENDED',
-                                    style: TextStyle(color: Colors.white, fontSize: 9, fontWeight: FontWeight.bold),
+                                    style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
                                   ),
                                 ),
                               ],
@@ -714,7 +714,7 @@ class _ChipEditor extends StatelessWidget {
         ),
         if (help != null) ...[
           const SizedBox(height: 4),
-          Text(help!, style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+          Text(help!, style: TextStyle(fontSize: 14, color: Theme.of(context).colorScheme.onSurfaceVariant)),
         ],
       ],
     );

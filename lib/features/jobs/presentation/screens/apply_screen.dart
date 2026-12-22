@@ -915,7 +915,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
               ),
               child: const Text(
                 'Submit Application',
-                style: TextStyle(fontSize: 18),
+                style: TextStyle(fontSize: 16),
               ),
             ),
           ),
