@@ -1,3 +1,4 @@
+import '../widgets/employer_replies_card.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -217,6 +218,12 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
             ),
           ),
           const SizedBox(height: 16),
+
+          // What the employer has said
+          if (applicationDetails.replies.isNotEmpty) ...[
+            EmployerRepliesCard(replies: applicationDetails.replies),
+            const SizedBox(height: 16),
+          ],
 
           // Cover letter
           Card(

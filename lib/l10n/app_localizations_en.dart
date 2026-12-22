@@ -2498,4 +2498,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get closeTooltip => 'Close';
+
+  @override
+  String get employerMessages => 'Messages from the employer';
+
+  @override
+  String get youLabel => 'You';
+
+  @override
+  String get actionNeeded => 'Action needed';
+
+  @override
+  String get showFullMessage => 'Show full message';
+
+  @override
+  String get hideFullMessage => 'Hide';
+
+  @override
+  String get replyInterview => 'Interview invitation';
+
+  @override
+  String get replyRejected => 'Not selected';
+
+  @override
+  String get replyOffer => 'Job offer';
+
+  @override
+  String get replyShortlisted => 'Shortlisted';
+
+  @override
+  String get replyAcknowledged => 'Application received';
+
+  @override
+  String fromLabel(String name) {
+    return 'From $name';
+  }
 }

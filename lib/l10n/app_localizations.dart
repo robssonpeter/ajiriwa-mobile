@@ -4513,6 +4513,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get closeTooltip;
+
+  /// No description provided for @employerMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages from the employer'**
+  String get employerMessages;
+
+  /// No description provided for @youLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get youLabel;
+
+  /// No description provided for @actionNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Action needed'**
+  String get actionNeeded;
+
+  /// No description provided for @showFullMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Show full message'**
+  String get showFullMessage;
+
+  /// No description provided for @hideFullMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get hideFullMessage;
+
+  /// No description provided for @replyInterview.
+  ///
+  /// In en, this message translates to:
+  /// **'Interview invitation'**
+  String get replyInterview;
+
+  /// No description provided for @replyRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not selected'**
+  String get replyRejected;
+
+  /// No description provided for @replyOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Job offer'**
+  String get replyOffer;
+
+  /// No description provided for @replyShortlisted.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortlisted'**
+  String get replyShortlisted;
+
+  /// No description provided for @replyAcknowledged.
+  ///
+  /// In en, this message translates to:
+  /// **'Application received'**
+  String get replyAcknowledged;
+
+  /// No description provided for @fromLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'From {name}'**
+  String fromLabel(String name);
 }
 
 class _AppLocalizationsDelegate

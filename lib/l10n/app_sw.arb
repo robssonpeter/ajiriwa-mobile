@@ -735,5 +735,16 @@
   "goBackTooltip": "Rudi nyuma",
   "goForwardTooltip": "Mbele",
   "reloadTooltip": "Pakia upya",
-  "closeTooltip": "Funga"
+  "closeTooltip": "Funga",
+  "employerMessages": "Ujumbe kutoka kwa mwajiri",
+  "youLabel": "Wewe",
+  "actionNeeded": "Hatua inahitajika",
+  "showFullMessage": "Onyesha ujumbe wote",
+  "hideFullMessage": "Ficha",
+  "replyInterview": "Mwaliko wa usaili",
+  "replyRejected": "Hukuchaguliwa",
+  "replyOffer": "Ofa ya kazi",
+  "replyShortlisted": "Umechaguliwa awali",
+  "replyAcknowledged": "Ombi limepokelewa",
+  "fromLabel": "Kutoka kwa {name}"
 }
