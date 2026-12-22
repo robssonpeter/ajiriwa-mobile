@@ -3146,4 +3146,11 @@ class AppLocalizationsSw extends AppLocalizations {
   String fromLabel(String name) {
     return 'Kutoka kwa $name';
   }
+
+  @override
+  String get errSocialSignIn =>
+      'Hatukuweza kukuingiza kwa akaunti hiyo. Tafadhali jaribu tena.';
+
+  @override
+  String get errSocialCancelled => 'Umeghairi kuingia.';
 }

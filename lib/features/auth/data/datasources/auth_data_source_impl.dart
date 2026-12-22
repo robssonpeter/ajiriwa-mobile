@@ -1,3 +1,5 @@
+import '../../../../core/l10n/failure_text.dart';
+import 'package:flutter/foundation.dart';
 import '../google_sign_in_setup.dart';
 import '../../../jobs/data/jobs_cache.dart';
 import 'dart:convert';
@@ -140,6 +142,16 @@ class AuthDataSourceImpl implements AuthDataSource {
         throw AuthException('Failed to obtain Google ID token');
       }
 
+      if (kDebugMode) {
+        // Debug builds only: which client the token was issued for (never the token itself).
+        try {
+          final payload = json.decode(utf8.decode(
+              base64Url.decode(base64Url.normalize(idToken.split('.')[1]))));
+          debugPrint(
+              'Google ID token: aud=${payload['aud']} azp=${payload['azp']} iss=${payload['iss']} email_verified=${payload['email_verified']}');
+        } catch (_) {}
+      }
+
       return _socialLogin(
         provider: 'google',
         idToken: idToken,
@@ -149,7 +161,7 @@ class AuthDataSourceImpl implements AuthDataSource {
       rethrow;
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled) {
-        throw AuthException('Google sign-in was cancelled');
+        throw AuthException(FailureText.localize('Social sign-in cancelled'));
       }
       throw AuthException('Google sign-in failed: ${e.description}');
     } catch (e) {
@@ -188,7 +200,7 @@ class AuthDataSourceImpl implements AuthDataSource {
       rethrow;
     } on SignInWithAppleAuthorizationException catch (e) {
       if (e.code == AuthorizationErrorCode.canceled) {
-        throw AuthException('Apple sign-in was cancelled');
+        throw AuthException(FailureText.localize('Social sign-in cancelled'));
       }
       throw AuthException('Apple sign-in failed: ${e.message}');
     } catch (e) {
@@ -203,15 +215,22 @@ class AuthDataSourceImpl implements AuthDataSource {
     required String idToken,
     String? name,
   }) async {
-    final response = await apiClient.post(
-      '/auth/social',
-      data: {
-        'provider': provider,
-        'id_token': idToken,
-        if (name != null) 'name': name,
-      },
-      headers: {'Accept': 'application/json'},
-    );
+    final dynamic response;
+    try {
+      response = await apiClient.post(
+        '/auth/social',
+        data: {
+          'provider': provider,
+          'id_token': idToken,
+          if (name != null) 'name': name,
+        },
+        headers: {'Accept': 'application/json'},
+      );
+    } on AuthException {
+      // The server turned the token down (401) or the account may not sign in here (403): say so in
+      // words, not "Unauthorized".
+      throw AuthException(FailureText.localize('Social sign-in failed'));
+    }
 
     final userData = response['user'] as Map<String, dynamic>;
     final userMap = {
@@ -253,15 +272,19 @@ class AuthDataSourceImpl implements AuthDataSource {
       }
 
       // Check for stored candidate ID
-      final storedCandidateIdStr = await apiClient.secureStorage.read(key: ApiClient.candidateIdKey);
-      final int? storedCandidateId = storedCandidateIdStr != null ? int.tryParse(storedCandidateIdStr) : null;
+      final storedCandidateIdStr =
+          await apiClient.secureStorage.read(key: ApiClient.candidateIdKey);
+      final int? storedCandidateId = storedCandidateIdStr != null
+          ? int.tryParse(storedCandidateIdStr)
+          : null;
 
       try {
         // Try to get current user from server
         return await getCurrentUser(candidateId: storedCandidateId);
       } catch (e) {
         // If server request fails, try to get user from local storage
-        final userDataString = await apiClient.secureStorage.read(key: userDataKey);
+        final userDataString =
+            await apiClient.secureStorage.read(key: userDataKey);
         if (userDataString != null) {
           try {
             final userMap = json.decode(userDataString) as Map<String, dynamic>;
@@ -276,7 +299,8 @@ class AuthDataSourceImpl implements AuthDataSource {
     } catch (e) {
       // Try to get user from local storage as a fallback
       try {
-        final userDataString = await apiClient.secureStorage.read(key: userDataKey);
+        final userDataString =
+            await apiClient.secureStorage.read(key: userDataKey);
         if (userDataString != null) {
           final userMap = json.decode(userDataString) as Map<String, dynamic>;
           return UserModel.fromJson(userMap);
@@ -291,15 +315,17 @@ class AuthDataSourceImpl implements AuthDataSource {
   @override
   Future<UserModel?> getCurrentUser({int? candidateId}) async {
     try {
-      final path = candidateId != null ? '/profile?candidate_id=$candidateId' : '/profile';
+      final path = candidateId != null
+          ? '/profile?candidate_id=$candidateId'
+          : '/profile';
       final response = await apiClient.get(path);
-      
+
       // Save user data for offline access
       await apiClient.secureStorage.write(
         key: userDataKey,
         value: json.encode(response),
       );
-      
+
       if (candidateId != null) {
         await apiClient.secureStorage.write(
           key: ApiClient.candidateIdKey,

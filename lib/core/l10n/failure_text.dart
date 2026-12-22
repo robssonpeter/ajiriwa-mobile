@@ -40,6 +40,10 @@ class FailureText {
         return l10n.errPaymentRequired;
       case 'An unexpected error occurred':
         return l10n.errUnexpected;
+      case 'Social sign-in failed':
+        return l10n.errSocialSignIn;
+      case 'Social sign-in cancelled':
+        return l10n.errSocialCancelled;
       case "This isn't included in your current plan.":
         return l10n.notIncluded;
       default:

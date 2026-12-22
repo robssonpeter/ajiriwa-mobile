@@ -1556,5 +1556,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "errSocialSignIn": "We couldn't sign you in with that account. Please try again.",
+  "errSocialCancelled": "Sign-in was cancelled."
 }

@@ -5707,6 +5707,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {name}'**
   String fromLabel(String name);
+
+  /// No description provided for @errSocialSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t sign you in with that account. Please try again.'**
+  String get errSocialSignIn;
+
+  /// No description provided for @errSocialCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in was cancelled.'**
+  String get errSocialCancelled;
 }
 
 class _AppLocalizationsDelegate
