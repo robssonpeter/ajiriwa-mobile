@@ -1526,5 +1526,11 @@
   "makeCvEntrySubtitle": "Answer a few questions and we write it",
   "cvaReplaceTitle": "Replace what is in your profile?",
   "cvaReplaceMessage": "The CV we write will replace the work, education, skills and languages now in this profile.",
-  "cvaYearStarted": "Year started"
+  "cvaYearStarted": "Year started",
+  "cvaDesignTitle": "Choose a design",
+  "cvaDesignHint": "Pick a design and a colour for your CV. You can change them later.",
+  "cvaDesignDone": "Done",
+  "cvColour": "Colour",
+  "cvThemeSaveFailed": "Couldn't save your choice. Please try again.",
+  "cvaSaveAndDesign": "Save and choose a design"
 }

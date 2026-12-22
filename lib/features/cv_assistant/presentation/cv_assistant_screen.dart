@@ -50,6 +50,11 @@ class _CvAssistantViewState extends State<_CvAssistantView> {
   int _step = 0;
   String? _formError;
 
+  /// After the CV is saved the person picks its design (template and colour) on another screen;
+  /// the "saved" message comes once they are back.
+  bool _designOpened = false;
+  bool _designDone = false;
+
   /// Bumped when the profile's details arrive, so the first step redraws with them.
   int _prefillVersion = 0;
 
@@ -128,7 +133,13 @@ class _CvAssistantViewState extends State<_CvAssistantView> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<CvAssistantCubit, CvAssistantState>(
+    return BlocConsumer<CvAssistantCubit, CvAssistantState>(
+      listenWhen: (previous, current) => current.phase == CvAssistantPhase.saved && !_designOpened,
+      listener: (context, state) async {
+        _designOpened = true;
+        await context.push(AppRouter.resumeDesignPath);
+        if (mounted) setState(() => _designDone = true);
+      },
       builder: (context, state) {
         return switch (state.phase) {
           CvAssistantPhase.filling => _form(context, state),
@@ -136,7 +147,9 @@ class _CvAssistantViewState extends State<_CvAssistantView> {
           CvAssistantPhase.questions => _Questions(state: state),
           CvAssistantPhase.ready => _Ready(state: state),
           CvAssistantPhase.saving => _Busy(title: context.l10n.cvaSaveToProfile, note: null),
-          CvAssistantPhase.saved => _Saved(isDraft: state.isDraft),
+          CvAssistantPhase.saved => _designDone
+              ? _Saved(isDraft: state.isDraft)
+              : _Busy(title: context.l10n.cvaSaveToProfile, note: null),
         };
       },
     );
@@ -1036,7 +1049,7 @@ class _ReadyState extends State<_Ready> {
                     onPressed: () => context.read<CvAssistantCubit>().save(),
                     style:
                         FilledButton.styleFrom(minimumSize: const Size(0, 52)),
-                    child: Text(l10n.cvaSaveToProfile),
+                    child: Text(l10n.cvaSaveAndDesign),
                   ),
                   TextButton(
                     onPressed: () =>

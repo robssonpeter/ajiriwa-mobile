@@ -987,5 +987,11 @@
   "makeCvEntrySubtitle": "Jibu maswali machache nasi tunakuandikia",
   "cvaReplaceTitle": "Kubadilisha taarifa za wasifu wako?",
   "cvaReplaceMessage": "CV tutakayoiandika itachukua nafasi ya kazi, elimu, ujuzi na lugha zilizopo sasa kwenye wasifu huu.",
-  "cvaYearStarted": "Mwaka uliyoanza"
+  "cvaYearStarted": "Mwaka uliyoanza",
+  "cvaDesignTitle": "Chagua muundo",
+  "cvaDesignHint": "Chagua muundo na rangi ya CV yako. Unaweza kubadilisha baadaye.",
+  "cvaDesignDone": "Nimemaliza",
+  "cvColour": "Rangi",
+  "cvThemeSaveFailed": "Hatukuweza kuhifadhi chaguo lako. Tafadhali jaribu tena.",
+  "cvaSaveAndDesign": "Hifadhi na uchague muundo"
 }

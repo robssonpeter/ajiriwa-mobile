@@ -3074,4 +3074,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cvaYearStarted => 'Year started';
+
+  @override
+  String get cvaDesignTitle => 'Choose a design';
+
+  @override
+  String get cvaDesignHint =>
+      'Pick a design and a colour for your CV. You can change them later.';
+
+  @override
+  String get cvaDesignDone => 'Done';
+
+  @override
+  String get cvColour => 'Colour';
+
+  @override
+  String get cvThemeSaveFailed =>
+      'Couldn\'t save your choice. Please try again.';
+
+  @override
+  String get cvaSaveAndDesign => 'Save and choose a design';
 }

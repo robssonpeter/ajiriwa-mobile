@@ -3073,4 +3073,24 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get cvaYearStarted => 'Mwaka uliyoanza';
+
+  @override
+  String get cvaDesignTitle => 'Chagua muundo';
+
+  @override
+  String get cvaDesignHint =>
+      'Chagua muundo na rangi ya CV yako. Unaweza kubadilisha baadaye.';
+
+  @override
+  String get cvaDesignDone => 'Nimemaliza';
+
+  @override
+  String get cvColour => 'Rangi';
+
+  @override
+  String get cvThemeSaveFailed =>
+      'Hatukuweza kuhifadhi chaguo lako. Tafadhali jaribu tena.';
+
+  @override
+  String get cvaSaveAndDesign => 'Hifadhi na uchague muundo';
 }

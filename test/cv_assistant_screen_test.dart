@@ -11,6 +11,8 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:ajiriwa/core/navigation/app_router.dart';
 
 import 'helpers/localized_app.dart';
 
@@ -71,9 +73,24 @@ void main() {
   Future<void> open(WidgetTester tester, {Locale locale = const Locale('en')}) async {
     await tester.binding.setSurfaceSize(const Size(420, 1000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(localizedApp(
-      BlocProvider<AuthBloc>.value(value: _FakeAuth(), child: const CvAssistantScreen()),
+    final router = GoRouter(routes: [
+      GoRoute(
+        path: '/',
+        builder: (_, __) => BlocProvider<AuthBloc>.value(value: _FakeAuth(), child: const CvAssistantScreen()),
+      ),
+      // Stands in for the screen where the saved CV is shown in a template, with a Done button.
+      GoRoute(
+        path: AppRouter.resumeDesignPath,
+        builder: (context, _) => Scaffold(
+          body: Center(child: ElevatedButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('DESIGN DONE'))),
+        ),
+      ),
+    ]);
+    await tester.pumpWidget(MaterialApp.router(
+      routerConfig: router,
       locale: locale,
+      localizationsDelegates: testLocalizationsDelegates,
+      supportedLocales: testSupportedLocales,
     ));
     await tester.pumpAndSettle();
   }
@@ -187,8 +204,13 @@ void main() {
 
     expect(find.text('Your CV is ready'), findsOneWidget);
     expect(ScreenSecurity.holders, 1, reason: 'the written CV is protected from screenshots while it is on screen');
-    await tapText(tester, 'Save to my profile');
+    await tapText(tester, 'Save and choose a design');
     expect(ScreenSecurity.holders, 0, reason: 'and released when the screen is left');
+
+    // The saved CV opens in a design screen (template and colour); the message comes after it.
+    expect(find.text('DESIGN DONE'), findsOneWidget);
+    expect(find.text('Your CV is saved to your profile.'), findsNothing);
+    await tapText(tester, 'DESIGN DONE');
     expect(find.text('Your CV is saved to your profile.'), findsOneWidget);
   });
 
@@ -223,7 +245,8 @@ void main() {
     }
     await tapText(tester, 'English');
     await tapText(tester, 'Write my CV');
-    await tapText(tester, 'Save to my profile');
+    await tapText(tester, 'Save and choose a design');
+    await tapText(tester, 'DESIGN DONE');
 
     expect(find.textContaining('saved as a draft'), findsOneWidget);
     expect(find.text('Choose a plan'), findsOneWidget);
