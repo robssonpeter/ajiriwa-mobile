@@ -1268,5 +1268,269 @@
   "errBadRequest": "Bad request",
   "errValidation": "Validation failed",
   "errPaymentRequired": "Payment required",
-  "errUnexpected": "An unexpected error occurred"
+  "errUnexpected": "An unexpected error occurred",
+  "myInterviews": "My Interviews",
+  "interviewsUpcoming": "Upcoming",
+  "interviewsAwaitingDetails": "Waiting for details",
+  "interviewsPast": "Past",
+  "noInterviewsTitle": "No interviews yet",
+  "noInterviewsMessage": "When an employer invites you to an interview, it will show up here.",
+  "interviewToday": "Today",
+  "interviewTomorrow": "Tomorrow",
+  "interviewConfirmAttend": "Confirm I'll attend",
+  "interviewConfirming": "Confirming…",
+  "interviewConfirmed": "You've confirmed you'll attend",
+  "interviewPrepare": "Prepare",
+  "interviewPrepTitle": "Prepare for your interview",
+  "interviewPrepMaking": "Making your preparation tips…",
+  "interviewPrepTips": "Tips",
+  "interviewPrepLikely": "Questions they may ask",
+  "interviewPrepAsk": "Questions you can ask",
+  "interviewPrepRefresh": "Make new tips",
+  "interviewJoin": "Join meeting",
+  "interviewTypeFaceToFace": "Face to face",
+  "interviewTypePhone": "Phone",
+  "interviewTypeVirtual": "Online",
+  "interviewDateFromEmail": "Date read from the employer's email. Place or link not confirmed on Ajiriwa.",
+  "interviewDetailsPending": "Invited. The employer hasn't sent a date yet.",
+  "interviewSelfReported": "You told us you were invited. We have no date from the employer.",
+  "interviewViewApplication": "View application",
+  "interviewInDays": "In {days} days",
+  "@interviewInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "sortedForYou": "Most relevant to you first",
+  "signInToContinue": "Sign in to continue",
+  "signInToContinueMessage": "Create a free account or sign in to apply for jobs, save them and set alerts.",
+  "browseWithoutSignIn": "Browse jobs without signing in",
+  "signInToApply": "Sign in to apply",
+  "makeCvForMe": "Make my CV for me",
+  "makeCvDescription": "Tell us a little about yourself and we'll write a professional CV for you.",
+  "cvaStepAbout": "About you",
+  "cvaStepWork": "Work",
+  "cvaStepStudy": "Education",
+  "cvaStepSkills": "Skills",
+  "cvaFirstName": "First name",
+  "cvaLastName": "Last name",
+  "cvaPhone": "Phone",
+  "cvaEmail": "Email",
+  "cvaLocation": "Where you live",
+  "cvaJobTitle": "The job you do or want",
+  "cvaJobTitleHint": "e.g. Accountant",
+  "cvaObjective": "What kind of job are you looking for?",
+  "cvaObjectiveHint": "One or two sentences are enough",
+  "cvaWorkIntro": "Add the jobs you have done, newest first. No experience yet? Skip this step.",
+  "cvaCompany": "Employer",
+  "cvaRole": "Your job title",
+  "cvaStarted": "Started",
+  "cvaStartedHint": "e.g. March 2021",
+  "cvaEnded": "Ended",
+  "cvaStillWorking": "I still work here",
+  "cvaDidWhat": "What did you do there?",
+  "cvaDidWhatHint": "Write it simply. We'll make it sound professional.",
+  "cvaAddJob": "Add a job",
+  "cvaStudyIntro": "Add your schools and training, latest first.",
+  "cvaSchool": "School or college",
+  "cvaQualification": "What you studied",
+  "cvaQualificationHint": "e.g. Diploma in Accounting",
+  "cvaYearDone": "Year finished",
+  "cvaStillStudying": "I'm still studying",
+  "cvaAddSchool": "Add education",
+  "cvaSkillsIntro": "Type a skill or language and tap Add.",
+  "cvaSkillsLabel": "Skills",
+  "cvaLanguagesLabel": "Languages you speak",
+  "cvaAdd": "Add",
+  "cvaRemove": "Remove",
+  "cvaNeedName": "Please add your first and last name.",
+  "cvaNeedSomething": "Tell us about yourself, or add a job, school or skill, so we have something to write about.",
+  "cvaNext": "Next",
+  "cvaBack": "Back",
+  "cvaWriteMyCv": "Write my CV",
+  "cvaWriting": "Writing your CV…",
+  "cvaWritingWait": "This can take up to a minute.",
+  "cvaQuestionsTitle": "A few quick questions",
+  "cvaQuestionsIntro": "Your answers will make your CV stronger.",
+  "cvaYourAnswer": "Your answer",
+  "cvaSendAnswers": "Update my CV",
+  "cvaSkipQuestions": "Skip the questions",
+  "cvaReadyTitle": "Your CV is ready",
+  "cvaReadyIntro": "Read it through. You can change anything later in your profile.",
+  "cvaSummary": "Summary",
+  "cvaWorkHeading": "Work experience",
+  "cvaEducationHeading": "Education",
+  "cvaSaveToProfile": "Save to my profile",
+  "cvaStartOver": "Start again",
+  "cvaSaved": "Your CV is saved to your profile.",
+  "cvaSavedDraft": "Your CV is saved as a draft. Choose a plan to unlock it and apply with it.",
+  "cvaChoosePlan": "Choose a plan",
+  "cvaGoToDashboard": "Go to my dashboard",
+  "cvaSaveFailed": "We couldn't save your CV. Please try again.",
+  "cvaBuildFailed": "We couldn't write your CV just now. Please try again.",
+  "makeCvBadge": "We write it for you",
+  "myAssessments": "My Assessments",
+  "assessmentsToDo": "To do",
+  "assessmentsDone": "Done",
+  "assessmentsMissed": "Expired",
+  "noAssessmentsTitle": "No assessments yet",
+  "noAssessmentsMessage": "When an employer sends you a timed assessment, it will show up here.",
+  "assessmentContinue": "Continue",
+  "assessmentStart": "Start assessment",
+  "assessmentQuestionsCount": "{count} questions",
+  "assessmentMinutes": "{minutes} minutes",
+  "assessmentPassMark": "Pass mark: {percent}%",
+  "assessmentDueBy": "Complete it by {date}",
+  "assessmentInstructionsTitle": "Before you start",
+  "assessmentRulesTitle": "How it works",
+  "assessmentRuleTimer": "The clock starts when you tap Start and cannot be paused, even if you close the app.",
+  "assessmentRuleLeave": "Leaving the app during the test is recorded and shown to the employer. Too many times ends the test.",
+  "assessmentRuleSaved": "Your answers are saved as you go.",
+  "assessmentStartFailed": "We couldn't start the assessment. Check your connection and try again.",
+  "assessmentQuestionOf": "Question {current} of {total}",
+  "assessmentRequired": "Required",
+  "assessmentPoints": "{points} pts",
+  "assessmentTypeAnswer": "Type your answer",
+  "assessmentFileNotSupported": "File answers can't be given in the app. You can skip this question.",
+  "assessmentPrevious": "Previous",
+  "assessmentNext": "Next",
+  "assessmentSubmit": "Submit",
+  "assessmentSubmitTitle": "Submit your answers?",
+  "assessmentSubmitAnswered": "You answered {answered} of {total} questions. You can't change them after submitting.",
+  "assessmentSubmitMissing": "{missing} required questions have no answer yet.",
+  "assessmentKeepGoing": "Keep going",
+  "assessmentSubmitting": "Submitting your answers…",
+  "assessmentSubmitFailed": "We couldn't submit. Check your connection and try again. Your time is still running.",
+  "assessmentLeaveTitle": "Leave the test?",
+  "assessmentLeaveMessage": "The clock keeps running and leaving is recorded. You can come back to it from My Assessments.",
+  "assessmentLeave": "Leave",
+  "assessmentSubmittedTitle": "Assessment submitted",
+  "assessmentSubmittedMessage": "The employer will see your answers.",
+  "assessmentTimeUp": "Time is up. Your answers were submitted.",
+  "assessmentEndedLeaving": "The test was ended because you left the app too many times. Your answers were submitted.",
+  "assessmentScore": "Your score: {percent}%",
+  "assessmentPassed": "You passed",
+  "assessmentNotPassed": "You did not reach the pass mark",
+  "assessmentBackToList": "Back to my assessments",
+  "assessmentStatusPending": "Not started",
+  "assessmentStatusInProgress": "In progress",
+  "assessmentStatusExpired": "Expired",
+  "assessmentStatusCompleted": "Submitted",
+  "@assessmentQuestionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentPassMark": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentDueBy": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "@assessmentQuestionOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentPoints": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentSubmitAnswered": {
+    "placeholders": {
+      "answered": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentSubmitMissing": {
+    "placeholders": {
+      "missing": {
+        "type": "int"
+      }
+    }
+  },
+  "@assessmentScore": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "unlockCvToApply": "Unlock your CV to apply",
+  "cvLockedExplanation": "A CV made with the CV assistant is unlocked when you choose a plan.",
+  "cvLockedTitle": "Your CV is locked",
+  "cvLockedDownloadMessage": "A CV made with the CV assistant is unlocked when you choose a plan. Then you can download it and apply with it.",
+  "cvaStepDetails": "Your details",
+  "cvaStepReferees": "Referees",
+  "cvaStepLanguage": "Language",
+  "cvaMiddleName": "Middle name (optional)",
+  "cvaStoryTitle": "Tell us about yourself",
+  "cvaStoryIntro": "Write freely, in Swahili or English. The more you tell us, the better your CV will be.",
+  "cvaStoryIdeasHeading": "You could talk about:",
+  "cvaStoryIdea1": "Who you are and the work you do or want to do",
+  "cvaStoryIdea2": "What you are good at",
+  "cvaStoryIdea3": "What you have achieved and are proud of",
+  "cvaStoryIdea4": "Where you want to be in a few years",
+  "cvaStoryIdea5": "The kind of job and workplace you are looking for",
+  "cvaStoryLabel": "About me",
+  "cvaStoryHint": "Start writing here…",
+  "cvaRefIntro": "Add people who can speak well of your work. You can skip this.",
+  "cvaRefName": "Name",
+  "cvaRefPosition": "Their job title",
+  "cvaRefCompany": "Where they work",
+  "cvaRefPhone": "Phone",
+  "cvaAddReferee": "Add a referee",
+  "cvaLangTitle": "Which language should your CV be in?",
+  "cvaLangIntro": "You can tell us about yourself in Swahili and still get an English CV, or the other way round.",
+  "cvaLangSwahili": "Kiswahili",
+  "cvaLangSwahiliDesc": "Your CV is written in Swahili",
+  "cvaLangEnglish": "English",
+  "cvaLangEnglishDesc": "Your CV is written in English",
+  "cvaNeedLanguage": "Please choose the language of your CV.",
+  "stepAccount": "Account",
+  "stepYourCv": "Your CV",
+  "stepDone": "Done",
+  "orUseEmail": "or use your email",
+  "doThisLater": "I'll do this later",
+  "makeCvEntrySubtitle": "Answer a few questions and we write it",
+  "cvaReplaceTitle": "Replace what is in your profile?",
+  "cvaReplaceMessage": "The CV we write will replace the work, education, skills and languages now in this profile.",
+  "cvaYearStarted": "Year started",
+  "cvaDesignTitle": "Choose a design",
+  "cvaDesignHint": "Pick a design and a colour for your CV. You can change them later.",
+  "cvaDesignDone": "Done",
+  "cvColour": "Colour",
+  "cvThemeSaveFailed": "Couldn't save your choice. Please try again.",
+  "cvaSaveAndDesign": "Save and choose a design"
 }

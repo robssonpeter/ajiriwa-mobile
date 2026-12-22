@@ -4477,6 +4477,1134 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An unexpected error occurred'**
   String get errUnexpected;
+
+  /// No description provided for @myInterviews.
+  ///
+  /// In en, this message translates to:
+  /// **'My Interviews'**
+  String get myInterviews;
+
+  /// No description provided for @interviewsUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get interviewsUpcoming;
+
+  /// No description provided for @interviewsAwaitingDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for details'**
+  String get interviewsAwaitingDetails;
+
+  /// No description provided for @interviewsPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get interviewsPast;
+
+  /// No description provided for @noInterviewsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No interviews yet'**
+  String get noInterviewsTitle;
+
+  /// No description provided for @noInterviewsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'When an employer invites you to an interview, it will show up here.'**
+  String get noInterviewsMessage;
+
+  /// No description provided for @interviewToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get interviewToday;
+
+  /// No description provided for @interviewTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get interviewTomorrow;
+
+  /// No description provided for @interviewConfirmAttend.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm I\'ll attend'**
+  String get interviewConfirmAttend;
+
+  /// No description provided for @interviewConfirming.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming…'**
+  String get interviewConfirming;
+
+  /// No description provided for @interviewConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve confirmed you\'ll attend'**
+  String get interviewConfirmed;
+
+  /// No description provided for @interviewPrepare.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare'**
+  String get interviewPrepare;
+
+  /// No description provided for @interviewPrepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare for your interview'**
+  String get interviewPrepTitle;
+
+  /// No description provided for @interviewPrepMaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Making your preparation tips…'**
+  String get interviewPrepMaking;
+
+  /// No description provided for @interviewPrepTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips'**
+  String get interviewPrepTips;
+
+  /// No description provided for @interviewPrepLikely.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions they may ask'**
+  String get interviewPrepLikely;
+
+  /// No description provided for @interviewPrepAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions you can ask'**
+  String get interviewPrepAsk;
+
+  /// No description provided for @interviewPrepRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Make new tips'**
+  String get interviewPrepRefresh;
+
+  /// No description provided for @interviewJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join meeting'**
+  String get interviewJoin;
+
+  /// No description provided for @interviewTypeFaceToFace.
+  ///
+  /// In en, this message translates to:
+  /// **'Face to face'**
+  String get interviewTypeFaceToFace;
+
+  /// No description provided for @interviewTypePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get interviewTypePhone;
+
+  /// No description provided for @interviewTypeVirtual.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get interviewTypeVirtual;
+
+  /// No description provided for @interviewDateFromEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Date read from the employer\'s email. Place or link not confirmed on Ajiriwa.'**
+  String get interviewDateFromEmail;
+
+  /// No description provided for @interviewDetailsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Invited. The employer hasn\'t sent a date yet.'**
+  String get interviewDetailsPending;
+
+  /// No description provided for @interviewSelfReported.
+  ///
+  /// In en, this message translates to:
+  /// **'You told us you were invited. We have no date from the employer.'**
+  String get interviewSelfReported;
+
+  /// No description provided for @interviewViewApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'View application'**
+  String get interviewViewApplication;
+
+  /// No description provided for @interviewInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'In {days} days'**
+  String interviewInDays(int days);
+
+  /// No description provided for @sortedForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Most relevant to you first'**
+  String get sortedForYou;
+
+  /// No description provided for @signInToContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue'**
+  String get signInToContinue;
+
+  /// No description provided for @signInToContinueMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a free account or sign in to apply for jobs, save them and set alerts.'**
+  String get signInToContinueMessage;
+
+  /// No description provided for @browseWithoutSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse jobs without signing in'**
+  String get browseWithoutSignIn;
+
+  /// No description provided for @signInToApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to apply'**
+  String get signInToApply;
+
+  /// No description provided for @makeCvForMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Make my CV for me'**
+  String get makeCvForMe;
+
+  /// No description provided for @makeCvDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us a little about yourself and we\'ll write a professional CV for you.'**
+  String get makeCvDescription;
+
+  /// No description provided for @cvaStepAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get cvaStepAbout;
+
+  /// No description provided for @cvaStepWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get cvaStepWork;
+
+  /// No description provided for @cvaStepStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get cvaStepStudy;
+
+  /// No description provided for @cvaStepSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get cvaStepSkills;
+
+  /// No description provided for @cvaFirstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First name'**
+  String get cvaFirstName;
+
+  /// No description provided for @cvaLastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last name'**
+  String get cvaLastName;
+
+  /// No description provided for @cvaPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get cvaPhone;
+
+  /// No description provided for @cvaEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get cvaEmail;
+
+  /// No description provided for @cvaLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you live'**
+  String get cvaLocation;
+
+  /// No description provided for @cvaJobTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The job you do or want'**
+  String get cvaJobTitle;
+
+  /// No description provided for @cvaJobTitleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Accountant'**
+  String get cvaJobTitleHint;
+
+  /// No description provided for @cvaObjective.
+  ///
+  /// In en, this message translates to:
+  /// **'What kind of job are you looking for?'**
+  String get cvaObjective;
+
+  /// No description provided for @cvaObjectiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One or two sentences are enough'**
+  String get cvaObjectiveHint;
+
+  /// No description provided for @cvaWorkIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the jobs you have done, newest first. No experience yet? Skip this step.'**
+  String get cvaWorkIntro;
+
+  /// No description provided for @cvaCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer'**
+  String get cvaCompany;
+
+  /// No description provided for @cvaRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Your job title'**
+  String get cvaRole;
+
+  /// No description provided for @cvaStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get cvaStarted;
+
+  /// No description provided for @cvaStartedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. March 2021'**
+  String get cvaStartedHint;
+
+  /// No description provided for @cvaEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get cvaEnded;
+
+  /// No description provided for @cvaStillWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'I still work here'**
+  String get cvaStillWorking;
+
+  /// No description provided for @cvaDidWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you do there?'**
+  String get cvaDidWhat;
+
+  /// No description provided for @cvaDidWhatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write it simply. We\'ll make it sound professional.'**
+  String get cvaDidWhatHint;
+
+  /// No description provided for @cvaAddJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a job'**
+  String get cvaAddJob;
+
+  /// No description provided for @cvaStudyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your schools and training, latest first.'**
+  String get cvaStudyIntro;
+
+  /// No description provided for @cvaSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'School or college'**
+  String get cvaSchool;
+
+  /// No description provided for @cvaQualification.
+  ///
+  /// In en, this message translates to:
+  /// **'What you studied'**
+  String get cvaQualification;
+
+  /// No description provided for @cvaQualificationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Diploma in Accounting'**
+  String get cvaQualificationHint;
+
+  /// No description provided for @cvaYearDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Year finished'**
+  String get cvaYearDone;
+
+  /// No description provided for @cvaStillStudying.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m still studying'**
+  String get cvaStillStudying;
+
+  /// No description provided for @cvaAddSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Add education'**
+  String get cvaAddSchool;
+
+  /// No description provided for @cvaSkillsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a skill or language and tap Add.'**
+  String get cvaSkillsIntro;
+
+  /// No description provided for @cvaSkillsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get cvaSkillsLabel;
+
+  /// No description provided for @cvaLanguagesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages you speak'**
+  String get cvaLanguagesLabel;
+
+  /// No description provided for @cvaAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get cvaAdd;
+
+  /// No description provided for @cvaRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get cvaRemove;
+
+  /// No description provided for @cvaNeedName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add your first and last name.'**
+  String get cvaNeedName;
+
+  /// No description provided for @cvaNeedSomething.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about yourself, or add a job, school or skill, so we have something to write about.'**
+  String get cvaNeedSomething;
+
+  /// No description provided for @cvaNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get cvaNext;
+
+  /// No description provided for @cvaBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get cvaBack;
+
+  /// No description provided for @cvaWriteMyCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Write my CV'**
+  String get cvaWriteMyCv;
+
+  /// No description provided for @cvaWriting.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing your CV…'**
+  String get cvaWriting;
+
+  /// No description provided for @cvaWritingWait.
+  ///
+  /// In en, this message translates to:
+  /// **'This can take up to a minute.'**
+  String get cvaWritingWait;
+
+  /// No description provided for @cvaQuestionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A few quick questions'**
+  String get cvaQuestionsTitle;
+
+  /// No description provided for @cvaQuestionsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers will make your CV stronger.'**
+  String get cvaQuestionsIntro;
+
+  /// No description provided for @cvaYourAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get cvaYourAnswer;
+
+  /// No description provided for @cvaSendAnswers.
+  ///
+  /// In en, this message translates to:
+  /// **'Update my CV'**
+  String get cvaSendAnswers;
+
+  /// No description provided for @cvaSkipQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip the questions'**
+  String get cvaSkipQuestions;
+
+  /// No description provided for @cvaReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your CV is ready'**
+  String get cvaReadyTitle;
+
+  /// No description provided for @cvaReadyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Read it through. You can change anything later in your profile.'**
+  String get cvaReadyIntro;
+
+  /// No description provided for @cvaSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get cvaSummary;
+
+  /// No description provided for @cvaWorkHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Work experience'**
+  String get cvaWorkHeading;
+
+  /// No description provided for @cvaEducationHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get cvaEducationHeading;
+
+  /// No description provided for @cvaSaveToProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to my profile'**
+  String get cvaSaveToProfile;
+
+  /// No description provided for @cvaStartOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get cvaStartOver;
+
+  /// No description provided for @cvaSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your CV is saved to your profile.'**
+  String get cvaSaved;
+
+  /// No description provided for @cvaSavedDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Your CV is saved as a draft. Choose a plan to unlock it and apply with it.'**
+  String get cvaSavedDraft;
+
+  /// No description provided for @cvaChoosePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a plan'**
+  String get cvaChoosePlan;
+
+  /// No description provided for @cvaGoToDashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to my dashboard'**
+  String get cvaGoToDashboard;
+
+  /// No description provided for @cvaSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t save your CV. Please try again.'**
+  String get cvaSaveFailed;
+
+  /// No description provided for @cvaBuildFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t write your CV just now. Please try again.'**
+  String get cvaBuildFailed;
+
+  /// No description provided for @makeCvBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'We write it for you'**
+  String get makeCvBadge;
+
+  /// No description provided for @myAssessments.
+  ///
+  /// In en, this message translates to:
+  /// **'My Assessments'**
+  String get myAssessments;
+
+  /// No description provided for @assessmentsToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get assessmentsToDo;
+
+  /// No description provided for @assessmentsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get assessmentsDone;
+
+  /// No description provided for @assessmentsMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get assessmentsMissed;
+
+  /// No description provided for @noAssessmentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No assessments yet'**
+  String get noAssessmentsTitle;
+
+  /// No description provided for @noAssessmentsMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'When an employer sends you a timed assessment, it will show up here.'**
+  String get noAssessmentsMessage;
+
+  /// No description provided for @assessmentContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get assessmentContinue;
+
+  /// No description provided for @assessmentStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start assessment'**
+  String get assessmentStart;
+
+  /// No description provided for @assessmentQuestionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions'**
+  String assessmentQuestionsCount(int count);
+
+  /// No description provided for @assessmentMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes'**
+  String assessmentMinutes(int minutes);
+
+  /// No description provided for @assessmentPassMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass mark: {percent}%'**
+  String assessmentPassMark(int percent);
+
+  /// No description provided for @assessmentDueBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete it by {date}'**
+  String assessmentDueBy(String date);
+
+  /// No description provided for @assessmentInstructionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you start'**
+  String get assessmentInstructionsTitle;
+
+  /// No description provided for @assessmentRulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get assessmentRulesTitle;
+
+  /// No description provided for @assessmentRuleTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'The clock starts when you tap Start and cannot be paused, even if you close the app.'**
+  String get assessmentRuleTimer;
+
+  /// No description provided for @assessmentRuleLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving the app during the test is recorded and shown to the employer. Too many times ends the test.'**
+  String get assessmentRuleLeave;
+
+  /// No description provided for @assessmentRuleSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answers are saved as you go.'**
+  String get assessmentRuleSaved;
+
+  /// No description provided for @assessmentStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t start the assessment. Check your connection and try again.'**
+  String get assessmentStartFailed;
+
+  /// No description provided for @assessmentQuestionOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Question {current} of {total}'**
+  String assessmentQuestionOf(int current, int total);
+
+  /// No description provided for @assessmentRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get assessmentRequired;
+
+  /// No description provided for @assessmentPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} pts'**
+  String assessmentPoints(int points);
+
+  /// No description provided for @assessmentTypeAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your answer'**
+  String get assessmentTypeAnswer;
+
+  /// No description provided for @assessmentFileNotSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'File answers can\'t be given in the app. You can skip this question.'**
+  String get assessmentFileNotSupported;
+
+  /// No description provided for @assessmentPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get assessmentPrevious;
+
+  /// No description provided for @assessmentNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get assessmentNext;
+
+  /// No description provided for @assessmentSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get assessmentSubmit;
+
+  /// No description provided for @assessmentSubmitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit your answers?'**
+  String get assessmentSubmitTitle;
+
+  /// No description provided for @assessmentSubmitAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'You answered {answered} of {total} questions. You can\'t change them after submitting.'**
+  String assessmentSubmitAnswered(int answered, int total);
+
+  /// No description provided for @assessmentSubmitMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{missing} required questions have no answer yet.'**
+  String assessmentSubmitMissing(int missing);
+
+  /// No description provided for @assessmentKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get assessmentKeepGoing;
+
+  /// No description provided for @assessmentSubmitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting your answers…'**
+  String get assessmentSubmitting;
+
+  /// No description provided for @assessmentSubmitFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t submit. Check your connection and try again. Your time is still running.'**
+  String get assessmentSubmitFailed;
+
+  /// No description provided for @assessmentLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the test?'**
+  String get assessmentLeaveTitle;
+
+  /// No description provided for @assessmentLeaveMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The clock keeps running and leaving is recorded. You can come back to it from My Assessments.'**
+  String get assessmentLeaveMessage;
+
+  /// No description provided for @assessmentLeave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get assessmentLeave;
+
+  /// No description provided for @assessmentSubmittedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Assessment submitted'**
+  String get assessmentSubmittedTitle;
+
+  /// No description provided for @assessmentSubmittedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The employer will see your answers.'**
+  String get assessmentSubmittedMessage;
+
+  /// No description provided for @assessmentTimeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is up. Your answers were submitted.'**
+  String get assessmentTimeUp;
+
+  /// No description provided for @assessmentEndedLeaving.
+  ///
+  /// In en, this message translates to:
+  /// **'The test was ended because you left the app too many times. Your answers were submitted.'**
+  String get assessmentEndedLeaving;
+
+  /// No description provided for @assessmentScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Your score: {percent}%'**
+  String assessmentScore(int percent);
+
+  /// No description provided for @assessmentPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'You passed'**
+  String get assessmentPassed;
+
+  /// No description provided for @assessmentNotPassed.
+  ///
+  /// In en, this message translates to:
+  /// **'You did not reach the pass mark'**
+  String get assessmentNotPassed;
+
+  /// No description provided for @assessmentBackToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to my assessments'**
+  String get assessmentBackToList;
+
+  /// No description provided for @assessmentStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get assessmentStatusPending;
+
+  /// No description provided for @assessmentStatusInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get assessmentStatusInProgress;
+
+  /// No description provided for @assessmentStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get assessmentStatusExpired;
+
+  /// No description provided for @assessmentStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get assessmentStatusCompleted;
+
+  /// No description provided for @unlockCvToApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock your CV to apply'**
+  String get unlockCvToApply;
+
+  /// No description provided for @cvLockedExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'A CV made with the CV assistant is unlocked when you choose a plan.'**
+  String get cvLockedExplanation;
+
+  /// No description provided for @cvLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your CV is locked'**
+  String get cvLockedTitle;
+
+  /// No description provided for @cvLockedDownloadMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A CV made with the CV assistant is unlocked when you choose a plan. Then you can download it and apply with it.'**
+  String get cvLockedDownloadMessage;
+
+  /// No description provided for @cvaStepDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Your details'**
+  String get cvaStepDetails;
+
+  /// No description provided for @cvaStepReferees.
+  ///
+  /// In en, this message translates to:
+  /// **'Referees'**
+  String get cvaStepReferees;
+
+  /// No description provided for @cvaStepLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get cvaStepLanguage;
+
+  /// No description provided for @cvaMiddleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle name (optional)'**
+  String get cvaMiddleName;
+
+  /// No description provided for @cvaStoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us about yourself'**
+  String get cvaStoryTitle;
+
+  /// No description provided for @cvaStoryIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Write freely, in Swahili or English. The more you tell us, the better your CV will be.'**
+  String get cvaStoryIntro;
+
+  /// No description provided for @cvaStoryIdeasHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'You could talk about:'**
+  String get cvaStoryIdeasHeading;
+
+  /// No description provided for @cvaStoryIdea1.
+  ///
+  /// In en, this message translates to:
+  /// **'Who you are and the work you do or want to do'**
+  String get cvaStoryIdea1;
+
+  /// No description provided for @cvaStoryIdea2.
+  ///
+  /// In en, this message translates to:
+  /// **'What you are good at'**
+  String get cvaStoryIdea2;
+
+  /// No description provided for @cvaStoryIdea3.
+  ///
+  /// In en, this message translates to:
+  /// **'What you have achieved and are proud of'**
+  String get cvaStoryIdea3;
+
+  /// No description provided for @cvaStoryIdea4.
+  ///
+  /// In en, this message translates to:
+  /// **'Where you want to be in a few years'**
+  String get cvaStoryIdea4;
+
+  /// No description provided for @cvaStoryIdea5.
+  ///
+  /// In en, this message translates to:
+  /// **'The kind of job and workplace you are looking for'**
+  String get cvaStoryIdea5;
+
+  /// No description provided for @cvaStoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'About me'**
+  String get cvaStoryLabel;
+
+  /// No description provided for @cvaStoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start writing here…'**
+  String get cvaStoryHint;
+
+  /// No description provided for @cvaRefIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Add people who can speak well of your work. You can skip this.'**
+  String get cvaRefIntro;
+
+  /// No description provided for @cvaRefName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get cvaRefName;
+
+  /// No description provided for @cvaRefPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Their job title'**
+  String get cvaRefPosition;
+
+  /// No description provided for @cvaRefCompany.
+  ///
+  /// In en, this message translates to:
+  /// **'Where they work'**
+  String get cvaRefCompany;
+
+  /// No description provided for @cvaRefPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get cvaRefPhone;
+
+  /// No description provided for @cvaAddReferee.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a referee'**
+  String get cvaAddReferee;
+
+  /// No description provided for @cvaLangTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which language should your CV be in?'**
+  String get cvaLangTitle;
+
+  /// No description provided for @cvaLangIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'You can tell us about yourself in Swahili and still get an English CV, or the other way round.'**
+  String get cvaLangIntro;
+
+  /// No description provided for @cvaLangSwahili.
+  ///
+  /// In en, this message translates to:
+  /// **'Kiswahili'**
+  String get cvaLangSwahili;
+
+  /// No description provided for @cvaLangSwahiliDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your CV is written in Swahili'**
+  String get cvaLangSwahiliDesc;
+
+  /// No description provided for @cvaLangEnglish.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get cvaLangEnglish;
+
+  /// No description provided for @cvaLangEnglishDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your CV is written in English'**
+  String get cvaLangEnglishDesc;
+
+  /// No description provided for @cvaNeedLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose the language of your CV.'**
+  String get cvaNeedLanguage;
+
+  /// No description provided for @stepAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get stepAccount;
+
+  /// No description provided for @stepYourCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Your CV'**
+  String get stepYourCv;
+
+  /// No description provided for @stepDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get stepDone;
+
+  /// No description provided for @orUseEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'or use your email'**
+  String get orUseEmail;
+
+  /// No description provided for @doThisLater.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll do this later'**
+  String get doThisLater;
+
+  /// No description provided for @makeCvEntrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer a few questions and we write it'**
+  String get makeCvEntrySubtitle;
+
+  /// No description provided for @cvaReplaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace what is in your profile?'**
+  String get cvaReplaceTitle;
+
+  /// No description provided for @cvaReplaceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The CV we write will replace the work, education, skills and languages now in this profile.'**
+  String get cvaReplaceMessage;
+
+  /// No description provided for @cvaYearStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Year started'**
+  String get cvaYearStarted;
+
+  /// No description provided for @cvaDesignTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a design'**
+  String get cvaDesignTitle;
+
+  /// No description provided for @cvaDesignHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a design and a colour for your CV. You can change them later.'**
+  String get cvaDesignHint;
+
+  /// No description provided for @cvaDesignDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get cvaDesignDone;
+
+  /// No description provided for @cvColour.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour'**
+  String get cvColour;
+
+  /// No description provided for @cvThemeSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your choice. Please try again.'**
+  String get cvThemeSaveFailed;
+
+  /// No description provided for @cvaSaveAndDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and choose a design'**
+  String get cvaSaveAndDesign;
 }
 
 class _AppLocalizationsDelegate

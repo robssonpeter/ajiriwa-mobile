@@ -222,6 +222,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ],
                 ),
+                const SizedBox(height: 8),
+
+                // Look at jobs before deciding to sign up
+                TextButton(
+                  onPressed: () => context.go(AppRouter.jobsPath),
+                  child: Text(context.l10n.browseWithoutSignIn),
+                ),
               ],
             ),
           ),

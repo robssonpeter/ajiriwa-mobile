@@ -1,3 +1,4 @@
+import '../../../cv_assistant/presentation/start_cv_assistant.dart';
 import '../../../../core/widgets/language_choice.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
@@ -256,6 +257,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
         onTap: () => context.pushNamed(AppRouter.resumeEdit),
       ),
       _menuTile(
+        icon: Icons.auto_awesome_outlined,
+        title: context.l10n.makeCvForMe,
+        subtitle: context.l10n.makeCvEntrySubtitle,
+        onTap: () => startCvAssistant(context),
+      ),
+      _menuTile(
         icon: Icons.upload_file_outlined,
         title: context.l10n.uploadDocuments,
         onTap: () => context.pushNamed(AppRouter.resumeEditAwards),
@@ -265,6 +272,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget _buildJobSearchCard(BuildContext context) {
     return _menuCard([
+      _menuTile(
+        icon: Icons.assignment_outlined,
+        title: context.l10n.myAssessments,
+        onTap: () => context.push(AppRouter.assessmentsPath),
+      ),
+      _menuTile(
+        icon: Icons.event_available_outlined,
+        title: context.l10n.myInterviews,
+        onTap: () => context.push(AppRouter.interviewsPath),
+      ),
       _menuTile(
         icon: Icons.auto_awesome_outlined,
         title: context.l10n.autoApply,

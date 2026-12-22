@@ -990,7 +990,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     );
   }
 
-  String _getStatusText(int status) => applicationStatusLabel(status);
+  String _getStatusText(int status) => localizedApplicationStatus(context.l10n, status);
 
   Color _getStatusColor(int status) =>
       applicationStatusColor(status, Theme.of(context).colorScheme.onSurfaceVariant);

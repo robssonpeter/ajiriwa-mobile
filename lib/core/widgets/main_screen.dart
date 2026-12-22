@@ -1,3 +1,7 @@
+import 'sign_in_required.dart';
+import '../../features/auth/presentation/bloc/auth_state.dart';
+import '../../features/auth/presentation/bloc/auth_bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import '../l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -9,7 +13,7 @@ import '../theme/app_theme.dart';
 class MainScreen extends StatelessWidget {
   /// The location from the GoRouter
   final String location;
-  
+
   /// The child widget to display in the body
   final Widget child;
 
@@ -22,45 +26,52 @@ class MainScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Guests can browse jobs; instead of tabs they get a way to sign in or register.
+    final signedIn = context.watch<AuthBloc>().state is Authenticated;
+
     return Scaffold(
       body: child,
-      bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(
-          border: Border(top: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
-        ),
-        child: NavigationBar(
-          selectedIndex: AppRouter.getTabIndex(location),
-          onDestinationSelected: (index) => _onItemTapped(context, index),
-          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-          destinations: [
-            NavigationDestination(
-              icon: const Icon(Icons.dashboard_outlined),
-              selectedIcon: const Icon(Icons.dashboard),
-              label: context.l10n.navDashboard,
+      bottomNavigationBar: !signedIn
+          ? const GuestBar()
+          : DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border(
+                    top: BorderSide(
+                        color: Theme.of(context).colorScheme.outlineVariant)),
+              ),
+              child: NavigationBar(
+                selectedIndex: AppRouter.getTabIndex(location),
+                onDestinationSelected: (index) => _onItemTapped(context, index),
+                labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
+                destinations: [
+                  NavigationDestination(
+                    icon: const Icon(Icons.dashboard_outlined),
+                    selectedIcon: const Icon(Icons.dashboard),
+                    label: context.l10n.navDashboard,
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.work_outline),
+                    selectedIcon: const Icon(Icons.work),
+                    label: context.l10n.navJobs,
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.description_outlined),
+                    selectedIcon: const Icon(Icons.description),
+                    label: context.l10n.navApplications,
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.bookmark_border),
+                    selectedIcon: const Icon(Icons.bookmark),
+                    label: context.l10n.navSaved,
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.person_outline),
+                    selectedIcon: const Icon(Icons.person),
+                    label: context.l10n.navProfile,
+                  ),
+                ],
+              ),
             ),
-            NavigationDestination(
-              icon: const Icon(Icons.work_outline),
-              selectedIcon: const Icon(Icons.work),
-              label: context.l10n.navJobs,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.description_outlined),
-              selectedIcon: const Icon(Icons.description),
-              label: context.l10n.navApplications,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.bookmark_border),
-              selectedIcon: const Icon(Icons.bookmark),
-              label: context.l10n.navSaved,
-            ),
-            NavigationDestination(
-              icon: const Icon(Icons.person_outline),
-              selectedIcon: const Icon(Icons.person),
-              label: context.l10n.navProfile,
-            ),
-          ],
-        ),
-      ),
     );
   }
 

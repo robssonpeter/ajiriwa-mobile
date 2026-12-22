@@ -55,6 +55,14 @@ class CvChoiceScreen extends StatelessWidget {
               ),
               const SizedBox(height: 14),
               _ChoiceCard(
+                icon: Icons.auto_awesome_rounded,
+                title: context.l10n.makeCvForMe,
+                description: context.l10n.makeCvDescription,
+                badge: context.l10n.makeCvBadge,
+                onTap: () => context.push(AppRouter.onboardingAssistantPath),
+              ),
+              const SizedBox(height: 14),
+              _ChoiceCard(
                 icon: Icons.edit_note_rounded,
                 title: context.l10n.fillMyself,
                 description: context.l10n.fillDescription,
@@ -81,7 +89,7 @@ class CvChoiceScreen extends StatelessWidget {
                   AppRouter.onboardingSkipped = true;
                   context.goNamed(AppRouter.dashboard);
                 },
-                child: const Text("I'll do this later"),
+                child: Text(context.l10n.doThisLater),
               ),
             ],
           ),

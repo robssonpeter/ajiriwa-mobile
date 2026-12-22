@@ -147,7 +147,7 @@ class _CvUploadScreenState extends State<CvUploadScreen> {
                             AppRouter.onboardingSkipped = true;
                             context.go(AppRouter.dashboardPath);
                           },
-                    child: const Text("I'll do this later"),
+                    child: Text(context.l10n.doThisLater),
                   ),
                 ],
               ),

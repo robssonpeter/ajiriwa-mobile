@@ -1,3 +1,7 @@
+import '../../../../core/error/exceptions.dart';
+import '../../domain/utils/cv_colors.dart';
+import '../../../../core/platform/screen_security.dart';
+import '../../../cv_assistant/presentation/cv_locked_dialog.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -17,7 +21,11 @@ import '../bloc/bloc.dart';
 
 /// Resume view screen using WebView - displays the user's resume
 class ResumeViewScreen extends StatefulWidget {
-  const ResumeViewScreen({Key? key}) : super(key: key);
+  /// Shown right after the CV assistant saved a CV: asks the person to pick a design and a colour,
+  /// and ends with a Done button (which closes the screen with `true`) instead of Download.
+  final bool designMode;
+
+  const ResumeViewScreen({Key? key, this.designMode = false}) : super(key: key);
 
   @override
   State<ResumeViewScreen> createState() => _ResumeViewScreenState();
@@ -36,8 +44,14 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
   // Available CV templates
   List<Map<String, dynamic>> _templates = [];
 
+  // Colours the CV is drawn with now, and which template they belong to
+  List<String> _colors = [];
+
   // Currently selected template
   String _currentTemplateKey = 'material'; // Default template
+
+  // Whether this screen is holding the screenshot protection
+  bool _screenHeld = false;
 
   // Polling for download
   Timer? _downloadPollingTimer;
@@ -48,11 +62,17 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
   void initState() {
     super.initState();
 
+    // A CV that is still a locked assistant draft must not be copied by screenshot either, so the
+    // screen is protected until the server says this CV can be downloaded.
+    ScreenSecurity.hold();
+    _screenHeld = true;
+    _releaseIfUnlocked();
+
     // Initialize single WebView controller
     _webViewController = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(Colors.white)
-      ..enableZoom(false)
+      ..enableZoom(true)
       ..setNavigationDelegate(
         NavigationDelegate(
           onPageStarted: (String url) {
@@ -147,8 +167,10 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         'Accept': 'text/html',
       };
 
-      // Use the provided template key or the current one
-      final template = templateKey ?? _currentTemplateKey;
+      // Only name a template when the person has just chosen one. Otherwise the server draws the
+      // template saved on the profile; naming 'material' here (the default before the profile's own
+      // template had loaded) showed Material whatever was saved.
+      final template = templateKey;
 
       // Update the current template key if a new one is provided
       if (templateKey != null) {
@@ -160,10 +182,12 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       // CRITICAL: Disable pagination for mobile app
       final uri = Uri.parse('${ApiClient.baseUrl}/my-resume/render').replace(
         queryParameters: {
-          'template': template,
+          if (template != null) 'template': template,
           'paginate': '0', // Disable pagination for mobile
           'mobile_app': '1', // Flag to indicate mobile app request
-          'scale': '200', // Convert to string to avoid type error
+          // 100 = the template's own fit-to-width. 200 doubled it on top of that: only fluid templates
+          // (Material) coped, the fixed-page ones were cropped.
+          'scale': '100',
         },
       );
 
@@ -255,6 +279,15 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         final resumePdf = response['resume_pdf'];
         final bool exists = resumePdf['exists'] ?? false;
         final String? downloadUrl = resumePdf['download_url'];
+
+        // A CV the assistant wrote stays locked until a plan is bought.
+        if (resumePdf['can_download'] == false) {
+          if (mounted) {
+            ScaffoldMessenger.of(context).hideCurrentSnackBar();
+            showCvLockedDialog(context);
+          }
+          return;
+        }
 
         if (exists && downloadUrl != null) {
           // PDF is ready, trigger download
@@ -391,6 +424,13 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
     return BlocListener<ResumeBloc, ResumeState>(
       listener: (context, state) {
         if (state is ResumeDataLoaded) {
+          final theme = state.resumeData.theme;
+          if (theme['template_slug'] is String) {
+            _currentTemplateKey = theme['template_slug'] as String;
+          }
+          if (theme['colors'] is List) {
+            _colors = [for (final c in theme['colors'] as List) if (c is String) c];
+          }
           if (state.resumeData.template != null) {
             setState(() {
               _currentTemplateKey = state.resumeData.template['slug'] as String? ??
@@ -410,6 +450,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
                   'price': template['price'],
                   'currency': template['currency'],
                   'owned': template['owned'] as bool? ?? true,
+                  'colors': template['colors'],
                 };
               }).toList();
             });
@@ -420,7 +461,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
-          title: Text(context.l10n.myResume),
+          title: Text(widget.designMode ? context.l10n.cvaDesignTitle : context.l10n.myResume),
           actions: [
             IconButton(
               icon: const Icon(Icons.refresh),
@@ -429,7 +470,21 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
             ),
           ],
         ),
-        body: _buildBody(),
+        body: Column(
+          children: [
+            if (widget.designMode)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+                color: Theme.of(context).colorScheme.primaryContainer,
+                child: Text(
+                  context.l10n.cvaDesignHint,
+                  style: TextStyle(color: Theme.of(context).colorScheme.onPrimaryContainer, fontSize: 13),
+                ),
+              ),
+            Expanded(child: _buildBody()),
+          ],
+        ),
         bottomNavigationBar: _buildBottomActions(),
       ),
     );
@@ -490,6 +545,19 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
   }
 
   Widget _buildBottomActions() {
+    final themeButton = OutlinedButton.icon(
+      onPressed: _showThemeSelectionDialog,
+      icon: const Icon(Icons.dashboard_customize_outlined),
+      label: Text(context.l10n.changeTheme),
+      style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 12)),
+    );
+    final colourButton = OutlinedButton.icon(
+      onPressed: _showColorSheet,
+      icon: const Icon(Icons.color_lens),
+      label: Text(context.l10n.cvColour),
+      style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 12)),
+    );
+
     return Container(
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
@@ -504,31 +572,119 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         ],
       ),
       child: SafeArea(
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            Expanded(
-              child: ElevatedButton.icon(
-                onPressed: _downloadResume,
-                icon: const Icon(Icons.download),
-                label: Text(context.l10n.download),
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                ),
+        child: widget.designMode
+            ? Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(children: [Expanded(child: themeButton), const SizedBox(width: 12), Expanded(child: colourButton)]),
+                  const SizedBox(height: 10),
+                  FilledButton(
+                    onPressed: () => Navigator.of(context).pop(true),
+                    style: FilledButton.styleFrom(minimumSize: const Size(0, 50)),
+                    child: Text(context.l10n.cvaDesignDone),
+                  ),
+                ],
+              )
+            : Row(
+                children: [
+                  Expanded(
+                    child: ElevatedButton.icon(
+                      onPressed: _downloadResume,
+                      icon: const Icon(Icons.download),
+                      label: Text(context.l10n.download),
+                      style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 12)),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(child: themeButton),
+                  const SizedBox(width: 12),
+                  Expanded(child: colourButton),
+                ],
               ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: OutlinedButton.icon(
-                onPressed: _showThemeSelectionDialog,
-                icon: const Icon(Icons.color_lens),
-                label: Text(context.l10n.changeTheme),
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 12),
-                ),
+      ),
+    );
+  }
+
+  /// Picks a template. One the person owns (or that is free) is saved as the CV's template, so the
+  /// downloaded PDF matches; a paid one they do not own is only previewed.
+  Future<void> _chooseTemplate(Map<String, dynamic> template) async {
+    final key = template['key'] as String;
+    final owned = template['owned'] as bool? ?? true;
+    if (owned) {
+      await _saveTheme(templateKey: key);
+    }
+    if (mounted) await _loadResumeUrl(templateKey: key);
+  }
+
+  /// Saves the template and/or colours on the profile; the CV is drawn from what is saved.
+  Future<void> _saveTheme({String? templateKey, List<String>? colors}) async {
+    try {
+      final response = await sl<ApiClient>().post('/my-resume/theme', data: {
+        if (templateKey != null) 'template_slug': templateKey,
+        if (colors != null) 'colors': colors,
+      });
+      final theme = response is Map ? response['theme'] : null;
+      if (theme is Map && theme['colors'] is List && mounted) {
+        setState(() => _colors = [for (final c in theme['colors'] as List) if (c is String) c]);
+      }
+    } catch (e) {
+      debugPrint('Could not save the CV theme: ${e is ServerException ? e.message : e}');
+      if (mounted) _showErrorSnackBar(context.l10n.cvThemeSaveFailed);
+    }
+  }
+
+  Map<String, dynamic>? get _currentTemplate {
+    for (final t in _templates) {
+      if (t['key'] == _currentTemplateKey) return t;
+    }
+    return null;
+  }
+
+  void _showColorSheet() {
+    final choices = cvColorChoices(palette: (_currentTemplate?['colors'] as List?) ?? const [], current: _colors);
+    final selected = _colors.isNotEmpty ? _colors.first.toLowerCase() : null;
+
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(context.l10n.cvColour, style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 14,
+                runSpacing: 14,
+                children: [
+                  for (final hex in choices)
+                    GestureDetector(
+                      onTap: () async {
+                        Navigator.of(ctx).pop();
+                        await _saveTheme(colors: [hex]);
+                        if (mounted) await _loadResumeUrl(templateKey: _currentTemplateKey);
+                      },
+                      child: Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: colorFromHex(hex),
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            color: hex == selected ? Theme.of(context).colorScheme.onSurface : Colors.transparent,
+                            width: 3,
+                          ),
+                        ),
+                        child: hex == selected ? const Icon(Icons.check, color: Colors.white, size: 20) : null,
+                      ),
+                    ),
+                ],
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -651,7 +807,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
                     return GestureDetector(
                       onTap: () {
                         Navigator.of(ctx).pop();
-                        _loadResumeUrl(templateKey: template['key'] as String);
+                        _chooseTemplate(template);
                       },
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 200),
@@ -776,9 +932,29 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
     );
   }
 
+  /// Lifts the protection once the server confirms the CV is unlocked. If it cannot be checked, the
+  /// screen stays protected.
+  Future<void> _releaseIfUnlocked() async {
+    try {
+      final response = await sl<ApiClient>().get('/my-resume');
+      final pdf = response is Map ? response['resume_pdf'] : null;
+      if (pdf is Map && pdf['can_download'] == true) _releaseScreen();
+    } catch (_) {
+      // stay protected
+    }
+  }
+
+  void _releaseScreen() {
+    if (_screenHeld) {
+      _screenHeld = false;
+      ScreenSecurity.release();
+    }
+  }
+
   @override
   void dispose() {
     _downloadPollingTimer?.cancel();
+    _releaseScreen();
     super.dispose();
   }
 }
