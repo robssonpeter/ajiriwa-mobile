@@ -2580,4 +2580,203 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get signInToApply => 'Ingia ili uombe';
+
+  @override
+  String get makeCvForMe => 'Nitengenezee CV';
+
+  @override
+  String get makeCvDescription =>
+      'Tuambie kidogo kuhusu wewe nasi tutakuandikia CV ya kitaalamu.';
+
+  @override
+  String get cvaStepAbout => 'Kuhusu wewe';
+
+  @override
+  String get cvaStepWork => 'Kazi';
+
+  @override
+  String get cvaStepStudy => 'Elimu';
+
+  @override
+  String get cvaStepSkills => 'Ujuzi';
+
+  @override
+  String get cvaFirstName => 'Jina la kwanza';
+
+  @override
+  String get cvaLastName => 'Jina la mwisho';
+
+  @override
+  String get cvaPhone => 'Simu';
+
+  @override
+  String get cvaEmail => 'Barua pepe';
+
+  @override
+  String get cvaLocation => 'Unapoishi';
+
+  @override
+  String get cvaJobTitle => 'Kazi unayofanya au unayotaka';
+
+  @override
+  String get cvaJobTitleHint => 'mf. Mhasibu';
+
+  @override
+  String get cvaObjective => 'Unatafuta kazi ya aina gani?';
+
+  @override
+  String get cvaObjectiveHint => 'Sentensi moja au mbili zinatosha';
+
+  @override
+  String get cvaWorkIntro =>
+      'Ongeza kazi ulizofanya, mpya kwanza. Bado huna uzoefu? Ruka hatua hii.';
+
+  @override
+  String get cvaCompany => 'Mwajiri';
+
+  @override
+  String get cvaRole => 'Cheo chako';
+
+  @override
+  String get cvaStarted => 'Ulianza';
+
+  @override
+  String get cvaStartedHint => 'mf. Machi 2021';
+
+  @override
+  String get cvaEnded => 'Uliacha';
+
+  @override
+  String get cvaStillWorking => 'Bado nafanya kazi hapa';
+
+  @override
+  String get cvaDidWhat => 'Ulifanya nini hapo?';
+
+  @override
+  String get cvaDidWhatHint =>
+      'Andika kwa urahisi. Sisi tutaipa sauti ya kitaalamu.';
+
+  @override
+  String get cvaAddJob => 'Ongeza kazi';
+
+  @override
+  String get cvaStudyIntro =>
+      'Ongeza shule na mafunzo yako, ya hivi karibuni kwanza.';
+
+  @override
+  String get cvaSchool => 'Shule au chuo';
+
+  @override
+  String get cvaQualification => 'Ulichosomea';
+
+  @override
+  String get cvaQualificationHint => 'mf. Stashahada ya Uhasibu';
+
+  @override
+  String get cvaYearDone => 'Mwaka uliomaliza';
+
+  @override
+  String get cvaStillStudying => 'Bado nasoma';
+
+  @override
+  String get cvaAddSchool => 'Ongeza elimu';
+
+  @override
+  String get cvaSkillsIntro => 'Andika ujuzi au lugha kisha gusa Ongeza.';
+
+  @override
+  String get cvaSkillsLabel => 'Ujuzi';
+
+  @override
+  String get cvaLanguagesLabel => 'Lugha unazozungumza';
+
+  @override
+  String get cvaAdd => 'Ongeza';
+
+  @override
+  String get cvaRemove => 'Ondoa';
+
+  @override
+  String get cvaNeedName => 'Tafadhali weka jina lako la kwanza na la mwisho.';
+
+  @override
+  String get cvaNeedSomething =>
+      'Ongeza angalau kazi moja, shule au ujuzi ili tuwe na cha kuandika.';
+
+  @override
+  String get cvaNext => 'Endelea';
+
+  @override
+  String get cvaBack => 'Rudi';
+
+  @override
+  String get cvaWriteMyCv => 'Andika CV yangu';
+
+  @override
+  String get cvaWriting => 'Inaandika CV yako…';
+
+  @override
+  String get cvaWritingWait => 'Hii inaweza kuchukua hadi dakika moja.';
+
+  @override
+  String get cvaQuestionsTitle => 'Maswali machache';
+
+  @override
+  String get cvaQuestionsIntro =>
+      'Majibu yako yatafanya CV yako iwe bora zaidi.';
+
+  @override
+  String get cvaYourAnswer => 'Jibu lako';
+
+  @override
+  String get cvaSendAnswers => 'Sasisha CV yangu';
+
+  @override
+  String get cvaSkipQuestions => 'Ruka maswali';
+
+  @override
+  String get cvaReadyTitle => 'CV yako iko tayari';
+
+  @override
+  String get cvaReadyIntro =>
+      'Isome yote. Unaweza kubadilisha chochote baadaye kwenye wasifu wako.';
+
+  @override
+  String get cvaSummary => 'Muhtasari';
+
+  @override
+  String get cvaWorkHeading => 'Uzoefu wa kazi';
+
+  @override
+  String get cvaEducationHeading => 'Elimu';
+
+  @override
+  String get cvaSaveToProfile => 'Hifadhi kwenye wasifu wangu';
+
+  @override
+  String get cvaStartOver => 'Anza upya';
+
+  @override
+  String get cvaSaved => 'CV yako imehifadhiwa kwenye wasifu wako.';
+
+  @override
+  String get cvaSavedDraft =>
+      'CV yako imehifadhiwa kama rasimu. Chagua mpango ili kuifungua na kuombea kazi nayo.';
+
+  @override
+  String get cvaChoosePlan => 'Chagua mpango';
+
+  @override
+  String get cvaGoToDashboard => 'Nenda kwenye dashibodi';
+
+  @override
+  String get cvaSaveFailed =>
+      'Hatukuweza kuhifadhi CV yako. Tafadhali jaribu tena.';
+
+  @override
+  String get cvaBuildFailed =>
+      'Hatukuweza kuandika CV yako sasa hivi. Tafadhali jaribu tena.';
+
+  @override
+  String get makeCvBadge => 'Tunakuandikia';
 }

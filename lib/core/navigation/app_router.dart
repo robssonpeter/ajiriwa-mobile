@@ -1,3 +1,4 @@
+import '../../features/cv_assistant/presentation/cv_assistant_screen.dart';
 import 'guest_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -121,6 +122,7 @@ class AppRouter {
   static const String preApplyAnalysisPath = '/pre-apply-analysis';
   static const String onboardingChoicePath = '/onboarding/cv-choice';
   static const String onboardingUploadPath = '/onboarding/cv-upload';
+  static const String onboardingAssistantPath = '/onboarding/cv-assistant';
   static const String onboardingSuccessPath = '/onboarding/cv-success';
 
   // Tab indices for bottom navigation
@@ -447,6 +449,10 @@ class AppRouter {
                 child: CvUploadScreen(candidateId: candidateId),
               );
             },
+          ),
+          GoRoute(
+            path: onboardingAssistantPath,
+            builder: (context, state) => const CvAssistantScreen(),
           ),
           GoRoute(
             path: onboardingSuccessPath,
