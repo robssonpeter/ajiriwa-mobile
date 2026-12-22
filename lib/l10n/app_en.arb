@@ -1268,5 +1268,11 @@
   "errBadRequest": "Bad request",
   "errValidation": "Validation failed",
   "errPaymentRequired": "Payment required",
-  "errUnexpected": "An unexpected error occurred"
+  "errUnexpected": "An unexpected error occurred",
+  "keepBrowsing": "Keep browsing",
+  "openInBrowser": "Open in browser",
+  "goBackTooltip": "Back",
+  "goForwardTooltip": "Forward",
+  "reloadTooltip": "Reload",
+  "closeTooltip": "Close"
 }

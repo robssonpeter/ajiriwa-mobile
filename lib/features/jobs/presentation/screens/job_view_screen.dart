@@ -1,3 +1,4 @@
+import '../../domain/utils/external_visit.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import '../../domain/utils/job_text.dart';
@@ -509,7 +510,7 @@ class JobViewScreen extends StatelessWidget {
                 onLinkTap: (String? url, Map<String, String> attributes,
                     dom.Element? element) {
                   if (url != null) {
-                    _launchUrl(url);
+                    _openLink(context, url);
                   }
                 },
                 style: {
@@ -599,23 +600,27 @@ class JobViewScreen extends StatelessWidget {
         url: company.logoUrl ?? company.logo, name: company.name, size: 56);
   }
 
-  /// Launches a URL in an in-app webview
-  Future<void> _launchUrl(String url) async {
-    final Uri uri = Uri.parse(url);
+  /// Opens a link from the job description. A web page opens inside the app, with back,
+  /// forward and reload, like the employer's application site does; mail, phone and other
+  /// links open in the app made for them.
+  Future<void> _openLink(BuildContext context, String url) async {
+    if (opensInApp(url)) {
+      final host = Uri.tryParse(url)?.host ?? url;
+      await Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => WebViewScreen(url: url, title: host)),
+      );
+      return;
+    }
+
     try {
-      if (!await launchUrl(
-        uri,
-        mode: LaunchMode.inAppWebView,
-        webViewConfiguration: const WebViewConfiguration(
-          enableJavaScript: true,
-          enableDomStorage: true,
-        ),
-      )) {
+      if (!await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication)) {
         throw Exception('Could not launch $url');
       }
     } catch (e) {
       appLogger.d('Error launching URL: $e');
-      // Show a snackbar or dialog to inform the user that the URL could not be launched
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.couldNotLaunch(url))));
+      }
     }
   }
 
@@ -849,7 +854,7 @@ class JobViewScreen extends StatelessWidget {
                   onLinkTap: (String? url, Map<String, String> attributes,
                       dom.Element? element) {
                     if (url != null) {
-                      _launchUrl(url);
+                      _openLink(context, url);
                     }
                   },
                 ),

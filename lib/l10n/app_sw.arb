@@ -729,5 +729,11 @@
   "errBadRequest": "Ombi si sahihi",
   "errValidation": "Taarifa si sahihi",
   "errPaymentRequired": "Malipo yanahitajika",
-  "errUnexpected": "Kuna tatizo lisilotarajiwa"
+  "errUnexpected": "Kuna tatizo lisilotarajiwa",
+  "keepBrowsing": "Endelea kuvinjari",
+  "openInBrowser": "Fungua kwenye kivinjari",
+  "goBackTooltip": "Rudi nyuma",
+  "goForwardTooltip": "Mbele",
+  "reloadTooltip": "Pakia upya",
+  "closeTooltip": "Funga"
 }

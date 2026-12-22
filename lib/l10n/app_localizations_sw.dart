@@ -2477,4 +2477,22 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get errUnexpected => 'Kuna tatizo lisilotarajiwa';
+
+  @override
+  String get keepBrowsing => 'Endelea kuvinjari';
+
+  @override
+  String get openInBrowser => 'Fungua kwenye kivinjari';
+
+  @override
+  String get goBackTooltip => 'Rudi nyuma';
+
+  @override
+  String get goForwardTooltip => 'Mbele';
+
+  @override
+  String get reloadTooltip => 'Pakia upya';
+
+  @override
+  String get closeTooltip => 'Funga';
 }
