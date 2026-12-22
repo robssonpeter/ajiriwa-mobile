@@ -2779,4 +2779,172 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get makeCvBadge => 'We write it for you';
+
+  @override
+  String get myAssessments => 'My Assessments';
+
+  @override
+  String get assessmentsToDo => 'To do';
+
+  @override
+  String get assessmentsDone => 'Done';
+
+  @override
+  String get assessmentsMissed => 'Expired';
+
+  @override
+  String get noAssessmentsTitle => 'No assessments yet';
+
+  @override
+  String get noAssessmentsMessage =>
+      'When an employer sends you a timed assessment, it will show up here.';
+
+  @override
+  String get assessmentContinue => 'Continue';
+
+  @override
+  String get assessmentStart => 'Start assessment';
+
+  @override
+  String assessmentQuestionsCount(int count) {
+    return '$count questions';
+  }
+
+  @override
+  String assessmentMinutes(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String assessmentPassMark(int percent) {
+    return 'Pass mark: $percent%';
+  }
+
+  @override
+  String assessmentDueBy(String date) {
+    return 'Complete it by $date';
+  }
+
+  @override
+  String get assessmentInstructionsTitle => 'Before you start';
+
+  @override
+  String get assessmentRulesTitle => 'How it works';
+
+  @override
+  String get assessmentRuleTimer =>
+      'The clock starts when you tap Start and cannot be paused, even if you close the app.';
+
+  @override
+  String get assessmentRuleLeave =>
+      'Leaving the app during the test is recorded and shown to the employer. Too many times ends the test.';
+
+  @override
+  String get assessmentRuleSaved => 'Your answers are saved as you go.';
+
+  @override
+  String get assessmentStartFailed =>
+      'We couldn\'t start the assessment. Check your connection and try again.';
+
+  @override
+  String assessmentQuestionOf(int current, int total) {
+    return 'Question $current of $total';
+  }
+
+  @override
+  String get assessmentRequired => 'Required';
+
+  @override
+  String assessmentPoints(int points) {
+    return '$points pts';
+  }
+
+  @override
+  String get assessmentTypeAnswer => 'Type your answer';
+
+  @override
+  String get assessmentFileNotSupported =>
+      'File answers can\'t be given in the app. You can skip this question.';
+
+  @override
+  String get assessmentPrevious => 'Previous';
+
+  @override
+  String get assessmentNext => 'Next';
+
+  @override
+  String get assessmentSubmit => 'Submit';
+
+  @override
+  String get assessmentSubmitTitle => 'Submit your answers?';
+
+  @override
+  String assessmentSubmitAnswered(int answered, int total) {
+    return 'You answered $answered of $total questions. You can\'t change them after submitting.';
+  }
+
+  @override
+  String assessmentSubmitMissing(int missing) {
+    return '$missing required questions have no answer yet.';
+  }
+
+  @override
+  String get assessmentKeepGoing => 'Keep going';
+
+  @override
+  String get assessmentSubmitting => 'Submitting your answers…';
+
+  @override
+  String get assessmentSubmitFailed =>
+      'We couldn\'t submit. Check your connection and try again. Your time is still running.';
+
+  @override
+  String get assessmentLeaveTitle => 'Leave the test?';
+
+  @override
+  String get assessmentLeaveMessage =>
+      'The clock keeps running and leaving is recorded. You can come back to it from My Assessments.';
+
+  @override
+  String get assessmentLeave => 'Leave';
+
+  @override
+  String get assessmentSubmittedTitle => 'Assessment submitted';
+
+  @override
+  String get assessmentSubmittedMessage =>
+      'The employer will see your answers.';
+
+  @override
+  String get assessmentTimeUp => 'Time is up. Your answers were submitted.';
+
+  @override
+  String get assessmentEndedLeaving =>
+      'The test was ended because you left the app too many times. Your answers were submitted.';
+
+  @override
+  String assessmentScore(int percent) {
+    return 'Your score: $percent%';
+  }
+
+  @override
+  String get assessmentPassed => 'You passed';
+
+  @override
+  String get assessmentNotPassed => 'You did not reach the pass mark';
+
+  @override
+  String get assessmentBackToList => 'Back to my assessments';
+
+  @override
+  String get assessmentStatusPending => 'Not started';
+
+  @override
+  String get assessmentStatusInProgress => 'In progress';
+
+  @override
+  String get assessmentStatusExpired => 'Expired';
+
+  @override
+  String get assessmentStatusCompleted => 'Submitted';
 }

@@ -266,6 +266,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget _buildJobSearchCard(BuildContext context) {
     return _menuCard([
       _menuTile(
+        icon: Icons.assignment_outlined,
+        title: context.l10n.myAssessments,
+        onTap: () => context.push(AppRouter.assessmentsPath),
+      ),
+      _menuTile(
         icon: Icons.event_available_outlined,
         title: context.l10n.myInterviews,
         onTap: () => context.push(AppRouter.interviewsPath),

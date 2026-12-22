@@ -2779,4 +2779,171 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get makeCvBadge => 'Tunakuandikia';
+
+  @override
+  String get myAssessments => 'Majaribio Yangu';
+
+  @override
+  String get assessmentsToDo => 'Ya kufanya';
+
+  @override
+  String get assessmentsDone => 'Yaliyokamilika';
+
+  @override
+  String get assessmentsMissed => 'Yaliyopita muda';
+
+  @override
+  String get noAssessmentsTitle => 'Bado huna jaribio';
+
+  @override
+  String get noAssessmentsMessage =>
+      'Mwajiri akikutumia jaribio lenye muda, litaonekana hapa.';
+
+  @override
+  String get assessmentContinue => 'Endelea';
+
+  @override
+  String get assessmentStart => 'Anza jaribio';
+
+  @override
+  String assessmentQuestionsCount(int count) {
+    return 'Maswali $count';
+  }
+
+  @override
+  String assessmentMinutes(int minutes) {
+    return 'Dakika $minutes';
+  }
+
+  @override
+  String assessmentPassMark(int percent) {
+    return 'Alama ya kufaulu: $percent%';
+  }
+
+  @override
+  String assessmentDueBy(String date) {
+    return 'Likamilishe kabla ya $date';
+  }
+
+  @override
+  String get assessmentInstructionsTitle => 'Kabla ya kuanza';
+
+  @override
+  String get assessmentRulesTitle => 'Jinsi inavyofanya kazi';
+
+  @override
+  String get assessmentRuleTimer =>
+      'Saa inaanza ukigusa Anza na haiwezi kusimamishwa, hata ukifunga programu.';
+
+  @override
+  String get assessmentRuleLeave =>
+      'Kutoka kwenye programu wakati wa jaribio kunarekodiwa na kuonyeshwa kwa mwajiri. Mara nyingi sana huhitimisha jaribio.';
+
+  @override
+  String get assessmentRuleSaved => 'Majibu yako huhifadhiwa unapoendelea.';
+
+  @override
+  String get assessmentStartFailed =>
+      'Hatukuweza kuanza jaribio. Angalia mtandao wako kisha ujaribu tena.';
+
+  @override
+  String assessmentQuestionOf(int current, int total) {
+    return 'Swali $current kati ya $total';
+  }
+
+  @override
+  String get assessmentRequired => 'Lazima';
+
+  @override
+  String assessmentPoints(int points) {
+    return 'Alama $points';
+  }
+
+  @override
+  String get assessmentTypeAnswer => 'Andika jibu lako';
+
+  @override
+  String get assessmentFileNotSupported =>
+      'Majibu ya faili hayawezi kutolewa kwenye programu. Unaweza kuruka swali hili.';
+
+  @override
+  String get assessmentPrevious => 'Lililopita';
+
+  @override
+  String get assessmentNext => 'Linalofuata';
+
+  @override
+  String get assessmentSubmit => 'Wasilisha';
+
+  @override
+  String get assessmentSubmitTitle => 'Kuwasilisha majibu yako?';
+
+  @override
+  String assessmentSubmitAnswered(int answered, int total) {
+    return 'Umejibu maswali $answered kati ya $total. Huwezi kuyabadilisha baada ya kuwasilisha.';
+  }
+
+  @override
+  String assessmentSubmitMissing(int missing) {
+    return 'Maswali $missing ya lazima bado hayajajibiwa.';
+  }
+
+  @override
+  String get assessmentKeepGoing => 'Endelea kujibu';
+
+  @override
+  String get assessmentSubmitting => 'Inawasilisha majibu yako…';
+
+  @override
+  String get assessmentSubmitFailed =>
+      'Hatukuweza kuwasilisha. Angalia mtandao wako kisha ujaribu tena. Muda wako bado unaenda.';
+
+  @override
+  String get assessmentLeaveTitle => 'Kuondoka kwenye jaribio?';
+
+  @override
+  String get assessmentLeaveMessage =>
+      'Saa inaendelea na kuondoka kunarekodiwa. Unaweza kurudi kupitia Majaribio Yangu.';
+
+  @override
+  String get assessmentLeave => 'Ondoka';
+
+  @override
+  String get assessmentSubmittedTitle => 'Jaribio limewasilishwa';
+
+  @override
+  String get assessmentSubmittedMessage => 'Mwajiri ataona majibu yako.';
+
+  @override
+  String get assessmentTimeUp => 'Muda umeisha. Majibu yako yamewasilishwa.';
+
+  @override
+  String get assessmentEndedLeaving =>
+      'Jaribio limekatishwa kwa sababu uliondoka kwenye programu mara nyingi sana. Majibu yako yamewasilishwa.';
+
+  @override
+  String assessmentScore(int percent) {
+    return 'Alama yako: $percent%';
+  }
+
+  @override
+  String get assessmentPassed => 'Umefaulu';
+
+  @override
+  String get assessmentNotPassed => 'Hukufikia alama ya kufaulu';
+
+  @override
+  String get assessmentBackToList => 'Rudi kwenye majaribio yangu';
+
+  @override
+  String get assessmentStatusPending => 'Halijaanza';
+
+  @override
+  String get assessmentStatusInProgress => 'Linaendelea';
+
+  @override
+  String get assessmentStatusExpired => 'Limepita muda';
+
+  @override
+  String get assessmentStatusCompleted => 'Limewasilishwa';
 }
