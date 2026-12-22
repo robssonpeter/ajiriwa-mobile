@@ -608,4 +608,253 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get close => 'Close';
+
+  @override
+  String get applyForJob => 'Apply for Job';
+
+  @override
+  String get jobPastDeadline =>
+      'This job is past its deadline and no longer accepting applications.';
+
+  @override
+  String get jobNotActive =>
+      'This job is no longer active and not accepting applications.';
+
+  @override
+  String get screeningQuestions => 'Screening Questions';
+
+  @override
+  String get coverLetterRequired => 'Cover Letter (required)';
+
+  @override
+  String get refineWithAi => 'Refine with AI';
+
+  @override
+  String get writeItForMe => 'Write it for me';
+
+  @override
+  String get certificatesOptional => 'Certificates (optional)';
+
+  @override
+  String get certificatesHint =>
+      'Tick any you want to attach to your application:';
+
+  @override
+  String get submittingEllipsis => 'Submitting Application...';
+
+  @override
+  String get applicationSentTitle => 'Application Sent Successfully!';
+
+  @override
+  String get browseMoreJobs => 'Browse More Jobs';
+
+  @override
+  String get navigatingToStatus => 'Navigating to Application Status...';
+
+  @override
+  String get viewApplicationStatus => 'View Application Status';
+
+  @override
+  String get alreadyAppliedTitle => 'You Have Already Applied';
+
+  @override
+  String get jobNotAvailable => 'Job Not Available';
+
+  @override
+  String get enterNumber => 'Enter a number';
+
+  @override
+  String get enterAnswer => 'Enter your answer here...';
+
+  @override
+  String get noOptions => 'No options available';
+
+  @override
+  String get pickDate => 'Pick a Date';
+
+  @override
+  String get fileUploadSoon => 'File upload will be implemented in the future';
+
+  @override
+  String get uploadFile => 'Upload File';
+
+  @override
+  String get analyzeMyApplication => 'Analyze My Application';
+
+  @override
+  String get submitApplication => 'Submit Application';
+
+  @override
+  String get pleaseWriteCoverLetter =>
+      'Please write a cover letter, or tap \"Write it for me\".';
+
+  @override
+  String get yourCv => 'Your CV';
+
+  @override
+  String get applyWithWhichCv => 'Apply with which CV?';
+
+  @override
+  String get profileSwitched =>
+      'Profile switched. Tap Apply Now to continue with it.';
+
+  @override
+  String get refineInstruction =>
+      'Tell AI how you want to refine your cover letter:';
+
+  @override
+  String get refineHint =>
+      'e.g., Make it more formal, emphasize my leadership skills, etc.';
+
+  @override
+  String get refine => 'Refine';
+
+  @override
+  String get coverLetterGenerated => 'Cover letter generated successfully!';
+
+  @override
+  String get coverLetterPlaceholder => 'Write your cover letter here...';
+
+  @override
+  String get cvYouWillSend => 'CV you will send';
+
+  @override
+  String get preview => 'Preview';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get applicationAnalysis => 'Application Analysis';
+
+  @override
+  String get noAnalysisTitle => 'No analysis yet for this job';
+
+  @override
+  String get noAnalysisMessage =>
+      'Go to the apply form, fill in your cover letter and screening answers, then tap \"Analyze My Application\" to get AI-powered feedback.';
+
+  @override
+  String get backToJob => 'Back to Job';
+
+  @override
+  String get analysisNotOn => 'Subscription Required';
+
+  @override
+  String get analysisFailed => 'Analysis Failed';
+
+  @override
+  String get analysisNotSwitchedOn =>
+      'Pre-application analysis isn\'t switched on for your account.';
+
+  @override
+  String get viewPlans => 'View Plans';
+
+  @override
+  String get strengths => 'Strengths';
+
+  @override
+  String get toImprove => 'To improve';
+
+  @override
+  String get matchedKeywords => 'Matched Keywords';
+
+  @override
+  String get missingKeywords => 'Missing Keywords';
+
+  @override
+  String get onlyAddSkills => 'Only add skills you really have.';
+
+  @override
+  String get addSkillsIHave => 'Add skills I have';
+
+  @override
+  String get improveMyApplication => 'Improve my application';
+
+  @override
+  String get analyzing => 'Analyzing your application...';
+
+  @override
+  String get analyzingDetail =>
+      'Our AI is reviewing your profile and application against the job requirements.';
+
+  @override
+  String get likelihoodHigh => 'High';
+
+  @override
+  String get likelihoodMedium => 'Medium';
+
+  @override
+  String get likelihoodLow => 'Low';
+
+  @override
+  String applicationSentMessage(String job) {
+    return 'Your application for $job has been submitted.';
+  }
+
+  @override
+  String alreadyAppliedMessage(String job) {
+    return 'You have already submitted an application for $job.';
+  }
+
+  @override
+  String applicationIdLabel(String id) {
+    return 'Application ID: $id';
+  }
+
+  @override
+  String appliedOnLabel(String date) {
+    return 'Applied on: $date';
+  }
+
+  @override
+  String selectedDate(String date) {
+    return 'Selected date: $date';
+  }
+
+  @override
+  String selectedFile(String name) {
+    return 'Selected file: $name';
+  }
+
+  @override
+  String pleaseSelectOption(int n) {
+    return 'Please select an answer for question $n';
+  }
+
+  @override
+  String pleaseAnswerQuestion(int n) {
+    return 'Please answer question $n';
+  }
+
+  @override
+  String answerMinimum(int n, String min) {
+    return 'The answer for question $n must be at least $min';
+  }
+
+  @override
+  String pleaseEnterValidNumber(int n) {
+    return 'Please enter a valid number for question $n';
+  }
+
+  @override
+  String coverLetterFailed(String message) {
+    return 'Failed to generate cover letter: $message';
+  }
+
+  @override
+  String errorWithMessage(String message) {
+    return 'Error: $message';
+  }
+
+  @override
+  String shortlistChance(String value) {
+    return 'Shortlist chance: $value';
+  }
+
+  @override
+  String get theJob => 'the job';
+
+  @override
+  String get thisJob => 'this job';
 }

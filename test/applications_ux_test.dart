@@ -3,6 +3,7 @@ import 'package:ajiriwa/features/applications/domain/utils/application_status.da
 import 'package:ajiriwa/features/jobs/presentation/widgets/apply_cv_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'helpers/localized_app.dart';
 
 Application _app(int id, String status, {String? deadline, bool? open}) => Application(
       jobTitle: 'Job $id',
@@ -64,8 +65,8 @@ void main() {
 
   group('ApplyCvCard', () {
     Future<void> pump(WidgetTester tester, {required bool canChange, VoidCallback? onPreview, VoidCallback? onChange}) {
-      return tester.pumpWidget(MaterialApp(
-        home: Scaffold(
+      return tester.pumpWidget(localizedApp(
+        Scaffold(
           body: ApplyCvCard(
             profileName: 'Business Manager / System Developer',
             canChange: canChange,

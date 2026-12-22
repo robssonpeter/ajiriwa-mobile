@@ -1069,6 +1069,432 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get close;
+
+  /// No description provided for @applyForJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply for Job'**
+  String get applyForJob;
+
+  /// No description provided for @jobPastDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'This job is past its deadline and no longer accepting applications.'**
+  String get jobPastDeadline;
+
+  /// No description provided for @jobNotActive.
+  ///
+  /// In en, this message translates to:
+  /// **'This job is no longer active and not accepting applications.'**
+  String get jobNotActive;
+
+  /// No description provided for @screeningQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Screening Questions'**
+  String get screeningQuestions;
+
+  /// No description provided for @coverLetterRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover Letter (required)'**
+  String get coverLetterRequired;
+
+  /// No description provided for @refineWithAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Refine with AI'**
+  String get refineWithAi;
+
+  /// No description provided for @writeItForMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Write it for me'**
+  String get writeItForMe;
+
+  /// No description provided for @certificatesOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificates (optional)'**
+  String get certificatesOptional;
+
+  /// No description provided for @certificatesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick any you want to attach to your application:'**
+  String get certificatesHint;
+
+  /// No description provided for @submittingEllipsis.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitting Application...'**
+  String get submittingEllipsis;
+
+  /// No description provided for @applicationSentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Application Sent Successfully!'**
+  String get applicationSentTitle;
+
+  /// No description provided for @browseMoreJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse More Jobs'**
+  String get browseMoreJobs;
+
+  /// No description provided for @navigatingToStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigating to Application Status...'**
+  String get navigatingToStatus;
+
+  /// No description provided for @viewApplicationStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'View Application Status'**
+  String get viewApplicationStatus;
+
+  /// No description provided for @alreadyAppliedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You Have Already Applied'**
+  String get alreadyAppliedTitle;
+
+  /// No description provided for @jobNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Job Not Available'**
+  String get jobNotAvailable;
+
+  /// No description provided for @enterNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number'**
+  String get enterNumber;
+
+  /// No description provided for @enterAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your answer here...'**
+  String get enterAnswer;
+
+  /// No description provided for @noOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'No options available'**
+  String get noOptions;
+
+  /// No description provided for @pickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a Date'**
+  String get pickDate;
+
+  /// No description provided for @fileUploadSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'File upload will be implemented in the future'**
+  String get fileUploadSoon;
+
+  /// No description provided for @uploadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload File'**
+  String get uploadFile;
+
+  /// No description provided for @analyzeMyApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyze My Application'**
+  String get analyzeMyApplication;
+
+  /// No description provided for @submitApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Application'**
+  String get submitApplication;
+
+  /// No description provided for @pleaseWriteCoverLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Please write a cover letter, or tap \"Write it for me\".'**
+  String get pleaseWriteCoverLetter;
+
+  /// No description provided for @yourCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Your CV'**
+  String get yourCv;
+
+  /// No description provided for @applyWithWhichCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply with which CV?'**
+  String get applyWithWhichCv;
+
+  /// No description provided for @profileSwitched.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile switched. Tap Apply Now to continue with it.'**
+  String get profileSwitched;
+
+  /// No description provided for @refineInstruction.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell AI how you want to refine your cover letter:'**
+  String get refineInstruction;
+
+  /// No description provided for @refineHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Make it more formal, emphasize my leadership skills, etc.'**
+  String get refineHint;
+
+  /// No description provided for @refine.
+  ///
+  /// In en, this message translates to:
+  /// **'Refine'**
+  String get refine;
+
+  /// No description provided for @coverLetterGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover letter generated successfully!'**
+  String get coverLetterGenerated;
+
+  /// No description provided for @coverLetterPlaceholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your cover letter here...'**
+  String get coverLetterPlaceholder;
+
+  /// No description provided for @cvYouWillSend.
+  ///
+  /// In en, this message translates to:
+  /// **'CV you will send'**
+  String get cvYouWillSend;
+
+  /// No description provided for @preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get preview;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @applicationAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Application Analysis'**
+  String get applicationAnalysis;
+
+  /// No description provided for @noAnalysisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No analysis yet for this job'**
+  String get noAnalysisTitle;
+
+  /// No description provided for @noAnalysisMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the apply form, fill in your cover letter and screening answers, then tap \"Analyze My Application\" to get AI-powered feedback.'**
+  String get noAnalysisMessage;
+
+  /// No description provided for @backToJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Job'**
+  String get backToJob;
+
+  /// No description provided for @analysisNotOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription Required'**
+  String get analysisNotOn;
+
+  /// No description provided for @analysisFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis Failed'**
+  String get analysisFailed;
+
+  /// No description provided for @analysisNotSwitchedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-application analysis isn\'t switched on for your account.'**
+  String get analysisNotSwitchedOn;
+
+  /// No description provided for @viewPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'View Plans'**
+  String get viewPlans;
+
+  /// No description provided for @strengths.
+  ///
+  /// In en, this message translates to:
+  /// **'Strengths'**
+  String get strengths;
+
+  /// No description provided for @toImprove.
+  ///
+  /// In en, this message translates to:
+  /// **'To improve'**
+  String get toImprove;
+
+  /// No description provided for @matchedKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched Keywords'**
+  String get matchedKeywords;
+
+  /// No description provided for @missingKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing Keywords'**
+  String get missingKeywords;
+
+  /// No description provided for @onlyAddSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Only add skills you really have.'**
+  String get onlyAddSkills;
+
+  /// No description provided for @addSkillsIHave.
+  ///
+  /// In en, this message translates to:
+  /// **'Add skills I have'**
+  String get addSkillsIHave;
+
+  /// No description provided for @improveMyApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Improve my application'**
+  String get improveMyApplication;
+
+  /// No description provided for @analyzing.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyzing your application...'**
+  String get analyzing;
+
+  /// No description provided for @analyzingDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Our AI is reviewing your profile and application against the job requirements.'**
+  String get analyzingDetail;
+
+  /// No description provided for @likelihoodHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get likelihoodHigh;
+
+  /// No description provided for @likelihoodMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get likelihoodMedium;
+
+  /// No description provided for @likelihoodLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get likelihoodLow;
+
+  /// No description provided for @applicationSentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your application for {job} has been submitted.'**
+  String applicationSentMessage(String job);
+
+  /// No description provided for @alreadyAppliedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already submitted an application for {job}.'**
+  String alreadyAppliedMessage(String job);
+
+  /// No description provided for @applicationIdLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Application ID: {id}'**
+  String applicationIdLabel(String id);
+
+  /// No description provided for @appliedOnLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied on: {date}'**
+  String appliedOnLabel(String date);
+
+  /// No description provided for @selectedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected date: {date}'**
+  String selectedDate(String date);
+
+  /// No description provided for @selectedFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected file: {name}'**
+  String selectedFile(String name);
+
+  /// No description provided for @pleaseSelectOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select an answer for question {n}'**
+  String pleaseSelectOption(int n);
+
+  /// No description provided for @pleaseAnswerQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Please answer question {n}'**
+  String pleaseAnswerQuestion(int n);
+
+  /// No description provided for @answerMinimum.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer for question {n} must be at least {min}'**
+  String answerMinimum(int n, String min);
+
+  /// No description provided for @pleaseEnterValidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid number for question {n}'**
+  String pleaseEnterValidNumber(int n);
+
+  /// No description provided for @coverLetterFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to generate cover letter: {message}'**
+  String coverLetterFailed(String message);
+
+  /// No description provided for @errorWithMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {message}'**
+  String errorWithMessage(String message);
+
+  /// No description provided for @shortlistChance.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortlist chance: {value}'**
+  String shortlistChance(String value);
+
+  /// No description provided for @theJob.
+  ///
+  /// In en, this message translates to:
+  /// **'the job'**
+  String get theJob;
+
+  /// No description provided for @thisJob.
+  ///
+  /// In en, this message translates to:
+  /// **'this job'**
+  String get thisJob;
 }
 
 class _AppLocalizationsDelegate

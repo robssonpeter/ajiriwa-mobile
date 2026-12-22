@@ -2,6 +2,8 @@ import 'package:ajiriwa/core/l10n/closing_text.dart';
 import 'package:ajiriwa/core/l10n/locale_controller.dart';
 import 'package:ajiriwa/core/utils/deadline.dart';
 import 'package:ajiriwa/core/widgets/slow_loading_notice.dart';
+import 'package:ajiriwa/features/jobs/presentation/screens/pre_apply_analysis_screen.dart';
+import 'package:ajiriwa/features/jobs/presentation/widgets/apply_cv_card.dart';
 import 'package:ajiriwa/features/dashboard/presentation/widgets/first_run_checklist.dart';
 import 'package:ajiriwa/core/l10n/time_ago.dart';
 import 'package:ajiriwa/core/widgets/language_choice.dart';
@@ -175,6 +177,35 @@ void main() {
 
       expect(find.text('Mtandao uko polepole. Bado tunajaribu.'), findsOneWidget);
       expect(find.text('Jaribu tena'), findsOneWidget);
+    });
+  });
+
+  group('phase 3 (apply and analysis)', () {
+    test('validation messages carry the question number', () {
+      expect(sw.pleaseAnswerQuestion(2), 'Tafadhali jibu swali 2');
+      expect(sw.answerMinimum(3, '5'), 'Jibu la swali 3 lazima liwe angalau 5');
+      expect(sw.alreadyAppliedMessage('Dereva'), 'Tayari umetuma ombi la Dereva.');
+    });
+
+    test("the server's likelihood words are translated, anything else is kept", () {
+      expect(localizedLikelihood(sw, 'Medium'), 'Wastani');
+      expect(localizedLikelihood(sw, 'high'), 'Kubwa');
+      expect(localizedLikelihood(sw, 'LOW'), 'Ndogo');
+      expect(localizedLikelihood(sw, 'Unclear'), 'Unclear');
+      expect(sw.shortlistChance('Wastani'), 'Nafasi ya kuchaguliwa: Wastani');
+    });
+
+    testWidgets('the CV card is in Swahili', (tester) async {
+      await tester.pumpWidget(localizedApp(
+        Scaffold(
+          body: ApplyCvCard(profileName: 'Dereva', canChange: true, onPreview: () {}, onChange: () {}),
+        ),
+        locale: const Locale('sw'),
+      ));
+
+      expect(find.text('CV utakayotuma'), findsOneWidget);
+      expect(find.text('Hakiki'), findsOneWidget);
+      expect(find.text('Badilisha'), findsOneWidget);
     });
   });
 }
