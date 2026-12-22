@@ -29,13 +29,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
           return Scaffold(
             appBar: AppBar(
               title: const Text('My Profile'),
-              actions: [
-                IconButton(
-                  icon: const Icon(Icons.settings),
-                  onPressed: () =>
-                      context.pushNamed(AppRouter.notificationSettings),
-                ),
-              ],
             ),
             body: SingleChildScrollView(
               padding: const EdgeInsets.all(16.0),

@@ -98,6 +98,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
           // Header
           SliverToBoxAdapter(child: _buildHeader(context, user, dashboard)),
 
+          // Auto-Apply status, so the feature is visible without digging through Profile
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: _buildAutoApplyCard(context, dashboard),
+            ),
+          ),
+
           // Recommended jobs
           SliverToBoxAdapter(
             child: Column(
@@ -892,6 +900,46 @@ class _DashboardScreenState extends State<DashboardScreen> {
     } catch (_) {
       return dateStr;
     }
+  }
+
+  Widget _buildAutoApplyCard(BuildContext context, Dashboard dashboard) {
+    final scheme = Theme.of(context).colorScheme;
+    final enabled = dashboard.autoApplySettings?.enabled ?? false;
+    final title = enabled ? 'Auto-Apply is on' : 'Let Auto-Apply send applications for you';
+    final detail = enabled
+        ? (dashboard.autoAppliedCount > 0
+            ? 'Sent ${dashboard.autoAppliedCount} for you so far'
+            : "We'll apply to matching jobs for you")
+        : 'Set it up once and it applies to matching jobs.';
+
+    return Card(
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () => context.pushNamed(AppRouter.autoApply),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Icon(Icons.auto_awesome_outlined, color: scheme.secondary, size: 28),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 2),
+                    Text(detail, style: TextStyle(color: scheme.onSurfaceVariant)),
+                  ],
+                ),
+              ),
+              Text(enabled ? 'Manage' : 'Set up',
+                  style: TextStyle(color: scheme.secondary, fontWeight: FontWeight.w700)),
+              Icon(Icons.chevron_right, color: scheme.secondary),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _buildDraftsNudge(BuildContext context, int count) {

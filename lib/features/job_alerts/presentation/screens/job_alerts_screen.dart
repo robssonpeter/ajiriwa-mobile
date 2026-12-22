@@ -10,16 +10,74 @@ import '../bloc/job_alerts_bloc.dart';
 import '../bloc/job_alerts_event.dart';
 import '../bloc/job_alerts_state.dart';
 
+/// What a new alert starts with when it is created from a search ("alert me to jobs like these").
+class JobAlertPrefill {
+  final String? keywords;
+  final String? location;
+
+  const JobAlertPrefill({this.keywords, this.location});
+
+  bool get isEmpty => (keywords?.trim().isEmpty ?? true) && (location?.trim().isEmpty ?? true);
+}
+
 class JobAlertsScreen extends StatelessWidget {
-  const JobAlertsScreen({Key? key}) : super(key: key);
+  /// When set, the new-alert form opens straight away with these values filled in.
+  final JobAlertPrefill? prefill;
+
+  const JobAlertsScreen({Key? key, this.prefill}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => sl<JobAlertsBloc>()..add(LoadJobAlertsEvent()),
-      child: const _JobAlertsView(),
+      child: _OpenFormOnce(
+        prefill: prefill,
+        child: const _JobAlertsView(),
+      ),
     );
   }
+}
+
+/// Opens the new-alert form once, after the screen is up, when it was reached from a search.
+class _OpenFormOnce extends StatefulWidget {
+  final JobAlertPrefill? prefill;
+  final Widget child;
+
+  const _OpenFormOnce({required this.prefill, required this.child});
+
+  @override
+  State<_OpenFormOnce> createState() => _OpenFormOnceState();
+}
+
+class _OpenFormOnceState extends State<_OpenFormOnce> {
+  @override
+  void initState() {
+    super.initState();
+    final prefill = widget.prefill;
+    if (prefill != null && !prefill.isEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _openAlertForm(context, null, prefill: prefill);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
+void _openAlertForm(BuildContext context, JobAlert? existing, {JobAlertPrefill? prefill}) {
+  showModalBottomSheet(
+    context: context,
+    isScrollControlled: true,
+    enableDrag: false,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+    ),
+    builder: (_) => BlocProvider.value(
+      value: context.read<JobAlertsBloc>(),
+      child: _AlertForm(existing: existing, prefill: prefill),
+    ),
+  );
 }
 
 class _JobAlertsView extends StatelessWidget {
@@ -113,20 +171,7 @@ class _JobAlertsView extends StatelessWidget {
     );
   }
 
-  void _showAlertForm(BuildContext context, JobAlert? existing) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      enableDrag: false,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-      ),
-      builder: (_) => BlocProvider.value(
-        value: context.read<JobAlertsBloc>(),
-        child: _AlertForm(existing: existing),
-      ),
-    );
-  }
+  void _showAlertForm(BuildContext context, JobAlert? existing) => _openAlertForm(context, existing);
 }
 
 class _AlertCard extends StatelessWidget {
@@ -265,7 +310,8 @@ class _Chip extends StatelessWidget {
 
 class _AlertForm extends StatefulWidget {
   final JobAlert? existing;
-  const _AlertForm({this.existing});
+  final JobAlertPrefill? prefill;
+  const _AlertForm({this.existing, this.prefill});
 
   @override
   State<_AlertForm> createState() => _AlertFormState();
@@ -281,9 +327,9 @@ class _AlertFormState extends State<_AlertForm> {
   @override
   void initState() {
     super.initState();
-    _nameCtrl = TextEditingController(text: widget.existing?.name ?? '');
-    _keywordsCtrl = TextEditingController(text: widget.existing?.keywords ?? '');
-    _locationCtrl = TextEditingController(text: widget.existing?.location ?? '');
+    _nameCtrl = TextEditingController(text: widget.existing?.name ?? widget.prefill?.keywords ?? '');
+    _keywordsCtrl = TextEditingController(text: widget.existing?.keywords ?? widget.prefill?.keywords ?? '');
+    _locationCtrl = TextEditingController(text: widget.existing?.location ?? widget.prefill?.location ?? '');
     _isRemote = widget.existing?.isRemote ?? false;
   }
 

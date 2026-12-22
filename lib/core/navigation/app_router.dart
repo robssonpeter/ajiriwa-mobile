@@ -409,7 +409,13 @@ class AppRouter {
           GoRoute(
             path: jobAlertsPath,
             name: jobAlerts,
-            builder: (context, state) => const JobAlertsScreen(),
+            builder: (context, state) {
+              final extra = state.extra;
+              final prefill = extra is Map
+                  ? JobAlertPrefill(keywords: extra['keywords']?.toString(), location: extra['location']?.toString())
+                  : null;
+              return JobAlertsScreen(prefill: prefill);
+            },
           ),
 
           // Onboarding routes
