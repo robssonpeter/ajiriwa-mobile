@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 
 /// Shows which CV an application will send, with a way to look at it and, for people with more
@@ -38,7 +39,7 @@ class ApplyCvCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('CV you will send', style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant)),
+                      Text(context.l10n.cvYouWillSend, style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant)),
                       const SizedBox(height: 2),
                       Text(
                         profileName,
@@ -58,7 +59,7 @@ class ApplyCvCard extends StatelessWidget {
                   child: OutlinedButton(
                     onPressed: onPreview,
                     style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
-                    child: const Text('Preview'),
+                    child: Text(context.l10n.preview),
                   ),
                 ),
                 if (canChange) ...[
@@ -67,7 +68,7 @@ class ApplyCvCard extends StatelessWidget {
                     child: OutlinedButton(
                       onPressed: onChange,
                       style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
-                      child: const Text('Change'),
+                      child: Text(context.l10n.change),
                     ),
                   ),
                 ],

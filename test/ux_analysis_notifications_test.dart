@@ -9,6 +9,7 @@ import 'package:ajiriwa/features/profile/presentation/screens/notification_setti
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'helpers/localized_app.dart';
 
 class _FakePrefs implements NotificationPreferencesApi {
   final List<Map<String, bool>> saved = [];
@@ -93,8 +94,8 @@ void main() {
   group('analysis screen', () {
     Future<void> open(WidgetTester tester, void Function(PreApplyAction?) onResult) async {
       sl.registerFactory<PreApplyBloc>(() => _FakeAnalysisBloc(_analysis));
-      await tester.pumpWidget(MaterialApp(
-        home: Builder(
+      await tester.pumpWidget(localizedApp(
+        Builder(
           builder: (context) => Scaffold(
             body: ElevatedButton(
               onPressed: () async {

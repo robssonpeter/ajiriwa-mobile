@@ -608,4 +608,252 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get close => 'Funga';
+
+  @override
+  String get applyForJob => 'Omba kazi';
+
+  @override
+  String get jobPastDeadline =>
+      'Kazi hii imepita tarehe ya mwisho na haipokei maombi tena.';
+
+  @override
+  String get jobNotActive => 'Kazi hii haipo tena na haipokei maombi.';
+
+  @override
+  String get screeningQuestions => 'Maswali ya awali';
+
+  @override
+  String get coverLetterRequired => 'Barua ya maombi (inahitajika)';
+
+  @override
+  String get refineWithAi => 'Boresha kwa AI';
+
+  @override
+  String get writeItForMe => 'Niandikie';
+
+  @override
+  String get certificatesOptional => 'Vyeti (si lazima)';
+
+  @override
+  String get certificatesHint =>
+      'Chagua vyeti unavyotaka kuambatanisha na ombi lako:';
+
+  @override
+  String get submittingEllipsis => 'Inatuma ombi...';
+
+  @override
+  String get applicationSentTitle => 'Ombi limetumwa!';
+
+  @override
+  String get browseMoreJobs => 'Angalia kazi zaidi';
+
+  @override
+  String get navigatingToStatus => 'Inafungua hali ya ombi...';
+
+  @override
+  String get viewApplicationStatus => 'Tazama hali ya ombi';
+
+  @override
+  String get alreadyAppliedTitle => 'Umeshaomba kazi hii';
+
+  @override
+  String get jobNotAvailable => 'Kazi haipatikani';
+
+  @override
+  String get enterNumber => 'Weka namba';
+
+  @override
+  String get enterAnswer => 'Andika jibu lako hapa...';
+
+  @override
+  String get noOptions => 'Hakuna chaguo';
+
+  @override
+  String get pickDate => 'Chagua tarehe';
+
+  @override
+  String get fileUploadSoon => 'Kupakia faili kutapatikana hivi karibuni';
+
+  @override
+  String get uploadFile => 'Pakia faili';
+
+  @override
+  String get analyzeMyApplication => 'Chambua ombi langu';
+
+  @override
+  String get submitApplication => 'Tuma ombi';
+
+  @override
+  String get pleaseWriteCoverLetter =>
+      'Tafadhali andika barua ya maombi, au bonyeza \"Niandikie\".';
+
+  @override
+  String get yourCv => 'CV yako';
+
+  @override
+  String get applyWithWhichCv => 'Omba kwa CV ipi?';
+
+  @override
+  String get profileSwitched =>
+      'Wasifu umebadilishwa. Bonyeza \"Omba sasa\" kuendelea nao.';
+
+  @override
+  String get refineInstruction =>
+      'Mwambie AI jinsi unavyotaka kuboresha barua yako:';
+
+  @override
+  String get refineHint =>
+      'mfano: Iwe rasmi zaidi, sisitiza ujuzi wangu wa uongozi, n.k.';
+
+  @override
+  String get refine => 'Boresha';
+
+  @override
+  String get coverLetterGenerated => 'Barua ya maombi imeandikwa!';
+
+  @override
+  String get coverLetterPlaceholder => 'Andika barua yako ya maombi hapa...';
+
+  @override
+  String get cvYouWillSend => 'CV utakayotuma';
+
+  @override
+  String get preview => 'Hakiki';
+
+  @override
+  String get change => 'Badilisha';
+
+  @override
+  String get applicationAnalysis => 'Uchambuzi wa ombi';
+
+  @override
+  String get noAnalysisTitle => 'Bado hakuna uchambuzi wa kazi hii';
+
+  @override
+  String get noAnalysisMessage =>
+      'Nenda kwenye fomu ya kuomba, andika barua ya maombi na majibu ya maswali, kisha bonyeza \"Chambua ombi langu\" upate maoni ya AI.';
+
+  @override
+  String get backToJob => 'Rudi kwenye kazi';
+
+  @override
+  String get analysisNotOn => 'Huduma haijawashwa';
+
+  @override
+  String get analysisFailed => 'Uchambuzi umeshindwa';
+
+  @override
+  String get analysisNotSwitchedOn =>
+      'Uchambuzi wa ombi haujawashwa kwenye akaunti yako.';
+
+  @override
+  String get viewPlans => 'Angalia mipango';
+
+  @override
+  String get strengths => 'Nguvu zako';
+
+  @override
+  String get toImprove => 'Cha kuboresha';
+
+  @override
+  String get matchedKeywords => 'Maneno muhimu yaliyopatikana';
+
+  @override
+  String get missingKeywords => 'Maneno muhimu yasiyopatikana';
+
+  @override
+  String get onlyAddSkills => 'Ongeza ujuzi ulio nao kweli tu.';
+
+  @override
+  String get addSkillsIHave => 'Ongeza ujuzi nilio nao';
+
+  @override
+  String get improveMyApplication => 'Boresha ombi langu';
+
+  @override
+  String get analyzing => 'Inachambua ombi lako...';
+
+  @override
+  String get analyzingDetail =>
+      'AI yetu inalinganisha wasifu na ombi lako na mahitaji ya kazi.';
+
+  @override
+  String get likelihoodHigh => 'Kubwa';
+
+  @override
+  String get likelihoodMedium => 'Wastani';
+
+  @override
+  String get likelihoodLow => 'Ndogo';
+
+  @override
+  String applicationSentMessage(String job) {
+    return 'Ombi lako la $job limetumwa.';
+  }
+
+  @override
+  String alreadyAppliedMessage(String job) {
+    return 'Tayari umetuma ombi la $job.';
+  }
+
+  @override
+  String applicationIdLabel(String id) {
+    return 'Namba ya ombi: $id';
+  }
+
+  @override
+  String appliedOnLabel(String date) {
+    return 'Uliomba tarehe: $date';
+  }
+
+  @override
+  String selectedDate(String date) {
+    return 'Tarehe uliyochagua: $date';
+  }
+
+  @override
+  String selectedFile(String name) {
+    return 'Faili uliyochagua: $name';
+  }
+
+  @override
+  String pleaseSelectOption(int n) {
+    return 'Tafadhali chagua jibu la swali $n';
+  }
+
+  @override
+  String pleaseAnswerQuestion(int n) {
+    return 'Tafadhali jibu swali $n';
+  }
+
+  @override
+  String answerMinimum(int n, String min) {
+    return 'Jibu la swali $n lazima liwe angalau $min';
+  }
+
+  @override
+  String pleaseEnterValidNumber(int n) {
+    return 'Tafadhali weka namba sahihi kwa swali $n';
+  }
+
+  @override
+  String coverLetterFailed(String message) {
+    return 'Imeshindwa kuandika barua ya maombi: $message';
+  }
+
+  @override
+  String errorWithMessage(String message) {
+    return 'Hitilafu: $message';
+  }
+
+  @override
+  String shortlistChance(String value) {
+    return 'Nafasi ya kuchaguliwa: $value';
+  }
+
+  @override
+  String get theJob => 'kazi hiyo';
+
+  @override
+  String get thisJob => 'kazi hii';
 }

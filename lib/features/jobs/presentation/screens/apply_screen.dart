@@ -1,3 +1,4 @@
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/navigation/app_router.dart';
@@ -118,7 +119,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
         } else if (state is ApplyFailure) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('Error: ${state.message}'),
+              content: Text(context.l10n.errorWithMessage(state.message)),
               backgroundColor: Colors.red,
             ),
           );
@@ -137,8 +138,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
         } else if (state is CoverLetterGenerationSuccess) {
           _editorKey.currentState?.animateSetHtml(state.content);
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Cover letter generated successfully!'),
+            SnackBar(
+              content: Text(context.l10n.coverLetterGenerated),
               backgroundColor: Colors.green,
             ),
           );
@@ -147,7 +148,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
         } else if (state is CoverLetterGenerationFailure) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('Failed to generate cover letter: ${state.message}'),
+              content: Text(context.l10n.coverLetterFailed(state.message)),
               backgroundColor: Colors.red,
             ),
           );
@@ -156,7 +157,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
       builder: (context, state) {
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Apply for Job'),
+            title: Text(context.l10n.applyForJob),
           ),
           body: _buildBody(context, state),
           // Only show bottom bar if not already sent
@@ -230,11 +231,11 @@ class _ApplyScreenState extends State<ApplyScreen> {
     // Check if job is past its deadline or not active
     if (_jobDetails != null) {
       if (_jobDetails!.expired) {
-        return _buildJobNotAvailableScreen(context, 'This job is past its deadline and no longer accepting applications.');
+        return _buildJobNotAvailableScreen(context, context.l10n.jobPastDeadline);
       }
 
       if (_jobDetails!.status != 1) {
-        return _buildJobNotAvailableScreen(context, 'This job is no longer active and not accepting applications.');
+        return _buildJobNotAvailableScreen(context, context.l10n.jobNotActive);
       }
     }
 
@@ -281,8 +282,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
 
           // Screening questions (if any)
           if (widget.screening != null) ...[
-            const Text(
-              'Screening Questions',
+            Text(
+              context.l10n.screeningQuestions,
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -300,8 +301,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Cover Letter (required)',
+              Text(
+                context.l10n.coverLetterRequired,
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
@@ -320,7 +321,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
                       ? TextButton.icon(
                           onPressed: () => _generateAiCoverLetter(context),
                           icon: const Icon(Icons.auto_awesome, size: 18),
-                          label: const Text('Refine with AI'),
+                          label: Text(context.l10n.refineWithAi),
                           style: TextButton.styleFrom(
                             foregroundColor: Theme.of(context).colorScheme.secondary,
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -347,7 +348,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
                     child: OutlinedButton.icon(
                       onPressed: () => _generateAiCoverLetter(context),
                       icon: const Icon(Icons.auto_awesome, size: 18),
-                      label: const Text('Write it for me'),
+                      label: Text(context.l10n.writeItForMe),
                       style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 46)),
                     ),
                   ),
@@ -355,8 +356,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
           const SizedBox(height: 16),
 
           // Certificates
-          const Text(
-            'Certificates (optional)',
+          Text(
+            context.l10n.certificatesOptional,
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -364,7 +365,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Tick any you want to attach to your application:',
+            context.l10n.certificatesHint,
             style: TextStyle(
               fontSize: 14,
               color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -415,7 +416,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
                       children: [
                         CircularProgressIndicator(),
                         SizedBox(height: 10),
-                        Text('Submitting Application...', style: TextStyle(color: Colors.black)),
+                        Text(context.l10n.submittingEllipsis, style: TextStyle(color: Colors.black)),
                       ],
                     ),
                   ),
@@ -442,8 +443,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
               size: 80,
             ),
             const SizedBox(height: 24),
-            const Text(
-              'Application Sent Successfully!',
+            Text(
+              context.l10n.applicationSentTitle,
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -452,7 +453,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Your application for ${_jobDetails?.title ?? "the job"} has been submitted.',
+              context.l10n.applicationSentMessage(_jobDetails?.title ?? context.l10n.theJob),
               style: TextStyle(fontSize: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
               textAlign: TextAlign.center,
             ),
@@ -466,7 +467,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
                   context.read<ApplyBloc>().add(const ApplyReset()); // Reset state
                 },
                 icon: const Icon(Icons.search),
-                label: const Text('Browse More Jobs'),
+                label: Text(context.l10n.browseMoreJobs),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 15),
                 ),
@@ -479,11 +480,11 @@ class _ApplyScreenState extends State<ApplyScreen> {
                 onPressed: () {
                   // TODO: Implement navigation to the user's application status/history screen
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Navigating to Application Status...')),
+                    SnackBar(content: Text(context.l10n.navigatingToStatus)),
                   );
                 },
                 icon: const Icon(Icons.assignment),
-                label: const Text('View Application Status'),
+                label: Text(context.l10n.viewApplicationStatus),
               ),
             ),
           ],
@@ -507,8 +508,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
               size: 80,
             ),
             const SizedBox(height: 24),
-            const Text(
-              'You Have Already Applied',
+            Text(
+              context.l10n.alreadyAppliedTitle,
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -517,14 +518,14 @@ class _ApplyScreenState extends State<ApplyScreen> {
             ),
             const SizedBox(height: 12),
             Text(
-              'You have already submitted an application for ${_jobDetails?.title ?? "this job"}.',
+              context.l10n.alreadyAppliedMessage(_jobDetails?.title ?? context.l10n.thisJob),
               style: TextStyle(fontSize: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
               textAlign: TextAlign.center,
             ),
             if (application != null) ...[
               const SizedBox(height: 16),
               Text(
-                'Application ID: ${application.id}',
+                context.l10n.applicationIdLabel('${application.id}'),
                 style: const TextStyle(fontSize: 14, fontStyle: FontStyle.italic),
               ),
               const SizedBox(height: 8),
@@ -534,7 +535,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Applied on: ${application.appliedAt}',
+                context.l10n.appliedOnLabel(application.appliedAt),
                 style: const TextStyle(fontSize: 14),
               ),
             ],
@@ -547,7 +548,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
                   context.read<ApplyBloc>().add(const ApplyReset()); // Reset state
                 },
                 icon: const Icon(Icons.search),
-                label: const Text('Browse More Jobs'),
+                label: Text(context.l10n.browseMoreJobs),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 15),
                 ),
@@ -560,11 +561,11 @@ class _ApplyScreenState extends State<ApplyScreen> {
                 onPressed: () {
                   // TODO: Implement navigation to the user's application status/history screen
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Navigating to Application Status...')),
+                    SnackBar(content: Text(context.l10n.navigatingToStatus)),
                   );
                 },
                 icon: const Icon(Icons.assignment),
-                label: const Text('View Application Status'),
+                label: Text(context.l10n.viewApplicationStatus),
               ),
             ),
           ],
@@ -588,8 +589,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
               size: 80,
             ),
             const SizedBox(height: 24),
-            const Text(
-              'Job Not Available',
+            Text(
+              context.l10n.jobNotAvailable,
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -611,7 +612,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
                   context.read<ApplyBloc>().add(const ApplyReset()); // Reset state
                 },
                 icon: const Icon(Icons.search),
-                label: const Text('Browse More Jobs'),
+                label: Text(context.l10n.browseMoreJobs),
                 style: ElevatedButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 15),
                 ),
@@ -745,7 +746,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
             });
           },
           decoration: InputDecoration(
-            hintText: 'Enter a number',
+            hintText: context.l10n.enterNumber,
             border: const OutlineInputBorder(),
           ),
         );
@@ -760,8 +761,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
               _screeningAnswers[index]['answer_text'] = value;
             });
           },
-          decoration: const InputDecoration(
-            hintText: 'Enter your answer here...',
+          decoration: InputDecoration(
+            hintText: context.l10n.enterAnswer,
             border: OutlineInputBorder(),
           ),
         );
@@ -769,7 +770,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
       case 'select':
         final options = question.optionsDecoded ?? [];
         if (options.isEmpty) {
-          return const Text('No options available');
+          return Text(context.l10n.noOptions);
         }
 
         return Column(
@@ -809,12 +810,12 @@ class _ApplyScreenState extends State<ApplyScreen> {
                 }
               },
               icon: const Icon(Icons.calendar_today),
-              label: const Text('Pick a Date'),
+              label: Text(context.l10n.pickDate),
             ),
             if (_screeningAnswers[index]['answer_text']?.isNotEmpty ?? false) ...[
               const SizedBox(height: 8),
               Text(
-                'Selected date: ${_screeningAnswers[index]['answer_text']}',
+                context.l10n.selectedDate('${_screeningAnswers[index]['answer_text']}'),
                 style: const TextStyle(fontSize: 14),
               ),
             ],
@@ -829,18 +830,18 @@ class _ApplyScreenState extends State<ApplyScreen> {
               onPressed: isSubmitting ? null : () {
                 // TODO: Implement file picking
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('File upload will be implemented in the future'),
+                  SnackBar(
+                    content: Text(context.l10n.fileUploadSoon),
                   ),
                 );
               },
               icon: const Icon(Icons.upload_file),
-              label: const Text('Upload File'),
+              label: Text(context.l10n.uploadFile),
             ),
             if (_screeningAnswers[index]['answer_text']?.isNotEmpty ?? false) ...[
               const SizedBox(height: 8),
               Text(
-                'Selected file: ${_screeningAnswers[index]['answer_text']}',
+                context.l10n.selectedFile('${_screeningAnswers[index]['answer_text']}'),
                 style: const TextStyle(fontSize: 14),
               ),
             ],
@@ -873,8 +874,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
                 _screeningAnswers[index]['answer_text'] = value;
               });
             },
-            decoration: const InputDecoration(
-              hintText: 'Enter your answer here...',
+            decoration: InputDecoration(
+              hintText: context.l10n.enterAnswer,
               border: OutlineInputBorder(),
             ),
           );
@@ -894,7 +895,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
             child: OutlinedButton.icon(
               onPressed: isSubmitting ? null : () => _openAnalysis(context),
               icon: const Icon(Icons.analytics_outlined, size: 18),
-              label: const Text('Analyze My Application'),
+              label: Text(context.l10n.analyzeMyApplication),
               style: OutlinedButton.styleFrom(
                 foregroundColor: Theme.of(context).colorScheme.secondary,
                 side: BorderSide(color: Theme.of(context).colorScheme.secondary),
@@ -913,8 +914,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
               style: ElevatedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 16.0),
               ),
-              child: const Text(
-                'Submit Application',
+              child: Text(
+                context.l10n.submitApplication,
                 style: TextStyle(fontSize: 16),
               ),
             ),
@@ -973,17 +974,17 @@ class _ApplyScreenState extends State<ApplyScreen> {
 
           if (hasOptions || inputType == 'select') {
             if (answer['answer_text'] == null || answer['answer_text'].isEmpty) {
-              _showValidationError(context, 'Please select an option for question ${i + 1}');
+              _showValidationError(context, context.l10n.pleaseSelectOption(i + 1));
               return;
             }
           } else if (isChoice) {
             if (answer['answer_choice_id'] == null) {
-              _showValidationError(context, 'Please select an answer for question ${i + 1}');
+              _showValidationError(context, context.l10n.pleaseSelectOption(i + 1));
               return;
             }
           } else {
             if (answer['answer_text'] == null || answer['answer_text'].isEmpty) {
-              _showValidationError(context, 'Please answer question ${i + 1}');
+              _showValidationError(context, context.l10n.pleaseAnswerQuestion(i + 1));
               return;
             }
           }
@@ -999,13 +1000,13 @@ class _ApplyScreenState extends State<ApplyScreen> {
               if (userValue < minValue) {
                 _showValidationError(
                     context,
-                    'The answer for question ${i + 1} must be at least ${question.answer}'
+                    context.l10n.answerMinimum(i + 1, question.answer ?? '')
                 );
                 return;
               }
             }
           } catch (e) {
-            _showValidationError(context, 'Please enter a valid number for question ${i + 1}');
+            _showValidationError(context, context.l10n.pleaseEnterValidNumber(i + 1));
             return;
           }
         }
@@ -1014,7 +1015,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
 
     // The server requires a cover letter; certificates are optional.
     if (widget.applicationMethod == 'ajiriwa' && (_editorKey.currentState?.getPlainText() ?? '').isEmpty) {
-      _showValidationError(context, 'Please write a cover letter, or tap "Write it for me".');
+      _showValidationError(context, context.l10n.pleaseWriteCoverLetter);
       return;
     }
 
@@ -1069,7 +1070,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
         : [candidate?.firstName, candidate?.lastName].whereType<String>().join(' ');
 
     return ApplyCvCard(
-      profileName: name.isEmpty ? 'Your CV' : name,
+      profileName: name.isEmpty ? context.l10n.yourCv : name,
       canChange: profiles.length > 1,
       onPreview: () => context.pushNamed(AppRouter.resumeView),
       onChange: () => _changeProfile(context),
@@ -1092,9 +1093,9 @@ class _ApplyScreenState extends State<ApplyScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.all(16),
-              child: Text('Apply with which CV?', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              child: Text(context.l10n.applyWithWhichCv, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             ),
             for (final candidate in user.candidates ?? const <Map<String, dynamic>>[])
               ListTile(
@@ -1108,7 +1109,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
                   authBloc.add(SwitchCandidateEvent(candidate['id']));
                   navigator.pop();
                   messenger.showSnackBar(
-                    const SnackBar(content: Text('Profile switched. Tap Apply Now to continue with it.')),
+                    SnackBar(content: Text(context.l10n.profileSwitched)),
                   );
                 },
               ),
@@ -1154,17 +1155,17 @@ class _ApplyScreenState extends State<ApplyScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Refine with AI'),
+        title: Text(context.l10n.refineWithAi),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('Tell AI how you want to refine your cover letter:'),
+            Text(context.l10n.refineInstruction),
             const SizedBox(height: 12),
             TextField(
               controller: refineController,
               maxLines: 3,
-              decoration: const InputDecoration(
-                hintText: 'e.g., Make it more formal, emphasize my leadership skills, etc.',
+              decoration: InputDecoration(
+                hintText: context.l10n.refineHint,
                 border: OutlineInputBorder(),
               ),
               autofocus: true,
@@ -1174,7 +1175,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.cancel),
           ),
           ElevatedButton(
             onPressed: () {
@@ -1189,7 +1190,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
                 ),
               );
             },
-            child: const Text('Refine'),
+            child: Text(context.l10n.refine),
           ),
         ],
       ),

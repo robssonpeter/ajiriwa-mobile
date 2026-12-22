@@ -1,3 +1,5 @@
+import '../../../../l10n/app_localizations.dart';
+import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -65,7 +67,7 @@ class _PreApplyAnalysisView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Application Analysis'),
+        title: Text(context.l10n.applicationAnalysis),
         centerTitle: false,
       ),
       body: BlocBuilder<PreApplyBloc, PreApplyState>(
@@ -106,20 +108,20 @@ class _PreApplyAnalysisView extends StatelessWidget {
             Icon(Icons.analytics_outlined, size: 72, color: Theme.of(context).colorScheme.onSurfaceVariant),
             const SizedBox(height: 16),
             Text(
-              'No analysis yet for this job',
+              context.l10n.noAnalysisTitle,
               style: Theme.of(context).textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             Text(
-              'Go to the apply form, fill in your cover letter and screening answers, then tap "Analyze My Application" to get AI-powered feedback.',
+              context.l10n.noAnalysisMessage,
               textAlign: TextAlign.center,
               style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 24),
             OutlinedButton(
               onPressed: () => context.pop(),
-              child: const Text('Back to Job'),
+              child: Text(context.l10n.backToJob),
             ),
           ],
         ),
@@ -142,27 +144,27 @@ class _PreApplyAnalysisView extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               state.isSubscriptionRequired
-                  ? 'Subscription Required'
-                  : 'Analysis Failed',
+                  ? context.l10n.analysisNotOn
+                  : context.l10n.analysisFailed,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
             Text(
               state.isSubscriptionRequired
-                  ? "Pre-application analysis isn't switched on for your account."
+                  ? context.l10n.analysisNotSwitchedOn
                   : state.message,
               textAlign: TextAlign.center,
               style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 24),
             if (state.isSubscriptionRequired)
-              UpgradeButton(inAppLabel: 'View Plans', onInApp: () => context.push('/subscription'))
+              UpgradeButton(inAppLabel: context.l10n.viewPlans, onInApp: () => context.push('/subscription'))
             else
               ElevatedButton(
                 onPressed: () => context.read<PreApplyBloc>().add(
                       RunAnalysisEvent(jobSlug: jobSlug),
                     ),
-                child: const Text('Retry'),
+                child: Text(context.l10n.retry),
               ),
           ],
         ),
@@ -195,7 +197,7 @@ class _PreApplyAnalysisView extends StatelessWidget {
           if (analysis.pros.isNotEmpty) ...[
             _InfoCard(
               icon: Icons.thumb_up_outlined,
-              title: 'Strengths',
+              title: context.l10n.strengths,
               child: Column(
                 children: analysis.pros.map((p) => _BulletPoint(p, color: Colors.green.shade700)).toList(),
               ),
@@ -207,7 +209,7 @@ class _PreApplyAnalysisView extends StatelessWidget {
           if (improvements.isNotEmpty) ...[
             _InfoCard(
               icon: Icons.build_circle_outlined,
-              title: 'To improve',
+              title: context.l10n.toImprove,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -216,7 +218,7 @@ class _PreApplyAnalysisView extends StatelessWidget {
                     return _BulletPoint(
                       t,
                       color: AppTheme.warningText,
-                      actionLabel: isCoverLetter ? 'Write it for me' : null,
+                      actionLabel: isCoverLetter ? context.l10n.writeItForMe : null,
                       onAction: isCoverLetter ? () => Navigator.of(context).pop(PreApplyAction.writeCoverLetter) : null,
                     );
                   }),
@@ -230,7 +232,7 @@ class _PreApplyAnalysisView extends StatelessWidget {
           if (analysis.matchedKeywords.isNotEmpty) ...[
             _InfoCard(
               icon: Icons.check_circle_outline,
-              title: 'Matched Keywords',
+              title: context.l10n.matchedKeywords,
               child: Wrap(
                 spacing: 8,
                 runSpacing: 4,
@@ -242,7 +244,7 @@ class _PreApplyAnalysisView extends StatelessWidget {
           if (analysis.missingKeywords.isNotEmpty) ...[
             _InfoCard(
               icon: Icons.highlight_off,
-              title: 'Missing Keywords',
+              title: context.l10n.missingKeywords,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -253,14 +255,14 @@ class _PreApplyAnalysisView extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    'Only add skills you really have.',
+                    context.l10n.onlyAddSkills,
                     style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
                   ),
                   const SizedBox(height: 4),
                   TextButton(
                     onPressed: () => context.pushNamed(AppRouter.resumeEditSkills),
                     style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: Alignment.centerLeft),
-                    child: const Text('Add skills I have'),
+                    child: Text(context.l10n.addSkillsIHave),
                   ),
                 ],
               ),
@@ -272,7 +274,7 @@ class _PreApplyAnalysisView extends StatelessWidget {
             width: double.infinity,
             child: ElevatedButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Improve my application'),
+              child: Text(context.l10n.improveMyApplication),
             ),
           ),
         ],
@@ -298,12 +300,12 @@ class _AnalyzingView extends StatelessWidget {
             const CircularProgressIndicator(),
             const SizedBox(height: 24),
             Text(
-              'Analyzing your application...',
+              context.l10n.analyzing,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
             Text(
-              'Our AI is reviewing your profile and application against the job requirements.',
+              context.l10n.analyzingDetail,
               textAlign: TextAlign.center,
               style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
@@ -361,7 +363,7 @@ class _ScoreCard extends StatelessWidget {
                       style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 4),
                   Text(
-                    'Shortlist chance: ${analysis.shortlistLikelihood}',
+                    context.l10n.shortlistChance(localizedLikelihood(context.l10n, analysis.shortlistLikelihood)),
                     style: TextStyle(
                       color: textColor,
                       fontWeight: FontWeight.w700,
@@ -462,5 +464,19 @@ class _KeywordChip extends StatelessWidget {
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
       visualDensity: VisualDensity.compact,
     );
+  }
+}
+
+/// "High", "Medium" or "Low" (as the server words them) in the app's language.
+String localizedLikelihood(AppLocalizations l10n, String value) {
+  switch (value.trim().toLowerCase()) {
+    case 'high':
+      return l10n.likelihoodHigh;
+    case 'medium':
+      return l10n.likelihoodMedium;
+    case 'low':
+      return l10n.likelihoodLow;
+    default:
+      return value;
   }
 }

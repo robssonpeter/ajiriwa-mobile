@@ -380,5 +380,170 @@
       }
     }
   },
-  "close": "Close"
+  "close": "Close",
+  "applyForJob": "Apply for Job",
+  "jobPastDeadline": "This job is past its deadline and no longer accepting applications.",
+  "jobNotActive": "This job is no longer active and not accepting applications.",
+  "screeningQuestions": "Screening Questions",
+  "coverLetterRequired": "Cover Letter (required)",
+  "refineWithAi": "Refine with AI",
+  "writeItForMe": "Write it for me",
+  "certificatesOptional": "Certificates (optional)",
+  "certificatesHint": "Tick any you want to attach to your application:",
+  "submittingEllipsis": "Submitting Application...",
+  "applicationSentTitle": "Application Sent Successfully!",
+  "browseMoreJobs": "Browse More Jobs",
+  "navigatingToStatus": "Navigating to Application Status...",
+  "viewApplicationStatus": "View Application Status",
+  "alreadyAppliedTitle": "You Have Already Applied",
+  "jobNotAvailable": "Job Not Available",
+  "enterNumber": "Enter a number",
+  "enterAnswer": "Enter your answer here...",
+  "noOptions": "No options available",
+  "pickDate": "Pick a Date",
+  "fileUploadSoon": "File upload will be implemented in the future",
+  "uploadFile": "Upload File",
+  "analyzeMyApplication": "Analyze My Application",
+  "submitApplication": "Submit Application",
+  "pleaseWriteCoverLetter": "Please write a cover letter, or tap \"Write it for me\".",
+  "yourCv": "Your CV",
+  "applyWithWhichCv": "Apply with which CV?",
+  "profileSwitched": "Profile switched. Tap Apply Now to continue with it.",
+  "refineInstruction": "Tell AI how you want to refine your cover letter:",
+  "refineHint": "e.g., Make it more formal, emphasize my leadership skills, etc.",
+  "refine": "Refine",
+  "coverLetterGenerated": "Cover letter generated successfully!",
+  "coverLetterPlaceholder": "Write your cover letter here...",
+  "cvYouWillSend": "CV you will send",
+  "preview": "Preview",
+  "change": "Change",
+  "applicationAnalysis": "Application Analysis",
+  "noAnalysisTitle": "No analysis yet for this job",
+  "noAnalysisMessage": "Go to the apply form, fill in your cover letter and screening answers, then tap \"Analyze My Application\" to get AI-powered feedback.",
+  "backToJob": "Back to Job",
+  "analysisNotOn": "Subscription Required",
+  "analysisFailed": "Analysis Failed",
+  "analysisNotSwitchedOn": "Pre-application analysis isn't switched on for your account.",
+  "viewPlans": "View Plans",
+  "strengths": "Strengths",
+  "toImprove": "To improve",
+  "matchedKeywords": "Matched Keywords",
+  "missingKeywords": "Missing Keywords",
+  "onlyAddSkills": "Only add skills you really have.",
+  "addSkillsIHave": "Add skills I have",
+  "improveMyApplication": "Improve my application",
+  "analyzing": "Analyzing your application...",
+  "analyzingDetail": "Our AI is reviewing your profile and application against the job requirements.",
+  "likelihoodHigh": "High",
+  "likelihoodMedium": "Medium",
+  "likelihoodLow": "Low",
+  "applicationSentMessage": "Your application for {job} has been submitted.",
+  "@applicationSentMessage": {
+    "placeholders": {
+      "job": {
+        "type": "String"
+      }
+    }
+  },
+  "alreadyAppliedMessage": "You have already submitted an application for {job}.",
+  "@alreadyAppliedMessage": {
+    "placeholders": {
+      "job": {
+        "type": "String"
+      }
+    }
+  },
+  "applicationIdLabel": "Application ID: {id}",
+  "@applicationIdLabel": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "appliedOnLabel": "Applied on: {date}",
+  "@appliedOnLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "selectedDate": "Selected date: {date}",
+  "@selectedDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "selectedFile": "Selected file: {name}",
+  "@selectedFile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pleaseSelectOption": "Please select an answer for question {n}",
+  "@pleaseSelectOption": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pleaseAnswerQuestion": "Please answer question {n}",
+  "@pleaseAnswerQuestion": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "answerMinimum": "The answer for question {n} must be at least {min}",
+  "@answerMinimum": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "pleaseEnterValidNumber": "Please enter a valid number for question {n}",
+  "@pleaseEnterValidNumber": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "coverLetterFailed": "Failed to generate cover letter: {message}",
+  "@coverLetterFailed": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "errorWithMessage": "Error: {message}",
+  "@errorWithMessage": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "shortlistChance": "Shortlist chance: {value}",
+  "@shortlistChance": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "theJob": "the job",
+  "thisJob": "this job"
 }

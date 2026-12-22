@@ -1,3 +1,4 @@
+import '../l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_quill/quill_delta.dart';
@@ -225,8 +226,8 @@ class CoverLetterEditorState extends State<CoverLetterEditor> {
               controller: _controller,
               focusNode: _focusNode,
               scrollController: ScrollController(),
-              config: const QuillEditorConfig(
-                placeholder: 'Write your cover letter here...',
+              config: QuillEditorConfig(
+                placeholder: context.l10n.coverLetterPlaceholder,
                 padding: EdgeInsets.all(12),
                 autoFocus: false,
                 expands: false,
