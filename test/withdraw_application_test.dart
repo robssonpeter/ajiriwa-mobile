@@ -1,3 +1,4 @@
+import 'package:ajiriwa/core/di/injection_container.dart' as di;
 import 'package:ajiriwa/core/error/failures.dart';
 import 'package:ajiriwa/features/applications/data/models/application_details_model.dart';
 import 'package:ajiriwa/features/applications/domain/entities/application_details.dart';
@@ -5,8 +6,12 @@ import 'package:ajiriwa/features/applications/domain/repositories/application_re
 import 'package:ajiriwa/features/applications/presentation/bloc/application_details_bloc.dart';
 import 'package:ajiriwa/features/applications/presentation/bloc/application_details_event.dart';
 import 'package:ajiriwa/features/applications/presentation/bloc/application_details_state.dart';
+import 'package:ajiriwa/features/applications/presentation/screens/application_details_screen.dart';
 import 'package:dartz/dartz.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'helpers/localized_app.dart';
 
 ApplicationDetails _details({Object? canWithdraw}) => ApplicationDetailsModel.fromJson({
       'id': 7,
@@ -96,6 +101,43 @@ void main() {
       ]);
 
       expect(states.last, isA<ApplicationWithdrawFailed>());
+    });
+  });
+
+  group('the withdraw dialog', () {
+    tearDown(() => di.sl.reset());
+
+    testWidgets('confirming it sends the withdrawal', (tester) async {
+      tester.view.physicalSize = const Size(1170, 2532);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final repo = _Repo(_details(canWithdraw: true));
+      await di.sl.reset();
+      di.sl.registerFactory<ApplicationDetailsBloc>(() => ApplicationDetailsBloc(applicationRepository: repo));
+
+      bool? popped;
+      await tester.pumpWidget(localizedApp(Builder(
+        builder: (context) => TextButton(
+          onPressed: () async => popped = await Navigator.of(context).push<bool>(
+            MaterialPageRoute(builder: (_) => const ApplicationDetailsScreen(applicationId: 7)),
+          ),
+          child: const Text('open'),
+        ),
+      )));
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+
+      final button = find.widgetWithText(OutlinedButton, 'Withdraw Application');
+      await tester.scrollUntilVisible(button, 200);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.widgetWithText(TextButton, 'Withdraw'));
+      await tester.pumpAndSettle();
+
+      expect(repo.withdrawn, [7]);
+      // Back on the list, which drops the withdrawn application
+      expect(popped, isTrue);
     });
   });
 }

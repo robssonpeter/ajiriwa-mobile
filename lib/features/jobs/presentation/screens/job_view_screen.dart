@@ -94,6 +94,8 @@ class JobViewScreen extends StatelessWidget {
                 // Handle apply state changes
                 if (applyState is ApplyFlowRequired) {
                   _handleApplyFlow(context, applyState);
+                } else if (applyState is ApplySuccess) {
+                  context.read<JobBloc>().add(JobAppliedEvent(applyState.applicationId));
                 } else if (applyState is ApplyFailure) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(

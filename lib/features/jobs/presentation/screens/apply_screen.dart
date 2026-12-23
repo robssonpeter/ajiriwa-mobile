@@ -612,12 +612,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
             SizedBox(
               width: double.infinity,
               child: TextButton.icon(
-                onPressed: () {
-                  // TODO: Implement navigation to the user's application status/history screen
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(context.l10n.navigatingToStatus)),
-                  );
-                },
+                onPressed: () => _openApplication(context, int.tryParse(_applicationId ?? '')),
                 icon: const Icon(Icons.assignment),
                 label: Text(context.l10n.viewApplicationStatus),
               ),
@@ -626,6 +621,18 @@ class _ApplyScreenState extends State<ApplyScreen> {
         ),
       ),
     );
+  }
+
+  /// Leaves the apply screen and opens the application (or the list when its id is unknown).
+  void _openApplication(BuildContext context, int? applicationId) {
+    final router = GoRouter.of(context);
+    context.read<ApplyBloc>().add(const ApplyReset());
+    Navigator.of(context).pop();
+    if (applicationId != null && applicationId > 0) {
+      router.push('/application/$applicationId');
+    } else {
+      router.go(AppRouter.applicationsPath);
+    }
   }
 
   // --- Already Applied Screen ---
@@ -693,12 +700,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
             SizedBox(
               width: double.infinity,
               child: TextButton.icon(
-                onPressed: () {
-                  // TODO: Implement navigation to the user's application status/history screen
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(context.l10n.navigatingToStatus)),
-                  );
-                },
+                onPressed: () => _openApplication(context, application?.id),
                 icon: const Icon(Icons.assignment),
                 label: Text(context.l10n.viewApplicationStatus),
               ),

@@ -728,6 +728,8 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
   }
 
   void _showWithdrawConfirmation(BuildContext context, int applicationId) {
+    // The dialog sits above the screen's BlocProvider, so its own context cannot find the bloc
+    final bloc = context.read<ApplicationDetailsBloc>();
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -745,9 +747,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
           TextButton(
             onPressed: () {
               Navigator.of(context).pop();
-              context.read<ApplicationDetailsBloc>().add(
-                WithdrawApplicationEvent(applicationId),
-              );
+              bloc.add(WithdrawApplicationEvent(applicationId));
             },
             child: Text(
               context.l10n.withdraw,

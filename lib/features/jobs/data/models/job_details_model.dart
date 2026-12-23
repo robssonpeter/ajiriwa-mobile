@@ -103,6 +103,12 @@ class JobDetailsModel extends Equatable {
   /// Whether user has applied for this job
   final bool applied;
 
+  /// The person's application for this job (also set for a draft), when there is one
+  final int? applicationId;
+
+  /// Whether the person has saved this job
+  final bool isSaved;
+
   /// Current status text
   final String currentStatus;
 
@@ -168,6 +174,8 @@ class JobDetailsModel extends Equatable {
     required this.viewsCount,
     required this.clicksCount,
     required this.applied,
+    this.applicationId,
+    this.isSaved = false,
     required this.currentStatus,
     required this.timeAgo,
     this.promotionDetails,
@@ -215,7 +223,10 @@ class JobDetailsModel extends Equatable {
       applicationsCount: json['applications_count'] != null ? json['applications_count'] as int : 0,
       viewsCount: json['views_count'] != null ? json['views_count'] as int : 0,
       clicksCount: json['clicks_count'] != null ? json['clicks_count'] as int : 0,
-      applied: json['applied'] != null ? json['applied'] as bool : false,
+      // The server sends is_applied (false for a draft); 'applied' is the older name
+      applied: _flag(json['is_applied']) || _flag(json['applied']),
+      applicationId: json['application_id'] is int ? json['application_id'] as int : null,
+      isSaved: _flag(json['is_saved']),
       currentStatus: json['current_status'] != null ? json['current_status'] as String : "",
       timeAgo: json['time_ago'] != null ? json['time_ago'] as String : "",
       promotionDetails: json['promotion_details'] != null
@@ -271,6 +282,8 @@ class JobDetailsModel extends Equatable {
       viewsCount: viewsCount,
       clicksCount: clicksCount,
       applied: applied,
+      applicationId: applicationId,
+      isSaved: isSaved,
       currentStatus: currentStatus,
       timeAgo: timeAgo,
       promotionDetails: promotionDetails?.toEntity(),
@@ -319,7 +332,9 @@ class JobDetailsModel extends Equatable {
       'applications_count': applicationsCount,
       'views_count': viewsCount,
       'clicks_count': clicksCount,
-      'applied': applied,
+      'is_applied': applied,
+      if (applicationId != null) 'application_id': applicationId,
+      'is_saved': isSaved,
       'current_status': currentStatus,
       'time_ago': timeAgo,
       if (promotionDetails != null) 'promotion_details': promotionDetails!.toJson(),
@@ -368,6 +383,8 @@ class JobDetailsModel extends Equatable {
         viewsCount,
         clicksCount,
         applied,
+        applicationId,
+        isSaved,
         currentStatus,
         timeAgo,
         promotionDetails,
@@ -379,6 +396,8 @@ class JobDetailsModel extends Equatable {
         promotion,
         screenings,
       ];
+
+  static bool _flag(dynamic v) => v == true || v == 1 || v == '1';
 }
 
 /// Company details model
