@@ -3184,4 +3184,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewFile => 'View';
+
+  @override
+  String get interviewsChooseTime => 'Choose a time';
+
+  @override
+  String get interviewChooseTimeButton => 'Choose a time';
+
+  @override
+  String get interviewChooseTimeTitle => 'Choose a time for your interview';
+
+  @override
+  String interviewChooseTimeIntro(String company) {
+    return '$company offered these times. Pick the one that suits you.';
+  }
+
+  @override
+  String get interviewBookThis => 'Book this time';
+
+  @override
+  String get interviewBooking => 'Booking…';
+
+  @override
+  String get interviewBooked => 'Your interview is booked.';
+
+  @override
+  String interviewChooseBefore(String date) {
+    return 'Choose before $date';
+  }
+
+  @override
+  String get interviewTimeToBeConfirmed => 'Time to be confirmed';
+
+  @override
+  String get errInviteUsed => 'This invitation has already been answered.';
+
+  @override
+  String get errInviteExpired => 'This invitation has expired.';
+
+  @override
+  String get errInviteBadSlot =>
+      'That time is not available any more. Please choose another.';
 }

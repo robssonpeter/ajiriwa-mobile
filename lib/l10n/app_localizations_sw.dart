@@ -3183,4 +3183,45 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get viewFile => 'Tazama';
+
+  @override
+  String get interviewsChooseTime => 'Chagua wakati';
+
+  @override
+  String get interviewChooseTimeButton => 'Chagua wakati';
+
+  @override
+  String get interviewChooseTimeTitle => 'Chagua wakati wa usaili wako';
+
+  @override
+  String interviewChooseTimeIntro(String company) {
+    return '$company walipendekeza nyakati hizi. Chagua inayokufaa.';
+  }
+
+  @override
+  String get interviewBookThis => 'Weka wakati huu';
+
+  @override
+  String get interviewBooking => 'Inaweka…';
+
+  @override
+  String get interviewBooked => 'Usaili wako umewekwa.';
+
+  @override
+  String interviewChooseBefore(String date) {
+    return 'Chagua kabla ya $date';
+  }
+
+  @override
+  String get interviewTimeToBeConfirmed => 'Wakati utathibitishwa';
+
+  @override
+  String get errInviteUsed => 'Mwaliko huu tayari umejibiwa.';
+
+  @override
+  String get errInviteExpired => 'Mwaliko huu umeisha muda.';
+
+  @override
+  String get errInviteBadSlot =>
+      'Wakati huo haupatikani tena. Tafadhali chagua mwingine.';
 }

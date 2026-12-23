@@ -40,6 +40,12 @@ class FailureText {
         return l10n.errPaymentRequired;
       case 'An unexpected error occurred':
         return l10n.errUnexpected;
+      case 'This invitation has already been answered.':
+        return l10n.errInviteUsed;
+      case 'This invitation has expired.':
+        return l10n.errInviteExpired;
+      case 'Invalid time selected.':
+        return l10n.errInviteBadSlot;
       case 'Social sign-in failed':
         return l10n.errSocialSignIn;
       case 'Social sign-in cancelled':

@@ -1037,5 +1037,31 @@
         "type": "String"
       }
     }
+  },
+  "interviewsChooseTime": "Chagua wakati",
+  "interviewChooseTimeButton": "Chagua wakati",
+  "interviewChooseTimeTitle": "Chagua wakati wa usaili wako",
+  "interviewChooseTimeIntro": "{company} walipendekeza nyakati hizi. Chagua inayokufaa.",
+  "interviewBookThis": "Weka wakati huu",
+  "interviewBooking": "Inaweka…",
+  "interviewBooked": "Usaili wako umewekwa.",
+  "interviewChooseBefore": "Chagua kabla ya {date}",
+  "interviewTimeToBeConfirmed": "Wakati utathibitishwa",
+  "errInviteUsed": "Mwaliko huu tayari umejibiwa.",
+  "errInviteExpired": "Mwaliko huu umeisha muda.",
+  "errInviteBadSlot": "Wakati huo haupatikani tena. Tafadhali chagua mwingine.",
+  "@interviewChooseTimeIntro": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "@interviewChooseBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

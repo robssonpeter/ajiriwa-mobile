@@ -2,6 +2,7 @@ import 'package:ajiriwa/core/di/injection_container.dart' as di;
 import 'package:ajiriwa/core/navigation/app_router.dart';
 import 'package:ajiriwa/features/interviews/data/interviews_api.dart';
 import 'package:ajiriwa/features/interviews/domain/interview.dart';
+import 'package:ajiriwa/features/interviews/domain/interview_invite.dart';
 import 'package:ajiriwa/features/interviews/presentation/interviews_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -59,6 +60,21 @@ Map<String, dynamic> pending({int applicationId = 20, bool selfReported = false}
 
 Interview parse(Map<String, dynamic> json) => Interview.fromJson(json);
 
+InterviewInvite invite({String token = 'tok1', List<Map<String, dynamic>>? slots}) => InterviewInvite.fromJson({
+      'token': token,
+      'application_id': 30,
+      'job_title': 'Driver',
+      'company_name': 'Moving Co',
+      'company_logo': null,
+      'notes': 'Bring your licence',
+      'expires_at': '2099-12-30 17:00:00',
+      'slots': slots ??
+          [
+            {'index': 0, 'date': '2099-12-28', 'time': '14:00', 'interview_type': 1, 'type_label': 'Face to Face', 'venue': 'Masaki office', 'meeting_link': null},
+            {'index': 1, 'date': '2099-12-28', 'time': '9:30 AM', 'interview_type': 3, 'type_label': 'Virtual', 'venue': null, 'meeting_link': 'https://meet.example.com/x'},
+          ],
+    });
+
 class FakeApi implements InterviewsApi {
   List<Interview> interviews;
   final confirmed = <int>[];
@@ -69,6 +85,21 @@ class FakeApi implements InterviewsApi {
 
   @override
   Future<List<Interview>> load() async => interviews;
+
+  List<InterviewInvite> offered = [];
+  final booked = <String>[];
+  String? bookFailsWith;
+
+  @override
+  Future<List<InterviewInvite>> invites() async => offered;
+
+  @override
+  Future<void> book(String token, int slotIndex) async {
+    if (bookFailsWith != null) throw Exception(bookFailsWith);
+    booked.add('$token:$slotIndex');
+    // the server turns the invite into a scheduled interview
+    offered = offered.where((i) => i.token != token).toList();
+  }
 
   @override
   Future<void> confirm(int applicationId) async {
@@ -266,6 +297,93 @@ void main() {
 
       expect(find.textContaining('Desemba'), findsOneWidget);
       expect(find.textContaining('December'), findsNothing);
+    });
+
+    group('times an employer offered', () {
+      testWidgets('are shown first, even when there is no interview yet', (tester) async {
+        api = FakeApi([])..offered = [invite()];
+        di.sl.registerSingleton<InterviewsApi>(api);
+        await tester.binding.setSurfaceSize(const Size(420, 1400));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        await tester.pumpWidget(localizedApp(const InterviewsScreen()));
+        await tester.pumpAndSettle();
+
+        expect(find.text('No interviews yet'), findsNothing, reason: 'an invitation is something to act on');
+        expect(find.text('Choose a time'), findsNWidgets(2), reason: 'the section heading and the button');
+        expect(find.text('Driver'), findsOneWidget);
+        expect(find.text('Bring your licence'), findsOneWidget);
+        expect(find.textContaining('Choose before'), findsOneWidget);
+      });
+
+      testWidgets('the picker lists the times earliest first, with where, and books only after one is chosen', (tester) async {
+        api = FakeApi([])..offered = [invite()];
+        di.sl.registerSingleton<InterviewsApi>(api);
+        await tester.binding.setSurfaceSize(const Size(420, 1400));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        await tester.pumpWidget(localizedApp(const InterviewsScreen()));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.widgetWithText(FilledButton, 'Choose a time'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Choose a time for your interview'), findsOneWidget);
+        expect(find.text('Masaki office'), findsOneWidget);
+        expect(find.text('https://meet.example.com/x'), findsOneWidget);
+        // 9:30 AM (index 1) sorts before 14:00 (index 0)
+        final first = tester.getTopLeft(find.textContaining('9:30')).dy;
+        final second = tester.getTopLeft(find.textContaining('2:00')).dy;
+        expect(first, lessThan(second));
+
+        // Nothing chosen yet: the button does nothing
+        final book = find.widgetWithText(FilledButton, 'Book this time');
+        expect(tester.widget<FilledButton>(book).onPressed, isNull);
+
+        await tester.tap(find.textContaining('9:30'));
+        await tester.pumpAndSettle();
+        expect(tester.widget<FilledButton>(book).onPressed, isNotNull);
+
+        await tester.tap(book);
+        await tester.pumpAndSettle();
+
+        expect(api.booked, ['tok1:1'], reason: 'the chosen time\'s own index goes to the server');
+        expect(find.text('Your interview is booked.'), findsOneWidget);
+        expect(find.text('Choose a time'), findsNothing, reason: 'the invitation is gone once answered');
+      });
+
+      testWidgets('a time that is no longer available says so, and the stale invitation disappears', (tester) async {
+        api = FakeApi([])
+          ..offered = [invite()]
+          ..bookFailsWith = 'This invitation has already been answered.';
+        di.sl.registerSingleton<InterviewsApi>(api);
+        await tester.binding.setSurfaceSize(const Size(420, 1400));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        await tester.pumpWidget(localizedApp(const InterviewsScreen()));
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(FilledButton, 'Choose a time'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.textContaining('2:00'));
+        await tester.pumpAndSettle();
+
+        // The server has meanwhile answered it (another device): its list no longer has it
+        api.offered = [];
+        await tester.tap(find.widgetWithText(FilledButton, 'Book this time'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Your interview is booked.'), findsNothing);
+        expect(find.text('Choose a time'), findsNothing);
+      });
+
+      testWidgets('speaks Swahili', (tester) async {
+        api = FakeApi([])..offered = [invite()];
+        di.sl.registerSingleton<InterviewsApi>(api);
+        await tester.binding.setSurfaceSize(const Size(420, 1400));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        await tester.pumpWidget(localizedApp(const InterviewsScreen(), locale: const Locale('sw')));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Chagua wakati'), findsWidgets);
+        expect(find.textContaining('Chagua kabla ya'), findsOneWidget);
+      });
     });
 
     testWidgets('speaks Swahili', (tester) async {

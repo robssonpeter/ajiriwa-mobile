@@ -1583,5 +1583,31 @@
         "type": "String"
       }
     }
+  },
+  "interviewsChooseTime": "Choose a time",
+  "interviewChooseTimeButton": "Choose a time",
+  "interviewChooseTimeTitle": "Choose a time for your interview",
+  "interviewChooseTimeIntro": "{company} offered these times. Pick the one that suits you.",
+  "interviewBookThis": "Book this time",
+  "interviewBooking": "Booking…",
+  "interviewBooked": "Your interview is booked.",
+  "interviewChooseBefore": "Choose before {date}",
+  "interviewTimeToBeConfirmed": "Time to be confirmed",
+  "errInviteUsed": "This invitation has already been answered.",
+  "errInviteExpired": "This invitation has expired.",
+  "errInviteBadSlot": "That time is not available any more. Please choose another.",
+  "@interviewChooseTimeIntro": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "@interviewChooseBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }
