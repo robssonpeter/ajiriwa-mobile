@@ -15,7 +15,8 @@ class AssistantMarkdown extends StatelessWidget {
     final blocks = <Widget>[];
     for (final block in parseBlocks(text)) {
       final spans = inlineSpans(block.text, base, context);
-      final rich = Text.rich(TextSpan(children: spans), style: block.heading ? base.copyWith(fontWeight: FontWeight.w700) : base);
+      final rich = Text.rich(TextSpan(children: spans),
+          style: block.heading ? base.copyWith(fontWeight: FontWeight.w700) : base);
       blocks.add(Padding(
         padding: EdgeInsets.only(top: blocks.isEmpty ? 0 : (block.marker != null ? 4 : 10)),
         child: block.marker == null

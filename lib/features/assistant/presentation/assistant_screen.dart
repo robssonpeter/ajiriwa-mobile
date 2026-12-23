@@ -64,6 +64,10 @@ class _AssistantScreenState extends State<AssistantScreen> {
     super.initState();
     final auth = context.read<AuthBloc>().state;
     _cubit.ensureOwner(auth is Authenticated ? auth.user.id : null);
+    // Coming back to a conversation: start at the latest message, not the first.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scroll.hasClients) _scroll.jumpTo(_scroll.position.maxScrollExtent);
+    });
   }
 
   @override

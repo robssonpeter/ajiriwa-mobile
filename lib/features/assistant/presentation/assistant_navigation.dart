@@ -123,7 +123,8 @@ String toolStatusLabel(AppLocalizations l10n, String? tool) {
       .contains(tool)) {
     return l10n.assistantToolAnalysis;
   }
-  if (const {'get_cv_full_profile', 'get_profile_data', 'get_profile_completeness', 'get_cv_templates'}.contains(tool)) {
+  if (const {'get_cv_full_profile', 'get_profile_data', 'get_profile_completeness', 'get_cv_templates'}
+      .contains(tool)) {
     return l10n.assistantToolCvRead;
   }
   if (tool.startsWith('add_cv_') ||
@@ -132,5 +133,14 @@ String toolStatusLabel(AppLocalizations l10n, String? tool) {
       tool == 'update_profile') {
     return l10n.assistantToolCvWrite;
   }
+  if (const {'get_subscription_plan', 'list_premium_features'}.contains(tool)) return l10n.assistantToolPlan;
+  // Tools added on the server later: guess from the name rather than say nothing useful.
+  if (tool.contains('cover_letter')) return l10n.assistantToolCoverLetter;
+  if (tool.contains('application')) return l10n.assistantToolApplications;
+  if (tool.contains('job')) return l10n.assistantToolJobs;
+  if (tool.contains('cv') || tool.contains('profile') || tool.contains('template') || tool.contains('resume')) {
+    return l10n.assistantToolCvRead;
+  }
+  if (tool.contains('plan') || tool.contains('subscription')) return l10n.assistantToolPlan;
   return l10n.assistantToolGeneric;
 }

@@ -16,6 +16,7 @@ import 'package:ajiriwa/features/auth/domain/entities/user.dart';
 import 'package:ajiriwa/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:ajiriwa/features/auth/presentation/bloc/auth_event.dart';
 import 'package:ajiriwa/features/auth/presentation/bloc/auth_state.dart';
+import 'package:ajiriwa/l10n/app_localizations.dart';
 import 'package:ajiriwa/l10n/app_localizations_en.dart';
 import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
@@ -135,6 +136,26 @@ void main() {
       expect(toolStatusLabel(l10n, 'add_cv_experience'), l10n.assistantToolCvWrite);
       expect(toolStatusLabel(l10n, 'generate_cover_letter'), l10n.assistantToolCoverLetter);
       expect(toolStatusLabel(l10n, 'something_new'), l10n.assistantToolGeneric);
+    });
+  });
+
+  group('in the app\'s language', () {
+    test('application states are translated: draft, the employer\'s reply, then the pipeline', () {
+      final sw = lookupAppLocalizations(const Locale('sw'));
+      expect(applicationStateText(sw, const AssistantApplication(isDraft: true, outcome: 'pending')), sw.assistantDraft);
+      expect(applicationStateText(sw, const AssistantApplication(outcome: 'pending', outcomeLabel: 'Awaiting response')),
+          'Inasubiri majibu');
+      expect(applicationStateText(sw, const AssistantApplication(outcome: 'interview')), sw.replyInterview);
+      expect(applicationStateText(sw, const AssistantApplication(status: 'Shortlisted')), sw.statusShortlisted);
+      expect(applicationStateText(sw, const AssistantApplication(outcome: 'new_kind', outcomeLabel: 'Something new')),
+          'Something new');
+    });
+
+    test('a tool the app does not know yet is guessed from its name', () {
+      final l10n = AppLocalizationsEn();
+      expect(toolStatusLabel(l10n, 'get_subscription_plan'), l10n.assistantToolPlan);
+      expect(toolStatusLabel(l10n, 'get_cv_summary'), l10n.assistantToolCvRead);
+      expect(toolStatusLabel(l10n, 'compare_job_offers'), l10n.assistantToolJobs);
     });
   });
 

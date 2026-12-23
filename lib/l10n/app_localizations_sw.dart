@@ -3490,4 +3490,22 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get assistantUpgradeBody =>
       'Kuhariri CV, kuandika barua za maombi na kuboresha CV kupitia msaidizi kunapatikana kwenye kifurushi chenye msaidizi wa CV.';
+
+  @override
+  String get assistantToolPlan => 'Inaangalia kifurushi chako…';
+
+  @override
+  String get assistantOutcomePending => 'Inasubiri majibu';
+
+  @override
+  String get assistantOutcomeNoResponse => 'Hakuna majibu';
+
+  @override
+  String get assistantOutcomeAssessment => 'Umeombwa kufanya jaribio';
+
+  @override
+  String get assistantOutcomeHired => 'Umeajiriwa';
+
+  @override
+  String get assistantOutcomeWithdrawn => 'Umeondoa ombi';
 }

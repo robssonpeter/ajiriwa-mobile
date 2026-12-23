@@ -139,6 +139,9 @@ class AssistantApplication {
   final String? status;
   final bool isDraft;
   final String? appliedOn;
+
+  /// The email-reply outcome key ("pending", "interview", ...), translated by the app.
+  final String? outcome;
   final String? outcomeLabel;
 
   const AssistantApplication({
@@ -149,6 +152,7 @@ class AssistantApplication {
     this.status,
     this.isDraft = false,
     this.appliedOn,
+    this.outcome,
     this.outcomeLabel,
   });
 
@@ -160,6 +164,7 @@ class AssistantApplication {
         status: _str(json['status']),
         isDraft: json['is_draft'] == true,
         appliedOn: _str(json['applied_on']),
+        outcome: _str(json['outcome']),
         outcomeLabel: _str(json['outcome_label']),
       );
 }

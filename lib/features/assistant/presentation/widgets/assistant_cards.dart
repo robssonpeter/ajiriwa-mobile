@@ -6,6 +6,8 @@ import '../../../../core/di/injection_container.dart';
 import '../../../../core/l10n/closing_text.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import '../../../../core/utils/deadline.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../applications/domain/utils/application_status.dart';
 import '../../../jobs/domain/repositories/job_repository.dart';
 import '../../domain/assistant_models.dart';
 
@@ -127,8 +129,7 @@ class _JobTileState extends State<_JobTile> {
                           spacing: 8,
                           runSpacing: 4,
                           children: [
-                            if (job.matchLabel != null)
-                              _Pill(job.matchLabel!, color: theme.colorScheme.primary),
+                            if (job.matchLabel != null) _Pill(job.matchLabel!, color: theme.colorScheme.primary),
                             if (closing != null)
                               _Pill(
                                 localizedClosing(l10n, closing, Localizations.localeOf(context).languageCode),
@@ -140,7 +141,8 @@ class _JobTileState extends State<_JobTile> {
                     if (job.reason != null)
                       Padding(
                         padding: const EdgeInsets.only(top: 6),
-                        child: Text(job.reason!, style: theme.textTheme.bodySmall, maxLines: 3, overflow: TextOverflow.ellipsis),
+                        child: Text(job.reason!,
+                            style: theme.textTheme.bodySmall, maxLines: 3, overflow: TextOverflow.ellipsis),
                       ),
                   ],
                 ),
@@ -203,9 +205,7 @@ class _ApplicationsList extends StatelessWidget {
             ListTile(
               title: Text(a.jobTitle ?? '—', style: theme.textTheme.titleSmall),
               subtitle: Text(
-                [a.company, a.isDraft ? l10n.assistantDraft : (a.outcomeLabel ?? a.status), a.appliedOn]
-                    .whereType<String>()
-                    .join(' · '),
+                [a.company, applicationStateText(l10n, a), a.appliedOn].whereType<String>().join(' · '),
                 style: theme.textTheme.bodySmall,
               ),
               trailing: const Icon(Icons.chevron_right),
@@ -260,8 +260,8 @@ class _Templates extends StatelessWidget {
                     clipBehavior: Clip.antiAlias,
                     child: t.thumbnail == null
                         ? const Icon(Icons.description_outlined)
-                        : Image.network(t.thumbnail!, fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => const Icon(Icons.description_outlined)),
+                        : Image.network(t.thumbnail!,
+                            fit: BoxFit.cover, errorBuilder: (_, __, ___) => const Icon(Icons.description_outlined)),
                   ),
                   const SizedBox(height: 4),
                   Text(t.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodySmall),
@@ -294,9 +294,8 @@ class _CoverLetterState extends State<_CoverLetter> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = context.l10n;
-    final title = widget.card.jobTitle == null
-        ? l10n.assistantCoverLetter
-        : l10n.assistantCoverLetterFor(widget.card.jobTitle!);
+    final title =
+        widget.card.jobTitle == null ? l10n.assistantCoverLetter : l10n.assistantCoverLetterFor(widget.card.jobTitle!);
 
     return Card(
       margin: const EdgeInsets.only(top: 8),
@@ -347,6 +346,36 @@ class _CoverLetterState extends State<_CoverLetter> {
       ),
     );
   }
+}
+
+/// An application's state in the app's language: not sent yet, what the employer's reply said,
+/// or where it is in the employer's pipeline. Falls back to the server's English words.
+String? applicationStateText(AppLocalizations l10n, AssistantApplication a) {
+  if (a.isDraft) return l10n.assistantDraft;
+  switch (a.outcome) {
+    case 'pending':
+      return l10n.assistantOutcomePending;
+    case 'acknowledged':
+      return l10n.replyAcknowledged;
+    case 'no_response':
+      return l10n.assistantOutcomeNoResponse;
+    case 'rejected':
+      return l10n.replyRejected;
+    case 'shortlisted':
+      return l10n.replyShortlisted;
+    case 'assessment':
+      return l10n.assistantOutcomeAssessment;
+    case 'interview':
+      return l10n.replyInterview;
+    case 'offer':
+      return l10n.replyOffer;
+    case 'hired':
+      return l10n.assistantOutcomeHired;
+    case 'withdrawn':
+      return l10n.assistantOutcomeWithdrawn;
+  }
+  if (a.outcomeLabel != null) return a.outcomeLabel;
+  return a.status == null ? null : localizedApplicationStatusName(l10n, a.status!);
 }
 
 /// The cover letter as plain text, paragraphs kept, for copying.

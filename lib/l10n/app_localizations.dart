@@ -6295,6 +6295,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Editing your CV, writing cover letters and optimizing your CV through the assistant come with a plan that includes the CV assistant.'**
   String get assistantUpgradeBody;
+
+  /// No description provided for @assistantToolPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your plan…'**
+  String get assistantToolPlan;
+
+  /// No description provided for @assistantOutcomePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting response'**
+  String get assistantOutcomePending;
+
+  /// No description provided for @assistantOutcomeNoResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'No response'**
+  String get assistantOutcomeNoResponse;
+
+  /// No description provided for @assistantOutcomeAssessment.
+  ///
+  /// In en, this message translates to:
+  /// **'Test requested'**
+  String get assistantOutcomeAssessment;
+
+  /// No description provided for @assistantOutcomeHired.
+  ///
+  /// In en, this message translates to:
+  /// **'Hired'**
+  String get assistantOutcomeHired;
+
+  /// No description provided for @assistantOutcomeWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get assistantOutcomeWithdrawn;
 }
 
 class _AppLocalizationsDelegate

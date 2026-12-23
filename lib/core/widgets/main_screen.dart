@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import '../../features/assistant/presentation/assistant_screen.dart';
 import 'sign_in_required.dart';
 import '../../features/auth/presentation/bloc/auth_state.dart';
@@ -11,7 +12,7 @@ import '../navigation/app_router.dart';
 import '../theme/app_theme.dart';
 
 /// Main screen with bottom navigation
-class MainScreen extends StatelessWidget {
+class MainScreen extends StatefulWidget {
   /// The location from the GoRouter
   final String location;
 
@@ -26,28 +27,72 @@ class MainScreen extends StatelessWidget {
   }) : super(key: key);
 
   @override
+  State<MainScreen> createState() => _MainScreenState();
+}
+
+class _MainScreenState extends State<MainScreen> {
+  /// The assistant button steps aside while a list is scrolled down, so it never sits on the
+  /// last item; it comes back when the user scrolls up.
+  final _assistantVisible = ValueNotifier(true);
+
+  String get location => widget.location;
+
+  @override
+  void dispose() {
+    _assistantVisible.dispose();
+    super.dispose();
+  }
+
+  bool _onScroll(UserScrollNotification n) {
+    if (n.metrics.axis != Axis.vertical) return false;
+    if (n.direction == ScrollDirection.reverse) {
+      _assistantVisible.value = false;
+    } else if (n.direction == ScrollDirection.forward) {
+      _assistantVisible.value = true;
+    }
+    return false;
+  }
+
+  @override
+  void didUpdateWidget(MainScreen old) {
+    super.didUpdateWidget(old);
+    // A different tab: show it again.
+    if (old.location != widget.location) _assistantVisible.value = true;
+  }
+
+  @override
   Widget build(BuildContext context) {
     // Guests can browse jobs; instead of tabs they get a way to sign in or register.
     final signedIn = context.watch<AuthBloc>().state is Authenticated;
 
     return Scaffold(
-      body: child,
+      body: NotificationListener<UserScrollNotification>(onNotification: _onScroll, child: widget.child),
       // The Ajiriwa assistant, from every tab; it is told which screen it was opened from.
       floatingActionButton: signedIn
-          ? FloatingActionButton(
-              heroTag: 'assistant',
-              tooltip: context.l10n.assistantOpenTooltip,
-              onPressed: () => AssistantScreen.open(context, location: location),
-              child: const Icon(Icons.auto_awesome),
+          ? ValueListenableBuilder<bool>(
+              valueListenable: _assistantVisible,
+              builder: (context, visible, fab) => AnimatedSlide(
+                offset: visible ? Offset.zero : const Offset(0, 2),
+                duration: const Duration(milliseconds: 200),
+                child: AnimatedOpacity(
+                  opacity: visible ? 1 : 0,
+                  duration: const Duration(milliseconds: 200),
+                  child: IgnorePointer(ignoring: !visible, child: fab),
+                ),
+              ),
+              child: FloatingActionButton(
+                heroTag: 'assistant',
+                tooltip: context.l10n.assistantOpenTooltip,
+                onPressed: () => AssistantScreen.open(context, location: location),
+                child: const Icon(Icons.auto_awesome),
+              ),
             )
           : null,
       bottomNavigationBar: !signedIn
           ? const GuestBar()
           : DecoratedBox(
               decoration: BoxDecoration(
-                border: Border(
-                    top: BorderSide(
-                        color: Theme.of(context).colorScheme.outlineVariant)),
+                border: Border(top: BorderSide(color: Theme.of(context).colorScheme.outlineVariant)),
               ),
               child: NavigationBar(
                 selectedIndex: AppRouter.getTabIndex(location),

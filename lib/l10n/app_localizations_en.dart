@@ -3489,4 +3489,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get assistantUpgradeBody =>
       'Editing your CV, writing cover letters and optimizing your CV through the assistant come with a plan that includes the CV assistant.';
+
+  @override
+  String get assistantToolPlan => 'Checking your plan…';
+
+  @override
+  String get assistantOutcomePending => 'Awaiting response';
+
+  @override
+  String get assistantOutcomeNoResponse => 'No response';
+
+  @override
+  String get assistantOutcomeAssessment => 'Test requested';
+
+  @override
+  String get assistantOutcomeHired => 'Hired';
+
+  @override
+  String get assistantOutcomeWithdrawn => 'Withdrawn';
 }

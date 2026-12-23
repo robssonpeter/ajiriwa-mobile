@@ -1160,5 +1160,11 @@
   "assistantApplied": "Ombi limetumwa kwa {job}",
   "assistantAppliedNoJob": "Ombi limetumwa",
   "assistantUpgradeTitle": "Hii inahitaji kifurushi",
-  "assistantUpgradeBody": "Kuhariri CV, kuandika barua za maombi na kuboresha CV kupitia msaidizi kunapatikana kwenye kifurushi chenye msaidizi wa CV."
+  "assistantUpgradeBody": "Kuhariri CV, kuandika barua za maombi na kuboresha CV kupitia msaidizi kunapatikana kwenye kifurushi chenye msaidizi wa CV.",
+  "assistantToolPlan": "Inaangalia kifurushi chako…",
+  "assistantOutcomePending": "Inasubiri majibu",
+  "assistantOutcomeNoResponse": "Hakuna majibu",
+  "assistantOutcomeAssessment": "Umeombwa kufanya jaribio",
+  "assistantOutcomeHired": "Umeajiriwa",
+  "assistantOutcomeWithdrawn": "Umeondoa ombi"
 }

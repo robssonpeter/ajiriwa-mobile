@@ -1714,5 +1714,11 @@
   "@assistantApplied": {"placeholders": {"job": {"type": "String"}}},
   "assistantAppliedNoJob": "Application sent",
   "assistantUpgradeTitle": "This needs a plan",
-  "assistantUpgradeBody": "Editing your CV, writing cover letters and optimizing your CV through the assistant come with a plan that includes the CV assistant."
+  "assistantUpgradeBody": "Editing your CV, writing cover letters and optimizing your CV through the assistant come with a plan that includes the CV assistant.",
+  "assistantToolPlan": "Checking your plan…",
+  "assistantOutcomePending": "Awaiting response",
+  "assistantOutcomeNoResponse": "No response",
+  "assistantOutcomeAssessment": "Test requested",
+  "assistantOutcomeHired": "Hired",
+  "assistantOutcomeWithdrawn": "Withdrawn"
 }
