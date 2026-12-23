@@ -1,4 +1,6 @@
+import 'package:ajiriwa/core/config/app_config.dart';
 import 'package:ajiriwa/core/di/injection_container.dart' as di;
+import 'package:ajiriwa/core/network/api_client.dart';
 import 'package:ajiriwa/core/platform/screen_security.dart';
 import 'package:ajiriwa/features/auth/domain/entities/user.dart';
 import 'package:ajiriwa/features/auth/presentation/bloc/auth_bloc.dart';
@@ -60,6 +62,14 @@ class _FakeApi implements CvAssistantApi {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
+class _NoNetwork implements ApiClient {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();
+}
+
+AppConfig _payments(String mode, {bool store = false}) =>
+    AppConfig(apiClient: _NoNetwork(), storeBuild: store)..apply({'mode': mode});
+
 void main() {
   late _FakeApi api;
 
@@ -68,6 +78,7 @@ void main() {
     await di.sl.reset();
     api = _FakeApi();
     di.sl.registerSingleton<CvAssistantApi>(api);
+    di.sl.registerSingleton<AppConfig>(_payments('in_app'));
   });
 
   Future<void> open(WidgetTester tester, {Locale locale = const Locale('en')}) async {
@@ -250,6 +261,26 @@ void main() {
 
     expect(find.textContaining('saved as a draft'), findsOneWidget);
     expect(find.text('Choose a plan'), findsOneWidget);
+  });
+
+  testWidgets('a store build saves the draft without offering a plan', (tester) async {
+    await di.sl.unregister<AppConfig>();
+    di.sl.registerSingleton<AppConfig>(_payments('in_app', store: true));
+    api.draft = true;
+    await open(tester);
+
+    await tapText(tester, 'Next');
+    await tester.enterText(find.widgetWithText(TextFormField, 'About me'), 'Accountant.');
+    for (var i = 0; i < 5; i++) {
+      await tapText(tester, 'Next');
+    }
+    await tapText(tester, 'English');
+    await tapText(tester, 'Write my CV');
+    await tapText(tester, 'Save and choose a design');
+    await tapText(tester, 'DESIGN DONE');
+
+    expect(find.text('Your CV is saved to your profile.'), findsOneWidget);
+    expect(find.text('Choose a plan'), findsNothing);
   });
 
   testWidgets('is in Swahili', (tester) async {

@@ -17,6 +17,7 @@ import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../auth/presentation/bloc/auth_event.dart';
 import '../../../auth/presentation/bloc/auth_state.dart';
 import '../../../auth/presentation/widgets/choose_cv_sheet.dart';
+import '../../../cv_assistant/presentation/cv_locked_dialog.dart';
 
 /// Apply button widget
 class ApplyButton extends StatelessWidget {
@@ -256,7 +257,8 @@ class ApplyButton extends StatelessWidget {
         SizedBox(
           height: 56.0,
           child: ElevatedButton.icon(
-            onPressed: () => context.push(AppRouter.unlockCvPlansPath),
+            // Explains, and offers to unlock where this build may sell (a store build never does)
+            onPressed: () => showCvLockedDialog(context),
             icon: const Icon(Icons.lock_outline),
             label: Text(context.l10n.unlockCvToApply, style: const TextStyle(fontSize: 16)),
             style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16.0)),
@@ -264,7 +266,7 @@ class ApplyButton extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          context.l10n.cvLockedExplanation,
+          cvUnlockRoute() == CvUnlockRoute.none ? context.l10n.notSwitchedOn : context.l10n.cvLockedExplanation,
           textAlign: TextAlign.center,
           style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 12),
         ),
