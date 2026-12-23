@@ -5,6 +5,24 @@ import 'package:flutter_quill/quill_delta.dart';
 import 'package:flutter_quill_delta_from_html/flutter_quill_delta_from_html.dart';
 import 'package:vsc_quill_delta_to_html/vsc_quill_delta_to_html.dart';
 
+/// Makes the server's letter HTML survive [HtmlToDelta], which puts no line break after a `<p>`
+/// (so "<p>address</p><p>Subject</p>" came out as "addressSubject"). Each paragraph becomes its
+/// own block followed by a blank line, like the website's editor shows it; line breaks inside a
+/// paragraph (the address block, the sign-off) stay line breaks.
+String prepareCoverLetterHtml(String html) {
+  return html
+      // Newlines the model put between tags are not content
+      .replaceAll(RegExp(r'>\s*\n\s*<'), '><')
+      .replaceAll(RegExp(r'<p(\s[^>]*)?>', caseSensitive: false), '<div>')
+      .replaceAll(RegExp(r'</p\s*>', caseSensitive: false), '</div><div><br></div>')
+      .replaceAllMapped(RegExp(r'</(ul|ol)>', caseSensitive: false), (m) => '</${m[1]}><div><br></div>')
+      // An empty paragraph is already a blank line; do not add a second one
+      .replaceAll(RegExp(r'<div>\s*</div>', caseSensitive: false), '')
+      .replaceAll(RegExp(r'<div>\s*<br\s*/?>\s*</div>(<div><br></div>)+', caseSensitive: false), '<div><br></div>')
+      // ...and none at the very end
+      .replaceAll(RegExp(r'(<div>\s*<br\s*/?>\s*</div>)+\s*$', caseSensitive: false), '');
+}
+
 /// A rich text editor widget for cover letters.
 /// Reads and writes HTML, compatible with TipTap output from the web app.
 class CoverLetterEditor extends StatefulWidget {
@@ -76,7 +94,7 @@ class CoverLetterEditorState extends State<CoverLetterEditor> {
   void setHtml(String html) {
     _isAnimating = false;
     try {
-      final delta = HtmlToDelta().convert(html);
+      final delta = HtmlToDelta().convert(prepareCoverLetterHtml(html));
       _controller.document = Document.fromDelta(delta);
       _controller.moveCursorToEnd();
     } catch (_) {
@@ -123,12 +141,12 @@ class CoverLetterEditorState extends State<CoverLetterEditor> {
   /// Strips HTML tags to get the plain text for the typing animation.
   String _htmlToPlainText(String html) {
     try {
-      final delta = HtmlToDelta().convert(html);
+      final delta = HtmlToDelta().convert(prepareCoverLetterHtml(html));
       return Document.fromDelta(delta).toPlainText().trim();
     } catch (_) {
       return html
           .replaceAll(RegExp(r'<br\s*/?>', caseSensitive: false), '\n')
-          .replaceAll(RegExp(r'</p>', caseSensitive: false), '\n')
+          .replaceAll(RegExp(r'</p>', caseSensitive: false), '\n\n')
           .replaceAll(RegExp(r'</li>', caseSensitive: false), '\n')
           .replaceAll(RegExp(r'<[^>]+>'), '')
           .replaceAll('&nbsp;', ' ')
