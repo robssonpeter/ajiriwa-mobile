@@ -326,6 +326,7 @@ class JobRepositoryImpl implements JobRepository {
     String? refineInstructions,
     int? candidateId,
     bool acknowledgeMismatch = false,
+    String? progressId,
   }) async {
     if (await networkInfo.isConnected) {
       try {
@@ -335,6 +336,7 @@ class JobRepositoryImpl implements JobRepository {
           refineInstructions: refineInstructions,
           candidateId: candidateId,
           acknowledgeMismatch: acknowledgeMismatch,
+          progressId: progressId,
         );
         return Right(response);
       } on ServerException catch (e) {

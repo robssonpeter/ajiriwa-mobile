@@ -5935,6 +5935,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check before sending. We could not confirm these from your profile: {claims}. Edit or remove them if they are not true.'**
   String coverLetterCheckClaims(String claims);
+
+  /// No description provided for @coverLetterStageStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting started'**
+  String get coverLetterStageStarting;
+
+  /// No description provided for @coverLetterStageReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the job advert and your profile'**
+  String get coverLetterStageReading;
+
+  /// No description provided for @coverLetterStageDrafting.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing your first draft'**
+  String get coverLetterStageDrafting;
+
+  /// No description provided for @coverLetterStagePolishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Polishing the wording so it sounds like you'**
+  String get coverLetterStagePolishing;
+
+  /// No description provided for @coverLetterStageChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking every claim against your profile'**
+  String get coverLetterStageChecking;
+
+  /// No description provided for @coverLetterStageFixing.
+  ///
+  /// In en, this message translates to:
+  /// **'Correcting details we could not confirm'**
+  String get coverLetterStageFixing;
 }
 
 class _AppLocalizationsDelegate

@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 class _Repo implements JobRepository {
   Map<String, dynamic> answer;
   final asked = <bool>[];
+  final progressIds = <String?>[];
 
   _Repo(this.answer);
 
@@ -19,8 +20,10 @@ class _Repo implements JobRepository {
     String? refineInstructions,
     int? candidateId,
     bool acknowledgeMismatch = false,
+    String? progressId,
   }) async {
     asked.add(acknowledgeMismatch);
+    progressIds.add(progressId);
     return Right(answer);
   }
 
@@ -91,5 +94,21 @@ void main() {
     final state = await _ask(_Repo({'cover_letter': '<p>x</p>'}));
 
     expect((state as CoverLetterGenerationSuccess).unverifiedClaims, isEmpty);
+  });
+
+  test('the request is named, and the state says the same name so its stage can be asked for', () async {
+    final repo = _Repo({'cover_letter': '<p>x</p>'});
+    final bloc = ApplyBloc(jobRepository: repo);
+    final states = <ApplyState>[];
+    final sub = bloc.stream.listen(states.add);
+
+    bloc.add(const CoverLetterGenerated(jobId: 1));
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    await sub.cancel();
+    await bloc.close();
+
+    final generating = states.whereType<CoverLetterGenerating>().single;
+    expect(generating.progressId, matches(RegExp(r'^[A-Za-z0-9-]{8,64}$')));
+    expect(repo.progressIds, [generating.progressId]);
   });
 }

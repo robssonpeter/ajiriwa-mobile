@@ -11,6 +11,7 @@ import 'dart:async';
 
 import '../../../../core/widgets/cover_letter_editor.dart';
 import '../../data/draft_application_api.dart';
+import '../widgets/cover_letter_progress.dart';
 import '../../domain/entities/job_apply_context.dart';
 import '../../domain/entities/job_details.dart';
 import '../../domain/entities/job_screening.dart';
@@ -438,11 +439,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
                 ),
               ),
               if (state is CoverLetterGenerating)
-                const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
+                const SizedBox.shrink()
               else
                 ValueListenableBuilder<bool>(
                   valueListenable: _hasCoverLetter,
@@ -461,6 +458,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
             ],
           ),
           const SizedBox(height: 8),
+          if (state is CoverLetterGenerating)
+            CoverLetterProgress(key: ValueKey(state.progressId), progressId: state.progressId),
           CoverLetterEditor(
             key: _editorKey,
             onChanged: (_) {

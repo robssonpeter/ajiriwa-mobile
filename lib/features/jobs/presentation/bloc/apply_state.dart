@@ -170,7 +170,15 @@ class CandidateCreatedState extends ApplyState {
 }
 
 /// State when AI cover letter is being generated
-class CoverLetterGenerating extends ApplyState {}
+class CoverLetterGenerating extends ApplyState {
+  /// Names this request on the server so its stage can be asked for while it runs
+  final String? progressId;
+
+  CoverLetterGenerating({this.progressId});
+
+  @override
+  List<Object?> get props => [progressId];
+}
 
 /// State when AI cover letter generation is successful
 class CoverLetterGenerationSuccess extends ApplyState {
