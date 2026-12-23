@@ -3318,6 +3318,6 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String cvPageLabel(int number) {
-    return 'Ukurasa $number';
+    return 'Ukurasa wa $number';
   }
 }
