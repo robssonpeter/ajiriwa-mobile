@@ -566,9 +566,39 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       var stage = doc.parentElement;
       if (stage) stage.style.height = '';
 
+      // Lay the page out exactly as the PDF is printed: the template's print-only rules (Executive
+      // prints at 11pt, not 16px) and its PDF-mode rules, then the fit-to-screen scale back on top.
+      if (!document.getElementById('aj-print-layout')) {
+        var printCss = [];
+        var collectPrint = function(rules, inPrint) {
+          for (var i = 0; i < rules.length; i++) {
+            var r = rules[i];
+            if (r.type === CSSRule.MEDIA_RULE) {
+              collectPrint(r.cssRules, inPrint || r.media.mediaText.indexOf('print') >= 0);
+            } else if (inPrint && r.cssText) {
+              printCss.push(r.cssText);
+            }
+          }
+        };
+        for (var ps = 0; ps < document.styleSheets.length; ps++) {
+          try { collectPrint(document.styleSheets[ps].cssRules, false); } catch (e) {}
+        }
+        document.body.classList.add('pdf-mode');
+        var printStyle = document.createElement('style');
+        printStyle.id = 'aj-print-layout';
+        printStyle.textContent = printCss.join(' ') +
+          // More specific than the templates' .pdf-mode rules, which turn the scale off.
+          ' html body.pdf-mode .cv-stage{width:100%!important;max-width:100vw!important;margin:0!important;padding:0!important;' +
+          'display:flex!important;justify-content:center!important;overflow-x:hidden!important}' +
+          ' html body.pdf-mode .cv-stage .cv-document{flex:0 0 auto!important;width:794px!important;max-width:none!important;' +
+          'transform:scale(' + (window.innerWidth / 794) + ')!important;transform-origin:top center!important}';
+        document.head.appendChild(printStyle);
+      }
+
       var box = doc.getBoundingClientRect();
       var scale = (box.width / doc.offsetWidth) || 1;
       var y = function(v) { return (v - box.top) / scale; };
+      var x = function(v) { return (v - box.left) / scale; };
 
       // What the PDF never splits: blocks marked break-inside: avoid (on screen or only in the print
       // rules) and lines of text. One crossing the page end moves whole to the next page.
@@ -595,10 +625,10 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       }
       doc.querySelectorAll('*').forEach(function(e) { if (avoids(getComputedStyle(e))) kept.push(e); });
       var spans = [];
-      kept.forEach(function(e) {
-        var r = e.getBoundingClientRect();
-        if (r.height > 0) spans.push([y(r.top), y(r.bottom)]);
-      });
+      var addSpan = function(r) {
+        if (r.height > 0) spans.push({ t: y(r.top), b: y(r.bottom), l: x(r.left), r: x(r.right) });
+      };
+      kept.forEach(function(e) { addSpan(e.getBoundingClientRect()); });
       var walker = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT);
       var range = document.createRange();
       while (walker.nextNode()) {
@@ -606,54 +636,131 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         if (!t.textContent.trim()) continue;
         range.selectNodeContents(t);
         var rects = range.getClientRects();
-        for (var j = 0; j < rects.length; j++) {
-          if (rects[j].height > 0) spans.push([y(rects[j].top), y(rects[j].bottom)]);
-        }
+        for (var j = 0; j < rects.length; j++) addSpan(rects[j]);
       }
 
-      var height = doc.scrollHeight;
-      var bounds = [0];
-      var start = 0;
-      while (start + pageHeight < height - 40 && bounds.length < 50) {
-        var cut = start + pageHeight;
-        // Move the end up above anything that would be split, until nothing is (a block taller than a
-        // page cannot move and is split, as in the PDF).
+      // The page end at or above [end] that cuts none of [list] (a block taller than a page cannot
+      // move and is split, as in the PDF).
+      var breakAt = function(start, end, list) {
+        var cut = end;
         for (var pass = 0; pass < 20; pass++) {
           var moved = false;
-          spans.forEach(function(sp) {
-            if (sp[0] > start + 1 && sp[0] < cut && sp[1] > cut + 0.5 && sp[1] - sp[0] < pageHeight) {
-              cut = sp[0];
+          list.forEach(function(sp) {
+            if (sp.t > start + 1 && sp.t < cut && sp.b > cut + 0.5 && sp.b - sp.t < pageHeight) {
+              cut = sp.t;
               moved = true;
             }
           });
           if (!moved) break;
         }
-        if (cut <= start + 1) cut = start + pageHeight;
-        bounds.push(cut);
-        start = cut;
-      }
-      if (bounds.length < 2) return; // one page: shown as drawn
+        return cut <= start + 1 ? end : cut;
+      };
 
-      // Coloured blocks that run on past a page end (a sidebar, a coloured column) keep their colour
-      // down to the bottom of that sheet, as the PDF does; outer ones first so inner ones show.
-      var fills = [];
+      var height = doc.scrollHeight;
+      if (height <= pageHeight + 40) return; // one page: shown as drawn
+
+      // Columns side by side (a sidebar next to the main text): when printing, each column breaks
+      // on its own, so one column moving a block to the next page does not move the other.
+      var row = null;
       doc.querySelectorAll('*').forEach(function(e) {
         var st = getComputedStyle(e);
-        var image = st.backgroundImage;
-        var color = st.backgroundColor;
-        var painted = (image && image !== 'none') || (color && color !== 'transparent' && color !== 'rgba(0, 0, 0, 0)');
-        if (!painted) return;
+        var isRow = (st.display.indexOf('flex') >= 0 && st.flexDirection.indexOf('row') === 0) ||
+          st.display.indexOf('grid') >= 0 || st.display === 'table-row';
+        if (!isRow) return;
+        var kids = Array.prototype.filter.call(e.children, function(k) {
+          var r = k.getBoundingClientRect();
+          return r.width > 0 && r.height > 0;
+        });
+        if (kids.length < 2) return;
+        for (var i = 1; i < kids.length; i++) {
+          if (kids[i].getBoundingClientRect().left <= kids[i - 1].getBoundingClientRect().left + 5) return;
+        }
         var r = e.getBoundingClientRect();
-        if (r.height <= 0 || r.width <= 0) return;
-        var depth = 0;
-        for (var a = e; a && a !== doc; a = a.parentElement) depth++;
-        fills.push({ top: y(r.top), bottom: y(r.bottom), left: (r.left - box.left) / scale,
-          width: r.width / scale, color: color, image: image, depth: depth });
+        var h = r.height / scale;
+        if (h > pageHeight && (!row || h > row.h)) row = { el: e, h: h, kids: kids, top: y(r.top), bottom: y(r.bottom) };
       });
-      fills.sort(function(a, b) { return a.depth - b.depth; });
-      bounds.push(height);
+      // Only when the columns are the page: content above them must fit page 1, none below them.
+      if (row && (row.top > pageHeight - 200 || row.bottom < height - 30)) row = null;
 
-      // One A4 sheet per PDF page, each showing exactly that page's part of the CV, on a dark desk.
+      var sheets = [];
+      if (row) {
+        var cols = row.kids.map(function(k) {
+          var r = k.getBoundingClientRect();
+          var st = getComputedStyle(k);
+          var c = { l: x(r.left), r: x(r.right), color: st.backgroundColor, image: st.backgroundImage, pages: [] };
+          var inside = spans.filter(function(sp) { return sp.l >= c.l - 1 && sp.r <= c.r + 1 && sp.t >= row.top - 1; });
+          var end = inside.reduce(function(m, sp) { return Math.max(m, sp.b); }, row.top);
+          var start = row.top;
+          while (c.pages.length < 50) {
+            var limit = c.pages.length === 0 ? pageHeight : start + pageHeight;
+            if (end <= limit) { c.pages.push([start, end]); break; }
+            var cut = breakAt(start, limit, inside);
+            c.pages.push([start, cut]);
+            start = cut;
+          }
+          return c;
+        });
+        var total = cols.reduce(function(m, c) { return Math.max(m, c.pages.length); }, 1);
+        if (total < 2) return;
+        for (var k = 0; k < total; k++) {
+          var parts = [];
+          if (k === 0 && row.top > 0) parts.push({ l: 0, w: 794, from: 0, to: row.top, at: 0 });
+          var reach = 0;
+          cols.forEach(function(c) {
+            var p = c.pages[k];
+            if (p) reach = Math.max(reach, (k === 0 ? p[0] : 0) + (p[1] - p[0]));
+          });
+          var fills = [];
+          cols.forEach(function(c) {
+            var top = k === 0 ? row.top : 0;
+            // A column's colour runs to the page bottom, and on the last page to where the columns end.
+            var bottom = k < total - 1 ? pageHeight : Math.max(reach, top);
+            fills.push({ l: c.l, w: c.r - c.l, t: top, h: bottom - top, color: c.color, image: c.image });
+            var p = c.pages[k];
+            if (p) parts.push({ l: c.l, w: c.r - c.l, from: p[0], to: p[1], at: k === 0 ? p[0] : 0 });
+          });
+          sheets.push({ parts: parts, fills: fills });
+        }
+      } else {
+        // One break across the whole page.
+        var bounds = [0];
+        var begin = 0;
+        while (begin + pageHeight < height - 40 && bounds.length < 50) {
+          var cutAll = breakAt(begin, begin + pageHeight, spans);
+          bounds.push(cutAll);
+          begin = cutAll;
+        }
+        bounds.push(height);
+        // Coloured blocks that run on past a page end keep their colour to the sheet bottom.
+        var painted = [];
+        doc.querySelectorAll('*').forEach(function(e) {
+          var st = getComputedStyle(e);
+          var image = st.backgroundImage;
+          var color = st.backgroundColor;
+          if (!((image && image !== 'none') || (color && color !== 'transparent' && color !== 'rgba(0, 0, 0, 0)'))) return;
+          var r = e.getBoundingClientRect();
+          if (r.height <= 0 || r.width <= 0) return;
+          var depth = 0;
+          for (var a = e; a && a !== doc; a = a.parentElement) depth++;
+          painted.push({ top: y(r.top), bottom: y(r.bottom), l: x(r.left), w: r.width / scale, color: color, image: image, depth: depth });
+        });
+        painted.sort(function(a, b) { return a.depth - b.depth; });
+        for (var i = 0; i + 1 < bounds.length; i++) {
+          var from = bounds[i];
+          var to = bounds[i + 1];
+          var fillsHere = [];
+          if (i + 2 < bounds.length) {
+            painted.forEach(function(f) {
+              if (f.top < to - 0.5 && f.bottom > to + 0.5) {
+                fillsHere.push({ l: f.l, w: f.w, t: to - from, h: pageHeight - (to - from), color: f.color, image: f.image });
+              }
+            });
+          }
+          sheets.push({ parts: [{ l: 0, w: 794, from: from, to: to, at: 0 }], fills: fillsHere });
+        }
+      }
+
+      // One A4 sheet per PDF page on a dark desk, each showing exactly its part of the CV.
       var desk = '#2b2e30';
       document.documentElement.style.background = desk;
       document.body.style.background = desk;
@@ -661,40 +768,35 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       var source = window.ajSource;
       doc.innerHTML = '';
       doc.style.background = 'transparent';
-      for (var i = 0; i + 1 < bounds.length; i++) {
-        var top = bounds[i];
-        var bottom = bounds[i + 1];
-        if (i > 0) {
+      sheets.forEach(function(sheetPlan, n) {
+        if (n > 0) {
           var gap = document.createElement('div');
-          gap.textContent = label.replace('{n}', i + 1);
+          gap.textContent = label.replace('{n}', n + 1);
           gap.style.cssText = 'height:56px;line-height:56px;text-align:center;color:#c9cdd1;' +
             'font:600 22px/56px sans-serif;background:' + desk;
           doc.appendChild(gap);
         }
         var sheet = document.createElement('div');
-        sheet.style.cssText = 'position:relative;width:794px;height:' + Math.max(pageHeight, bottom - top) +
-          'px;background:#fff;overflow:hidden';
-        var view = document.createElement('div');
-        view.style.cssText = 'position:absolute;left:0;top:0;width:794px;height:' + (bottom - top) + 'px;overflow:hidden';
-        var content = document.createElement('div');
-        content.innerHTML = source;
-        content.style.cssText = 'position:absolute;left:0;top:' + (-top) + 'px;width:794px';
-        view.appendChild(content);
-        if (i + 2 < bounds.length) {
-          fills.forEach(function(f) {
-            if (f.top < bottom - 0.5 && f.bottom > bottom + 0.5) {
-              var fill = document.createElement('div');
-              fill.style.cssText = 'position:absolute;left:' + f.left + 'px;width:' + f.width + 'px;top:' +
-                (bottom - top) + 'px;height:' + (Math.max(pageHeight, bottom - top) - (bottom - top)) + 'px';
-              fill.style.backgroundColor = f.color;
-              if (f.image && f.image !== 'none') fill.style.backgroundImage = f.image;
-              sheet.appendChild(fill);
-            }
-          });
-        }
-        sheet.appendChild(view);
+        sheet.style.cssText = 'position:relative;width:794px;height:' + pageHeight + 'px;background:#fff;overflow:hidden';
+        sheetPlan.fills.forEach(function(f) {
+          var fill = document.createElement('div');
+          fill.style.cssText = 'position:absolute;left:' + f.l + 'px;width:' + f.w + 'px;top:' + f.t + 'px;height:' + Math.max(0, f.h) + 'px';
+          fill.style.backgroundColor = f.color;
+          if (f.image && f.image !== 'none') fill.style.backgroundImage = f.image;
+          sheet.appendChild(fill);
+        });
+        sheetPlan.parts.forEach(function(p) {
+          var view = document.createElement('div');
+          view.style.cssText = 'position:absolute;overflow:hidden;left:' + p.l + 'px;width:' + p.w + 'px;top:' + p.at +
+            'px;height:' + (p.to - p.from) + 'px';
+          var content = document.createElement('div');
+          content.innerHTML = source;
+          content.style.cssText = 'position:absolute;width:794px;left:' + (-p.l) + 'px;top:' + (-p.from) + 'px';
+          view.appendChild(content);
+          sheet.appendChild(view);
+        });
         doc.appendChild(sheet);
-      }
+      });
       // The scale leaves the unscaled height scrollable below the last page: trim it.
       if (stage) {
         stage.style.height = Math.ceil(doc.offsetHeight * scale + 16) + 'px';
