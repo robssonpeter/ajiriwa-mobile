@@ -1659,5 +1659,12 @@
   "customizeCv": "Customize",
   "cvPageLabel": "Page {number}",
   "@cvPageLabel": {"placeholders": {"number": {"type": "int"}}},
-  "cvSavedToPhone": "CV saved"
+  "cvSavedToPhone": "CV saved",
+  "storeCycleWeekly": "Weekly",
+  "storeCycleMonthly": "Monthly",
+  "storeCycleYearly": "Yearly",
+  "chooseBillingPeriod": "How often do you want to pay?",
+  "manageStoreSubscription": "Manage your subscription in Google Play",
+  "planActive": "{plan} is now active on your account.",
+  "@planActive": {"placeholders": {"plan": {"type": "String"}}}
 }

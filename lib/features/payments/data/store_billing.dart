@@ -31,6 +31,7 @@ abstract class BillingPlatform {
   Future<bool> isAvailable();
   Future<ProductDetailsResponse> queryProductDetails(Set<String> ids);
   Future<bool> buyConsumable({required PurchaseParam purchaseParam, bool autoConsume});
+  Future<bool> buyNonConsumable({required PurchaseParam purchaseParam});
   Future<void> completePurchase(PurchaseDetails purchase);
   Future<void> restorePurchases();
 }
@@ -49,12 +50,36 @@ class PluginBillingPlatform implements BillingPlatform {
   Future<bool> buyConsumable({required PurchaseParam purchaseParam, bool autoConsume = true}) =>
       _iap.buyConsumable(purchaseParam: purchaseParam, autoConsume: autoConsume);
   @override
+  Future<bool> buyNonConsumable({required PurchaseParam purchaseParam}) =>
+      _iap.buyNonConsumable(purchaseParam: purchaseParam);
+  @override
   Future<void> completePurchase(PurchaseDetails purchase) => _iap.completePurchase(purchase);
   @override
   Future<void> restorePurchases() => _iap.restorePurchases();
 }
 
-/// One-off purchases through Google Play Billing, confirmed by the server.
+/// A plan's billing period as Google Play sells it (one base plan of the plan's subscription).
+class StorePlanOffer {
+  final int planId;
+
+  /// weekly | monthly | annual
+  final String cycle;
+  final String basePlanId;
+
+  /// Google's price text in the person's currency ("TSh 5,000").
+  final String priceLabel;
+  final ProductDetails details;
+
+  const StorePlanOffer({
+    required this.planId,
+    required this.cycle,
+    required this.basePlanId,
+    required this.priceLabel,
+    required this.details,
+  });
+}
+
+/// One-off purchases and plan subscriptions through Google Play Billing, confirmed by the server.
 ///
 /// The server starts each purchase (same checks as M-Pesa) and gives a signed reference, which
 /// rides on the Google purchase as its account id. Every purchase Google reports is sent to the
@@ -73,6 +98,12 @@ class StoreBilling {
   StreamSubscription<List<PurchaseDetails>>? _subscription;
   final Map<String, Completer<StoreOutcome>> _waiting = {};
   final Map<String, ProductDetails> _products = {};
+
+  /// Store subscription products (plan_<id>), so their purchases go to the subscription endpoint.
+  final Set<String> _subscriptionProducts = {};
+
+  /// The signed account reference the server gives for this user's subscriptions.
+  String? _subscriptionReference;
 
   /// Listens for purchases and delivers any that were paid but not yet confirmed.
   Future<void> start() async {
@@ -102,6 +133,93 @@ class StoreBilling {
     }
     return _products[productId];
   }
+
+  /// The plans sold in the store, by plan id, each with its billing periods at Google's prices.
+  /// Null when Google Play or the server cannot be reached.
+  Future<Map<int, List<StorePlanOffer>>?> planOffers() async {
+    final Map<String, dynamic> body;
+    try {
+      final response = await api.dio.get<dynamic>('/store/plans');
+      body = Map<String, dynamic>.from(response.data as Map);
+    } catch (e) {
+      appLogger.w('Store plans unavailable: $e');
+      return null;
+    }
+    _subscriptionReference = body['reference']?.toString();
+    final plans = (body['plans'] as List? ?? const []).whereType<Map>().toList();
+    // product id -> (plan id, base plan id -> cycle)
+    final wanted = <String, (int, Map<String, String>)>{};
+    for (final plan in plans) {
+      final productId = plan['product_id']?.toString();
+      final planId = int.tryParse('${plan['plan_id']}');
+      final basePlans = plan['base_plans'];
+      if (productId == null || planId == null || basePlans is! Map) continue;
+      wanted[productId] = (planId, {for (final e in basePlans.entries) e.value.toString(): e.key.toString()});
+    }
+    _subscriptionProducts.addAll(wanted.keys);
+    if (wanted.isEmpty) return {};
+
+    try {
+      if (!await store.isAvailable()) return null;
+      final response = await store.queryProductDetails(wanted.keys.toSet());
+      final offers = <int, List<StorePlanOffer>>{};
+      for (final details in response.productDetails.whereType<GooglePlayProductDetails>()) {
+        final index = details.subscriptionIndex;
+        final all = details.productDetails.subscriptionOfferDetails;
+        final known = wanted[details.id];
+        if (index == null || all == null || index >= all.length || known == null) continue;
+        final offer = all[index];
+        // The base plan itself, not a promotional offer on it
+        if (offer.offerId != null) continue;
+        final cycle = known.$2[offer.basePlanId];
+        if (cycle == null) continue;
+        (offers[known.$1] ??= []).add(StorePlanOffer(
+          planId: known.$1,
+          cycle: cycle,
+          basePlanId: offer.basePlanId,
+          priceLabel: details.price,
+          details: details,
+        ));
+      }
+      const order = ['weekly', 'monthly', 'annual'];
+      for (final list in offers.values) {
+        list.sort((a, b) => order.indexOf(a.cycle).compareTo(order.indexOf(b.cycle)));
+      }
+      return offers;
+    } catch (e) {
+      appLogger.w('Store subscription products unavailable: $e');
+      return null;
+    }
+  }
+
+  /// Subscribes to [offer] through Google Play; the server sets the plan once Google confirms it.
+  Future<StoreOutcome> subscribe(StorePlanOffer offer) async {
+    await start();
+    final reference = _subscriptionReference;
+    if (reference == null) return StoreOutcome.failed;
+    final waiting = _waiting[offer.details.id] = Completer<StoreOutcome>();
+    final bool started;
+    try {
+      started = await store.buyNonConsumable(
+        purchaseParam: GooglePlayPurchaseParam(productDetails: offer.details, applicationUserName: reference),
+      );
+    } catch (e) {
+      _waiting.remove(offer.details.id);
+      appLogger.w('Store subscription sheet did not open: $e');
+      return StoreOutcome.failed;
+    }
+    if (!started) {
+      _waiting.remove(offer.details.id);
+      return StoreOutcome.failed;
+    }
+    return waiting.future.timeout(timeout, onTimeout: () {
+      _waiting.remove(offer.details.id);
+      return StoreOutcome.pending;
+    });
+  }
+
+  bool _isSubscription(String productId) =>
+      _subscriptionProducts.contains(productId) || productId.startsWith('plan_');
 
   /// Buys [featureKey] (for [jobId]) once, through the store.
   Future<StoreOutcome> buy({required String featureKey, int? jobId}) async {
@@ -172,13 +290,14 @@ class StoreBilling {
 
   /// Sends a paid purchase to the server. Completed only when the server unlocked it.
   Future<void> _deliver(PurchaseDetails purchase) async {
+    final subscription = _isSubscription(purchase.productID);
     final Response<dynamic> response;
     try {
       response = await api.dio.post<dynamic>(
-        '/store/purchases',
+        subscription ? '/store/subscriptions' : '/store/purchases',
         data: {
           'platform': 'android',
-          'product_id': purchase.productID,
+          if (!subscription) 'product_id': purchase.productID,
           'purchase_token': purchase.verificationData.serverVerificationData,
         },
         options: Options(validateStatus: (status) => status != null && status < 600),

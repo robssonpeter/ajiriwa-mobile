@@ -3323,4 +3323,25 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get cvSavedToPhone => 'CV imehifadhiwa';
+
+  @override
+  String get storeCycleWeekly => 'Kila wiki';
+
+  @override
+  String get storeCycleMonthly => 'Kila mwezi';
+
+  @override
+  String get storeCycleYearly => 'Kila mwaka';
+
+  @override
+  String get chooseBillingPeriod => 'Ungependa kulipa mara ngapi?';
+
+  @override
+  String get manageStoreSubscription =>
+      'Simamia usajili wako kwenye Google Play';
+
+  @override
+  String planActive(String plan) {
+    return '$plan sasa imewashwa kwenye akaunti yako.';
+  }
 }

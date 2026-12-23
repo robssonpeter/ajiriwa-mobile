@@ -1111,5 +1111,11 @@
   "cvPercentComplete": "Imekamilika {percent}%",
   "customizeCv": "Badili Mwonekano",
   "cvPageLabel": "Ukurasa wa {number}",
-  "cvSavedToPhone": "CV imehifadhiwa"
+  "cvSavedToPhone": "CV imehifadhiwa",
+  "storeCycleWeekly": "Kila wiki",
+  "storeCycleMonthly": "Kila mwezi",
+  "storeCycleYearly": "Kila mwaka",
+  "chooseBillingPeriod": "Ungependa kulipa mara ngapi?",
+  "manageStoreSubscription": "Simamia usajili wako kwenye Google Play",
+  "planActive": "{plan} sasa imewashwa kwenye akaunti yako."
 }

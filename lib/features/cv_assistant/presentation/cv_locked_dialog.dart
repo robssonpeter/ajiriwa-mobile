@@ -7,18 +7,19 @@ import '../../../core/l10n/locale_controller.dart';
 import '../../../core/navigation/app_router.dart';
 import '../../payments/presentation/upgrade_access.dart';
 
-/// Where a locked CV (a CV assistant draft) can be unlocked in this build. A store build never
-/// advertises a purchase, like every other upgrade button.
+/// Where a locked CV (a CV assistant draft) can be unlocked in this build: the plans (paid in the
+/// app, or through Google Play in store mode), the website, or nowhere when nothing is sold.
 enum CvUnlockRoute { plans, website, none }
 
 CvUnlockRoute cvUnlockRoute([AppConfig? config]) {
   switch ((config ?? sl<AppConfig>()).paymentMode) {
     case PaymentMode.inApp:
+    // Plans are sold as Google Play subscriptions in store mode
+    case PaymentMode.store:
       return CvUnlockRoute.plans;
     case PaymentMode.web:
       return CvUnlockRoute.website;
     case PaymentMode.hidden:
-    case PaymentMode.store:
       return CvUnlockRoute.none;
   }
 }
