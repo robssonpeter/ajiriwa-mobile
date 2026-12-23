@@ -90,9 +90,39 @@ class CoverLetterEditorState extends State<CoverLetterEditor> {
   /// Returns the current content as plain text (for display/validation).
   String getPlainText() => _controller.document.toPlainText().trim();
 
+  /// Runs [change] with the editor read-only, so changing its content from code never opens the
+  /// keyboard (an editable Quill editor asks for it on every change, and it covered the letter as
+  /// it appeared). Read-only is applied on a rebuild, so it waits one frame first.
+  Future<void> _withoutKeyboard(Future<void> Function() change) async {
+    if (!mounted) return;
+    _focusNode.unfocus();
+    if (!_controller.readOnly) {
+      setState(() => _controller.readOnly = true);
+      await WidgetsBinding.instance.endOfFrame;
+    }
+    try {
+      await change();
+    } finally {
+      if (mounted && !_isAnimating) {
+        // The read-only editor can take focus while its content changes, and would open the keyboard
+        // the moment it becomes editable again: drop the focus first.
+        _focusNode.unfocus();
+        await WidgetsBinding.instance.endOfFrame;
+        if (mounted) {
+          _focusNode.unfocus();
+          setState(() => _controller.readOnly = false);
+        }
+      }
+    }
+  }
+
   /// Replaces the editor content with the given HTML string.
   void setHtml(String html) {
     _isAnimating = false;
+    _withoutKeyboard(() async => _putHtml(html));
+  }
+
+  void _putHtml(String html) {
     try {
       final delta = HtmlToDelta().convert(prepareCoverLetterHtml(html));
       _controller.document = Document.fromDelta(delta);
@@ -120,22 +150,40 @@ class CoverLetterEditorState extends State<CoverLetterEditor> {
     _isAnimating = true;
     final plainText = _htmlToPlainText(html);
 
-    _controller.clear();
+    await _withoutKeyboard(() async {
+      _controller.clear();
+      await _bringIntoView();
 
-    for (int i = 0; i < plainText.length; i++) {
+      for (int i = 0; i < plainText.length; i++) {
+        if (!_isAnimating || !mounted) return;
+        _controller.replaceText(
+          i, 0, plainText[i],
+          TextSelection.collapsed(offset: i + 1),
+        );
+        await Future.delayed(const Duration(milliseconds: 8));
+      }
+
       if (!_isAnimating || !mounted) return;
-      _controller.replaceText(
-        i, 0, plainText[i],
-        TextSelection.collapsed(offset: i + 1),
+
+      // Animation done: swap plain text for the fully-formatted HTML
+      _isAnimating = false;
+      _putHtml(html);
+    });
+  }
+
+  /// Scrolls the page so the editor (toolbar and text area) sits near the top of the screen.
+  Future<void> _bringIntoView() async {
+    if (!mounted) return;
+    try {
+      await Scrollable.ensureVisible(
+        context,
+        alignment: 0.03,
+        duration: const Duration(milliseconds: 350),
+        curve: Curves.easeOut,
       );
-      await Future.delayed(const Duration(milliseconds: 8));
+    } catch (_) {
+      // Not inside a scrollable: nothing to scroll.
     }
-
-    if (!_isAnimating || !mounted) return;
-
-    // Animation done — swap plain text for the fully-formatted HTML
-    _isAnimating = false;
-    setHtml(html);
   }
 
   /// Strips HTML tags to get the plain text for the typing animation.
