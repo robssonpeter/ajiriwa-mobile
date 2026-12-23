@@ -420,6 +420,7 @@ class JobDataSourceImpl implements JobDataSource {
     String? startingPoint,
     String? refineInstructions,
     int? candidateId,
+    bool acknowledgeMismatch = false,
   }) async {
     try {
       final response = await apiClient.post('/cover-letter/generate', data: {
@@ -427,6 +428,7 @@ class JobDataSourceImpl implements JobDataSource {
         if (startingPoint != null) 'starting_point': startingPoint,
         if (refineInstructions != null) 'refine_instructions': refineInstructions,
         if (candidateId != null) 'candidate_id': candidateId,
+        if (acknowledgeMismatch) 'acknowledge_mismatch': true,
       });
 
       if (response == null) {

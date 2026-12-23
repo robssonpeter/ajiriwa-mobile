@@ -1634,5 +1634,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "coverLetterEmpty": "The letter didn't come through. Please try again.",
+  "generateAnyway": "Write it anyway",
+  "coverLetterWriteAgainInstructions": "Write the complete cover letter again from the start.",
+  "coverLetterAlreadyUsed": "You have already used the cover letter you bought for this job."
 }

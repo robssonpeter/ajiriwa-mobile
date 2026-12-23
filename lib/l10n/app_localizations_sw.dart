@@ -3264,4 +3264,18 @@ class AppLocalizationsSw extends AppLocalizations {
   String featureNeedsUpgrade(String feature) {
     return 'Unahitaji mpango wa juu zaidi kutumia $feature';
   }
+
+  @override
+  String get coverLetterEmpty => 'Barua haikupatikana. Tafadhali jaribu tena.';
+
+  @override
+  String get generateAnyway => 'Andika hata hivyo';
+
+  @override
+  String get coverLetterWriteAgainInstructions =>
+      'Andika barua kamili ya maombi upya tangu mwanzo.';
+
+  @override
+  String get coverLetterAlreadyUsed =>
+      'Tayari umetumia barua ya maombi uliyonunua kwa kazi hii.';
 }

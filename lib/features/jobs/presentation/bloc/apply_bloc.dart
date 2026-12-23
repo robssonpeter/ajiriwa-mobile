@@ -39,13 +39,30 @@ class ApplyBloc extends Bloc<ApplyEvent, ApplyState> {
       startingPoint: event.startingPoint,
       refineInstructions: event.refineInstructions,
       candidateId: event.candidateId,
+      acknowledgeMismatch: event.acknowledgeMismatch,
     );
     result.fold(
       (failure) => failure is FeatureLockedFailure
           ? emit(CoverLetterLocked(failure.message, event))
           : emit(CoverLetterGenerationFailure(failure.toString())),
       (response) {
-        final content = response['content'] as String? ?? '';
+        // A role far above the person's profile: the server asks before spending a generation.
+        final warning = response['mismatch_warning'];
+        if (warning is Map) {
+          emit(CoverLetterMismatchWarning(
+            title: warning['title']?.toString() ?? '',
+            message: warning['message']?.toString() ?? '',
+            retry: event,
+          ));
+          return;
+        }
+        // The server calls the letter `cover_letter` (the app used to read `content` and so
+        // showed "prepared" over an empty editor).
+        final content = (response['cover_letter'] ?? response['content'])?.toString().trim() ?? '';
+        if (content.isEmpty) {
+          emit(const CoverLetterEmpty());
+          return;
+        }
         final status = response['status'] as String? ?? 'new';
         emit(CoverLetterGenerationSuccess(content: content, status: status));
       },

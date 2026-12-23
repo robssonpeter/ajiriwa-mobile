@@ -144,6 +144,12 @@ class _ApplyScreenState extends State<ApplyScreen> {
               backgroundColor: Colors.green,
             ),
           );
+        } else if (state is CoverLetterMismatchWarning) {
+          _confirmCoverLetterMismatch(state);
+        } else if (state is CoverLetterEmpty) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(context.l10n.coverLetterEmpty), backgroundColor: Colors.red),
+          );
         } else if (state is CoverLetterLocked) {
           _offerCoverLetterUnlock(state);
         } else if (state is CoverLetterGenerationFailure) {
@@ -170,10 +176,62 @@ class _ApplyScreenState extends State<ApplyScreen> {
     );
   }
 
+  /// A senior role far above the profile: say so before spending the generation, and write it
+  /// only if the person still wants it.
+  Future<void> _confirmCoverLetterMismatch(CoverLetterMismatchWarning warning) async {
+    final bloc = context.read<ApplyBloc>();
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        icon: const Icon(Icons.warning_amber_rounded, color: Color(0xFFD97706)),
+        title: Text(warning.title),
+        content: Text(warning.message),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(context.l10n.notNow)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(context.l10n.generateAnyway)),
+        ],
+      ),
+    );
+    if (go == true) {
+      final r = warning.retry;
+      bloc.add(CoverLetterGenerated(
+        jobId: r.jobId,
+        startingPoint: r.startingPoint,
+        refineInstructions: r.refineInstructions,
+        candidateId: r.candidateId,
+        acknowledgeMismatch: true,
+      ));
+    }
+  }
+
   /// AI cover letters are not in the user's plan: offer a one-off purchase (or the plans) and,
   /// once paid, generate the letter they asked for.
   Future<void> _offerCoverLetterUnlock(CoverLetterLocked locked) async {
     final bloc = context.read<ApplyBloc>();
+    final retry = locked.retry;
+
+    // Already the repeat after the offer and still locked: the one-off purchase for this job is
+    // spent (the server counts a spent purchase as "paid", so the offer says "unlocked" again and
+    // this used to loop forever). Reworking a letter already bought is free on the server, so write
+    // it again as a refinement; if that is refused too, stop and say so.
+    if (retry.afterUnlock) {
+      if (retry.refineInstructions == null) {
+        bloc.add(CoverLetterGenerated(
+          jobId: retry.jobId,
+          startingPoint: retry.startingPoint,
+          refineInstructions: context.l10n.coverLetterWriteAgainInstructions,
+          candidateId: retry.candidateId,
+          acknowledgeMismatch: retry.acknowledgeMismatch,
+          afterUnlock: true,
+        ));
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.coverLetterAlreadyUsed), backgroundColor: Colors.red),
+        );
+      }
+      return;
+    }
+
     final unlocked = await offerFeatureUnlock(
       context,
       featureKey: 'cover_letter_assistance',
@@ -184,7 +242,16 @@ class _ApplyScreenState extends State<ApplyScreen> {
       fallbackHint: context.l10n.coverLetterWriteOwnHint,
       fallbackLabel: context.l10n.coverLetterWriteOwn,
     );
-    if (unlocked) bloc.add(locked.retry);
+    if (unlocked) {
+      bloc.add(CoverLetterGenerated(
+        jobId: retry.jobId,
+        startingPoint: retry.startingPoint,
+        refineInstructions: retry.refineInstructions,
+        candidateId: retry.candidateId,
+        acknowledgeMismatch: retry.acknowledgeMismatch,
+        afterUnlock: true,
+      ));
+    }
   }
 
   void _restoreFormData(ApplyFailure state) {

@@ -5905,6 +5905,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{feature} needs an upgrade'**
   String featureNeedsUpgrade(String feature);
+
+  /// No description provided for @coverLetterEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The letter didn\'t come through. Please try again.'**
+  String get coverLetterEmpty;
+
+  /// No description provided for @generateAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Write it anyway'**
+  String get generateAnyway;
+
+  /// No description provided for @coverLetterWriteAgainInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the complete cover letter again from the start.'**
+  String get coverLetterWriteAgainInstructions;
+
+  /// No description provided for @coverLetterAlreadyUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already used the cover letter you bought for this job.'**
+  String get coverLetterAlreadyUsed;
 }
 
 class _AppLocalizationsDelegate

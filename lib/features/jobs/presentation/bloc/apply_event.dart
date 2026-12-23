@@ -206,14 +206,23 @@ class CoverLetterGenerated extends ApplyEvent {
   /// Candidate ID (optional)
   final int? candidateId;
 
+  /// The person has seen the "this role looks well outside your experience" warning and wants the letter anyway
+  final bool acknowledgeMismatch;
+
+  /// This request is already the repeat after the unlock offer, so a second "locked" answer must not
+  /// start another round
+  final bool afterUnlock;
+
   /// Constructor
   const CoverLetterGenerated({
     required this.jobId,
     this.startingPoint,
     this.refineInstructions,
     this.candidateId,
+    this.acknowledgeMismatch = false,
+    this.afterUnlock = false,
   });
 
   @override
-  List<Object?> get props => [jobId, startingPoint, refineInstructions, candidateId];
+  List<Object?> get props => [jobId, startingPoint, refineInstructions, candidateId, acknowledgeMismatch, afterUnlock];
 }

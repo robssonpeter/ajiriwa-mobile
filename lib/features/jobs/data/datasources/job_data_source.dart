@@ -70,6 +70,7 @@ abstract class JobDataSource {
     String? startingPoint,
     String? refineInstructions,
     int? candidateId,
+    bool acknowledgeMismatch = false,
   });
 
   /// Run pre-application analysis for a draft application
