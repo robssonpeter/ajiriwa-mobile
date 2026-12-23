@@ -1,0 +1,434 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_html/flutter_html.dart';
+
+import '../../../../core/di/injection_container.dart';
+import '../../../../core/l10n/closing_text.dart';
+import '../../../../core/l10n/locale_controller.dart';
+import '../../../../core/utils/deadline.dart';
+import '../../../jobs/domain/repositories/job_repository.dart';
+import '../../domain/assistant_models.dart';
+
+/// What a card can ask the chat screen to do.
+class CardActions {
+  final void Function(String slug) openJob;
+  final void Function(int applicationId) openApplication;
+  final void Function(String message) send;
+  final VoidCallback openPlans;
+
+  const CardActions({
+    required this.openJob,
+    required this.openApplication,
+    required this.send,
+    required this.openPlans,
+  });
+}
+
+class AssistantCardView extends StatelessWidget {
+  final AssistantCard card;
+  final CardActions actions;
+
+  const AssistantCardView({super.key, required this.card, required this.actions});
+
+  @override
+  Widget build(BuildContext context) {
+    return switch (card) {
+      JobsCard c => _JobsList(card: c, actions: actions),
+      ApplicationsCard c => _ApplicationsList(card: c, actions: actions),
+      TemplatesCard c => _Templates(card: c, actions: actions),
+      CoverLetterCard c => _CoverLetter(card: c),
+      AppliedCard c => _Applied(card: c, actions: actions),
+      UpgradeCard() => _Upgrade(actions: actions),
+    };
+  }
+}
+
+class _JobsList extends StatelessWidget {
+  final JobsCard card;
+  final CardActions actions;
+
+  const _JobsList({required this.card, required this.actions});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [for (final job in card.jobs) _JobTile(job: job, canSave: !card.saved, actions: actions)],
+    );
+  }
+}
+
+class _JobTile extends StatefulWidget {
+  final AssistantJob job;
+  final bool canSave;
+  final CardActions actions;
+
+  const _JobTile({required this.job, required this.canSave, required this.actions});
+
+  @override
+  State<_JobTile> createState() => _JobTileState();
+}
+
+class _JobTileState extends State<_JobTile> {
+  bool _saved = false;
+  bool _saving = false;
+
+  Future<void> _save() async {
+    final id = widget.job.id;
+    if (id == null || _saving || _saved) return;
+    setState(() => _saving = true);
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
+    final result = await sl<JobRepository>().saveJob(id);
+    if (!mounted) return;
+    result.fold(
+      (_) {
+        setState(() => _saving = false);
+        messenger.showSnackBar(SnackBar(content: Text(l10n.assistantSaveFailed)));
+      },
+      (_) => setState(() {
+        _saving = false;
+        _saved = true;
+      }),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final job = widget.job;
+    final theme = Theme.of(context);
+    final l10n = context.l10n;
+    final closing = closingInfo(job.deadline);
+    final details = [job.company, job.location].whereType<String>().join(' · ');
+
+    return Card(
+      margin: const EdgeInsets.only(top: 8),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => widget.actions.openJob(job.slug),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(14, 12, 4, 12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(job.title, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+                    if (details.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 2),
+                        child: Text(details, style: theme.textTheme.bodySmall),
+                      ),
+                    if (closing != null || job.matchLabel != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          children: [
+                            if (job.matchLabel != null)
+                              _Pill(job.matchLabel!, color: theme.colorScheme.primary),
+                            if (closing != null)
+                              _Pill(
+                                localizedClosing(l10n, closing, Localizations.localeOf(context).languageCode),
+                                color: closing.urgent ? theme.colorScheme.error : theme.colorScheme.onSurfaceVariant,
+                              ),
+                          ],
+                        ),
+                      ),
+                    if (job.reason != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(job.reason!, style: theme.textTheme.bodySmall, maxLines: 3, overflow: TextOverflow.ellipsis),
+                      ),
+                  ],
+                ),
+              ),
+              if (widget.canSave && job.id != null)
+                IconButton(
+                  tooltip: l10n.saveJob,
+                  onPressed: _saved ? null : _save,
+                  icon: _saving
+                      ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                      : Icon(_saved ? Icons.bookmark : Icons.bookmark_border,
+                          color: _saved ? theme.colorScheme.primary : null),
+                )
+              else
+                const Padding(padding: EdgeInsets.all(12), child: Icon(Icons.chevron_right)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _Pill extends StatelessWidget {
+  final String text;
+  final Color color;
+
+  const _Pill(this.text, {required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(text, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color, fontSize: 12)),
+    );
+  }
+}
+
+class _ApplicationsList extends StatelessWidget {
+  final ApplicationsCard card;
+  final CardActions actions;
+
+  const _ApplicationsList({required this.card, required this.actions});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = context.l10n;
+    return Card(
+      margin: const EdgeInsets.only(top: 8),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          for (final (i, a) in card.applications.indexed) ...[
+            if (i > 0) const Divider(height: 1),
+            ListTile(
+              title: Text(a.jobTitle ?? '—', style: theme.textTheme.titleSmall),
+              subtitle: Text(
+                [a.company, a.isDraft ? l10n.assistantDraft : (a.outcomeLabel ?? a.status), a.appliedOn]
+                    .whereType<String>()
+                    .join(' · '),
+                style: theme.textTheme.bodySmall,
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: a.isDraft
+                  ? (a.jobSlug == null ? null : () => actions.openJob(a.jobSlug!))
+                  : (a.id == null ? null : () => actions.openApplication(a.id!)),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _Templates extends StatelessWidget {
+  final TemplatesCard card;
+  final CardActions actions;
+
+  const _Templates({required this.card, required this.actions});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = context.l10n;
+    return SizedBox(
+      height: 196,
+      child: ListView.separated(
+        padding: const EdgeInsets.only(top: 8),
+        scrollDirection: Axis.horizontal,
+        itemCount: card.templates.length,
+        separatorBuilder: (_, __) => const SizedBox(width: 10),
+        itemBuilder: (context, i) {
+          final t = card.templates[i];
+          return InkWell(
+            borderRadius: BorderRadius.circular(8),
+            onTap: t.isCurrent ? null : () => actions.send(l10n.assistantUseTemplate(t.name)),
+            child: SizedBox(
+              width: 110,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    height: 150,
+                    width: 110,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(
+                        color: t.isCurrent ? theme.colorScheme.primary : theme.colorScheme.outlineVariant,
+                        width: t.isCurrent ? 2 : 1,
+                      ),
+                    ),
+                    clipBehavior: Clip.antiAlias,
+                    child: t.thumbnail == null
+                        ? const Icon(Icons.description_outlined)
+                        : Image.network(t.thumbnail!, fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => const Icon(Icons.description_outlined)),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(t.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodySmall),
+                  if (t.isCurrent)
+                    Text(l10n.assistantCurrentTemplate,
+                        style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.primary, fontSize: 12)),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _CoverLetter extends StatefulWidget {
+  final CoverLetterCard card;
+
+  const _CoverLetter({required this.card});
+
+  @override
+  State<_CoverLetter> createState() => _CoverLetterState();
+}
+
+class _CoverLetterState extends State<_CoverLetter> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = context.l10n;
+    final title = widget.card.jobTitle == null
+        ? l10n.assistantCoverLetter
+        : l10n.assistantCoverLetterFor(widget.card.jobTitle!);
+
+    return Card(
+      margin: const EdgeInsets.only(top: 8),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              Icon(Icons.mail_outline, size: 18, color: theme.colorScheme.primary),
+              const SizedBox(width: 8),
+              Expanded(child: Text(title, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700))),
+            ]),
+            const SizedBox(height: 8),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 200),
+              alignment: Alignment.topCenter,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: _open ? double.infinity : 160),
+                child: ClipRect(
+                  child: Html(
+                    data: widget.card.html,
+                    style: {
+                      'body': Style(margin: Margins.zero, padding: HtmlPaddings.zero, fontSize: FontSize(15)),
+                      'p': Style(margin: Margins.only(bottom: 8)),
+                    },
+                  ),
+                ),
+              ),
+            ),
+            Row(children: [
+              TextButton(
+                onPressed: () => setState(() => _open = !_open),
+                child: Text(_open ? l10n.assistantShowLess : l10n.assistantShowAll),
+              ),
+              const Spacer(),
+              TextButton.icon(
+                onPressed: () {
+                  Clipboard.setData(ClipboardData(text: htmlToPlainText(widget.card.html)));
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.assistantCopied)));
+                },
+                icon: const Icon(Icons.copy, size: 18),
+                label: Text(l10n.assistantCopy),
+              ),
+            ]),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The cover letter as plain text, paragraphs kept, for copying.
+String htmlToPlainText(String html) {
+  return html
+      .replaceAll(RegExp(r'<br\s*/?>', caseSensitive: false), '\n')
+      .replaceAll(RegExp(r'</(p|div|li|h[1-6])>', caseSensitive: false), '\n\n')
+      .replaceAll(RegExp(r'<[^>]+>'), '')
+      .replaceAll('&nbsp;', ' ')
+      .replaceAll('&amp;', '&')
+      .replaceAll('&lt;', '<')
+      .replaceAll('&gt;', '>')
+      .replaceAll('&quot;', '"')
+      .replaceAll('&#39;', "'")
+      .replaceAll(RegExp(r'[ \t]+\n'), '\n')
+      .replaceAll(RegExp(r'\n{3,}'), '\n\n')
+      .trim();
+}
+
+class _Applied extends StatelessWidget {
+  final AppliedCard card;
+  final CardActions actions;
+
+  const _Applied({required this.card, required this.actions});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = context.l10n;
+    return Card(
+      margin: const EdgeInsets.only(top: 8),
+      color: theme.colorScheme.primaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(children: [
+          Icon(Icons.check_circle, color: theme.colorScheme.primary),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              card.jobTitle == null ? l10n.assistantAppliedNoJob : l10n.assistantApplied(card.jobTitle!),
+              style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.onPrimaryContainer),
+            ),
+          ),
+          if (card.applicationId != null)
+            TextButton(
+              onPressed: () => actions.openApplication(card.applicationId!),
+              child: Text(l10n.viewApplication),
+            ),
+        ]),
+      ),
+    );
+  }
+}
+
+class _Upgrade extends StatelessWidget {
+  final CardActions actions;
+
+  const _Upgrade({required this.actions});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = context.l10n;
+    return Card(
+      margin: const EdgeInsets.only(top: 8),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              Icon(Icons.lock_outline, color: theme.colorScheme.primary),
+              const SizedBox(width: 8),
+              Expanded(child: Text(l10n.assistantUpgradeTitle, style: theme.textTheme.titleSmall)),
+            ]),
+            const SizedBox(height: 6),
+            Text(l10n.assistantUpgradeBody, style: theme.textTheme.bodyMedium),
+            const SizedBox(height: 8),
+            FilledButton(onPressed: actions.openPlans, child: Text(l10n.viewPlans)),
+          ],
+        ),
+      ),
+    );
+  }
+}

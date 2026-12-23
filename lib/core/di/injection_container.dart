@@ -1,3 +1,5 @@
+import '../../features/assistant/data/assistant_api.dart';
+import '../../features/assistant/presentation/assistant_cubit.dart';
 import '../../features/assessments/data/assessments_api.dart';
 import '../../features/cv_assistant/data/cv_assistant_api.dart';
 import '../../features/jobs/data/cover_letter_progress_api.dart';
@@ -278,6 +280,11 @@ Future<void> init() async {
   sl.registerLazySingleton(() => CoverLetterProgressApi(apiClient: sl()));
   sl.registerLazySingleton(() => AssessmentsApi(apiClient: sl()));
   sl.registerLazySingleton(() => CvAssistantApi(apiClient: sl()));
+  // The Ajiriwa assistant: one conversation per app run, kept when the chat is closed
+  sl.registerLazySingleton<AssistantApi>(() => AssistantApiImpl(sl()));
+  sl.registerLazySingleton(
+    () => AssistantCubit(api: sl(), language: () => sl<LocaleController>().value.languageCode),
+  );
 
   sl.registerLazySingleton(
     () => ApiClient(

@@ -1,3 +1,4 @@
+import '../../features/assistant/presentation/assistant_screen.dart';
 import 'sign_in_required.dart';
 import '../../features/auth/presentation/bloc/auth_state.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
@@ -31,6 +32,15 @@ class MainScreen extends StatelessWidget {
 
     return Scaffold(
       body: child,
+      // The Ajiriwa assistant, from every tab; it is told which screen it was opened from.
+      floatingActionButton: signedIn
+          ? FloatingActionButton(
+              heroTag: 'assistant',
+              tooltip: context.l10n.assistantOpenTooltip,
+              onPressed: () => AssistantScreen.open(context, location: location),
+              child: const Icon(Icons.auto_awesome),
+            )
+          : null,
       bottomNavigationBar: !signedIn
           ? const GuestBar()
           : DecoratedBox(
