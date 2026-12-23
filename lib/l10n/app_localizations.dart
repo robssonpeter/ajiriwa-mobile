@@ -5929,6 +5929,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have already used the cover letter you bought for this job.'**
   String get coverLetterAlreadyUsed;
+
+  /// No description provided for @coverLetterCheckClaims.
+  ///
+  /// In en, this message translates to:
+  /// **'Check before sending. We could not confirm these from your profile: {claims}. Edit or remove them if they are not true.'**
+  String coverLetterCheckClaims(String claims);
 }
 
 class _AppLocalizationsDelegate

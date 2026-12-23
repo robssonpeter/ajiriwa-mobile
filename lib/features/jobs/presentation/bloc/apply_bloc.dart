@@ -64,7 +64,14 @@ class ApplyBloc extends Bloc<ApplyEvent, ApplyState> {
           return;
         }
         final status = response['status'] as String? ?? 'new';
-        emit(CoverLetterGenerationSuccess(content: content, status: status));
+        final claims = response['unverified_claims'];
+        emit(CoverLetterGenerationSuccess(
+          content: content,
+          status: status,
+          unverifiedClaims: claims is List
+              ? claims.map((c) => c.toString().trim()).where((c) => c.isNotEmpty).toList()
+              : const [],
+        ));
       },
     );
   }

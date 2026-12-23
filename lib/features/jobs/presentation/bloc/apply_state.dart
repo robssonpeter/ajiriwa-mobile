@@ -180,14 +180,18 @@ class CoverLetterGenerationSuccess extends ApplyState {
   /// Generation status (new, refined)
   final String status;
 
+  /// Statements in the letter the server could not confirm from the person's profile
+  final List<String> unverifiedClaims;
+
   /// Constructor
   const CoverLetterGenerationSuccess({
     required this.content,
     required this.status,
+    this.unverifiedClaims = const [],
   });
 
   @override
-  List<Object?> get props => [content, status];
+  List<Object?> get props => [content, status, unverifiedClaims];
 }
 
 /// The role is a senior one far outside the person's profile: ask before writing, repeat with

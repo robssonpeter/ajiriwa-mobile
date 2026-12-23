@@ -77,4 +77,19 @@ void main() {
 
     expect(repo.asked, [true]);
   });
+
+  test('claims the server could not confirm come with the letter', () async {
+    final state = await _ask(_Repo({
+      'cover_letter': '<p>x</p>',
+      'unverified_claims': ['led a team of 40', '  ', 'fluent in French'],
+    }));
+
+    expect((state as CoverLetterGenerationSuccess).unverifiedClaims, ['led a team of 40', 'fluent in French']);
+  });
+
+  test('no claims key means nothing to warn about', () async {
+    final state = await _ask(_Repo({'cover_letter': '<p>x</p>'}));
+
+    expect((state as CoverLetterGenerationSuccess).unverifiedClaims, isEmpty);
+  });
 }

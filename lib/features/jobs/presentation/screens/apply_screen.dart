@@ -138,11 +138,24 @@ class _ApplyScreenState extends State<ApplyScreen> {
           });
         } else if (state is CoverLetterGenerationSuccess) {
           _editorKey.currentState?.animateSetHtml(state.content);
+          // Claims the server could not check against the profile: say so instead of the plain
+          // success message, as the website does ("Check before sending"), so a made-up detail is
+          // not sent to an employer unnoticed.
+          final unverified = state.unverifiedClaims;
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(context.l10n.coverLetterGenerated),
-              backgroundColor: Colors.green,
-            ),
+            unverified.isEmpty
+                ? SnackBar(
+                    content: Text(context.l10n.coverLetterGenerated),
+                    backgroundColor: Colors.green,
+                  )
+                : SnackBar(
+                    content: Text(context.l10n.coverLetterCheckClaims(
+                      unverified.take(3).map((c) => '"$c"').join(', '),
+                    )),
+                    backgroundColor: const Color(0xFFB45309),
+                    duration: const Duration(seconds: 20),
+                    showCloseIcon: true,
+                  ),
           );
         } else if (state is CoverLetterMismatchWarning) {
           _confirmCoverLetterMismatch(state);
