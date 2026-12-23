@@ -177,7 +177,9 @@ class _ApplyScreenState extends State<ApplyScreen> {
               'type': cert.label.toLowerCase().contains('resume') ? 'resume' : 'document',
             }).toList();
           });
-          if (widget.applicationMethod == 'ajiriwa' && !state.applyContext.hasSubmitted) {
+          // Whatever the application method: the editor is shown for all of them, and the server
+          // keeps no draft for a job applied to on the employer's own site.
+          if (!state.applyContext.hasSubmitted) {
             _restoreDraftLetter(state.applyContext.job.id);
           }
         } else if (state is CoverLetterGenerationSuccess) {
