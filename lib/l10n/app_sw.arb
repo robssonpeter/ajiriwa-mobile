@@ -1109,5 +1109,6 @@
   "coverLetterStageFixing": "Inarekebisha maelezo yasiyothibitishwa",
   "useAnotherCv": "Tumia CV nyingine",
   "cvPercentComplete": "Imekamilika {percent}%",
-  "customizeCv": "Badili Mwonekano"
+  "customizeCv": "Badili Mwonekano",
+  "cvPageLabel": "Ukurasa {number}"
 }

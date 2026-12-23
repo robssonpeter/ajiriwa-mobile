@@ -3317,4 +3317,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get customizeCv => 'Customize';
+
+  @override
+  String cvPageLabel(int number) {
+    return 'Page $number';
+  }
 }

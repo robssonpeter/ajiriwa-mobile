@@ -5989,6 +5989,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Customize'**
   String get customizeCv;
+
+  /// No description provided for @cvPageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {number}'**
+  String cvPageLabel(int number);
 }
 
 class _AppLocalizationsDelegate
