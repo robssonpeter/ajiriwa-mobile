@@ -1655,5 +1655,6 @@
   "coverLetterStageFixing": "Correcting details we could not confirm",
   "useAnotherCv": "Use another CV",
   "cvPercentComplete": "{percent}% complete",
-  "@cvPercentComplete": {"placeholders": {"percent": {"type": "int"}}}
+  "@cvPercentComplete": {"placeholders": {"percent": {"type": "int"}}},
+  "customizeCv": "Customize"
 }

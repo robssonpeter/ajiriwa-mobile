@@ -1108,5 +1108,6 @@
   "coverLetterStageChecking": "Inakagua kila dai dhidi ya wasifu wako",
   "coverLetterStageFixing": "Inarekebisha maelezo yasiyothibitishwa",
   "useAnotherCv": "Tumia CV nyingine",
-  "cvPercentComplete": "Imekamilika {percent}%"
+  "cvPercentComplete": "Imekamilika {percent}%",
+  "customizeCv": "Badili Mwonekano"
 }
