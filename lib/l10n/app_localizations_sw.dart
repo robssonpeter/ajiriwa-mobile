@@ -3283,4 +3283,25 @@ class AppLocalizationsSw extends AppLocalizations {
   String coverLetterCheckClaims(String claims) {
     return 'Hakiki kabla ya kutuma. Hatukuweza kuthibitisha haya kutoka kwenye wasifu wako: $claims. Yahariri au yaondoe kama si kweli.';
   }
+
+  @override
+  String get coverLetterStageStarting => 'Inaanza';
+
+  @override
+  String get coverLetterStageReading =>
+      'Inasoma tangazo la kazi na wasifu wako';
+
+  @override
+  String get coverLetterStageDrafting => 'Inaandika rasimu ya kwanza';
+
+  @override
+  String get coverLetterStagePolishing =>
+      'Inaboresha maneno yasikike kama wewe';
+
+  @override
+  String get coverLetterStageChecking =>
+      'Inakagua kila dai dhidi ya wasifu wako';
+
+  @override
+  String get coverLetterStageFixing => 'Inarekebisha maelezo yasiyothibitishwa';
 }

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/error/failures.dart';
@@ -28,18 +30,27 @@ class ApplyBloc extends Bloc<ApplyEvent, ApplyState> {
     on<CoverLetterGenerated>(_onCoverLetterGenerated);
   }
 
+  /// The server accepts 8 to 64 letters, digits and dashes.
+  static String _newProgressId() {
+    final random = Random();
+    final tail = List.generate(10, (_) => random.nextInt(36).toRadixString(36)).join();
+    return 'app-${DateTime.now().millisecondsSinceEpoch.toRadixString(36)}-$tail';
+  }
+
   /// Handle AI cover letter generation
   Future<void> _onCoverLetterGenerated(
     CoverLetterGenerated event,
     Emitter<ApplyState> emit,
   ) async {
-    emit(CoverLetterGenerating());
+    final progressId = _newProgressId();
+    emit(CoverLetterGenerating(progressId: progressId));
     final result = await jobRepository.generateCoverLetter(
       jobId: event.jobId,
       startingPoint: event.startingPoint,
       refineInstructions: event.refineInstructions,
       candidateId: event.candidateId,
       acknowledgeMismatch: event.acknowledgeMismatch,
+      progressId: progressId,
     );
     result.fold(
       (failure) => failure is FeatureLockedFailure

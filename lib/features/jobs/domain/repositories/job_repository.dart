@@ -82,6 +82,7 @@ abstract class JobRepository {
     String? refineInstructions,
     int? candidateId,
     bool acknowledgeMismatch = false,
+    String? progressId,
   });
 
   /// Run pre-application analysis

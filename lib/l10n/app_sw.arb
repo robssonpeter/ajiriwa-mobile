@@ -1100,5 +1100,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "coverLetterStageStarting": "Inaanza",
+  "coverLetterStageReading": "Inasoma tangazo la kazi na wasifu wako",
+  "coverLetterStageDrafting": "Inaandika rasimu ya kwanza",
+  "coverLetterStagePolishing": "Inaboresha maneno yasikike kama wewe",
+  "coverLetterStageChecking": "Inakagua kila dai dhidi ya wasifu wako",
+  "coverLetterStageFixing": "Inarekebisha maelezo yasiyothibitishwa"
 }

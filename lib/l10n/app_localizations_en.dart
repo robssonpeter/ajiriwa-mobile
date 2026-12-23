@@ -3284,4 +3284,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String coverLetterCheckClaims(String claims) {
     return 'Check before sending. We could not confirm these from your profile: $claims. Edit or remove them if they are not true.';
   }
+
+  @override
+  String get coverLetterStageStarting => 'Getting started';
+
+  @override
+  String get coverLetterStageReading =>
+      'Reading the job advert and your profile';
+
+  @override
+  String get coverLetterStageDrafting => 'Writing your first draft';
+
+  @override
+  String get coverLetterStagePolishing =>
+      'Polishing the wording so it sounds like you';
+
+  @override
+  String get coverLetterStageChecking =>
+      'Checking every claim against your profile';
+
+  @override
+  String get coverLetterStageFixing =>
+      'Correcting details we could not confirm';
 }
