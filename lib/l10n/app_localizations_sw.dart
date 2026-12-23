@@ -3252,4 +3252,16 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get interviewDeclinedNote =>
       'Umemwambia mwajiri kwamba huwezi kuhudhuria';
+
+  @override
+  String get coverLetterWriteOwnHint =>
+      'Bado unaweza kuandika barua yako mwenyewe kwenye kisanduku kilicho chini.';
+
+  @override
+  String get coverLetterWriteOwn => 'Nitaandika mwenyewe';
+
+  @override
+  String featureNeedsUpgrade(String feature) {
+    return 'Unahitaji mpango wa juu zaidi kutumia $feature';
+  }
 }
