@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/di/injection_container.dart' as di;
+import 'cv_locked_dialog.dart';
+import '../../payments/presentation/upgrade_access.dart';
 import '../../../core/l10n/locale_controller.dart';
 import '../../../core/navigation/app_router.dart';
 import '../../../core/platform/screen_security.dart';
@@ -1098,18 +1100,23 @@ class _Saved extends StatelessWidget {
                   size: 64,
                   color: scheme.primary),
               const SizedBox(height: 20),
-              Text(isDraft ? l10n.cvaSavedDraft : l10n.cvaSaved,
+              // A store build does not mention plans: the draft is simply saved
+              Text(isDraft && cvUnlockRoute() != CvUnlockRoute.none ? l10n.cvaSavedDraft : l10n.cvaSaved,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: 28),
-              if (isDraft) ...[
+              if (isDraft && cvUnlockRoute() != CvUnlockRoute.none) ...[
                 FilledButton(
                   onPressed: () {
                     AppRouter.onboardingSkipped = true;
-                    context.go(AppRouter.unlockCvPlansPath);
+                    if (cvUnlockRoute() == CvUnlockRoute.plans) {
+                      context.go(AppRouter.unlockCvPlansPath);
+                    } else {
+                      openWebUpgrade(context);
+                    }
                   },
                   style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
-                  child: Text(l10n.cvaChoosePlan),
+                  child: Text(cvUnlockRoute() == CvUnlockRoute.website ? l10n.upgradeOnWebsite : l10n.cvaChoosePlan),
                 ),
                 TextButton(
                   onPressed: () => _toDashboard(context),
