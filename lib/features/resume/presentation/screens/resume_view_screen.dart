@@ -648,8 +648,9 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
 
   /// Marks where each PDF page will end: a dashed line with "Page 2", "Page 3"... across the page.
   /// Drawn on the template's own page element (so it scales with it), only for a CV longer than one
-  /// page, and again once late fonts and images have settled the height. The PDF may move a line
-  /// that would be cut in half to the next page, so a mark can be a line off.
+  /// page, and again once late fonts and images have settled the height. Like the PDF, a page ends
+  /// above a line of text or a keep-together block that would otherwise be cut, and the next page
+  /// starts there.
   void _markPageBreaks() {
     final label = jsonEncode(context.l10n.cvPageLabel(987654).replaceAll('987654', '{n}'));
     final script = '''(function(label, pageHeight) {
@@ -657,18 +658,81 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       if (!doc) return;
       doc.querySelectorAll('.aj-page-break').forEach(function(e) { e.remove(); });
       if (getComputedStyle(doc).position === 'static') doc.style.position = 'relative';
+      var box = doc.getBoundingClientRect();
+      var scale = (box.width / doc.offsetWidth) || 1;
+      var y = function(v) { return (v - box.top) / scale; };
+
+      // What the PDF never splits: blocks marked break-inside: avoid (on screen or only in the print
+      // rules) and lines of text. One crossing the page end moves whole to the next page.
+      var avoids = function(st) {
+        var b = st.breakInside || st.getPropertyValue('break-inside') || '';
+        var p = st.pageBreakInside || st.getPropertyValue('page-break-inside') || '';
+        return b.indexOf('avoid') === 0 || p === 'avoid';
+      };
+      var kept = [];
+      var walk = function(rules) {
+        for (var i = 0; i < rules.length; i++) {
+          var r = rules[i];
+          if (r.selectorText && r.style) {
+            if (avoids(r.style)) {
+              try { doc.querySelectorAll(r.selectorText).forEach(function(e) { kept.push(e); }); } catch (e) {}
+            }
+          } else if (r.cssRules) {
+            walk(r.cssRules);
+          }
+        }
+      };
+      for (var s = 0; s < document.styleSheets.length; s++) {
+        try { walk(document.styleSheets[s].cssRules); } catch (e) {}
+      }
+      doc.querySelectorAll('*').forEach(function(e) { if (avoids(getComputedStyle(e))) kept.push(e); });
+      var spans = [];
+      kept.forEach(function(e) {
+        var r = e.getBoundingClientRect();
+        if (r.height > 0) spans.push([y(r.top), y(r.bottom)]);
+      });
+      var walker = document.createTreeWalker(doc, NodeFilter.SHOW_TEXT);
+      var range = document.createRange();
+      while (walker.nextNode()) {
+        var t = walker.currentNode;
+        if (!t.textContent.trim()) continue;
+        range.selectNodeContents(t);
+        var rects = range.getClientRects();
+        for (var j = 0; j < rects.length; j++) {
+          if (rects[j].height > 0) spans.push([y(rects[j].top), y(rects[j].bottom)]);
+        }
+      }
+
       var height = doc.scrollHeight;
-      for (var k = 1; k * pageHeight < height - 40; k++) {
+      var start = 0;
+      var page = 1;
+      while (start + pageHeight < height - 40 && page < 50) {
+        var cut = start + pageHeight;
+        // Move the end up above anything that would be split, until nothing is (a block taller than a
+        // page cannot move and is split, as in the PDF).
+        for (var pass = 0; pass < 20; pass++) {
+          var moved = false;
+          spans.forEach(function(sp) {
+            if (sp[0] > start + 1 && sp[0] < cut && sp[1] > cut + 0.5 && sp[1] - sp[0] < pageHeight) {
+              cut = sp[0];
+              moved = true;
+            }
+          });
+          if (!moved) break;
+        }
+        if (cut <= start + 1) cut = start + pageHeight;
+        page++;
         var line = document.createElement('div');
         line.className = 'aj-page-break';
-        line.style.cssText = 'position:absolute;left:0;right:0;top:' + (k * pageHeight) + 'px;' +
+        line.style.cssText = 'position:absolute;left:0;right:0;top:' + cut + 'px;' +
           'border-top:3px dashed #9ca3af;z-index:50;pointer-events:none';
         var tag = document.createElement('span');
-        tag.textContent = label.replace('{n}', k + 1);
+        tag.textContent = label.replace('{n}', page);
         tag.style.cssText = 'position:absolute;right:16px;top:-15px;background:rgba(75,85,99,.92);color:#fff;' +
           'font:600 18px/20px sans-serif;padding:4px 12px;border-radius:12px';
         line.appendChild(tag);
         doc.appendChild(line);
+        start = cut;
       }
     })($label, $a4PageHeight);''';
     for (final delay in const [Duration(milliseconds: 300), Duration(milliseconds: 1500)]) {
