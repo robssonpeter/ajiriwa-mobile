@@ -3322,4 +3322,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String cvPageLabel(int number) {
     return 'Page $number';
   }
+
+  @override
+  String get cvSavedToPhone => 'CV saved';
 }

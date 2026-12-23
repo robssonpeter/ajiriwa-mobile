@@ -5995,6 +5995,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Page {number}'**
   String cvPageLabel(int number);
+
+  /// No description provided for @cvSavedToPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'CV saved'**
+  String get cvSavedToPhone;
 }
 
 class _AppLocalizationsDelegate
