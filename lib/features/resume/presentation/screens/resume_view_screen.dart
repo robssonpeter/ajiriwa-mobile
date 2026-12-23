@@ -13,6 +13,7 @@ import '../../domain/utils/template_thumbnail.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'cv_pdf_preview_screen.dart';
 
@@ -92,6 +93,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
             }
 
             // CRITICAL: DO NOT inject CSS - backend handles everything
+            _markPageBreaks();
           },
           onWebResourceError: (WebResourceError error) {
             debugPrint('WebView error: ${error.description}');
@@ -113,6 +115,14 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
           },
         ),
       );
+
+    // The CV is a printed page: Android's web view would scale its text by the phone's font-size
+    // setting (0.85 on Peter's phone), so lines wrapped differently from the PDF and pages broke
+    // in other places. Keep it at the page's own size, as the PDF is.
+    final platform = _webViewController.platform;
+    if (platform is AndroidWebViewController) {
+      platform.setTextZoom(100);
+    }
 
     // Fetch resume data to get templates
     context.read<ResumeBloc>().add(const GetResumeData());
@@ -630,6 +640,42 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
               ),
       ),
     );
+  }
+
+  /// A4 page height at 96 DPI. The PDF is printed with no page margins, so each PDF page holds
+  /// this much of the 794px-wide page the live view shows.
+  static const int a4PageHeight = 1123;
+
+  /// Marks where each PDF page will end: a dashed line with "Page 2", "Page 3"... across the page.
+  /// Drawn on the template's own page element (so it scales with it), only for a CV longer than one
+  /// page, and again once late fonts and images have settled the height. The PDF may move a line
+  /// that would be cut in half to the next page, so a mark can be a line off.
+  void _markPageBreaks() {
+    final label = jsonEncode(context.l10n.cvPageLabel(987654).replaceAll('987654', '{n}'));
+    final script = '''(function(label, pageHeight) {
+      var doc = document.querySelector('.cv-document');
+      if (!doc) return;
+      doc.querySelectorAll('.aj-page-break').forEach(function(e) { e.remove(); });
+      if (getComputedStyle(doc).position === 'static') doc.style.position = 'relative';
+      var height = doc.scrollHeight;
+      for (var k = 1; k * pageHeight < height - 40; k++) {
+        var line = document.createElement('div');
+        line.className = 'aj-page-break';
+        line.style.cssText = 'position:absolute;left:0;right:0;top:' + (k * pageHeight) + 'px;' +
+          'border-top:3px dashed #9ca3af;z-index:50;pointer-events:none';
+        var tag = document.createElement('span');
+        tag.textContent = label.replace('{n}', k + 1);
+        tag.style.cssText = 'position:absolute;right:16px;top:-15px;background:rgba(75,85,99,.92);color:#fff;' +
+          'font:600 18px/20px sans-serif;padding:4px 12px;border-radius:12px';
+        line.appendChild(tag);
+        doc.appendChild(line);
+      }
+    })($label, $a4PageHeight);''';
+    for (final delay in const [Duration(milliseconds: 300), Duration(milliseconds: 1500)]) {
+      Future.delayed(delay, () {
+        if (mounted) _webViewController.runJavaScript(script).catchError((_) {});
+      });
+    }
   }
 
   /// Customize: change the template or the colours.

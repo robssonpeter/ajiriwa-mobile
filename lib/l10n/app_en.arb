@@ -1656,5 +1656,7 @@
   "useAnotherCv": "Use another CV",
   "cvPercentComplete": "{percent}% complete",
   "@cvPercentComplete": {"placeholders": {"percent": {"type": "int"}}},
-  "customizeCv": "Customize"
+  "customizeCv": "Customize",
+  "cvPageLabel": "Page {number}",
+  "@cvPageLabel": {"placeholders": {"number": {"type": "int"}}}
 }

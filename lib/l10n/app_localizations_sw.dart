@@ -3315,4 +3315,9 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get customizeCv => 'Badili Mwonekano';
+
+  @override
+  String cvPageLabel(int number) {
+    return 'Ukurasa wa $number';
+  }
 }
