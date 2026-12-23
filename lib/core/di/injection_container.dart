@@ -1,5 +1,6 @@
 import '../../features/assessments/data/assessments_api.dart';
 import '../../features/cv_assistant/data/cv_assistant_api.dart';
+import '../../features/jobs/data/draft_application_api.dart';
 import '../../features/interviews/data/interviews_api.dart';
 import '../l10n/locale_controller.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
@@ -272,6 +273,7 @@ Future<void> init() async {
   });
 
   sl.registerLazySingleton(() => InterviewsApi(apiClient: sl()));
+  sl.registerLazySingleton(() => DraftApplicationApi(apiClient: sl()));
   sl.registerLazySingleton(() => AssessmentsApi(apiClient: sl()));
   sl.registerLazySingleton(() => CvAssistantApi(apiClient: sl()));
 

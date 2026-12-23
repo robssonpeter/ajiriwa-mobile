@@ -7,7 +7,10 @@ import '../../../payments/presentation/unlock_feature.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/di/injection_container.dart';
+import 'dart:async';
+
 import '../../../../core/widgets/cover_letter_editor.dart';
+import '../../data/draft_application_api.dart';
 import '../../domain/entities/job_apply_context.dart';
 import '../../domain/entities/job_details.dart';
 import '../../domain/entities/job_screening.dart';
@@ -61,6 +64,12 @@ class _ApplyScreenState extends State<ApplyScreen> {
   /// Whether the cover letter has any text (drives the Write-for-me button).
   final ValueNotifier<bool> _hasCoverLetter = ValueNotifier(false);
 
+  /// The letter is kept on the server as a draft so it is back in the editor next time (the
+  /// website does the same). Saved when it is generated and a couple of seconds after the last edit.
+  final DraftApplicationApi _drafts = sl<DraftApplicationApi>();
+  Timer? _draftTimer;
+  String? _unsavedDraft;
+
   // State to track if the application was successfully sent (Requirement 2)
   bool _applicationSent = false;
   String? _applicationId;
@@ -100,8 +109,37 @@ class _ApplyScreenState extends State<ApplyScreen> {
     });
   }
 
+  /// Fills the editor from the saved draft, unless the person has already started writing.
+  Future<void> _restoreDraftLetter(int jobId) async {
+    final letter = await _drafts.coverLetter(jobId);
+    if (letter == null || !mounted) return;
+    if ((_editorKey.currentState?.getPlainText() ?? '').isNotEmpty) return;
+    _editorKey.currentState?.setHtml(letter);
+  }
+
+  void _scheduleDraftSave() {
+    final job = _jobDetails;
+    final html = _editorKey.currentState?.getHtml() ?? '';
+    if (job == null || _applicationSent || (_editorKey.currentState?.getPlainText() ?? '').isEmpty) return;
+    _unsavedDraft = html;
+    _draftTimer?.cancel();
+    _draftTimer = Timer(const Duration(seconds: 2), _flushDraft);
+  }
+
+  void _flushDraft() {
+    _draftTimer?.cancel();
+    final job = _jobDetails;
+    final html = _unsavedDraft;
+    _unsavedDraft = null;
+    if (job == null || html == null || _applicationSent) return;
+    _drafts.saveCoverLetter(job.id, html);
+  }
+
   @override
   void dispose() {
+    // Leaving the screen shortly after an edit must not lose it
+    if (_draftTimer?.isActive ?? false) _flushDraft();
+    _draftTimer?.cancel();
     _hasCoverLetter.dispose();
     super.dispose();
   }
@@ -116,6 +154,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
             _applicationSent = true;
             _applicationId = state.applicationId.toString();
           });
+          _draftTimer?.cancel();
+          _unsavedDraft = null;
           // Note: No need for a dialog, the success screen replaces the body.
         } else if (state is ApplyFailure) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -136,8 +176,13 @@ class _ApplyScreenState extends State<ApplyScreen> {
               'type': cert.label.toLowerCase().contains('resume') ? 'resume' : 'document',
             }).toList();
           });
+          if (widget.applicationMethod == 'ajiriwa' && !state.applyContext.hasSubmitted) {
+            _restoreDraftLetter(state.applyContext.job.id);
+          }
         } else if (state is CoverLetterGenerationSuccess) {
           _editorKey.currentState?.animateSetHtml(state.content);
+          // The letter was paid for: keep it at once, not only after the typing effect has finished
+          if (_jobDetails != null) _drafts.saveCoverLetter(_jobDetails!.id, state.content);
           // Claims the server could not check against the profile: say so instead of the plain
           // success message, as the website does ("Check before sending"), so a made-up detail is
           // not sent to an employer unnoticed.
@@ -421,6 +466,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
             onChanged: (_) {
               final has = (_editorKey.currentState?.getPlainText() ?? '').isNotEmpty;
               if (_hasCoverLetter.value != has) _hasCoverLetter.value = has;
+              _scheduleDraftSave();
             },
           ),
           ValueListenableBuilder<bool>(
