@@ -1026,5 +1026,16 @@
         "type": "int"
       }
     }
+  },
+  "openInAnotherApp": "Fungua kwenye programu nyingine",
+  "attachmentLoadFailed": "Hatukuweza kupakia faili hii. Angalia mtandao wako kisha ujaribu tena.",
+  "attachmentCompleted": "Imekamilika {date}",
+  "viewFile": "Tazama",
+  "@attachmentCompleted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

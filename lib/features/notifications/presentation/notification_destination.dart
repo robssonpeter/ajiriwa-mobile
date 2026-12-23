@@ -15,7 +15,13 @@ class NotificationDestination {
         AppRouter.profilePath,
       }.contains(path);
 
+  /// Notifications about an interview that is coming up: the place to confirm attendance (My
+  /// Interviews) is where tapping them leads, not the application they belong to.
+  static const _interviewKinds = {'interview_scheduled', 'interview_reminder'};
+
   static String? resolve(AppNotification n) {
+    if (_interviewKinds.contains(n.kind)) return AppRouter.interviewsPath;
+
     // An assessment invitation opens the test itself, not the application it belongs to.
     if (n.kind == 'assessment_invitation') {
       final path = PushService.pathFor({'url': n.actionUrl});

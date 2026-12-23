@@ -5743,6 +5743,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Being marked'**
   String get assessmentBeingMarked;
+
+  /// No description provided for @openInAnotherApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in another app'**
+  String get openInAnotherApp;
+
+  /// No description provided for @attachmentLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load this file. Check your connection and try again.'**
+  String get attachmentLoadFailed;
+
+  /// No description provided for @attachmentCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed {date}'**
+  String attachmentCompleted(String date);
+
+  /// No description provided for @viewFile.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get viewFile;
 }
 
 class _AppLocalizationsDelegate

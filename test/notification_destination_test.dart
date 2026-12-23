@@ -16,6 +16,19 @@ AppNotification _n({String? url, int? applicationId, int? jobId, String? jobSlug
 
 void main() {
   group('NotificationDestination', () {
+    test('an interview invitation opens My Interviews, where attendance is confirmed, not the application', () {
+      expect(NotificationDestination.resolve(_n(kind: 'interview_scheduled', applicationId: 9, url: '/my-interviews')), '/interviews');
+      expect(NotificationDestination.resolve(_n(kind: 'interview_reminder', applicationId: 9)), '/interviews');
+    });
+
+    test('the push for it (which carries only a link) goes there too', () {
+      expect(NotificationDestination.resolve(_n(url: 'https://www.ajiriwa.net/my-interviews')), '/interviews');
+    });
+
+    test('other interview notices, like "did you attend?", still open the application', () {
+      expect(NotificationDestination.resolve(_n(kind: 'interview_attendance_check', applicationId: 9)), '/application/9');
+    });
+
     test('an assessment invitation opens the test, not the application it belongs to', () {
       final token = 'a' * 64;
       expect(
@@ -32,7 +45,7 @@ void main() {
     });
 
     test('other notifications about an application still open the application', () {
-      expect(NotificationDestination.resolve(_n(kind: 'interview_scheduled', applicationId: 9)), '/application/9');
+      expect(NotificationDestination.resolve(_n(kind: 'application_reply', applicationId: 9)), '/application/9');
     });
 
     test('an application id opens that application, whatever the link says', () {

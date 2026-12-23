@@ -3169,4 +3169,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assessmentBeingMarked => 'Being marked';
+
+  @override
+  String get openInAnotherApp => 'Open in another app';
+
+  @override
+  String get attachmentLoadFailed =>
+      'We couldn\'t load this file. Check your connection and try again.';
+
+  @override
+  String attachmentCompleted(String date) {
+    return 'Completed $date';
+  }
+
+  @override
+  String get viewFile => 'View';
 }
