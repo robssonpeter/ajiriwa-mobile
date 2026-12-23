@@ -1112,10 +1112,10 @@
   "customizeCv": "Badili Mwonekano",
   "cvPageLabel": "Ukurasa wa {number}",
   "cvSavedToPhone": "CV imehifadhiwa",
-  "storeCycleWeekly": "Kila wiki",
-  "storeCycleMonthly": "Kila mwezi",
-  "storeCycleYearly": "Kila mwaka",
+  "storeCycleWeekly": "Kwa Wiki",
+  "storeCycleMonthly": "Kwa mwezi",
+  "storeCycleYearly": "Kwa mwaka",
   "chooseBillingPeriod": "Ungependa kulipa mara ngapi?",
-  "manageStoreSubscription": "Simamia usajili wako kwenye Google Play",
-  "planActive": "{plan} sasa imewashwa kwenye akaunti yako."
+  "manageStoreSubscription": "Simamia uwanachama wako kwenye Google Play",
+  "planActive": "{plan} sasa imewezeshwa kwenye akaunti yako."
 }
