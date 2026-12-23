@@ -181,8 +181,13 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       }
 
       // CRITICAL: Disable pagination for mobile app
+      // The WebView does not go through the app's client, which names the selected profile on every
+      // request; without it the server drew the first profile whichever one was selected.
+      final candidateId = await apiClient.secureStorage.read(key: ApiClient.candidateIdKey);
+
       final uri = Uri.parse('${ApiClient.baseUrl}/my-resume/render').replace(
         queryParameters: {
+          if (candidateId != null) 'candidate_id': candidateId,
           if (template != null) 'template': template,
           'paginate': '0', // Disable pagination for mobile
           'mobile_app': '1', // Flag to indicate mobile app request
