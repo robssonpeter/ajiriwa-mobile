@@ -10,6 +10,7 @@ import '../../../../core/network/api_client.dart';
 import '../../../../core/utils/deadline.dart';
 import '../../domain/entities/job_details.dart';
 import '../bloc/bloc.dart';
+import '../bloc/job_event.dart';
 import '../../../applications/presentation/screens/application_details_screen.dart';
 import '../../../../core/utils/app_logger.dart';
 
@@ -55,32 +56,47 @@ class ApplyButton extends StatelessWidget {
     );
   }
 
-  /// Build "Already Applied" button
+  /// Build "Already Applied" button: says so up front and opens the application
   Widget _buildAlreadyAppliedButton(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: 56.0,
-      child: ElevatedButton(
-        onPressed: () {
-          // Navigate to application details screen
-          Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (context) => ApplicationDetailsScreen(
-                jobDetails: jobDetails,
-                applicationId: jobDetails.id,
-              ),
+    final applicationId = jobDetails.applicationId;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.check_circle, color: Colors.green, size: 18),
+            const SizedBox(width: 6),
+            Text(
+              context.l10n.alreadyAppliedTitle,
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
             ),
-          );
-        },
-        style: ElevatedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(vertical: 16.0),
-          backgroundColor: Colors.blue.withValues(alpha: 0.18),
+          ],
         ),
-        child: Text(
-          context.l10n.viewApplication,
-          style: TextStyle(fontSize: 16, color: Colors.blue),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 56.0,
+          child: ElevatedButton(
+            onPressed: () async {
+              if (applicationId == null) return context.go(AppRouter.applicationsPath);
+              // true: the application was withdrawn there, so the job can be applied to again
+              final withdrawn = await ApplicationDetailsScreen.open(Navigator.of(context), applicationId);
+              if (withdrawn == true && context.mounted) {
+                context.read<JobBloc>().add(LoadJobDetailsEvent(jobDetails.slug));
+              }
+            },
+            style: ElevatedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 16.0),
+              backgroundColor: Colors.blue.withValues(alpha: 0.18),
+            ),
+            child: Text(
+              context.l10n.viewApplication,
+              style: const TextStyle(fontSize: 16, color: Colors.blue),
+            ),
+          ),
         ),
-      ),
+      ],
     );
   }
 

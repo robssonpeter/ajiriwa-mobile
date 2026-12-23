@@ -13,6 +13,16 @@ class JobBloc extends Bloc<JobEvent, JobState> {
   JobBloc({required this.jobRepository}) : super(JobInitial()) {
     on<LoadJobDetailsEvent>(_onLoadJobDetails);
     on<ToggleJobSavedEvent>(_onToggleJobSaved);
+    on<JobAppliedEvent>(_onJobApplied);
+  }
+
+  void _onJobApplied(JobAppliedEvent event, Emitter<JobState> emit) {
+    final current = state;
+    if (current is! JobLoaded) return;
+    emit(JobLoaded(current.jobDetails.copyWith(
+      applied: true,
+      applicationId: event.applicationId > 0 ? event.applicationId : null,
+    )));
   }
 
   /// Handle load job details event

@@ -36,6 +36,15 @@ class ApplicationDetailsScreen extends StatefulWidget {
     this.applicationId,
   }) : super(key: key);
 
+  /// Opens an application on top of the current page. Pages outside the bottom tabs (the job
+  /// page) cannot push the tab route /application/:id: it would land in the hidden tab
+  /// navigator and show a blank page. Completes with true when it was withdrawn.
+  static Future<bool?> open(NavigatorState navigator, int applicationId) {
+    return navigator.push<bool>(
+      MaterialPageRoute(builder: (_) => ApplicationDetailsScreen(applicationId: applicationId)),
+    );
+  }
+
   @override
   State<ApplicationDetailsScreen> createState() => _ApplicationDetailsScreenState();
 }
@@ -728,6 +737,8 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
   }
 
   void _showWithdrawConfirmation(BuildContext context, int applicationId) {
+    // The dialog sits above the screen's BlocProvider, so its own context cannot find the bloc
+    final bloc = context.read<ApplicationDetailsBloc>();
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -745,9 +756,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
           TextButton(
             onPressed: () {
               Navigator.of(context).pop();
-              context.read<ApplicationDetailsBloc>().add(
-                WithdrawApplicationEvent(applicationId),
-              );
+              bloc.add(WithdrawApplicationEvent(applicationId));
             },
             child: Text(
               context.l10n.withdraw,

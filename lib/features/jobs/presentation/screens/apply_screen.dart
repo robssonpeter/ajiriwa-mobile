@@ -21,6 +21,7 @@ import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../auth/presentation/bloc/auth_event.dart';
 import '../../../auth/presentation/bloc/auth_state.dart';
 import '../widgets/apply_cv_card.dart';
+import '../../../applications/presentation/screens/application_details_screen.dart';
 import 'pre_apply_analysis_screen.dart';
 
 /// Applications made in the app: the platform's own, and jobs taken by email (the platform sends
@@ -612,12 +613,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
             SizedBox(
               width: double.infinity,
               child: TextButton.icon(
-                onPressed: () {
-                  // TODO: Implement navigation to the user's application status/history screen
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(context.l10n.navigatingToStatus)),
-                  );
-                },
+                onPressed: () => _openApplication(context, int.tryParse(_applicationId ?? '')),
                 icon: const Icon(Icons.assignment),
                 label: Text(context.l10n.viewApplicationStatus),
               ),
@@ -626,6 +622,19 @@ class _ApplyScreenState extends State<ApplyScreen> {
         ),
       ),
     );
+  }
+
+  /// Leaves the apply screen and opens the application (or the list when its id is unknown).
+  void _openApplication(BuildContext context, int? applicationId) {
+    final router = GoRouter.of(context);
+    final navigator = Navigator.of(context);
+    context.read<ApplyBloc>().add(const ApplyReset());
+    navigator.pop();
+    if (applicationId != null && applicationId > 0) {
+      ApplicationDetailsScreen.open(navigator, applicationId);
+    } else {
+      router.go(AppRouter.applicationsPath);
+    }
   }
 
   // --- Already Applied Screen ---
@@ -693,12 +702,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
             SizedBox(
               width: double.infinity,
               child: TextButton.icon(
-                onPressed: () {
-                  // TODO: Implement navigation to the user's application status/history screen
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(context.l10n.navigatingToStatus)),
-                  );
-                },
+                onPressed: () => _openApplication(context, application?.id),
                 icon: const Icon(Icons.assignment),
                 label: Text(context.l10n.viewApplicationStatus),
               ),

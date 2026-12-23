@@ -103,6 +103,9 @@ class JobDetails extends Equatable {
   /// Whether user has applied for this job
   final bool applied;
 
+  /// The person's application for this job (also set for a draft), when there is one
+  final int? applicationId;
+
   /// Whether user has saved this job
   final bool isSaved;
 
@@ -171,6 +174,7 @@ class JobDetails extends Equatable {
     required this.viewsCount,
     required this.clicksCount,
     required this.applied,
+    this.applicationId,
     this.isSaved = false,
     required this.currentStatus,
     required this.timeAgo,
@@ -219,6 +223,7 @@ class JobDetails extends Equatable {
     int? viewsCount,
     int? clicksCount,
     bool? applied,
+    int? applicationId,
     bool? isSaved,
     String? currentStatus,
     String? timeAgo,
@@ -265,6 +270,7 @@ class JobDetails extends Equatable {
       viewsCount: viewsCount ?? this.viewsCount,
       clicksCount: clicksCount ?? this.clicksCount,
       applied: applied ?? this.applied,
+      applicationId: applicationId ?? this.applicationId,
       isSaved: isSaved ?? this.isSaved,
       currentStatus: currentStatus ?? this.currentStatus,
       timeAgo: timeAgo ?? this.timeAgo,
@@ -314,6 +320,7 @@ class JobDetails extends Equatable {
         viewsCount,
         clicksCount,
         applied,
+        applicationId,
         isSaved,
         currentStatus,
         timeAgo,

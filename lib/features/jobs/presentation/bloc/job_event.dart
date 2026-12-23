@@ -38,3 +38,15 @@ class ToggleJobSavedEvent extends JobEvent {
   @override
   List<Object?> get props => [jobId, isSaved];
 }
+
+/// The person has just applied: the page shows "already applied" without reloading
+class JobAppliedEvent extends JobEvent {
+  /// The new application
+  final int applicationId;
+
+  /// Constructor
+  const JobAppliedEvent(this.applicationId);
+
+  @override
+  List<Object?> get props => [applicationId];
+}
