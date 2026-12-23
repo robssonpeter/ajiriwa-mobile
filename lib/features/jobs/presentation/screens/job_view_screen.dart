@@ -717,7 +717,9 @@ class JobViewScreen extends StatelessWidget {
       selectedCandidateId = applyState.selectedCandidateId;
     }
 
-    // Navigate to the Apply screen
+    // Navigate to the Apply screen; back on the job, fetch it again so a draft saved there
+    // turns Apply Now into Continue application
+    final jobBloc = context.read<JobBloc>();
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (context) => BlocProvider.value(
@@ -730,7 +732,9 @@ class JobViewScreen extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ).then((_) {
+      if (!jobBloc.isClosed) jobBloc.add(RefreshJobDetailsEvent(jobDetails.slug));
+    });
   }
 
   /// Show external URL application flow
@@ -963,7 +967,9 @@ class JobViewScreen extends StatelessWidget {
       selectedCandidateId = applyState.selectedCandidateId;
     }
 
-    // Navigate directly to the Apply screen without showing a dialog
+    // Navigate directly to the Apply screen without showing a dialog (see _showAjiriwaApplyFlow
+    // for the refresh on return)
+    final jobBloc = context.read<JobBloc>();
     Navigator.of(context).push(
       MaterialPageRoute(
         builder: (context) => BlocProvider.value(
@@ -976,7 +982,9 @@ class JobViewScreen extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ).then((_) {
+      if (!jobBloc.isClosed) jobBloc.add(RefreshJobDetailsEvent(jobDetails.slug));
+    });
   }
 
   /// Show success dialog after successful application

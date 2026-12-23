@@ -39,6 +39,19 @@ class ToggleJobSavedEvent extends JobEvent {
   List<Object?> get props => [jobId, isSaved];
 }
 
+/// Fetch the job again without showing the loading skeleton (back from the apply screen, where
+/// a draft may have been saved)
+class RefreshJobDetailsEvent extends JobEvent {
+  /// Job slug
+  final String slug;
+
+  /// Constructor
+  const RefreshJobDetailsEvent(this.slug);
+
+  @override
+  List<Object?> get props => [slug];
+}
+
 /// The person has just applied: the page shows "already applied" without reloading
 class JobAppliedEvent extends JobEvent {
   /// The new application
