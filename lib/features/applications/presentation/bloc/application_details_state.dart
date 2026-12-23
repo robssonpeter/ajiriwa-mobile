@@ -46,6 +46,16 @@ class ApplicationWithdrawing extends ApplicationDetailsState {
   const ApplicationWithdrawing();
 }
 
+/// The server would not withdraw the application (the employer has acted on it, or the request
+/// failed). The details stay on screen; only the message is new.
+class ApplicationWithdrawFailed extends ApplicationDetailsState {
+  final ApplicationDetails applicationDetails;
+  final String message;
+  const ApplicationWithdrawFailed({required this.applicationDetails, required this.message});
+  @override
+  List<Object?> get props => [applicationDetails, message];
+}
+
 /// Application withdrawn successfully
 class ApplicationWithdrawn extends ApplicationDetailsState {
   const ApplicationWithdrawn();

@@ -1080,7 +1080,7 @@
   "generatingTips": "Generating personalised tips...",
   "tipsIntro": "Get AI-powered tips, likely interview questions, and smart questions to ask the interviewer.",
   "generatePrepTips": "Generate Prep Tips",
-  "withdrawConfirm": "Are you sure you want to withdraw your application? This action cannot be undone.",
+  "withdrawConfirm": "Withdraw this application? It will be removed from your applications and cannot be undone. If the employer already got it by email, we cannot take that email back.",
   "withdraw": "Withdraw",
   "finishBeforeCloses": "Finish and submit before the job closes.",
   "jobClosedDraft": "This job has closed, so this draft can no longer be submitted.",

@@ -2267,7 +2267,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get withdrawConfirm =>
-      'Una uhakika unataka kuondoa ombi lako? Kitendo hiki hakiwezi kutenduliwa.';
+      'Kuondoa ombi hili? Litaondolewa kwenye maombi yako na huwezi kulirudisha. Kama mwajiri tayari amelipokea kwa barua pepe, hatuwezi kuirudisha barua pepe hiyo.';
 
   @override
   String get withdraw => 'Ondoa';
