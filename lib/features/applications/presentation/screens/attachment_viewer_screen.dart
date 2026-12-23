@@ -2,10 +2,10 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
-import 'package:pdfx/pdfx.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/l10n/locale_controller.dart';
+import '../../../../core/widgets/pdf_pages.dart';
 import '../../domain/utils/attachment_kind.dart';
 
 /// Downloads a file; [onProgress] gets 0..1 when the size is known.
@@ -148,7 +148,7 @@ class _AttachmentViewerScreenState extends State<AttachmentViewerScreen> {
     }
 
     if (widget.kind == AttachmentKind.pdf) {
-      return widget.pdfBuilder?.call(context, bytes) ?? _PdfPages(bytes: bytes, onBroken: () => setState(() => _failed = true));
+      return widget.pdfBuilder?.call(context, bytes) ?? PdfPages(bytes: bytes, onBroken: () => setState(() => _failed = true));
     }
 
     return InteractiveViewer(
@@ -167,55 +167,6 @@ class _AttachmentViewerScreenState extends State<AttachmentViewerScreen> {
           },
         ),
       ),
-    );
-  }
-}
-
-class _PdfPages extends StatefulWidget {
-  final Uint8List bytes;
-  final VoidCallback onBroken;
-
-  const _PdfPages({required this.bytes, required this.onBroken});
-
-  @override
-  State<_PdfPages> createState() => _PdfPagesState();
-}
-
-class _PdfPagesState extends State<_PdfPages> {
-  late final PdfControllerPinch _controller = PdfControllerPinch(document: PdfDocument.openData(widget.bytes));
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        PdfViewPinch(
-          controller: _controller,
-          onDocumentError: (_) => widget.onBroken(),
-          scrollDirection: Axis.vertical,
-        ),
-        Positioned(
-          bottom: 16,
-          right: 16,
-          child: PdfPageNumber(
-            controller: _controller,
-            builder: (context, state, page, pages) => pages == null || pages < 2
-                ? const SizedBox.shrink()
-                : DecoratedBox(
-                    decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(12)),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      child: Text('$page / $pages', style: const TextStyle(color: Colors.white, fontSize: 13)),
-                    ),
-                  ),
-          ),
-        ),
-      ],
     );
   }
 }

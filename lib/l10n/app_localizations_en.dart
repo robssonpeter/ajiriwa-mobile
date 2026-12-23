@@ -3306,4 +3306,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get coverLetterStageFixing =>
       'Correcting details we could not confirm';
+
+  @override
+  String get useAnotherCv => 'Use another CV';
+
+  @override
+  String cvPercentComplete(int percent) {
+    return '$percent% complete';
+  }
 }

@@ -3304,4 +3304,12 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get coverLetterStageFixing => 'Inarekebisha maelezo yasiyothibitishwa';
+
+  @override
+  String get useAnotherCv => 'Tumia CV nyingine';
+
+  @override
+  String cvPercentComplete(int percent) {
+    return 'Imekamilika $percent%';
+  }
 }
