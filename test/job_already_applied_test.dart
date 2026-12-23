@@ -1,4 +1,12 @@
+import 'package:ajiriwa/core/di/injection_container.dart' as di;
+import 'package:ajiriwa/core/error/failures.dart';
+import 'package:ajiriwa/features/applications/data/models/application_details_model.dart';
+import 'package:ajiriwa/features/applications/domain/entities/application_details.dart';
+import 'package:ajiriwa/features/applications/domain/repositories/application_repository.dart';
+import 'package:ajiriwa/features/applications/presentation/bloc/application_details_bloc.dart';
+import 'package:ajiriwa/features/applications/presentation/screens/application_details_screen.dart';
 import 'package:ajiriwa/features/jobs/data/models/job_details_model.dart';
+import 'package:dartz/dartz.dart';
 import 'package:ajiriwa/features/jobs/domain/entities/job_details.dart';
 import 'package:ajiriwa/features/jobs/presentation/bloc/bloc.dart';
 import 'package:ajiriwa/features/jobs/presentation/bloc/job_event.dart';
@@ -79,6 +87,27 @@ void main() {
     expect(find.text('View Application'), findsOneWidget);
     expect(find.text('Apply Now'), findsNothing);
   });
+
+  testWidgets('View Application opens that application, not a blank page', (tester) async {
+    tester.view.physicalSize = const Size(1170, 2532);
+    tester.view.devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final repo = _AppRepo();
+    await di.sl.reset();
+    addTearDown(di.sl.reset);
+    di.sl.registerFactory<ApplicationDetailsBloc>(() => ApplicationDetailsBloc(applicationRepository: repo));
+
+    await tester.pumpWidget(localizedApp(BlocProvider<ApplyBloc>(
+      create: (_) => _FakeApplyBloc(),
+      child: Scaffold(body: ApplyButton(jobDetails: _details(_job(isApplied: true, applicationId: 9952)))),
+    )));
+    await tester.tap(find.text('View Application'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ApplicationDetailsScreen), findsOneWidget);
+    expect(repo.opened, [9952]);
+    expect(find.text('Sales Officer'), findsOneWidget);
+  });
 }
 
 class _FakeApplyBloc extends Cubit<ApplyState> implements ApplyBloc {
@@ -86,4 +115,23 @@ class _FakeApplyBloc extends Cubit<ApplyState> implements ApplyBloc {
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _AppRepo implements ApplicationRepository {
+  final opened = <int>[];
+
+  @override
+  Future<Either<Failure, ApplicationDetails>> getApplicationDetails(int applicationId) async {
+    opened.add(applicationId);
+    return Right(ApplicationDetailsModel.fromJson({
+      'id': applicationId,
+      'job_id': 3,
+      'candidate_id': 1,
+      'status': 1,
+      'job': {'id': 3, 'title': 'Sales Officer', 'company': {'id': 2, 'name': 'Ajiriwa Network'}},
+    }));
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();
 }

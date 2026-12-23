@@ -36,6 +36,15 @@ class ApplicationDetailsScreen extends StatefulWidget {
     this.applicationId,
   }) : super(key: key);
 
+  /// Opens an application on top of the current page. Pages outside the bottom tabs (the job
+  /// page) cannot push the tab route /application/:id: it would land in the hidden tab
+  /// navigator and show a blank page. Completes with true when it was withdrawn.
+  static Future<bool?> open(NavigatorState navigator, int applicationId) {
+    return navigator.push<bool>(
+      MaterialPageRoute(builder: (_) => ApplicationDetailsScreen(applicationId: applicationId)),
+    );
+  }
+
   @override
   State<ApplicationDetailsScreen> createState() => _ApplicationDetailsScreenState();
 }

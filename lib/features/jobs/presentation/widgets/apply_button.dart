@@ -11,6 +11,7 @@ import '../../../../core/utils/deadline.dart';
 import '../../domain/entities/job_details.dart';
 import '../bloc/bloc.dart';
 import '../bloc/job_event.dart';
+import '../../../applications/presentation/screens/application_details_screen.dart';
 import '../../../../core/utils/app_logger.dart';
 
 /// Apply button widget
@@ -80,7 +81,7 @@ class ApplyButton extends StatelessWidget {
             onPressed: () async {
               if (applicationId == null) return context.go(AppRouter.applicationsPath);
               // true: the application was withdrawn there, so the job can be applied to again
-              final withdrawn = await context.push<bool>('/application/$applicationId');
+              final withdrawn = await ApplicationDetailsScreen.open(Navigator.of(context), applicationId);
               if (withdrawn == true && context.mounted) {
                 context.read<JobBloc>().add(LoadJobDetailsEvent(jobDetails.slug));
               }
