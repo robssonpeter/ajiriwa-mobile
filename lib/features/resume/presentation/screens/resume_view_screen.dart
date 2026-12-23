@@ -14,8 +14,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
-import 'package:url_launcher/url_launcher.dart';
 import 'cv_pdf_preview_screen.dart';
+import '../../data/cv_pdf_download.dart';
+import 'package:file_picker/file_picker.dart';
 
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/network/api_client.dart';
@@ -56,9 +57,8 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
   bool _screenHeld = false;
 
   // Polling for download
-  Timer? _downloadPollingTimer;
-  int _downloadTries = 0;
-  static const int _maxDownloadTries = 12;
+  /// Download in progress: the button shows a spinner.
+  bool _downloading = false;
 
   @override
   void initState() {
@@ -253,70 +253,54 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
     }
   }
 
-  /// Download the resume as a PDF
+  /// Downloads the CV's PDF inside the app (signed in) and offers to save it on the phone. Opening
+  /// the link in the browser landed on the website's sign-in page.
   Future<void> _downloadResume() async {
-    if (_isLoading) return;
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Row(
-          children: [
-            CircularProgressIndicator(
-              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-              strokeWidth: 2.0,
-            ),
-            SizedBox(width: 16),
-            Text(context.l10n.checkingResumeStatus),
-          ],
-        ),
-        duration: Duration(seconds: 2),
-      ),
-    );
-
+    if (_isLoading || _downloading) return;
+    setState(() => _downloading = true);
     try {
-      final hasConnectivity = await _checkConnectivity();
-      if (!hasConnectivity) {
-        _showErrorSnackBar(context.l10n.noInternetCheck);
-        return;
-      }
-
-      final apiClient = sl<ApiClient>();
-      final token = await apiClient.getToken();
-
-      if (token == null) {
-        _showErrorSnackBar(context.l10n.authTokenMissing);
-        return;
-      }
-
-      // 1. Check if PDF exists via /api/v1/my-resume
-      final response = await apiClient.get('/my-resume');
-
-      if (response != null && response['resume_pdf'] != null) {
-        final resumePdf = response['resume_pdf'];
-        final bool exists = resumePdf['exists'] ?? false;
-        final String? downloadUrl = resumePdf['download_url'];
-
-        // A CV the assistant wrote stays locked until a plan is bought.
-        if (resumePdf['can_download'] == false) {
-          if (mounted) {
-            ScaffoldMessenger.of(context).hideCurrentSnackBar();
-            showCvLockedDialog(context);
-          }
-          return;
-        }
-
-        if (exists && downloadUrl != null) {
-          // PDF is ready, trigger download
-          _triggerDownload(downloadUrl, token);
-        } else {
-          // PDF is not ready, start polling
-          _startDownloadPolling(token);
-        }
-      } else {
+      final api = sl<ApiClient>();
+      final info = await api.get('/my-resume');
+      final pdf = info is Map ? info['resume_pdf'] : null;
+      if (!mounted) return;
+      if (pdf is! Map) {
         _showErrorSnackBar(context.l10n.couldNotCheckStatus);
+        return;
+      }
+      // A CV the assistant wrote stays locked until a plan is bought.
+      if (pdf['can_download'] == false) {
+        showCvLockedDialog(context);
+        return;
+      }
+      final url = pdf['download_url']?.toString();
+      if (url == null || url.isEmpty) {
+        _showErrorSnackBar(context.l10n.couldNotStartDownload);
+        return;
+      }
+
+      final file = await fetchCvPdf(api, url);
+      if (!mounted) return;
+      if (file == null) {
+        _showErrorSnackBar(context.l10n.pdfTakingLong);
+        return;
+      }
+      final saved = await FilePicker.platform.saveFile(
+        dialogTitle: context.l10n.download,
+        fileName: file.name,
+        type: FileType.custom,
+        allowedExtensions: const ['pdf'],
+        bytes: file.bytes,
+      );
+      if (saved != null && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.cvSavedToPhone), backgroundColor: Colors.green),
+        );
       }
     } catch (e) {
-      _showErrorSnackBar('Error: ${e.toString()}');
+      debugPrint('CV download failed: $e');
+      if (mounted) _showErrorSnackBar(context.l10n.couldNotStartDownload);
+    } finally {
+      if (mounted) setState(() => _downloading = false);
     }
   }
 
@@ -328,89 +312,6 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         backgroundColor: Colors.red,
       ),
     );
-  }
-
-  void _startDownloadPolling(String token) {
-    _downloadTries = 0;
-    _downloadPollingTimer?.cancel();
-
-    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Row(
-          children: [
-            CircularProgressIndicator(
-              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-              strokeWidth: 2.0,
-            ),
-            SizedBox(width: 16),
-            Text(context.l10n.preparingPdf),
-          ],
-        ),
-        duration: Duration(minutes: 1),
-      ),
-    );
-
-    _downloadPollingTimer = Timer.periodic(const Duration(seconds: 5), (timer) async {
-      _downloadTries++;
-      if (_downloadTries >= _maxDownloadTries) {
-        _stopPolling();
-        _showErrorSnackBar(context.l10n.pdfTakingLong);
-        return;
-      }
-
-      try {
-        final apiClient = sl<ApiClient>();
-        final response = await apiClient.get('/my-resume');
-
-        if (response != null && response['resume_pdf'] != null) {
-          final resumePdf = response['resume_pdf'];
-          final bool exists = resumePdf['exists'] ?? false;
-          final String? downloadUrl = resumePdf['download_url'];
-
-          if (exists && downloadUrl != null) {
-            _stopPolling();
-            _triggerDownload(downloadUrl, token);
-          }
-        }
-      } catch (e) {
-        debugPrint('Polling error: $e');
-      }
-    });
-  }
-
-  void _stopPolling() {
-    _downloadPollingTimer?.cancel();
-    _downloadPollingTimer = null;
-    if (mounted) {
-      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    }
-  }
-
-  Future<void> _triggerDownload(String url, String token) async {
-    try {
-      final uri = Uri.parse(url);
-      final downloadUrl = uri.replace(
-        queryParameters: {
-          ...uri.queryParameters,
-          'token': token,
-        },
-      );
-
-      if (await canLaunchUrl(downloadUrl)) {
-        await launchUrl(downloadUrl, mode: LaunchMode.externalApplication);
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(context.l10n.downloadStarted),
-            backgroundColor: Colors.green,
-          ),
-        );
-      } else {
-        _showErrorSnackBar(context.l10n.couldNotStartDownload);
-      }
-    } catch (e) {
-      _showErrorSnackBar('Error starting download: ${e.toString()}');
-    }
   }
 
   void _fetchResumeHtml() {
@@ -620,8 +521,10 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
                 children: [
                   Expanded(
                     child: ElevatedButton.icon(
-                      onPressed: _downloadResume,
-                      icon: const Icon(Icons.download),
+                      onPressed: _downloading ? null : _downloadResume,
+                      icon: _downloading
+                          ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                          : const Icon(Icons.download),
                       label: Text(context.l10n.download),
                       style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 12)),
                     ),
@@ -730,6 +633,24 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         start = cut;
       }
       if (bounds.length < 2) return; // one page: shown as drawn
+
+      // Coloured blocks that run on past a page end (a sidebar, a coloured column) keep their colour
+      // down to the bottom of that sheet, as the PDF does; outer ones first so inner ones show.
+      var fills = [];
+      doc.querySelectorAll('*').forEach(function(e) {
+        var st = getComputedStyle(e);
+        var image = st.backgroundImage;
+        var color = st.backgroundColor;
+        var painted = (image && image !== 'none') || (color && color !== 'transparent' && color !== 'rgba(0, 0, 0, 0)');
+        if (!painted) return;
+        var r = e.getBoundingClientRect();
+        if (r.height <= 0 || r.width <= 0) return;
+        var depth = 0;
+        for (var a = e; a && a !== doc; a = a.parentElement) depth++;
+        fills.push({ top: y(r.top), bottom: y(r.bottom), left: (r.left - box.left) / scale,
+          width: r.width / scale, color: color, image: image, depth: depth });
+      });
+      fills.sort(function(a, b) { return a.depth - b.depth; });
       bounds.push(height);
 
       // One A4 sheet per PDF page, each showing exactly that page's part of the CV, on a dark desk.
@@ -759,6 +680,18 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         content.innerHTML = source;
         content.style.cssText = 'position:absolute;left:0;top:' + (-top) + 'px;width:794px';
         view.appendChild(content);
+        if (i + 2 < bounds.length) {
+          fills.forEach(function(f) {
+            if (f.top < bottom - 0.5 && f.bottom > bottom + 0.5) {
+              var fill = document.createElement('div');
+              fill.style.cssText = 'position:absolute;left:' + f.left + 'px;width:' + f.width + 'px;top:' +
+                (bottom - top) + 'px;height:' + (Math.max(pageHeight, bottom - top) - (bottom - top)) + 'px';
+              fill.style.backgroundColor = f.color;
+              if (f.image && f.image !== 'none') fill.style.backgroundImage = f.image;
+              sheet.appendChild(fill);
+            }
+          });
+        }
         sheet.appendChild(view);
         doc.appendChild(sheet);
       }
@@ -1150,7 +1083,6 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
 
   @override
   void dispose() {
-    _downloadPollingTimer?.cancel();
     _releaseScreen();
     super.dispose();
   }

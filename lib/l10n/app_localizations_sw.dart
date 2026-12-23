@@ -3320,4 +3320,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String cvPageLabel(int number) {
     return 'Ukurasa wa $number';
   }
+
+  @override
+  String get cvSavedToPhone => 'CV imehifadhiwa';
 }

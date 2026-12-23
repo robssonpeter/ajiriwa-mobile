@@ -1658,5 +1658,6 @@
   "@cvPercentComplete": {"placeholders": {"percent": {"type": "int"}}},
   "customizeCv": "Customize",
   "cvPageLabel": "Page {number}",
-  "@cvPageLabel": {"placeholders": {"number": {"type": "int"}}}
+  "@cvPageLabel": {"placeholders": {"number": {"type": "int"}}},
+  "cvSavedToPhone": "CV saved"
 }
