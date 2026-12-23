@@ -35,6 +35,11 @@ class AssessmentInvite extends Equatable {
   final bool? passed;
   final String? instructions;
 
+  /// Written answers still waiting for the employer: no percentage yet, only the multiple-choice result.
+  final bool pendingReview;
+  final int mcqCorrect;
+  final int mcqTotal;
+
   const AssessmentInvite({
     required this.token,
     required this.status,
@@ -52,6 +57,9 @@ class AssessmentInvite extends Equatable {
     required this.scorePercent,
     required this.passed,
     required this.instructions,
+    this.pendingReview = false,
+    this.mcqCorrect = 0,
+    this.mcqTotal = 0,
   });
 
   /// Can be started now (or carried on with): invited and not past its deadline.
@@ -87,11 +95,14 @@ class AssessmentInvite extends Equatable {
       scorePercent: whole('score_percent'),
       passed: json['passed'] is bool ? json['passed'] as bool : null,
       instructions: text('instructions'),
+      pendingReview: json['pending_review'] == true,
+      mcqCorrect: whole('mcq_correct') ?? 0,
+      mcqTotal: whole('mcq_total') ?? 0,
     );
   }
 
   @override
-  List<Object?> get props => [token, status, secondsRemaining, scorePercent, passed];
+  List<Object?> get props => [token, status, secondsRemaining, scorePercent, passed, pendingReview];
 }
 
 class AssessmentOption extends Equatable {
@@ -181,19 +192,34 @@ class AttemptResult extends Equatable {
   final int? scorePercent;
   final bool? passed;
 
+  /// Written answers wait for the employer: no percentage yet, only the multiple-choice result.
+  final bool pendingReview;
+  final int mcqCorrect;
+  final int mcqTotal;
+
   /// The server ended it (time ran out, or too many times away from the test).
   final bool endedByServer;
 
-  const AttemptResult({this.scorePercent, this.passed, this.endedByServer = false});
+  const AttemptResult({
+    this.scorePercent,
+    this.passed,
+    this.pendingReview = false,
+    this.mcqCorrect = 0,
+    this.mcqTotal = 0,
+    this.endedByServer = false,
+  });
 
   factory AttemptResult.fromJson(Map<String, dynamic> json) => AttemptResult(
         scorePercent: (json['score_percent'] as num?)?.toInt(),
         passed: json['passed'] is bool ? json['passed'] as bool : null,
+        pendingReview: json['pending_review'] == true,
+        mcqCorrect: (json['mcq_correct'] as num?)?.toInt() ?? 0,
+        mcqTotal: (json['mcq_total'] as num?)?.toInt() ?? 0,
         endedByServer: json['timeout'] == true || json['auto_submitted'] == true,
       );
 
   @override
-  List<Object?> get props => [scorePercent, passed, endedByServer];
+  List<Object?> get props => [scorePercent, passed, pendingReview, mcqCorrect, mcqTotal, endedByServer];
 }
 
 /// "12:05" or "1:02:09": time left, for the clock.

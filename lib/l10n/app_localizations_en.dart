@@ -3157,4 +3157,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get continueWithLinkedIn => 'Continue with LinkedIn';
+
+  @override
+  String assessmentMcqResult(int correct, int total) {
+    return 'Multiple choice: $correct of $total correct';
+  }
+
+  @override
+  String get assessmentAwaitingMarking =>
+      'Your written answers will be marked by the employer. Your final score will show here once they have.';
+
+  @override
+  String get assessmentBeingMarked => 'Being marked';
 }

@@ -168,7 +168,9 @@ class _InviteCard extends StatelessWidget {
                 children: [
                   _fact(context, Icons.timer_outlined, l10n.assessmentMinutes(invite.timeLimitMinutes)),
                   _fact(context, Icons.help_outline, l10n.assessmentQuestionsCount(invite.questionCount)),
-                  if (invite.status == AssessmentStatus.completed && invite.scorePercent != null)
+                  if (invite.status == AssessmentStatus.completed && invite.pendingReview)
+                    _fact(context, Icons.hourglass_top_outlined, l10n.assessmentBeingMarked)
+                  else if (invite.status == AssessmentStatus.completed && invite.scorePercent != null)
                     _fact(context, Icons.emoji_events_outlined, l10n.assessmentScore(invite.scorePercent!)),
                 ],
               ),

@@ -5725,6 +5725,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue with LinkedIn'**
   String get continueWithLinkedIn;
+
+  /// No description provided for @assessmentMcqResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiple choice: {correct} of {total} correct'**
+  String assessmentMcqResult(int correct, int total);
+
+  /// No description provided for @assessmentAwaitingMarking.
+  ///
+  /// In en, this message translates to:
+  /// **'Your written answers will be marked by the employer. Your final score will show here once they have.'**
+  String get assessmentAwaitingMarking;
+
+  /// No description provided for @assessmentBeingMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Being marked'**
+  String get assessmentBeingMarked;
 }
 
 class _AppLocalizationsDelegate

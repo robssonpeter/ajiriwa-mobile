@@ -3156,4 +3156,16 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get continueWithLinkedIn => 'Endelea na LinkedIn';
+
+  @override
+  String assessmentMcqResult(int correct, int total) {
+    return 'Maswali ya chaguo: $correct kati ya $total sahihi';
+  }
+
+  @override
+  String get assessmentAwaitingMarking =>
+      'Majibu yako yaliyoandikwa yatapimwa na mwajiri. Alama yako ya mwisho itaonekana hapa akishamaliza.';
+
+  @override
+  String get assessmentBeingMarked => 'Linapimwa';
 }
