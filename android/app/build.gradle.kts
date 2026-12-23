@@ -1,9 +1,20 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
     id("com.google.gms.google-services")
+}
+
+// The upload key. android/key.properties (never committed; see android/RELEASING.md) points at the
+// keystore and holds its passwords. Create both with android/create_upload_keystore.sh.
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+val hasReleaseKey = keystorePropertiesFile.exists()
+if (hasReleaseKey) {
+    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
 android {
@@ -32,12 +43,39 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (hasReleaseKey) {
+            create("release") {
+                keyAlias = keystoreProperties["keyAlias"] as String
+                keyPassword = keystoreProperties["keyPassword"] as String
+                storeFile = file(keystoreProperties["storeFile"] as String)
+                storePassword = keystoreProperties["storePassword"] as String
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Signed with the upload key. Without one the build is refused (see the check below)
+            // rather than quietly signed with the debug key, which Google Play and Google Sign-In
+            // would not accept.
+            signingConfig = if (hasReleaseKey) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
         }
+    }
+}
+
+// A release build needs the upload key. Debug builds do not.
+gradle.taskGraph.whenReady {
+    val buildsRelease = allTasks.any {
+        it.project.name == "app" &&
+            (it.name.startsWith("assemble") || it.name.startsWith("bundle") || it.name.startsWith("package")) &&
+            it.name.endsWith("Release")
+    }
+    if (buildsRelease && !hasReleaseKey) {
+        throw GradleException(
+            "No upload key: android/key.properties is missing, so a release build would be signed with " +
+                "the debug key. Run android/create_upload_keystore.sh once (see android/RELEASING.md)."
+        )
     }
 }
 
