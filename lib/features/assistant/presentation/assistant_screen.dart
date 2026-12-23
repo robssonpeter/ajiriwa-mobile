@@ -35,7 +35,8 @@ class AssistantScreen extends StatefulWidget {
       extra: AssistantScreenArgs(
         jobTitle == null
             ? screen
-            : AssistantScreenContext(path: screen.path, title: jobTitle, data: {...?screen.data, 'job_title': jobTitle}),
+            : AssistantScreenContext(
+                path: screen.path, title: jobTitle, data: {...?screen.data, 'job_title': jobTitle}),
         jobTitle: jobTitle,
       ),
     );
@@ -75,15 +76,32 @@ class _AssistantScreenState extends State<AssistantScreen> {
   void _send(String text) {
     if (text.trim().isEmpty) return;
     _input.clear();
+    _stickToBottom = true;
     _cubit.send(text, screen: widget.screen);
     _scrollToEnd();
   }
 
+  /// Keep the newest text in view while it arrives, unless the user scrolled up to read.
+  bool _stickToBottom = true;
+
+  bool _onScroll(ScrollNotification n) {
+    // Only the user's own scrolling decides; the chat's own jumps end at the bottom anyway.
+    if (n is ScrollEndNotification || (n is ScrollUpdateNotification && n.dragDetails != null)) {
+      _stickToBottom = n.metrics.maxScrollExtent - n.metrics.pixels < 80;
+    }
+    return false;
+  }
+
   void _scrollToEnd() {
+    if (!_stickToBottom) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scroll.hasClients) {
-        _scroll.animateTo(_scroll.position.maxScrollExtent,
-            duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+      if (!_scroll.hasClients || !_stickToBottom) return;
+      final end = _scroll.position.maxScrollExtent;
+      if (_cubit.state.busy) {
+        // Text arrives in many small pieces: jump, so animations don't queue up behind it.
+        _scroll.jumpTo(end);
+      } else {
+        _scroll.animateTo(end, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
       }
     });
   }
@@ -125,7 +143,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
     return BlocProvider.value(
       value: _cubit,
       child: BlocConsumer<AssistantCubit, AssistantState>(
-        listenWhen: (a, b) => a.entries.length != b.entries.length || a.entries.lastOrNull?.cards.length != b.entries.lastOrNull?.cards.length,
+        // Every change: new bubbles, text streaming in, cards, the status line and chips below.
         listener: (_, __) => _scrollToEnd(),
         builder: (context, state) {
           final last = state.entries.lastOrNull;
@@ -155,16 +173,19 @@ class _AssistantScreenState extends State<AssistantScreen> {
                   Expanded(
                     child: state.entries.isEmpty
                         ? _Welcome(jobTitle: widget.jobTitle, onPick: _send)
-                        : SelectionArea(
-                            child: ListView.builder(
-                              controller: _scroll,
-                              padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                              itemCount: state.entries.length,
-                              itemBuilder: (context, i) => _Bubble(
-                                entry: state.entries[i],
-                                actions: _actions,
-                                onFollow: _follow,
-                                onRate: (helpful) => _cubit.rate(i, helpful),
+                        : NotificationListener<ScrollNotification>(
+                            onNotification: _onScroll,
+                            child: SelectionArea(
+                              child: ListView.builder(
+                                controller: _scroll,
+                                padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                                itemCount: state.entries.length,
+                                itemBuilder: (context, i) => _Bubble(
+                                  entry: state.entries[i],
+                                  actions: _actions,
+                                  onFollow: _follow,
+                                  onRate: (helpful) => _cubit.rate(i, helpful),
+                                ),
                               ),
                             ),
                           ),
@@ -215,7 +236,12 @@ class _Welcome extends StatelessWidget {
     final name = auth is Authenticated ? auth.user.name.trim().split(' ').first : '';
     final starters = jobTitle != null
         ? [l10n.assistantStartFit, l10n.assistantStartJobSummary, l10n.assistantStartCoverLetter]
-        : [l10n.assistantStartFindJobs, l10n.assistantStartImproveCv, l10n.assistantStartApplications, l10n.assistantStartHowTo];
+        : [
+            l10n.assistantStartFindJobs,
+            l10n.assistantStartImproveCv,
+            l10n.assistantStartApplications,
+            l10n.assistantStartHowTo
+          ];
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 32, 24, 16),
@@ -336,7 +362,8 @@ class _Status extends StatelessWidget {
       child: Row(children: [
         const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)),
         const SizedBox(width: 10),
-        Expanded(child: Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant))),
+        Expanded(
+            child: Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant))),
       ]),
     );
   }
@@ -410,7 +437,8 @@ class _Composer extends StatelessWidget {
           ),
           const SizedBox(width: 6),
           busy
-              ? IconButton.filledTonal(tooltip: l10n.assistantStop, onPressed: onStop, icon: const Icon(Icons.stop_rounded))
+              ? IconButton.filledTonal(
+                  tooltip: l10n.assistantStop, onPressed: onStop, icon: const Icon(Icons.stop_rounded))
               : ValueListenableBuilder<TextEditingValue>(
                   valueListenable: controller,
                   builder: (_, value, __) => IconButton.filled(

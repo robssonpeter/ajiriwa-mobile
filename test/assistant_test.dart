@@ -291,6 +291,23 @@ void main() {
       expect(find.text('JOB accountant-at-crdb'), findsOneWidget);
     });
 
+    testWidgets('a long reply scrolls itself into view as it arrives', (tester) async {
+      final long = [for (var i = 0; i < 60; i++) 'Line $i of the answer.'].join('\n\n');
+      api.replies.add([
+        TextFrame('$long\n\n'),
+        const TextFrame('LAST LINE'),
+        DoneFrame(ReplyParts(text: '$long\n\nLAST LINE', followUp: const ['More'])),
+      ]);
+      await open(tester);
+      await tester.tap(find.text('Find jobs that fit my CV'));
+      await tester.pumpAndSettle();
+
+      final last = tester.getRect(find.text('LAST LINE'));
+      final list = tester.getRect(find.byType(ListView).first);
+      expect(last.bottom, lessThanOrEqualTo(list.bottom), reason: 'the end of the reply is on screen');
+      expect(last.top, greaterThanOrEqualTo(list.top));
+    });
+
     testWidgets('a feature that needs a plan offers the plans', (tester) async {
       api.replies.add([const CardFrame(UpgradeCard()), const DoneFrame(ReplyParts(text: ''))]);
       await open(tester);
