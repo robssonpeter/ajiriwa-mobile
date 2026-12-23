@@ -3279,4 +3279,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get coverLetterAlreadyUsed =>
       'You have already used the cover letter you bought for this job.';
+
+  @override
+  String coverLetterCheckClaims(String claims) {
+    return 'Check before sending. We could not confirm these from your profile: $claims. Edit or remove them if they are not true.';
+  }
 }

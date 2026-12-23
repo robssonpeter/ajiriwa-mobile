@@ -3278,4 +3278,9 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get coverLetterAlreadyUsed =>
       'Tayari umetumia barua ya maombi uliyonunua kwa kazi hii.';
+
+  @override
+  String coverLetterCheckClaims(String claims) {
+    return 'Hakiki kabla ya kutuma. Hatukuweza kuthibitisha haya kutoka kwenye wasifu wako: $claims. Yahariri au yaondoe kama si kweli.';
+  }
 }

@@ -1638,5 +1638,13 @@
   "coverLetterEmpty": "The letter didn't come through. Please try again.",
   "generateAnyway": "Write it anyway",
   "coverLetterWriteAgainInstructions": "Write the complete cover letter again from the start.",
-  "coverLetterAlreadyUsed": "You have already used the cover letter you bought for this job."
+  "coverLetterAlreadyUsed": "You have already used the cover letter you bought for this job.",
+  "coverLetterCheckClaims": "Check before sending. We could not confirm these from your profile: {claims}. Edit or remove them if they are not true.",
+  "@coverLetterCheckClaims": {
+    "placeholders": {
+      "claims": {
+        "type": "String"
+      }
+    }
+  }
 }

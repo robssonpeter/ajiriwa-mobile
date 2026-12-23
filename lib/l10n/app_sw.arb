@@ -1092,5 +1092,13 @@
   "coverLetterEmpty": "Barua haikupatikana. Tafadhali jaribu tena.",
   "generateAnyway": "Andika hata hivyo",
   "coverLetterWriteAgainInstructions": "Andika barua kamili ya maombi upya tangu mwanzo.",
-  "coverLetterAlreadyUsed": "Tayari umetumia barua ya maombi uliyonunua kwa kazi hii."
+  "coverLetterAlreadyUsed": "Tayari umetumia barua ya maombi uliyonunua kwa kazi hii.",
+  "coverLetterCheckClaims": "Hakiki kabla ya kutuma. Hatukuweza kuthibitisha haya kutoka kwenye wasifu wako: {claims}. Yahariri au yaondoe kama si kweli.",
+  "@coverLetterCheckClaims": {
+    "placeholders": {
+      "claims": {
+        "type": "String"
+      }
+    }
+  }
 }
