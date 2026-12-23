@@ -13,6 +13,10 @@ import '../bloc/bloc.dart';
 import '../bloc/job_event.dart';
 import '../../../applications/presentation/screens/application_details_screen.dart';
 import '../../../../core/utils/app_logger.dart';
+import '../../../auth/presentation/bloc/auth_bloc.dart';
+import '../../../auth/presentation/bloc/auth_event.dart';
+import '../../../auth/presentation/bloc/auth_state.dart';
+import '../../../auth/presentation/widgets/choose_cv_sheet.dart';
 
 /// Apply button widget
 class ApplyButton extends StatelessWidget {
@@ -192,9 +196,55 @@ class ApplyButton extends StatelessWidget {
               fontSize: 12,
             ),
           ),
+          // Another of the person's CVs may be complete: let them apply with that one instead
+          if (_otherProfiles(context) != null)
+            TextButton.icon(
+              onPressed: () => _useAnotherCv(context),
+              icon: const Icon(Icons.swap_horiz),
+              label: Text(context.l10n.useAnotherCv),
+            ),
         ],
       );
     }
+  }
+
+  /// The person's CV profiles when they have more than one, else null.
+  List<Map<String, dynamic>>? _otherProfiles(BuildContext context) {
+    final AuthState auth;
+    try {
+      auth = context.read<AuthBloc>().state;
+    } catch (_) {
+      return null; // no sign-in state above (guest browsing, tests)
+    }
+    final profiles = auth is Authenticated ? auth.user.candidates : null;
+    return profiles != null && profiles.length > 1 ? profiles : null;
+  }
+
+  /// Switches to the chosen CV and checks again whether it can apply, so a complete one turns the
+  /// button into Apply Now without leaving the job.
+  Future<void> _useAnotherCv(BuildContext context) async {
+    final authBloc = context.read<AuthBloc>();
+    final applyBloc = context.read<ApplyBloc>();
+    final auth = authBloc.state;
+    if (auth is! Authenticated) return;
+
+    final chosen = await showChooseCvSheet(
+      context,
+      profiles: auth.user.candidates ?? const [],
+      selectedId: auth.user.selectedCandidateId,
+    );
+    if (chosen == null) return;
+
+    authBloc.add(SwitchCandidateEvent(chosen));
+    // Requests name the profile the switch stores, so wait for it before checking again.
+    try {
+      await authBloc.stream
+          .firstWhere((s) => s is Authenticated || s is Unauthenticated)
+          .timeout(const Duration(seconds: 20));
+    } catch (_) {
+      return;
+    }
+    if (!applyBloc.isClosed) applyBloc.add(ApplyEligibilityRequested(jobDetails.id));
   }
 
   /// The CV is a locked assistant draft: applying needs a plan, as on the website.

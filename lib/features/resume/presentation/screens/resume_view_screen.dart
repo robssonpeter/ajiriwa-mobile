@@ -14,6 +14,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'cv_pdf_preview_screen.dart';
 
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/network/api_client.dart';
@@ -463,6 +464,20 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         appBar: AppBar(
           title: Text(widget.designMode ? context.l10n.cvaDesignTitle : context.l10n.myResume),
           actions: [
+            // The CV as pages of the PDF an employer receives, in the template shown here
+            IconButton(
+              icon: const Icon(Icons.picture_as_pdf_outlined),
+              tooltip: context.l10n.preview,
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  // Until the profile has loaded, the key is only the 'material' default: let the
+                  // server use the template saved on the profile
+                  builder: (_) => CvPdfPreviewScreen(
+                    template: context.read<ResumeBloc>().state is ResumeDataLoaded ? _currentTemplateKey : null,
+                  ),
+                ),
+              ),
+            ),
             IconButton(
               icon: const Icon(Icons.refresh),
               onPressed: _fetchResumeHtml,

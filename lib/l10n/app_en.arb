@@ -1652,5 +1652,8 @@
   "coverLetterStageDrafting": "Writing your first draft",
   "coverLetterStagePolishing": "Polishing the wording so it sounds like you",
   "coverLetterStageChecking": "Checking every claim against your profile",
-  "coverLetterStageFixing": "Correcting details we could not confirm"
+  "coverLetterStageFixing": "Correcting details we could not confirm",
+  "useAnotherCv": "Use another CV",
+  "cvPercentComplete": "{percent}% complete",
+  "@cvPercentComplete": {"placeholders": {"percent": {"type": "int"}}}
 }

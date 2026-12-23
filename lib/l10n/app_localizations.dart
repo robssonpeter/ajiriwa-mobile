@@ -5971,6 +5971,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Correcting details we could not confirm'**
   String get coverLetterStageFixing;
+
+  /// No description provided for @useAnotherCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Use another CV'**
+  String get useAnotherCv;
+
+  /// No description provided for @cvPercentComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% complete'**
+  String cvPercentComplete(int percent);
 }
 
 class _AppLocalizationsDelegate

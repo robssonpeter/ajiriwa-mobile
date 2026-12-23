@@ -21,8 +21,10 @@ import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../auth/presentation/bloc/auth_event.dart';
 import '../../../auth/presentation/bloc/auth_state.dart';
 import '../widgets/apply_cv_card.dart';
+import '../../../auth/presentation/widgets/choose_cv_sheet.dart';
 import '../../../applications/presentation/screens/application_details_screen.dart';
 import 'pre_apply_analysis_screen.dart';
+import '../../../resume/presentation/screens/cv_pdf_preview_screen.dart';
 
 /// Applications made in the app: the platform's own, and jobs taken by email (the platform sends
 /// the employer the email on the person's behalf).
@@ -1204,52 +1206,34 @@ class _ApplyScreenState extends State<ApplyScreen> {
     return ApplyCvCard(
       profileName: name.isEmpty ? context.l10n.yourCv : name,
       canChange: profiles.length > 1,
-      onPreview: () => context.pushNamed(AppRouter.resumeView),
+      // The CV page by page, as the PDF an employer receives
+      onPreview: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const CvPdfPreviewScreen()),
+      ),
       onChange: () => _changeProfile(context),
     );
   }
 
   /// Switching profile changes who is applying, so this screen closes and the user starts
   /// again from the job with the other CV.
-  void _changeProfile(BuildContext context) {
+  Future<void> _changeProfile(BuildContext context) async {
     final authState = context.read<AuthBloc>().state;
     if (authState is! Authenticated) return;
     final user = authState.user;
     final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
     final authBloc = context.read<AuthBloc>();
+    final switched = context.l10n.profileSwitched;
 
-    showModalBottomSheet<void>(
-      context: context,
-      builder: (sheetContext) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: EdgeInsets.all(16),
-              child: Text(context.l10n.applyWithWhichCv, style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            ),
-            for (final candidate in user.candidates ?? const <Map<String, dynamic>>[])
-              ListTile(
-                leading: const Icon(Icons.person_outline),
-                title: Text(candidate['label']?.toString() ?? 'CV #${candidate['id']}'),
-                subtitle: candidate['title'] != null ? Text(candidate['title'].toString()) : null,
-                trailing: candidate['id'] == user.selectedCandidateId ? const Icon(Icons.check_circle) : null,
-                onTap: () {
-                  Navigator.pop(sheetContext);
-                  if (candidate['id'] == user.selectedCandidateId) return;
-                  authBloc.add(SwitchCandidateEvent(candidate['id']));
-                  navigator.pop();
-                  messenger.showSnackBar(
-                    SnackBar(content: Text(context.l10n.profileSwitched)),
-                  );
-                },
-              ),
-            const SizedBox(height: 8),
-          ],
-        ),
-      ),
+    final chosen = await showChooseCvSheet(
+      context,
+      profiles: user.candidates ?? const [],
+      selectedId: user.selectedCandidateId,
     );
+    if (chosen == null) return;
+    authBloc.add(SwitchCandidateEvent(chosen));
+    navigator.pop();
+    messenger.showSnackBar(SnackBar(content: Text(switched)));
   }
 
   void _showValidationError(BuildContext context, String message) {
