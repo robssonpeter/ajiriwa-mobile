@@ -12,6 +12,7 @@ import 'dart:async';
 import 'dart:io';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
+import 'features/payments/data/store_billing.dart';
 import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
 
 import 'core/di/injection_container.dart' as di;
@@ -76,6 +77,11 @@ void main() {
     FailureText.languageCode = language.value.languageCode;
     language.addListener(() => FailureText.languageCode = language.value.languageCode);
     await di.sl<AppConfig>().load();
+    // Store payments: deliver any Google Play purchase that was paid but not yet confirmed
+    // (app closed mid-payment, no network). Also started on the first purchase.
+    if (di.sl<AppConfig>().paymentMode == PaymentMode.store) {
+      unawaited(di.sl<StoreBilling>().start());
+    }
 
     // Push notifications (no-op on platforms without Firebase config)
     await di.sl<PushService>().init(onOpenPath: AppRouter.router.go);

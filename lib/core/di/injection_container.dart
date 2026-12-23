@@ -21,6 +21,7 @@ import '../../features/notifications/domain/repositories/notification_repository
 import '../../features/notifications/presentation/bloc/notifications_bloc.dart';
 import '../../features/profile/data/notification_preferences_api.dart';
 import '../../features/payments/data/payments_api.dart';
+import '../../features/payments/data/store_billing.dart';
 import '../config/app_config.dart';
 import '../push/push_service.dart';
 import '../theme/theme_controller.dart';
@@ -292,6 +293,8 @@ Future<void> init() async {
   sl.registerLazySingleton(() => LocaleController());
   sl.registerLazySingleton(() => AppConfig(apiClient: sl()));
   sl.registerLazySingleton(() => PaymentsApi(apiClient: sl()));
+  // Google Play Billing for the "store" payment mode (one-off purchases)
+  sl.registerLazySingleton(() => StoreBilling(api: sl()));
   sl.registerLazySingleton(() => NotificationPreferencesApi(apiClient: sl()));
 
   // External

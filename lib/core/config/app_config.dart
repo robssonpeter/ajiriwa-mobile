@@ -19,7 +19,8 @@ enum PaymentMode {
   /// M-Pesa, card and balance payments inside the app.
   inApp,
 
-  /// Google Play / App Store billing. Not built yet, so it behaves as [hidden].
+  /// Google Play billing (one-off purchases). Store builds on Android only; elsewhere it behaves
+  /// as [hidden] (App Store billing is not built yet).
   store;
 
   static PaymentMode parse(Object? value) => switch (value) {
@@ -45,9 +46,18 @@ bool get isStoreBuild => _distribution != 'direct';
 /// Stores do not allow selling digital features through outside payment methods or linking out
 /// to buy them, so a store build never enables `web` or `inApp`, whatever the server says. A mode
 /// switched on after review would be worse than none.
-PaymentMode effectivePaymentMode(PaymentMode requested, {required bool storeBuild}) {
-  if (storeBuild) return PaymentMode.hidden;
-  return requested == PaymentMode.store ? PaymentMode.hidden : requested;
+///
+/// The store's own billing is the one way a store build may sell, and it needs the store: a
+/// direct install never uses it. [storeBillingSupported] is false where it is not built (iOS).
+PaymentMode effectivePaymentMode(
+  PaymentMode requested, {
+  required bool storeBuild,
+  bool storeBillingSupported = true,
+}) {
+  if (requested == PaymentMode.store) {
+    return storeBuild && storeBillingSupported ? PaymentMode.store : PaymentMode.hidden;
+  }
+  return storeBuild ? PaymentMode.hidden : requested;
 }
 
 /// Start-up settings from the server, remembered so the app has an answer before the network does.
@@ -58,16 +68,27 @@ class AppConfig extends ChangeNotifier {
   final ApiClient apiClient;
   final bool storeBuild;
 
+  /// Whether this platform has store billing built (Google Play only for now).
+  final bool storeBillingSupported;
+
   PaymentMode _requested = PaymentMode.hidden;
   String _webUrl = _defaultWebUrl;
+  Map<String, String> _storeProducts = const {};
 
-  AppConfig({required this.apiClient, bool? storeBuild}) : storeBuild = storeBuild ?? isStoreBuild;
+  AppConfig({required this.apiClient, bool? storeBuild, bool? storeBillingSupported})
+      : storeBuild = storeBuild ?? isStoreBuild,
+        storeBillingSupported = storeBillingSupported ?? (!kIsWeb && Platform.isAndroid);
 
   /// What the admin asked for.
   PaymentMode get requestedPaymentMode => _requested;
 
   /// What the app will do.
-  PaymentMode get paymentMode => effectivePaymentMode(_requested, storeBuild: storeBuild);
+  PaymentMode get paymentMode =>
+      effectivePaymentMode(_requested, storeBuild: storeBuild, storeBillingSupported: storeBillingSupported);
+
+  /// The store product sold for a feature (`cover_letter_assistance` -> `cover_letter_one_job`), or
+  /// null when the store does not sell it.
+  String? storeProductFor(String featureKey) => _storeProducts[featureKey];
 
   /// Where the website sells plans.
   String get webUrl => _webUrl;
@@ -76,6 +97,10 @@ class AppConfig extends ChangeNotifier {
     _requested = PaymentMode.parse(payments['mode']);
     final url = payments['web_url']?.toString();
     if (url != null && url.isNotEmpty) _webUrl = url;
+    final products = payments['store_products'];
+    _storeProducts = products is Map
+        ? {for (final e in products.entries) if (e.value != null) e.key.toString(): e.value.toString()}
+        : const {};
     notifyListeners();
   }
 

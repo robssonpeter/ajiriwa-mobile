@@ -29,16 +29,29 @@ void main() {
       expect(PaymentMode.parse('nonsense'), PaymentMode.hidden);
     });
 
-    test('store builds never sell, whatever the server says', () {
-      for (final mode in PaymentMode.values) {
-        expect(effectivePaymentMode(mode, storeBuild: true), PaymentMode.hidden);
+    test('store builds sell only through the store, whatever the server says', () {
+      for (final mode in [PaymentMode.hidden, PaymentMode.web, PaymentMode.inApp]) {
+        expect(effectivePaymentMode(mode, storeBuild: true), PaymentMode.hidden, reason: '$mode');
       }
+      expect(effectivePaymentMode(PaymentMode.store, storeBuild: true), PaymentMode.store);
     });
 
-    test('direct builds follow the server, except unbuilt store billing', () {
+    test('store billing needs a store build on a platform where it is built', () {
+      expect(effectivePaymentMode(PaymentMode.store, storeBuild: false), PaymentMode.hidden);
+      expect(effectivePaymentMode(PaymentMode.store, storeBuild: true, storeBillingSupported: false), PaymentMode.hidden);
+    });
+
+    test('direct builds follow the server for the other modes', () {
       expect(effectivePaymentMode(PaymentMode.web, storeBuild: false), PaymentMode.web);
       expect(effectivePaymentMode(PaymentMode.inApp, storeBuild: false), PaymentMode.inApp);
-      expect(effectivePaymentMode(PaymentMode.store, storeBuild: false), PaymentMode.hidden);
+    });
+
+    test('the store product per feature comes from the server', () {
+      final config = AppConfig(apiClient: _NoApi(), storeBuild: true, storeBillingSupported: true)
+        ..apply({'mode': 'store', 'store_products': {'cover_letter_assistance': 'cover_letter_one_job'}});
+      expect(config.paymentMode, PaymentMode.store);
+      expect(config.storeProductFor('cover_letter_assistance'), 'cover_letter_one_job');
+      expect(config.storeProductFor('allow_cv_optimizations'), isNull);
     });
 
     test('config parses the server answer', () {
