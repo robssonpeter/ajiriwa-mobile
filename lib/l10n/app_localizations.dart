@@ -5887,6 +5887,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You told the employer you can\'t attend'**
   String get interviewDeclinedNote;
+
+  /// No description provided for @coverLetterWriteOwnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still write your own cover letter in the box below.'**
+  String get coverLetterWriteOwnHint;
+
+  /// No description provided for @coverLetterWriteOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'Write my own'**
+  String get coverLetterWriteOwn;
+
+  /// No description provided for @featureNeedsUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'{feature} needs an upgrade'**
+  String featureNeedsUpgrade(String feature);
 }
 
 class _AppLocalizationsDelegate

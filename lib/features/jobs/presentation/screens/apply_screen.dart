@@ -180,6 +180,9 @@ class _ApplyScreenState extends State<ApplyScreen> {
       featureName: context.l10n.featureAiCoverLetters,
       jobId: locked.retry.jobId,
       onSeePlans: () => context.pushNamed(AppRouter.subscription),
+      // Where nothing is sold, this is not the end: the letter can be written by hand
+      fallbackHint: context.l10n.coverLetterWriteOwnHint,
+      fallbackLabel: context.l10n.coverLetterWriteOwn,
     );
     if (unlocked) bloc.add(locked.retry);
   }

@@ -46,6 +46,22 @@ reason Google Sign-In works in testing and fails in the store.
 
 Also publish the OAuth consent screen ("In production"), or only listed test users can sign in.
 
+## Which build is which (this decides whether people can pay in the app)
+
+The app asks the server how people may pay (`GET /api/v1/app-config`), but a **release build is a
+"store build" by default and never sells anything**: no prices, no purchase buttons, no links. Google
+Play and the App Store do not allow selling digital features by outside payment methods, so this is
+the safe default; a locked feature then only shows "isn't switched on for your account".
+
+| You are building | Command | Payments in the app |
+|---|---|---|
+| For Google Play (the bundle you upload) | `flutter build appbundle --release` | Never (store build) |
+| An APK you hand out yourself, to test M-Pesa/card payments or to install directly | `flutter build apk --release --dart-define=DISTRIBUTION=direct` | Whatever the server's payment mode says |
+| Debug builds from your machine | `flutter run` / `flutter build apk --debug` | Same as direct |
+
+If a phone shows "isn't switched on for your account" where it used to offer "pay once or get a plan",
+it has a store build: install a direct one.
+
 ## 4. Check a release build before uploading
 
 ```

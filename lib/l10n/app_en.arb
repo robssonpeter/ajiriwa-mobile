@@ -1624,5 +1624,15 @@
         "type": "String"
       }
     }
+  },
+  "coverLetterWriteOwnHint": "You can still write your own cover letter in the box below.",
+  "coverLetterWriteOwn": "Write my own",
+  "featureNeedsUpgrade": "{feature} needs an upgrade",
+  "@featureNeedsUpgrade": {
+    "placeholders": {
+      "feature": {
+        "type": "String"
+      }
+    }
   }
 }

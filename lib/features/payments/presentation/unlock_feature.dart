@@ -24,6 +24,10 @@ Future<bool> offerFeatureUnlock(
   required String featureName,
   int? jobId,
   required VoidCallback onSeePlans,
+  // What the person can still do when nothing is sold here (a store build, or payments switched off):
+  // shown on the sheet so it is not a dead end. [fallbackLabel] is the button that closes it.
+  String? fallbackHint,
+  String? fallbackLabel,
   PaymentsApi? api,
   AppConfig? config,
 }) async {
@@ -33,10 +37,10 @@ Future<bool> offerFeatureUnlock(
     case PaymentMode.hidden:
     case PaymentMode.store:
       // Nothing is sold in the app: say so plainly, with no price, button or link.
-      await _showInfo(context, featureName: featureName);
+      await _showInfo(context, featureName: featureName, fallbackHint: fallbackHint, fallbackLabel: fallbackLabel);
       return false;
     case PaymentMode.web:
-      await _showInfo(context, featureName: featureName, onUpgradeOnWeb: () => openWebUpgrade(context, config: appConfig));
+      await _showInfo(context, featureName: featureName, onUpgradeOnWeb: () => openWebUpgrade(context, config: appConfig), fallbackHint: fallbackHint);
       return false;
     case PaymentMode.inApp:
       break;
@@ -84,6 +88,8 @@ Future<void> _showInfo(
   BuildContext context, {
   required String featureName,
   VoidCallback? onUpgradeOnWeb,
+  String? fallbackHint,
+  String? fallbackLabel,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -113,6 +119,12 @@ Future<void> _showInfo(
                 textAlign: TextAlign.center,
                 style: Theme.of(ctx).textTheme.titleMedium,
               ),
+              if (fallbackHint != null) ...[
+                const SizedBox(height: 8),
+                Text(fallbackHint,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: scheme.onSurfaceVariant, height: 1.4)),
+              ],
               const SizedBox(height: 20),
               if (onUpgradeOnWeb != null) ...[
                 ElevatedButton(
@@ -125,7 +137,7 @@ Future<void> _showInfo(
                 const SizedBox(height: 10),
                 OutlinedButton(onPressed: () => Navigator.pop(ctx), child: Text(context.l10n.notNow)),
               ] else
-                ElevatedButton(onPressed: () => Navigator.pop(ctx), child: Text(context.l10n.ok)),
+                ElevatedButton(onPressed: () => Navigator.pop(ctx), child: Text(fallbackLabel ?? context.l10n.ok)),
             ],
           ),
         ),
@@ -145,7 +157,7 @@ class _UnlockOffer extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
 
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -164,7 +176,7 @@ class _UnlockOffer extends StatelessWidget {
             ),
             const SizedBox(height: 14),
             Text(
-              '$featureName needs an upgrade',
+              context.l10n.featureNeedsUpgrade(featureName),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.titleMedium,
             ),

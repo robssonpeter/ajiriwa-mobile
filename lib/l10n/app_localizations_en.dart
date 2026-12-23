@@ -3252,4 +3252,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get interviewDeclinedNote => 'You told the employer you can\'t attend';
+
+  @override
+  String get coverLetterWriteOwnHint =>
+      'You can still write your own cover letter in the box below.';
+
+  @override
+  String get coverLetterWriteOwn => 'Write my own';
+
+  @override
+  String featureNeedsUpgrade(String feature) {
+    return '$feature needs an upgrade';
+  }
 }
