@@ -20,6 +20,7 @@ Map<String, dynamic> scheduled({
   String title = 'Accountant',
   Map<String, dynamic>? prep,
   String? confirmed,
+  String? declined,
 }) =>
     {
       'id': id,
@@ -40,6 +41,7 @@ Map<String, dynamic> scheduled({
       'job_slug': 'accountant',
       'prep_tips': prep,
       'interview_confirmed_at': confirmed,
+      'interview_declined_at': declined,
     };
 
 Map<String, dynamic> pending({int applicationId = 20, bool selfReported = false}) => {
@@ -99,6 +101,15 @@ class FakeApi implements InterviewsApi {
     booked.add('$token:$slotIndex');
     // the server turns the invite into a scheduled interview
     offered = offered.where((i) => i.token != token).toList();
+  }
+
+  final declined = <String>[];
+  bool failDecline = false;
+
+  @override
+  Future<void> decline(int applicationId, {String? reason}) async {
+    if (failDecline) throw Exception('Could not reach the server.');
+    declined.add('$applicationId:${reason ?? ''}');
   }
 
   @override
@@ -373,7 +384,120 @@ void main() {
         expect(find.text('Choose a time'), findsNothing);
       });
 
+      group("I can't attend", () {
+      Future<void> openDecline(WidgetTester tester, Map<String, dynamic> item) async {
+        await open(tester, [item]);
+        await tester.ensureVisible(find.text("I can't attend"));
+        await tester.tap(find.text("I can't attend"));
+        await tester.pumpAndSettle();
+      }
+
+      testWidgets('is offered on an interview still ahead, and asks first, naming the employer', (tester) async {
+        await openDecline(tester, scheduled(date: ymd(soon)));
+
+        expect(find.text("Can't make this interview?"), findsOneWidget);
+        expect(find.textContaining('We will tell Acme Ltd'), findsOneWidget);
+        expect(api.declined, isEmpty, reason: 'nothing is sent until it is confirmed in the dialog');
+      });
+
+      testWidgets('cancelling the dialog sends nothing', (tester) async {
+        await openDecline(tester, scheduled(date: ymd(soon)));
+
+        await tester.tap(find.text('Cancel'));
+        await tester.pumpAndSettle();
+
+        expect(api.declined, isEmpty);
+        expect(find.text("You told the employer you can't attend"), findsNothing);
+      });
+
+      testWidgets('tells the employer, with the reason, and the card says so', (tester) async {
+        await openDecline(tester, scheduled(date: ymd(soon)));
+
+        await tester.enterText(find.byType(TextField), 'I have a clash that day');
+        await tester.tap(find.text('Tell the employer'));
+        await tester.pumpAndSettle();
+
+        expect(api.declined, ['10:I have a clash that day']);
+        expect(find.text("You told the employer you can't attend"), findsOneWidget);
+        expect(find.text('The employer has been told you can\'t attend.'), findsOneWidget);
+        expect(find.text("I can't attend"), findsNothing, reason: 'already said');
+      });
+
+      testWidgets('a reason is optional', (tester) async {
+        await openDecline(tester, scheduled(date: ymd(soon)));
+
+        await tester.tap(find.text('Tell the employer'));
+        await tester.pumpAndSettle();
+
+        expect(api.declined, ['10:']);
+      });
+
+      testWidgets('works after confirming: it cancels the confirmation', (tester) async {
+        await openDecline(tester, scheduled(date: ymd(soon), confirmed: '2026-12-20 09:00:00'));
+        expect(find.text("You've confirmed you'll attend"), findsOneWidget);
+
+        await tester.tap(find.text('Tell the employer'));
+        await tester.pumpAndSettle();
+
+        expect(find.text("You've confirmed you'll attend"), findsNothing);
+        expect(find.text("You told the employer you can't attend"), findsOneWidget);
+      });
+
+      testWidgets('confirming after all undoes it', (tester) async {
+        await openDecline(tester, scheduled(date: ymd(soon)));
+        await tester.tap(find.text('Tell the employer'));
+        await tester.pumpAndSettle();
+        expect(find.text("You told the employer you can't attend"), findsOneWidget);
+
+        await tester.tap(find.text("Confirm I'll attend"));
+        await tester.pumpAndSettle();
+
+        expect(find.text("You told the employer you can't attend"), findsNothing);
+        expect(find.text("You've confirmed you'll attend"), findsOneWidget);
+        expect(find.text("I can't attend"), findsOneWidget);
+      });
+
+      testWidgets('a failure keeps the card as it was and says why', (tester) async {
+        await open(tester, [scheduled(date: ymd(soon))]);
+        api.failDecline = true;
+        await tester.ensureVisible(find.text("I can't attend"));
+        await tester.tap(find.text("I can't attend"));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Tell the employer'));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Could not reach the server.'), findsOneWidget);
+        expect(find.text("You told the employer you can't attend"), findsNothing);
+        expect(find.text("I can't attend"), findsOneWidget, reason: 'it can be tried again');
+      });
+
+      testWidgets('an interview the server already knows is declined shows as declined', (tester) async {
+        await open(tester, [scheduled(date: ymd(soon), declined: '2026-12-21 10:00:00')]);
+
+        expect(find.text("You told the employer you can't attend"), findsOneWidget);
+        expect(find.text("I can't attend"), findsNothing);
+      });
+
+      testWidgets('is not offered for a past interview, or one with no date yet', (tester) async {
+        await open(tester, [scheduled(date: '2026-01-05'), pending()]);
+
+        expect(find.text("I can't attend"), findsNothing);
+      });
+
       testWidgets('speaks Swahili', (tester) async {
+        await open(tester, [scheduled(date: ymd(soon))], locale: const Locale('sw'));
+
+        expect(find.text('Siwezi kuhudhuria'), findsOneWidget);
+        await tester.ensureVisible(find.text('Siwezi kuhudhuria'));
+        await tester.tap(find.text('Siwezi kuhudhuria'));
+        await tester.pumpAndSettle();
+        expect(find.text('Huwezi kuhudhuria usaili huu?'), findsOneWidget);
+        expect(find.text('Mwambie mwajiri'), findsOneWidget);
+      });
+    });
+
+    testWidgets('speaks Swahili', (tester) async {
         api = FakeApi([])..offered = [invite()];
         di.sl.registerSingleton<InterviewsApi>(api);
         await tester.binding.setSurfaceSize(const Size(420, 1400));

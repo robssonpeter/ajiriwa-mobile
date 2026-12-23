@@ -3225,4 +3225,31 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errInviteBadSlot =>
       'That time is not available any more. Please choose another.';
+
+  @override
+  String get interviewCantAttend => 'I can\'t attend';
+
+  @override
+  String get interviewDeclineTitle => 'Can\'t make this interview?';
+
+  @override
+  String interviewDeclineMessage(String company) {
+    return 'We will tell $company that you cannot attend. You can add a reason if you like.';
+  }
+
+  @override
+  String get interviewTheEmployer => 'the employer';
+
+  @override
+  String get interviewDeclineReasonLabel => 'Reason (optional)';
+
+  @override
+  String get interviewDeclineConfirm => 'Tell the employer';
+
+  @override
+  String get interviewDeclineSent =>
+      'The employer has been told you can\'t attend.';
+
+  @override
+  String get interviewDeclinedNote => 'You told the employer you can\'t attend';
 }

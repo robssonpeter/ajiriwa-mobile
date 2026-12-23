@@ -1063,5 +1063,20 @@
         "type": "String"
       }
     }
+  },
+  "interviewCantAttend": "Siwezi kuhudhuria",
+  "interviewDeclineTitle": "Huwezi kuhudhuria usaili huu?",
+  "interviewDeclineMessage": "Tutawaambia {company} kwamba huwezi kuhudhuria. Unaweza kuongeza sababu ukipenda.",
+  "interviewTheEmployer": "mwajiri",
+  "interviewDeclineReasonLabel": "Sababu (si lazima)",
+  "interviewDeclineConfirm": "Mwambie mwajiri",
+  "interviewDeclineSent": "Mwajiri ameambiwa kwamba huwezi kuhudhuria.",
+  "interviewDeclinedNote": "Umemwambia mwajiri kwamba huwezi kuhudhuria",
+  "@interviewDeclineMessage": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -1,3 +1,4 @@
+import 'decline_interview_dialog.dart';
 import 'interview_invite_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -267,7 +268,19 @@ class InterviewCard extends StatelessWidget {
                       : l10n.interviewDetailsPending,
                   style: muted),
             ],
-            if (interview.confirmed) ...[
+            if (interview.declined) ...[
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Icon(Icons.event_busy_outlined, size: 16, color: scheme.error),
+                  const SizedBox(width: 6),
+                  Expanded(
+                    child: Text(l10n.interviewDeclinedNote,
+                        style: TextStyle(color: scheme.error, fontSize: 13, fontWeight: FontWeight.w600)),
+                  ),
+                ],
+              ),
+            ] else if (interview.confirmed) ...[
               const SizedBox(height: 10),
               Row(
                 children: [
@@ -307,6 +320,19 @@ class InterviewCard extends StatelessWidget {
                     child: Text(confirming
                         ? l10n.interviewConfirming
                         : l10n.interviewConfirmAttend),
+                  ),
+                // Open to anyone with an interview still ahead, confirmed or not: it is also how to cancel
+                if (!isPast && !interview.declined && interview.source != InterviewSource.pendingDetails)
+                  OutlinedButton(
+                    onPressed: state.declining.contains(interview.applicationId)
+                        ? null
+                        : () => showDeclineInterview(context, interview),
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size(0, 44),
+                      foregroundColor: scheme.error,
+                      side: BorderSide(color: scheme.error.withOpacity(0.6)),
+                    ),
+                    child: Text(l10n.interviewCantAttend),
                   ),
                 if (!isPast && interview.meetingLink != null)
                   OutlinedButton.icon(

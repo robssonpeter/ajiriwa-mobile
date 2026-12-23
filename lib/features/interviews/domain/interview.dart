@@ -74,6 +74,9 @@ class Interview extends Equatable {
   final int applicationId;
   final String? jobSlug;
   final DateTime? confirmedAt;
+
+  /// When the candidate told the employer they cannot attend, if they did.
+  final DateTime? declinedAt;
   final bool selfReported;
   final InterviewPrep? prep;
 
@@ -95,17 +98,27 @@ class Interview extends Equatable {
     required this.applicationId,
     required this.jobSlug,
     required this.confirmedAt,
+    this.declinedAt,
     required this.selfReported,
     required this.prep,
   });
 
   bool get confirmed => confirmedAt != null;
+  bool get declined => declinedAt != null;
 
   /// Preparation tips can be generated for interviews scheduled on Ajiriwa.
   bool get canPrepare =>
       source == InterviewSource.scheduled && int.tryParse(id) != null;
 
-  Interview copyWith({DateTime? confirmedAt, InterviewPrep? prep}) => Interview(
+  /// Confirming and declining undo each other, as they do on the server.
+  Interview copyWith({
+    DateTime? confirmedAt,
+    DateTime? declinedAt,
+    bool clearConfirmed = false,
+    bool clearDeclined = false,
+    InterviewPrep? prep,
+  }) =>
+      Interview(
         id: id,
         source: source,
         startsAt: startsAt,
@@ -122,7 +135,8 @@ class Interview extends Equatable {
         companyLogo: companyLogo,
         applicationId: applicationId,
         jobSlug: jobSlug,
-        confirmedAt: confirmedAt ?? this.confirmedAt,
+        confirmedAt: clearConfirmed ? null : (confirmedAt ?? this.confirmedAt),
+        declinedAt: clearDeclined ? null : (declinedAt ?? this.declinedAt),
         selfReported: selfReported,
         prep: prep ?? this.prep,
       );
@@ -169,13 +183,14 @@ class Interview extends Equatable {
       applicationId: (json['application_id'] as num?)?.toInt() ?? 0,
       jobSlug: text('job_slug'),
       confirmedAt: DateTime.tryParse(text('interview_confirmed_at') ?? ''),
+      declinedAt: DateTime.tryParse(text('interview_declined_at') ?? ''),
       selfReported: json['self_reported'] == true,
       prep: prep == null || prep.isEmpty ? null : prep,
     );
   }
 
   @override
-  List<Object?> get props => [id, source, startsAt, confirmedAt, prep, done];
+  List<Object?> get props => [id, source, startsAt, confirmedAt, declinedAt, prep, done];
 }
 
 /// The interviews in the groups the screen shows them in.

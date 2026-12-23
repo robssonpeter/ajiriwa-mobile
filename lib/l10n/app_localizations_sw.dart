@@ -3224,4 +3224,32 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get errInviteBadSlot =>
       'Wakati huo haupatikani tena. Tafadhali chagua mwingine.';
+
+  @override
+  String get interviewCantAttend => 'Siwezi kuhudhuria';
+
+  @override
+  String get interviewDeclineTitle => 'Huwezi kuhudhuria usaili huu?';
+
+  @override
+  String interviewDeclineMessage(String company) {
+    return 'Tutawaambia $company kwamba huwezi kuhudhuria. Unaweza kuongeza sababu ukipenda.';
+  }
+
+  @override
+  String get interviewTheEmployer => 'mwajiri';
+
+  @override
+  String get interviewDeclineReasonLabel => 'Sababu (si lazima)';
+
+  @override
+  String get interviewDeclineConfirm => 'Mwambie mwajiri';
+
+  @override
+  String get interviewDeclineSent =>
+      'Mwajiri ameambiwa kwamba huwezi kuhudhuria.';
+
+  @override
+  String get interviewDeclinedNote =>
+      'Umemwambia mwajiri kwamba huwezi kuhudhuria';
 }
