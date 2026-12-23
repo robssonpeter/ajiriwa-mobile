@@ -1013,5 +1013,18 @@
   "fromLabel": "Kutoka kwa {name}",
   "errSocialSignIn": "Hatukuweza kukuingiza kwa akaunti hiyo. Tafadhali jaribu tena.",
   "errSocialCancelled": "Umeghairi kuingia.",
-  "continueWithLinkedIn": "Endelea na LinkedIn"
+  "continueWithLinkedIn": "Endelea na LinkedIn",
+  "assessmentMcqResult": "Maswali ya chaguo: {correct} kati ya {total} sahihi",
+  "assessmentAwaitingMarking": "Majibu yako yaliyoandikwa yatapimwa na mwajiri. Alama yako ya mwisho itaonekana hapa akishamaliza.",
+  "assessmentBeingMarked": "Linapimwa",
+  "@assessmentMcqResult": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

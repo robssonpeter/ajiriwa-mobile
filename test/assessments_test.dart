@@ -69,6 +69,7 @@ class FakeApi implements AssessmentsApi {
   bool failStart = false;
   bool endedByViolations = false;
   AttemptResult? savedReturnsResult;
+  AttemptResult submitResult = const AttemptResult(scorePercent: 80, passed: true);
   int submits = 0;
   int leaves = 0;
 
@@ -95,7 +96,7 @@ class FakeApi implements AssessmentsApi {
   Future<AttemptResult> submit(String token) async {
     submits++;
     if (failSubmit) throw Exception('offline');
-    return const AttemptResult(scorePercent: 80, passed: true);
+    return submitResult;
   }
 
   @override
@@ -124,6 +125,53 @@ void main() {
 
     test('one in progress can always be carried on', () {
       expect(invite(inviteJson(status: 'in_progress', expires: '2020-01-01T00:00:00')).canTake(), isTrue);
+    });
+  });
+
+  group('written answers waiting for the employer', () {
+    test('the server holds the percentage back and gives the multiple-choice result', () {
+      final result = AttemptResult.fromJson({
+        'completed': true,
+        'pending_review': true,
+        'score_percent': null,
+        'passed': null,
+        'mcq_correct': 7,
+        'mcq_total': 7,
+      });
+
+      expect(result.pendingReview, isTrue);
+      expect(result.scorePercent, isNull);
+      expect(result.passed, isNull);
+      expect((result.mcqCorrect, result.mcqTotal), (7, 7));
+    });
+
+    test('a fully marked result carries its percentage as before', () {
+      final result = AttemptResult.fromJson({'completed': true, 'pending_review': false, 'score_percent': 80, 'passed': true, 'mcq_correct': 4, 'mcq_total': 5});
+
+      expect(result.pendingReview, isFalse);
+      expect(result.scorePercent, 80);
+      expect(result.passed, isTrue);
+    });
+
+    test('an older server that sends none of the new fields is read as before', () {
+      final result = AttemptResult.fromJson({'completed': true, 'score_percent': 50, 'passed': false});
+
+      expect(result.pendingReview, isFalse);
+      expect(result.mcqTotal, 0);
+      expect(result.scorePercent, 50);
+    });
+
+    test('the invitation list carries the same fields', () {
+      final invite = AssessmentInvite.fromJson({
+        ...inviteJson(status: 'completed'),
+        'pending_review': true,
+        'mcq_correct': 3,
+        'mcq_total': 5,
+      });
+
+      expect(invite.pendingReview, isTrue);
+      expect(invite.scorePercent, isNull);
+      expect((invite.mcqCorrect, invite.mcqTotal), (3, 5));
     });
   });
 
@@ -373,6 +421,36 @@ void main() {
       expect(find.text('Assessment submitted'), findsOneWidget);
       expect(find.text('Your score: 80%'), findsOneWidget);
       expect(find.text('You passed'), findsOneWidget);
+    });
+
+    testWidgets('while written answers wait for the employer there is no percentage, only the multiple-choice result', (tester) async {
+      api.submitResult = const AttemptResult(pendingReview: true, mcqCorrect: 7, mcqTotal: 7);
+      await pump(tester, const AssessmentTakeScreen(token: 't1'));
+      await tester.tap(find.text('Start assessment'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Four'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Submit'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Submit')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Multiple choice: 7 of 7 correct'), findsOneWidget);
+      expect(find.textContaining('marked by the employer'), findsOneWidget);
+      expect(find.textContaining('Your score'), findsNothing);
+      expect(find.text('You passed'), findsNothing);
+    });
+
+    testWidgets('the list says a submitted test is being marked instead of showing a percentage', (tester) async {
+      api.invites = [
+        AssessmentInvite.fromJson({...inviteJson(token: 'b', status: 'completed'), 'pending_review': true, 'mcq_correct': 7, 'mcq_total': 7}),
+      ];
+      await pump(tester, const AssessmentsScreen());
+
+      expect(find.text('Being marked'), findsOneWidget);
+      expect(find.textContaining('Your score'), findsNothing);
     });
 
     testWidgets('the instructions are in Swahili', (tester) async {

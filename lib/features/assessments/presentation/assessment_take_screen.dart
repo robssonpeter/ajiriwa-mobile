@@ -456,8 +456,19 @@ class _Done extends StatelessWidget {
               Text(l10n.assessmentSubmittedTitle, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 8),
               Text(message, textAlign: TextAlign.center, style: TextStyle(color: scheme.onSurfaceVariant)),
-              if (percent != null) ...[
+              // Multiple choice is marked at once; written answers wait for the employer, and until
+              // then a percentage would count them as zero.
+              if (result != null && result.mcqTotal > 0) ...[
                 const SizedBox(height: 20),
+                Text(l10n.assessmentMcqResult(result.mcqCorrect, result.mcqTotal),
+                    textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+              ],
+              if (result != null && result.pendingReview) ...[
+                const SizedBox(height: 12),
+                Text(l10n.assessmentAwaitingMarking,
+                    textAlign: TextAlign.center, style: TextStyle(color: scheme.onSurfaceVariant, height: 1.4)),
+              ] else if (percent != null) ...[
+                const SizedBox(height: 12),
                 Text(l10n.assessmentScore(percent), textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
                 if (result?.passed != null)
                   Text(result!.passed! ? l10n.assessmentPassed : l10n.assessmentNotPassed,

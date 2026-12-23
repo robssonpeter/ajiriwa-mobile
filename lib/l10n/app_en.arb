@@ -1559,5 +1559,18 @@
   },
   "errSocialSignIn": "We couldn't sign you in with that account. Please try again.",
   "errSocialCancelled": "Sign-in was cancelled.",
-  "continueWithLinkedIn": "Continue with LinkedIn"
+  "continueWithLinkedIn": "Continue with LinkedIn",
+  "assessmentMcqResult": "Multiple choice: {correct} of {total} correct",
+  "assessmentAwaitingMarking": "Your written answers will be marked by the employer. Your final score will show here once they have.",
+  "assessmentBeingMarked": "Being marked",
+  "@assessmentMcqResult": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }
