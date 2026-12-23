@@ -23,6 +23,10 @@ import '../../../auth/presentation/bloc/auth_state.dart';
 import '../widgets/apply_cv_card.dart';
 import 'pre_apply_analysis_screen.dart';
 
+/// Applications made in the app: the platform's own, and jobs taken by email (the platform sends
+/// the employer the email on the person's behalf).
+bool appliesInApp(String applicationMethod) => applicationMethod == 'ajiriwa' || applicationMethod == 'email';
+
 /// Apply screen - allows users to apply for a job
 class ApplyScreen extends StatefulWidget {
   /// Job slug
@@ -1145,7 +1149,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
     }
 
     // The server requires a cover letter; certificates are optional.
-    if (widget.applicationMethod == 'ajiriwa' && (_editorKey.currentState?.getPlainText() ?? '').isEmpty) {
+    if (appliesInApp(widget.applicationMethod) && (_editorKey.currentState?.getPlainText() ?? '').isEmpty) {
       _showValidationError(context, context.l10n.pleaseWriteCoverLetter);
       return;
     }
@@ -1166,7 +1170,10 @@ class _ApplyScreenState extends State<ApplyScreen> {
           )['id'] as int?;
 
     // --- Submission Event ---
-    if (widget.applicationMethod == 'ajiriwa') {
+    // A job taken by email is applied to the same way: the platform sends the employer the email
+    // itself. (This used to record an "apply intent" with mode 'email', which the server rejects as
+    // an invalid mode, so the application was never sent.)
+    if (appliesInApp(widget.applicationMethod)) {
       context.read<ApplyBloc>().add(
         ApplySubmitted(
           jobId: _jobDetails?.id ?? 0,
@@ -1174,18 +1181,6 @@ class _ApplyScreenState extends State<ApplyScreen> {
           resumeId: resumeId,
           coverLetter: _editorKey.currentState?.getHtml() ?? '',
           attachments: attachments,
-          candidateId: widget.candidateId,
-        ),
-      );
-    } else if (widget.applicationMethod == 'email') {
-      final certificateNames = _selectedCertificates.map((c) => c['name']).join(', ');
-      final notes = 'Cover Letter: ${_editorKey.currentState?.getPlainText() ?? ''}\n\nAttached Certificates: $certificateNames';
-
-      context.read<ApplyBloc>().add(
-        ApplyExternalIntentRecorded(
-          jobId: _jobDetails?.id ?? 0,
-          mode: 'email',
-          notes: notes,
           candidateId: widget.candidateId,
         ),
       );
