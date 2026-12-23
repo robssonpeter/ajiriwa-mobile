@@ -3314,4 +3314,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String cvPercentComplete(int percent) {
     return '$percent% complete';
   }
+
+  @override
+  String get customizeCv => 'Customize';
 }

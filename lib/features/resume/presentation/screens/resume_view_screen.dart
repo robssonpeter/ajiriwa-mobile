@@ -617,13 +617,47 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
                     ),
                   ),
                   const SizedBox(width: 12),
-                  Expanded(child: themeButton),
-                  const SizedBox(width: 12),
-                  Expanded(child: colourButton),
+                  // Three buttons did not fit: theme and colour share one, which asks which
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: _showCustomizeSheet,
+                      icon: const Icon(Icons.tune),
+                      label: Text(context.l10n.customizeCv),
+                      style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 12)),
+                    ),
+                  ),
                 ],
               ),
       ),
     );
+  }
+
+  /// Customize: change the template or the colours.
+  Future<void> _showCustomizeSheet() async {
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.dashboard_customize_outlined),
+              title: Text(context.l10n.changeTheme),
+              onTap: () => Navigator.pop(sheetContext, 'theme'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.color_lens),
+              title: Text(context.l10n.cvColour),
+              onTap: () => Navigator.pop(sheetContext, 'colour'),
+            ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
+    );
+    if (!mounted) return;
+    if (choice == 'theme') _showThemeSelectionDialog();
+    if (choice == 'colour') _showColorSheet();
   }
 
   /// Picks a template. One the person owns (or that is free) is saved as the CV's template, so the

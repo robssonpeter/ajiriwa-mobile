@@ -5983,6 +5983,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{percent}% complete'**
   String cvPercentComplete(int percent);
+
+  /// No description provided for @customizeCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize'**
+  String get customizeCv;
 }
 
 class _AppLocalizationsDelegate

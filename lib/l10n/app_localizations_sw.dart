@@ -3312,4 +3312,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String cvPercentComplete(int percent) {
     return 'Imekamilika $percent%';
   }
+
+  @override
+  String get customizeCv => 'Boresha mwonekano';
 }
