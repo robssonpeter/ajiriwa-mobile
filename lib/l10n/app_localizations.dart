@@ -4145,7 +4145,7 @@ abstract class AppLocalizations {
   /// No description provided for @withdrawConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to withdraw your application? This action cannot be undone.'**
+  /// **'Withdraw this application? It will be removed from your applications and cannot be undone. If the employer already got it by email, we cannot take that email back.'**
   String get withdrawConfirm;
 
   /// No description provided for @withdraw.

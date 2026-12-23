@@ -39,12 +39,22 @@ class ApplicationDetailsBloc extends Bloc<ApplicationDetailsEvent, ApplicationDe
     WithdrawApplicationEvent event,
     Emitter<ApplicationDetailsState> emit,
   ) async {
+    final current = state;
+    ApplicationDetails? details;
+    if (current is ApplicationDetailsLoaded) details = current.applicationDetails;
+    if (current is InterviewPrepLoaded) details = current.applicationDetails;
+    if (current is InterviewPrepError) details = current.applicationDetails;
+    if (current is ApplicationWithdrawFailed) details = current.applicationDetails;
+
     emit(const ApplicationWithdrawing());
 
     final result = await applicationRepository.withdrawApplication(event.applicationId);
 
     result.fold(
-      (failure) => emit(ApplicationDetailsError(failure.message)),
+      // Keep the application on screen when it can be shown: the person only needs the reason.
+      (failure) => emit(details == null
+          ? ApplicationDetailsError(failure.message)
+          : ApplicationWithdrawFailed(applicationDetails: details, message: failure.message)),
       (_) => emit(const ApplicationWithdrawn()),
     );
   }

@@ -219,10 +219,15 @@ class ApplicationsScreen extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: () => context.pushNamed(
-          AppRouter.applicationView,
-          pathParameters: {'id': application.applicationId.toString()},
-        ),
+        onTap: () async {
+          final bloc = context.read<ApplicationsBloc>();
+          final withdrawn = await context.pushNamed<bool>(
+            AppRouter.applicationView,
+            pathParameters: {'id': application.applicationId.toString()},
+          );
+          // A withdrawn application is gone from the server: drop it from the list too
+          if (withdrawn == true) bloc.add(const LoadApplicationsEvent());
+        },
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Row(

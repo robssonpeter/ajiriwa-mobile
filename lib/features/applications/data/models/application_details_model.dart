@@ -40,6 +40,7 @@ class ApplicationDetailsModel extends ApplicationDetails {
     required super.logs,
     super.schedule,
     super.replies,
+    super.canWithdraw,
   });
 
   /// Create a model from JSON
@@ -82,6 +83,7 @@ class ApplicationDetailsModel extends ApplicationDetails {
           .toList(),
       logs: json['logs'] as List<dynamic>? ?? [],
       schedule: json['schedule'],
+      canWithdraw: _b(json['can_withdraw']),
       replies: (json['replies'] as List<dynamic>? ?? const [])
           .map((reply) {
             try {

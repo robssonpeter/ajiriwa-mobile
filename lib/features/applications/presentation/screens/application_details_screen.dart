@@ -65,7 +65,12 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                 backgroundColor: Colors.green,
               ),
             );
-            Navigator.of(context).pop();
+            // true tells the list to drop it
+            Navigator.of(context).pop(true);
+          } else if (state is ApplicationWithdrawFailed) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text(state.message), backgroundColor: Colors.red),
+            );
           } else if (state is ApplicationDetailsError) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
@@ -126,6 +131,8 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
     } else if (state is InterviewPrepLoaded) {
       return _buildBody(context, state.applicationDetails);
     } else if (state is InterviewPrepError) {
+      return _buildBody(context, state.applicationDetails);
+    } else if (state is ApplicationWithdrawFailed) {
       return _buildBody(context, state.applicationDetails);
     }
 
@@ -366,42 +373,23 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
           // No employer notes in the API response
           const SizedBox(height: 24),
 
-          // Withdraw button (only for Ajiriwa applications)
-          if (applicationDetails.job.applied)
+          // Withdraw: only while the employer has not acted on the application (the server says so)
+          if (applicationDetails.canWithdraw)
             SizedBox(
               width: double.infinity,
-              height: 56.0,
-              child: ElevatedButton(
+              height: 52.0,
+              child: OutlinedButton(
                 onPressed: state is ApplicationWithdrawing
                     ? null
                     : () => _showWithdrawConfirmation(context, applicationDetails.id),
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16.0),
-                  backgroundColor: Colors.red,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Colors.red,
+                  side: const BorderSide(color: Colors.red),
                 ),
-                child: state is ApplicationWithdrawing
-                    ? Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-                            ),
-                          ),
-                          SizedBox(width: 10),
-                          Text(
-                            context.l10n.processingDots,
-                            style: TextStyle(fontSize: 18),
-                          ),
-                        ],
-                      )
-                    : Text(
-                        context.l10n.withdrawApplication,
-                        style: TextStyle(fontSize: 18),
-                      ),
+                child: Text(
+                  context.l10n.withdrawApplication,
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                ),
               ),
             ),
         ],

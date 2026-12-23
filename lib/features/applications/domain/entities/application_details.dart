@@ -62,6 +62,10 @@ class ApplicationDetails extends Equatable {
   /// The conversation with the employer, oldest first.
   final List<EmployerReply> replies;
 
+  /// Whether the application can still be taken back: the employer has not acted on it. The server
+  /// decides; the app only shows the button.
+  final bool canWithdraw;
+
   /// Constructor
   const ApplicationDetails({
     required this.id,
@@ -84,6 +88,7 @@ class ApplicationDetails extends Equatable {
     required this.logs,
     this.schedule,
     this.replies = const [],
+    this.canWithdraw = false,
   });
 
   @override
@@ -108,6 +113,7 @@ class ApplicationDetails extends Equatable {
     logs,
     schedule,
     replies,
+    canWithdraw,
   ];
 }
 

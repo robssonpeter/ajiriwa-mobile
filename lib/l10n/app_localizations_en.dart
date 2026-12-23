@@ -2271,7 +2271,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get withdrawConfirm =>
-      'Are you sure you want to withdraw your application? This action cannot be undone.';
+      'Withdraw this application? It will be removed from your applications and cannot be undone. If the employer already got it by email, we cannot take that email back.';
 
   @override
   String get withdraw => 'Withdraw';
