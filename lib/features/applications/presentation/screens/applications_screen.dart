@@ -16,6 +16,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/company_logo.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../domain/entities/application.dart';
+import '../../domain/utils/application_filter.dart';
 
 /// Applications screen - shows the user's job applications and their statuses
 class ApplicationsScreen extends StatelessWidget {
@@ -92,18 +93,25 @@ class ApplicationsScreen extends StatelessWidget {
               : (state as ApplicationsLoadingMore).applications;
 
           // Filter applications based on the selected tab
-          final filteredApplications = applications.where((app) {
-            if (filter == 'all') return true;
-            if (filter == 'active') {
-              return app.applicationStatus != 'Drafted';
-            }
-            if (filter == 'archived') {
-              return app.applicationStatus == 'Drafted';
-            }
-            return false;
-          }).toList();
+          final filteredApplications = ApplicationFilter.apply(applications, filter);
+          final hasMore = state.hasMore;
+          final loadingMore = state is ApplicationsLoadingMore;
+
+          // A tab only filters the pages loaded so far: keep fetching until it has something to show.
+          if (ApplicationFilter.needsMorePages(
+            filter: filter,
+            visibleInTab: filteredApplications.length,
+            hasMore: hasMore,
+            loadingMore: loadingMore,
+          )) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (context.mounted) context.read<ApplicationsBloc>().add(LoadMoreApplicationsEvent());
+            });
+          }
 
           if (filteredApplications.isEmpty) {
+            // Still looking through later pages: show that, not "nothing here".
+            if (hasMore || loadingMore) return _buildSkeletonApplicationsList();
             return _buildEmptyState(context, filter);
           }
 

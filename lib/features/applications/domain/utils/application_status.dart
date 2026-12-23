@@ -46,6 +46,28 @@ Color applicationStatusColor(int? status, Color fallback) {
   }
 }
 
+/// An icon for a status number, matching [applicationStatusLabel]'s numbering.
+IconData applicationStatusIcon(int? status) {
+  switch (status) {
+    case 0:
+      return Icons.edit_note;
+    case 1:
+      return Icons.send_outlined;
+    case 2:
+      return Icons.cancel_outlined;
+    case 3:
+      return Icons.star_outline;
+    case 4:
+      return Icons.event_available_outlined;
+    case 5:
+      return Icons.groups_outlined;
+    case 6:
+      return Icons.verified_outlined;
+    default:
+      return Icons.hourglass_empty;
+  }
+}
+
 /// "15 Jan" (or "15 Mei" in Swahili) for a `YYYY-MM-DD` deadline; null when it cannot be read.
 String? formatClosingDay(String? deadline, {String languageCode = 'en'}) {
   final date = DateTime.tryParse(deadline ?? '');
