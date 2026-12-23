@@ -54,7 +54,7 @@ class ApplyBloc extends Bloc<ApplyEvent, ApplyState> {
     );
     result.fold(
       (failure) => failure is FeatureLockedFailure
-          ? emit(CoverLetterLocked(failure.message, event))
+          ? emit(CoverLetterLocked(failure.message, event, rewritesUsedUp: failure.rewritesUsedUp))
           : emit(CoverLetterGenerationFailure(failure.toString())),
       (response) {
         // A role far above the person's profile: the server asks before spending a generation.

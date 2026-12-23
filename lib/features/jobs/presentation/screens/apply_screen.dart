@@ -280,7 +280,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
     // spent (the server counts a spent purchase as "paid", so the offer says "unlocked" again and
     // this used to loop forever). Reworking a letter already bought is free on the server, so write
     // it again as a refinement; if that is refused too, stop and say so.
-    if (retry.afterUnlock) {
+    // Used-up rewrites are a different matter: the letter can be bought again, so always offer it.
+    if (retry.afterUnlock && !locked.rewritesUsedUp) {
       if (retry.refineInstructions == null) {
         bloc.add(CoverLetterGenerated(
           jobId: retry.jobId,
@@ -307,6 +308,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
       // Where nothing is sold, this is not the end: the letter can be written by hand
       fallbackHint: context.l10n.coverLetterWriteOwnHint,
       fallbackLabel: context.l10n.coverLetterWriteOwn,
+      reason: locked.rewritesUsedUp ? locked.message : null,
     );
     if (unlocked) {
       bloc.add(CoverLetterGenerated(

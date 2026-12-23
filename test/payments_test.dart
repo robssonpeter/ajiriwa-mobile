@@ -70,6 +70,22 @@ void main() {
       expect(() => api.post('/cover-letter/generate', data: {}), throwsA(isA<FeatureLockedException>()));
     });
 
+    test('used-up cover letter rewrites are a locked error that says so', () async {
+      final api = _client({
+        'POST /cover-letter/generate': (
+          status: 403,
+          body: {'error': 'subscription_required', 'reason': 'rewrite_limit', 'can_upgrade': true, 'message': 'Buy it again'},
+        ),
+      }).client;
+
+      expect(
+        () => api.post('/cover-letter/generate', data: {}),
+        throwsA(isA<FeatureLockedException>()
+            .having((e) => e.reason, 'reason', 'rewrite_limit')
+            .having((e) => e.message, 'message', 'Buy it again')),
+      );
+    });
+
     test('any other 403 stays a plain permission error', () async {
       final api = _client({
         'POST /x': (status: 403, body: {'message': 'Unauthorized access to candidate profile'}),

@@ -175,7 +175,10 @@ class ApiClient {
             (body['can_upgrade'] == true ||
                 const {'subscription required', 'subscription_required'}
                     .contains(body['error']?.toString().toLowerCase()))) {
-          throw FeatureLockedException(_bodyMessage(body) ?? FailureText.localize("This isn't included in your current plan."));
+          throw FeatureLockedException(
+            _bodyMessage(body) ?? FailureText.localize("This isn't included in your current plan."),
+            body['reason']?.toString(),
+          );
         }
         throw AuthException('Forbidden');
       case 404:
