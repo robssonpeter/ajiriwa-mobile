@@ -348,6 +348,7 @@ class JobRepositoryImpl implements JobRepository {
     String? startingPoint,
     String? refineInstructions,
     int? candidateId,
+    bool acknowledgeMismatch = false,
   }) async {
     if (await networkInfo.isConnected) {
       try {
@@ -356,6 +357,7 @@ class JobRepositoryImpl implements JobRepository {
           startingPoint: startingPoint,
           refineInstructions: refineInstructions,
           candidateId: candidateId,
+          acknowledgeMismatch: acknowledgeMismatch,
         );
         return Right(response);
       } on FeatureLockedException catch (e) {

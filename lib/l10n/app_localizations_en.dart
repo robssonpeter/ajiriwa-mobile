@@ -3264,4 +3264,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String featureNeedsUpgrade(String feature) {
     return '$feature needs an upgrade';
   }
+
+  @override
+  String get coverLetterEmpty =>
+      'The letter didn\'t come through. Please try again.';
+
+  @override
+  String get generateAnyway => 'Write it anyway';
+
+  @override
+  String get coverLetterWriteAgainInstructions =>
+      'Write the complete cover letter again from the start.';
+
+  @override
+  String get coverLetterAlreadyUsed =>
+      'You have already used the cover letter you bought for this job.';
 }

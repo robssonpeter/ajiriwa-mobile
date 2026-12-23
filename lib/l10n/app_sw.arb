@@ -1088,5 +1088,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "coverLetterEmpty": "Barua haikupatikana. Tafadhali jaribu tena.",
+  "generateAnyway": "Andika hata hivyo",
+  "coverLetterWriteAgainInstructions": "Andika barua kamili ya maombi upya tangu mwanzo.",
+  "coverLetterAlreadyUsed": "Tayari umetumia barua ya maombi uliyonunua kwa kazi hii."
 }

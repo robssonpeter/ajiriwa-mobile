@@ -190,6 +190,26 @@ class CoverLetterGenerationSuccess extends ApplyState {
   List<Object?> get props => [content, status];
 }
 
+/// The role is a senior one far outside the person's profile: ask before writing, repeat with
+/// [CoverLetterGenerated.acknowledgeMismatch] if they still want it.
+class CoverLetterMismatchWarning extends ApplyState {
+  final String title;
+  final String message;
+
+  /// The request to repeat, acknowledged
+  final CoverLetterGenerated retry;
+
+  const CoverLetterMismatchWarning({required this.title, required this.message, required this.retry});
+
+  @override
+  List<Object?> get props => [title, message, retry];
+}
+
+/// The server answered but there was no letter in it.
+class CoverLetterEmpty extends ApplyState {
+  const CoverLetterEmpty();
+}
+
 /// State when the plan does not include AI cover letters. Carries the request so it can be
 /// repeated once the user has paid.
 class CoverLetterLocked extends ApplyState {
