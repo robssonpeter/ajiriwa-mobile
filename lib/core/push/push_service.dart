@@ -183,6 +183,11 @@ class PushService {
     if (jobIndex != -1 && jobIndex + 1 < segments.length) {
       return '/job/${segments[jobIndex + 1]}';
     }
+    // An assessment invitation: the website's /assessment/<token> page is /assessments/<token> here
+    final assessmentIndex = segments.indexOf('assessment');
+    if (assessmentIndex != -1 && assessmentIndex + 1 < segments.length) {
+      return '/assessments/${segments[assessmentIndex + 1]}';
+    }
     if (segments.contains('auto-apply')) return AppRouter.autoApplyPath;
     if (segments.any((s) => s.contains('job-alert'))) return AppRouter.jobAlertsPath;
     if (segments.any((s) => s.contains('application'))) return AppRouter.applicationsPath;

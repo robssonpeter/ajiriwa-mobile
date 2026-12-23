@@ -2,10 +2,11 @@ import 'package:ajiriwa/features/notifications/domain/entities/app_notification.
 import 'package:ajiriwa/features/notifications/presentation/notification_destination.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-AppNotification _n({String? url, int? applicationId, int? jobId, String? jobSlug}) => AppNotification(
+AppNotification _n({String? url, int? applicationId, int? jobId, String? jobSlug, String? kind}) => AppNotification(
       id: '1',
       title: 'Title',
       message: 'Message',
+      kind: kind,
       actionUrl: url,
       applicationId: applicationId,
       jobId: jobId,
@@ -15,6 +16,25 @@ AppNotification _n({String? url, int? applicationId, int? jobId, String? jobSlug
 
 void main() {
   group('NotificationDestination', () {
+    test('an assessment invitation opens the test, not the application it belongs to', () {
+      final token = 'a' * 64;
+      expect(
+        NotificationDestination.resolve(_n(kind: 'assessment_invitation', applicationId: 4741, url: '/assessment/$token')),
+        '/assessments/$token',
+      );
+    });
+
+    test('a full website link to an assessment works too (as a push carries it)', () {
+      expect(
+        NotificationDestination.resolve(_n(kind: 'assessment_invitation', url: 'https://www.ajiriwa.net/assessment/abc123')),
+        '/assessments/abc123',
+      );
+    });
+
+    test('other notifications about an application still open the application', () {
+      expect(NotificationDestination.resolve(_n(kind: 'interview_scheduled', applicationId: 9)), '/application/9');
+    });
+
     test('an application id opens that application, whatever the link says', () {
       expect(
         NotificationDestination.resolve(_n(applicationId: 4741, url: '/my-applications')),

@@ -16,6 +16,12 @@ class NotificationDestination {
       }.contains(path);
 
   static String? resolve(AppNotification n) {
+    // An assessment invitation opens the test itself, not the application it belongs to.
+    if (n.kind == 'assessment_invitation') {
+      final path = PushService.pathFor({'url': n.actionUrl});
+      if (path != null) return path;
+    }
+
     // A reminder to finish a draft links to the apply page (/apply/<slug>): open the job and
     // start applying right away.
     final apply = RegExp(r'/apply/([^/?#]+)').firstMatch(n.actionUrl ?? '');
