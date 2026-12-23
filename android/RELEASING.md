@@ -1,5 +1,17 @@
 # Releasing the Android app
 
+## 0. Flutter version
+
+Google Play requires Play Billing Library 8+, which needs `in_app_purchase_android` 0.5.0 and so
+**Flutter 3.38+**. Ajiriwa builds with a separate SDK so other projects on this Mac keep theirs:
+
+```
+~/development/flutter-3.38/bin/flutter build appbundle --release --dart-define=DISTRIBUTION=store
+```
+
+(`~/development/flutter` stays on 3.35 for the other apps.) Raise the build number in
+`pubspec.yaml` (`version: x.y.z+N`) for every upload: Play refuses a number it has already seen.
+
 ## 1. Create the upload key (once)
 
 In your own terminal:
