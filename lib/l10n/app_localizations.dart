@@ -5767,6 +5767,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View'**
   String get viewFile;
+
+  /// No description provided for @interviewsChooseTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get interviewsChooseTime;
+
+  /// No description provided for @interviewChooseTimeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get interviewChooseTimeButton;
+
+  /// No description provided for @interviewChooseTimeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time for your interview'**
+  String get interviewChooseTimeTitle;
+
+  /// No description provided for @interviewChooseTimeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'{company} offered these times. Pick the one that suits you.'**
+  String interviewChooseTimeIntro(String company);
+
+  /// No description provided for @interviewBookThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Book this time'**
+  String get interviewBookThis;
+
+  /// No description provided for @interviewBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking…'**
+  String get interviewBooking;
+
+  /// No description provided for @interviewBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your interview is booked.'**
+  String get interviewBooked;
+
+  /// No description provided for @interviewChooseBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose before {date}'**
+  String interviewChooseBefore(String date);
+
+  /// No description provided for @interviewTimeToBeConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to be confirmed'**
+  String get interviewTimeToBeConfirmed;
+
+  /// No description provided for @errInviteUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation has already been answered.'**
+  String get errInviteUsed;
+
+  /// No description provided for @errInviteExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation has expired.'**
+  String get errInviteExpired;
+
+  /// No description provided for @errInviteBadSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'That time is not available any more. Please choose another.'**
+  String get errInviteBadSlot;
 }
 
 class _AppLocalizationsDelegate

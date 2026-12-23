@@ -17,7 +17,7 @@ class NotificationDestination {
 
   /// Notifications about an interview that is coming up: the place to confirm attendance (My
   /// Interviews) is where tapping them leads, not the application they belong to.
-  static const _interviewKinds = {'interview_scheduled', 'interview_reminder'};
+  static const _interviewKinds = {'interview_scheduled', 'interview_reminder', 'interview_self_schedule'};
 
   static String? resolve(AppNotification n) {
     if (_interviewKinds.contains(n.kind)) return AppRouter.interviewsPath;

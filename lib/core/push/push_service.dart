@@ -191,6 +191,8 @@ class PushService {
     // A coming interview: the website's /my-interviews is the app's My Interviews, where attendance
     // is confirmed (checked before the generic 'application' match below)
     if (segments.contains('my-interviews')) return AppRouter.interviewsPath;
+    // An employer's offer of several times (the website's /interview/schedule/<token> page)
+    if (segments.contains('interview') && segments.contains('schedule')) return AppRouter.interviewsPath;
     if (segments.contains('auto-apply')) return AppRouter.autoApplyPath;
     if (segments.any((s) => s.contains('job-alert'))) return AppRouter.jobAlertsPath;
     if (segments.any((s) => s.contains('application'))) return AppRouter.applicationsPath;

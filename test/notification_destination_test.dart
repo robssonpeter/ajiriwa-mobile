@@ -21,6 +21,11 @@ void main() {
       expect(NotificationDestination.resolve(_n(kind: 'interview_reminder', applicationId: 9)), '/interviews');
     });
 
+    test('an offer of several times opens My Interviews, from the bell and from the push', () {
+      expect(NotificationDestination.resolve(_n(kind: 'interview_self_schedule', applicationId: 9)), '/interviews');
+      expect(NotificationDestination.resolve(_n(url: 'https://www.ajiriwa.net/interview/schedule/abc123def')), '/interviews');
+    });
+
     test('the push for it (which carries only a link) goes there too', () {
       expect(NotificationDestination.resolve(_n(url: 'https://www.ajiriwa.net/my-interviews')), '/interviews');
     });

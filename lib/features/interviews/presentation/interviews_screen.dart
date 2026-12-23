@@ -1,3 +1,4 @@
+import 'interview_invite_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -83,7 +84,7 @@ class _Loaded extends StatelessWidget {
     final l10n = context.l10n;
     final groups = state.groups;
 
-    if (groups.isEmpty) {
+    if (groups.isEmpty && state.invites.isEmpty) {
       return ListView(
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.all(32),
@@ -123,6 +124,14 @@ class _Loaded extends StatelessWidget {
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
       children: [
+        // Times an employer offered: answering these comes first, they expire
+        if (state.invites.isNotEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
+            child: Text(l10n.interviewsChooseTime, style: Theme.of(context).textTheme.titleSmall),
+          ),
+          for (final invite in state.invites) InterviewInviteCard(invite: invite, state: state),
+        ],
         section(l10n.interviewsUpcoming, groups.upcoming),
         section(l10n.interviewsAwaitingDetails, groups.awaitingDetails),
         section(l10n.interviewsPast, groups.past),
