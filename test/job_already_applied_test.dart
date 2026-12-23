@@ -1,5 +1,6 @@
 import 'package:ajiriwa/core/di/injection_container.dart' as di;
 import 'package:ajiriwa/core/error/failures.dart';
+import 'package:ajiriwa/core/network/api_client.dart';
 import 'package:ajiriwa/features/applications/data/models/application_details_model.dart';
 import 'package:ajiriwa/features/applications/domain/entities/application_details.dart';
 import 'package:ajiriwa/features/applications/domain/repositories/application_repository.dart';
@@ -88,6 +89,57 @@ void main() {
     expect(find.text('Apply Now'), findsNothing);
   });
 
+  group('a draft for this job', () {
+    setUp(() async {
+      await di.sl.reset();
+      di.sl.registerSingleton<ApiClient>(_SignedIn());
+    });
+    tearDown(() => di.sl.reset());
+
+    Future<void> pump(WidgetTester tester, JobDetails job) => tester.pumpWidget(localizedApp(BlocProvider<ApplyBloc>(
+          create: (_) => _FakeApplyBloc(),
+          child: Scaffold(body: ApplyButton(jobDetails: job)),
+        )));
+
+    testWidgets('offers to continue it, not to apply from scratch', (tester) async {
+      await pump(tester, _details(_job(isApplied: false, applicationId: 9952)));
+
+      expect(find.text('Continue application'), findsOneWidget);
+      expect(find.text('Draft saved'), findsOneWidget);
+      expect(find.text('Apply Now'), findsNothing);
+    });
+
+    testWidgets('no application at all is a plain Apply Now', (tester) async {
+      await pump(tester, _details(_job()));
+
+      expect(find.text('Apply Now'), findsOneWidget);
+      expect(find.text('Continue application'), findsNothing);
+    });
+
+    testWidgets('a sent application is not called a draft', (tester) async {
+      await pump(tester, _details(_job(isApplied: true, applicationId: 9952)));
+
+      expect(find.text('Continue application'), findsNothing);
+      expect(find.text('You Have Already Applied'), findsOneWidget);
+    });
+  });
+
+  test('back from the apply screen, the job is fetched again without the skeleton', () async {
+    final repo = _RefreshRepo(_details(_job(isApplied: false, applicationId: 9952)));
+    final bloc = JobBloc(jobRepository: repo);
+    bloc.emit(JobLoaded(_details(_job())));
+    final states = <JobState>[];
+    final sub = bloc.stream.listen(states.add);
+
+    bloc.add(const RefreshJobDetailsEvent('sales-officer'));
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    expect(states.whereType<JobLoading>(), isEmpty);
+    expect((bloc.state as JobLoaded).jobDetails.applicationId, 9952);
+    await sub.cancel();
+    await bloc.close();
+  });
+
   testWidgets('View Application opens that application, not a blank page', (tester) async {
     tester.view.physicalSize = const Size(1170, 2532);
     tester.view.devicePixelRatio = 3;
@@ -131,6 +183,25 @@ class _AppRepo implements ApplicationRepository {
       'job': {'id': 3, 'title': 'Sales Officer', 'company': {'id': 2, 'name': 'Ajiriwa Network'}},
     }));
   }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();
+}
+
+class _RefreshRepo implements JobRepository {
+  final JobDetails job;
+  _RefreshRepo(this.job);
+
+  @override
+  Future<Either<Failure, JobDetails>> getJobDetails(String slug) async => Right(job);
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();
+}
+
+class _SignedIn implements ApiClient {
+  @override
+  Future<String?> getToken() async => 'token';
 
   @override
   dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();

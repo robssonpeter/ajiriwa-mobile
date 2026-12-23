@@ -299,8 +299,36 @@ class ApplyButton extends StatelessWidget {
     );
   }
 
-  /// Build "Apply Now" button
+  /// Build "Apply Now" button, or "Continue application" when the person has a draft for this
+  /// job (the server sends its id while is_applied is still false); the flow is the same and the
+  /// apply screen restores the draft.
   Widget _buildApplyNowButton(BuildContext context) {
+    final hasDraft = jobDetails.applicationId != null && !jobDetails.applied;
+    final button = _buildStartApplyingButton(context, hasDraft);
+    if (!hasDraft) return button;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.edit_note, size: 20, color: Theme.of(context).colorScheme.primary),
+            const SizedBox(width: 6),
+            Text(
+              context.l10n.draftSavedLabel,
+              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        button,
+      ],
+    );
+  }
+
+  Widget _buildStartApplyingButton(BuildContext context, bool hasDraft) {
     // Check if the user is authenticated
     final token = sl<ApiClient>().getToken();
 
@@ -355,7 +383,7 @@ class ApplyButton extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 16.0),
         ),
         child: Text(
-          context.l10n.applyNow,
+          hasDraft ? context.l10n.continueApplicationLong : context.l10n.applyNow,
           style: TextStyle(fontSize: 16),
         ),
       ),

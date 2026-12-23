@@ -14,6 +14,14 @@ class JobBloc extends Bloc<JobEvent, JobState> {
     on<LoadJobDetailsEvent>(_onLoadJobDetails);
     on<ToggleJobSavedEvent>(_onToggleJobSaved);
     on<JobAppliedEvent>(_onJobApplied);
+    on<RefreshJobDetailsEvent>(_onRefreshJobDetails);
+  }
+
+  /// Keeps what is on screen when the fetch fails: this only brings the job up to date.
+  Future<void> _onRefreshJobDetails(RefreshJobDetailsEvent event, Emitter<JobState> emit) async {
+    if (state is! JobLoaded) return;
+    final result = await jobRepository.getJobDetails(event.slug);
+    result.fold((_) {}, (jobDetails) => emit(JobLoaded(jobDetails)));
   }
 
   void _onJobApplied(JobAppliedEvent event, Emitter<JobState> emit) {
