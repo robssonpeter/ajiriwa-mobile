@@ -623,7 +623,11 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       for (var s = 0; s < document.styleSheets.length; s++) {
         try { walk(document.styleSheets[s].cssRules); } catch (e) {}
       }
-      doc.querySelectorAll('*').forEach(function(e) { if (avoids(getComputedStyle(e))) kept.push(e); });
+      // Table rows are never split either (Material's skills): the whole row, padding included, moves.
+      doc.querySelectorAll('*').forEach(function(e) {
+        var st = getComputedStyle(e);
+        if (avoids(st) || st.display === 'table-row') kept.push(e);
+      });
       var spans = [];
       var addSpan = function(r) {
         if (r.height > 0) spans.push({ t: y(r.top), b: y(r.bottom), l: x(r.left), r: x(r.right) });
