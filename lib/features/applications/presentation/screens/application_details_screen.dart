@@ -1,3 +1,4 @@
+import '../../domain/utils/application_status.dart';
 import '../widgets/employer_replies_card.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
@@ -188,7 +189,8 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                       _buildStatusIcon(applicationDetails.status),
                       const SizedBox(width: 8),
                       Text(
-                        applicationDetails.applicationStatus,
+                        // The server's word ("Selected") in the app's language
+                        localizedApplicationStatus(context.l10n, applicationDetails.status),
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -624,63 +626,11 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
   // Status history method removed as it's no longer used
 
   Widget _buildStatusIcon(int statusCode) {
-    IconData iconData;
-    Color color;
-
-    switch (statusCode) {
-      case 1: // Applied
-        iconData = Icons.check_circle;
-        color = Colors.green;
-        break;
-      case 2: // Shortlisted
-        iconData = Icons.star;
-        color = Colors.orange;
-        break;
-      case 3: // Rejected
-        iconData = Icons.cancel;
-        color = Colors.red;
-        break;
-      case 4: // Interview
-        iconData = Icons.people;
-        color = Colors.purple;
-        break;
-      case 5: // Hired
-        iconData = Icons.work;
-        color = Colors.blue;
-        break;
-      case 0: // Draft
-        iconData = Icons.edit_note;
-        color = Theme.of(context).colorScheme.onSurfaceVariant;
-        break;
-      default:
-        iconData = Icons.help;
-        color = Theme.of(context).colorScheme.onSurfaceVariant;
-    }
-
-    return Icon(
-      iconData,
-      color: color,
-    );
+    final fallback = Theme.of(context).colorScheme.onSurfaceVariant;
+    return Icon(applicationStatusIcon(statusCode), color: applicationStatusColor(statusCode, fallback));
   }
 
-  Color _getStatusColor(int statusCode) {
-    switch (statusCode) {
-      case 1: // Applied
-        return Colors.green;
-      case 2: // Rejected
-        return Colors.red;
-      case 3: // shortlisted
-        return Colors.orange;
-      case 4: // Interview
-        return Colors.purple;
-      case 5: // Interviewed
-        return Colors.blue;
-      case 6: // Interviewed
-        return Colors.green;
-      default:
-        return Theme.of(context).colorScheme.onSurfaceVariant;
-    }
-  }
+  Color _getStatusColor(int statusCode) => applicationStatusColor(statusCode, Theme.of(context).colorScheme.onSurfaceVariant);
 
   List<Widget> _buildScreeningQuestions(List<ScreeningResponse> screeningResponses) {
     return screeningResponses.map<Widget>((response) {
