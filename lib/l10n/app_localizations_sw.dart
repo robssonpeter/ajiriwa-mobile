@@ -3314,5 +3314,5 @@ class AppLocalizationsSw extends AppLocalizations {
   }
 
   @override
-  String get customizeCv => 'Boresha mwonekano';
+  String get customizeCv => 'Badili Mwonekano';
 }
