@@ -363,7 +363,7 @@ class JobRepositoryImpl implements JobRepository {
         );
         return Right(response);
       } on FeatureLockedException catch (e) {
-        return Left(FeatureLockedFailure(e.message));
+        return Left(FeatureLockedFailure(e.message, e.reason));
       } on ServerException catch (e) {
         return Left(ServerFailure(e.message));
       } catch (e) {

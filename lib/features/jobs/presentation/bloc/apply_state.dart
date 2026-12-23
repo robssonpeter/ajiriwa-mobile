@@ -231,11 +231,14 @@ class CoverLetterLocked extends ApplyState {
   /// The request to repeat after payment
   final CoverLetterGenerated retry;
 
+  /// The free rewrites of the letter bought for this job are used up: offer to buy it again
+  final bool rewritesUsedUp;
+
   /// Constructor
-  const CoverLetterLocked(this.message, this.retry);
+  const CoverLetterLocked(this.message, this.retry, {this.rewritesUsedUp = false});
 
   @override
-  List<Object?> get props => [message, retry];
+  List<Object?> get props => [message, retry, rewritesUsedUp];
 }
 
 /// State when AI cover letter generation fails

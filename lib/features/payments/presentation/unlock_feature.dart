@@ -28,6 +28,9 @@ Future<bool> offerFeatureUnlock(
   // shown on the sheet so it is not a dead end. [fallbackLabel] is the button that closes it.
   String? fallbackHint,
   String? fallbackLabel,
+  // Why the offer is shown, when it is not simply "not in your plan" (the server's own words,
+  // e.g. the free rewrites of a bought cover letter are used up)
+  String? reason,
   PaymentsApi? api,
   AppConfig? config,
 }) async {
@@ -62,7 +65,7 @@ Future<bool> offerFeatureUnlock(
   final price = quote.buyable ? quote.price : null;
   final choice = await showModalBottomSheet<_Choice>(
     context: context,
-    builder: (ctx) => _UnlockOffer(featureName: featureName, price: price),
+    builder: (ctx) => _UnlockOffer(featureName: featureName, price: price, reason: reason),
   );
   if (choice == null) return false;
 
@@ -149,8 +152,9 @@ Future<void> _showInfo(
 class _UnlockOffer extends StatelessWidget {
   final String featureName;
   final double? price;
+  final String? reason;
 
-  const _UnlockOffer({required this.featureName, required this.price});
+  const _UnlockOffer({required this.featureName, required this.price, this.reason});
 
   @override
   Widget build(BuildContext context) {
@@ -182,9 +186,10 @@ class _UnlockOffer extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(
-              price == null
-                  ? context.l10n.notIncluded
-                  : context.l10n.notIncludedPayOnce,
+              reason ??
+                  (price == null
+                      ? context.l10n.notIncluded
+                      : context.l10n.notIncludedPayOnce),
               textAlign: TextAlign.center,
               style: TextStyle(color: scheme.onSurfaceVariant, height: 1.4),
             ),

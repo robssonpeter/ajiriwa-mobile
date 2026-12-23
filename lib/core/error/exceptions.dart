@@ -38,5 +38,9 @@ class AuthException implements Exception {
 /// upgrade hint). Screens answer it by offering a purchase instead of showing an error.
 class FeatureLockedException extends AuthException {
   /// Constructor
-  FeatureLockedException([super.message = "This isn't included in your current plan."]);
+  FeatureLockedException([super.message = "This isn't included in your current plan.", this.reason]);
+
+  /// The server's reason code when it gives one (`rewrite_limit`: the free rewrites of a bought
+  /// cover letter are used up, so it can be bought again)
+  final String? reason;
 }

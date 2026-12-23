@@ -92,14 +92,20 @@ class AuthFailure extends Failure {
 class FeatureLockedFailure extends Failure {
   final String _message;
 
+  /// The server's reason code, if any (see FeatureLockedException.reason)
+  final String? reason;
+
   /// Constructor
-  const FeatureLockedFailure([this._message = "This isn't included in your current plan."]) : super(const []);
+  const FeatureLockedFailure([this._message = "This isn't included in your current plan.", this.reason]) : super(const []);
+
+  /// The free rewrites of a bought cover letter are used up: it can be bought again
+  bool get rewritesUsedUp => reason == 'rewrite_limit';
 
   @override
   String get message => FailureText.localize(_message);
 
   @override
-  List<dynamic> get props => [_message];
+  List<dynamic> get props => [_message, reason];
 
   @override
   String toString() => _message;
