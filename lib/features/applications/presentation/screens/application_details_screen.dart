@@ -1,3 +1,5 @@
+import '../../domain/utils/attachment_kind.dart';
+import 'attachment_viewer_screen.dart';
 import '../../domain/utils/application_status.dart';
 import '../widgets/employer_replies_card.dart';
 import '../../../../core/l10n/locale_controller.dart';
@@ -331,7 +333,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  applicationDetails.applicationStatus,
+                                  localizedApplicationStatus(context.l10n, applicationDetails.status),
                                   style: const TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 16,
@@ -601,24 +603,42 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
           iconData = Icons.insert_drive_file;
       }
 
+      final kind = AttachmentKind.of(fileName: attachment.media.fileName, url: attachment.mediaUrl);
+      final details = [
+        if (attachment.institution.trim().isNotEmpty) attachment.institution.trim(),
+        if (attachment.completionDate.trim().isNotEmpty) context.l10n.attachmentCompleted(attachment.completionDate.trim()),
+      ].join(' • ');
+
+      Future<void> open() async {
+        final url = Uri.tryParse(attachment.mediaUrl);
+        final web = url != null && (url.scheme == 'https' || url.scheme == 'http');
+        // PDFs and pictures open here, with pinch-zoom; anything else goes to an app that can read it.
+        if (web && kind != AttachmentKind.other) {
+          await Navigator.of(context).push(MaterialPageRoute(
+            builder: (_) => AttachmentViewerScreen(url: attachment.mediaUrl, title: attachment.name, kind: kind),
+          ));
+          return;
+        }
+        final canOpen = url != null && await canLaunchUrl(url);
+        if (canOpen) {
+          await launchUrl(url, mode: LaunchMode.externalApplication);
+        } else if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(context.l10n.cannotOpenFile(attachment.name))),
+          );
+        }
+      }
+
       return ListTile(
         leading: Icon(iconData, color: Colors.blue),
         title: Text(attachment.name),
-        subtitle: Text('${attachment.institution} • Completed ${attachment.completionDate}'),
+        subtitle: details.isEmpty ? null : Text(details),
         trailing: IconButton(
-          icon: const Icon(Icons.download, color: Colors.blue),
-          onPressed: () async {
-            final url = Uri.tryParse(attachment.mediaUrl);
-            final canOpen = url != null && await canLaunchUrl(url);
-            if (canOpen) {
-              await launchUrl(url!, mode: LaunchMode.externalApplication);
-            } else if (context.mounted) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(context.l10n.cannotOpenFile(attachment.name))),
-              );
-            }
-          },
+          tooltip: context.l10n.viewFile,
+          icon: Icon(kind == AttachmentKind.other ? Icons.open_in_new : Icons.visibility_outlined, color: Colors.blue),
+          onPressed: open,
         ),
+        onTap: open,
       );
     }).toList();
   }

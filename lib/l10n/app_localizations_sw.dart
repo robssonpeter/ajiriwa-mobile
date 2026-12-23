@@ -3168,4 +3168,19 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get assessmentBeingMarked => 'Linapimwa';
+
+  @override
+  String get openInAnotherApp => 'Fungua kwenye programu nyingine';
+
+  @override
+  String get attachmentLoadFailed =>
+      'Hatukuweza kupakia faili hii. Angalia mtandao wako kisha ujaribu tena.';
+
+  @override
+  String attachmentCompleted(String date) {
+    return 'Imekamilika $date';
+  }
+
+  @override
+  String get viewFile => 'Tazama';
 }

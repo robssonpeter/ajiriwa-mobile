@@ -1572,5 +1572,16 @@
         "type": "int"
       }
     }
+  },
+  "openInAnotherApp": "Open in another app",
+  "attachmentLoadFailed": "We couldn't load this file. Check your connection and try again.",
+  "attachmentCompleted": "Completed {date}",
+  "viewFile": "View",
+  "@attachmentCompleted": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }
