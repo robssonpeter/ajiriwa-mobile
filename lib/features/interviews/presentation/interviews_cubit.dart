@@ -23,6 +23,9 @@ class InterviewsLoaded extends InterviewsState {
   /// Applications whose attendance is being confirmed right now.
   final Set<int> confirming;
 
+  /// Applications whose "I can't attend" is being sent right now.
+  final Set<int> declining;
+
   /// Why confirming failed, by application, so the card can show it.
   final Map<int, String> confirmErrors;
 
@@ -37,6 +40,7 @@ class InterviewsLoaded extends InterviewsState {
 
   const InterviewsLoaded(this.interviews,
       {this.confirming = const {},
+      this.declining = const {},
       this.confirmErrors = const {},
       this.invites = const [],
       this.booking,
@@ -47,6 +51,7 @@ class InterviewsLoaded extends InterviewsState {
   InterviewsLoaded copyWith({
     List<Interview>? interviews,
     Set<int>? confirming,
+    Set<int>? declining,
     Map<int, String>? confirmErrors,
     List<InterviewInvite>? invites,
     String? booking,
@@ -55,6 +60,7 @@ class InterviewsLoaded extends InterviewsState {
   }) =>
       InterviewsLoaded(interviews ?? this.interviews,
           confirming: confirming ?? this.confirming,
+          declining: declining ?? this.declining,
           confirmErrors: confirmErrors ?? this.confirmErrors,
           invites: invites ?? this.invites,
           booking: clearBooking ? null : (booking ?? this.booking),
@@ -76,6 +82,7 @@ class InterviewsCubit extends Cubit<InterviewsState> {
         results[0] as List<Interview>,
         invites: results[1] as List<InterviewInvite>,
         confirming: previous?.confirming ?? const {},
+        declining: previous?.declining ?? const {},
         confirmErrors: previous?.confirmErrors ?? const {},
         booking: previous?.booking,
         bookErrors: previous?.bookErrors ?? const {},
@@ -127,7 +134,7 @@ class InterviewsCubit extends Cubit<InterviewsState> {
       final now = DateTime.now();
       _update(
         interview.applicationId,
-        (i) => i.copyWith(confirmedAt: now),
+        (i) => i.copyWith(confirmedAt: now, clearDeclined: true),
         done: (s) => s.copyWith(
             confirming: {...s.confirming}..remove(interview.applicationId)),
       );
@@ -142,6 +149,37 @@ class InterviewsCubit extends Cubit<InterviewsState> {
           },
         ));
       }
+    }
+  }
+
+  /// "I can't attend": the server tells the employer and stops the reminders. A confirmation, if there
+  /// was one, no longer stands.
+  Future<bool> decline(Interview interview, {String? reason}) async {
+    final current = state;
+    if (current is! InterviewsLoaded || current.declining.contains(interview.applicationId)) return false;
+
+    emit(current.copyWith(
+      declining: {...current.declining, interview.applicationId},
+      confirmErrors: {...current.confirmErrors}..remove(interview.applicationId),
+    ));
+    try {
+      await api.decline(interview.applicationId, reason: reason);
+      final now = DateTime.now();
+      _update(
+        interview.applicationId,
+        (i) => i.copyWith(declinedAt: now, clearConfirmed: true),
+        done: (s) => s.copyWith(declining: {...s.declining}..remove(interview.applicationId)),
+      );
+      return true;
+    } catch (e) {
+      final latest = state;
+      if (latest is InterviewsLoaded) {
+        emit(latest.copyWith(
+          declining: {...latest.declining}..remove(interview.applicationId),
+          confirmErrors: {...latest.confirmErrors, interview.applicationId: _message(e)},
+        ));
+      }
+      return false;
     }
   }
 

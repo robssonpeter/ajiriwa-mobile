@@ -54,6 +54,13 @@ class InterviewsApi {
     await apiClient.post('/applications/$applicationId/confirm-interview');
   }
 
+  /// Tells the employer the candidate cannot attend (with an optional reason) and stops the reminders.
+  Future<void> decline(int applicationId, {String? reason}) async {
+    await apiClient.post('/applications/$applicationId/decline-interview', data: {
+      if (reason != null && reason.trim().isNotEmpty) 'reason': reason.trim(),
+    });
+  }
+
   /// Preparation tips; the server keeps them once made, [refresh] asks for new ones.
   Future<InterviewPrep> prep(String interviewId, {bool refresh = false}) async {
     final response = await apiClient.post('/interviews/$interviewId/prep',

@@ -1609,5 +1609,20 @@
         "type": "String"
       }
     }
+  },
+  "interviewCantAttend": "I can't attend",
+  "interviewDeclineTitle": "Can't make this interview?",
+  "interviewDeclineMessage": "We will tell {company} that you cannot attend. You can add a reason if you like.",
+  "interviewTheEmployer": "the employer",
+  "interviewDeclineReasonLabel": "Reason (optional)",
+  "interviewDeclineConfirm": "Tell the employer",
+  "interviewDeclineSent": "The employer has been told you can't attend.",
+  "interviewDeclinedNote": "You told the employer you can't attend",
+  "@interviewDeclineMessage": {
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
   }
 }

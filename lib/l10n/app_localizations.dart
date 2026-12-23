@@ -5839,6 +5839,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That time is not available any more. Please choose another.'**
   String get errInviteBadSlot;
+
+  /// No description provided for @interviewCantAttend.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t attend'**
+  String get interviewCantAttend;
+
+  /// No description provided for @interviewDeclineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t make this interview?'**
+  String get interviewDeclineTitle;
+
+  /// No description provided for @interviewDeclineMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We will tell {company} that you cannot attend. You can add a reason if you like.'**
+  String interviewDeclineMessage(String company);
+
+  /// No description provided for @interviewTheEmployer.
+  ///
+  /// In en, this message translates to:
+  /// **'the employer'**
+  String get interviewTheEmployer;
+
+  /// No description provided for @interviewDeclineReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (optional)'**
+  String get interviewDeclineReasonLabel;
+
+  /// No description provided for @interviewDeclineConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the employer'**
+  String get interviewDeclineConfirm;
+
+  /// No description provided for @interviewDeclineSent.
+  ///
+  /// In en, this message translates to:
+  /// **'The employer has been told you can\'t attend.'**
+  String get interviewDeclineSent;
+
+  /// No description provided for @interviewDeclinedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You told the employer you can\'t attend'**
+  String get interviewDeclinedNote;
 }
 
 class _AppLocalizationsDelegate
