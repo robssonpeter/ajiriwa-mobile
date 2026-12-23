@@ -646,7 +646,8 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
   /// this much of the 794px-wide page the live view shows.
   static const int a4PageHeight = 1123;
 
-  /// Marks where each PDF page will end: a dashed line with "Page 2", "Page 3"... across the page.
+  /// Shows the CV as the PDF's pages: one A4 sheet per page on a dark background, "Page 2"... in the
+  /// gap. The page ends are worked out as before and each sheet shows exactly its part of the CV.
   /// Drawn on the template's own page element (so it scales with it), only for a CV longer than one
   /// page, and again once late fonts and images have settled the height. Like the PDF, a page ends
   /// above a line of text or a keep-together block that would otherwise be cut, and the next page
@@ -656,8 +657,12 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
     final script = '''(function(label, pageHeight) {
       var doc = document.querySelector('.cv-document');
       if (!doc) return;
-      doc.querySelectorAll('.aj-page-break').forEach(function(e) { e.remove(); });
-      if (getComputedStyle(doc).position === 'static') doc.style.position = 'relative';
+      // Start again from the page as the server drew it (this runs twice while the page settles).
+      if (window.ajSource === undefined) window.ajSource = doc.innerHTML;
+      else doc.innerHTML = window.ajSource;
+      var stage = doc.parentElement;
+      if (stage) stage.style.height = '';
+
       var box = doc.getBoundingClientRect();
       var scale = (box.width / doc.offsetWidth) || 1;
       var y = function(v) { return (v - box.top) / scale; };
@@ -704,9 +709,9 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       }
 
       var height = doc.scrollHeight;
+      var bounds = [0];
       var start = 0;
-      var page = 1;
-      while (start + pageHeight < height - 40 && page < 50) {
+      while (start + pageHeight < height - 40 && bounds.length < 50) {
         var cut = start + pageHeight;
         // Move the end up above anything that would be split, until nothing is (a block taller than a
         // page cannot move and is split, as in the PDF).
@@ -721,18 +726,46 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
           if (!moved) break;
         }
         if (cut <= start + 1) cut = start + pageHeight;
-        page++;
-        var line = document.createElement('div');
-        line.className = 'aj-page-break';
-        line.style.cssText = 'position:absolute;left:0;right:0;top:' + cut + 'px;' +
-          'border-top:3px dashed #9ca3af;z-index:50;pointer-events:none';
-        var tag = document.createElement('span');
-        tag.textContent = label.replace('{n}', page);
-        tag.style.cssText = 'position:absolute;right:16px;top:-15px;background:rgba(75,85,99,.92);color:#fff;' +
-          'font:600 18px/20px sans-serif;padding:4px 12px;border-radius:12px';
-        line.appendChild(tag);
-        doc.appendChild(line);
+        bounds.push(cut);
         start = cut;
+      }
+      if (bounds.length < 2) return; // one page: shown as drawn
+      bounds.push(height);
+
+      // One A4 sheet per PDF page, each showing exactly that page's part of the CV, on a dark desk.
+      var desk = '#2b2e30';
+      document.documentElement.style.background = desk;
+      document.body.style.background = desk;
+      if (stage) stage.style.background = desk;
+      var source = window.ajSource;
+      doc.innerHTML = '';
+      doc.style.background = 'transparent';
+      for (var i = 0; i + 1 < bounds.length; i++) {
+        var top = bounds[i];
+        var bottom = bounds[i + 1];
+        if (i > 0) {
+          var gap = document.createElement('div');
+          gap.textContent = label.replace('{n}', i + 1);
+          gap.style.cssText = 'height:56px;line-height:56px;text-align:center;color:#c9cdd1;' +
+            'font:600 22px/56px sans-serif;background:' + desk;
+          doc.appendChild(gap);
+        }
+        var sheet = document.createElement('div');
+        sheet.style.cssText = 'position:relative;width:794px;height:' + Math.max(pageHeight, bottom - top) +
+          'px;background:#fff;overflow:hidden';
+        var view = document.createElement('div');
+        view.style.cssText = 'position:absolute;left:0;top:0;width:794px;height:' + (bottom - top) + 'px;overflow:hidden';
+        var content = document.createElement('div');
+        content.innerHTML = source;
+        content.style.cssText = 'position:absolute;left:0;top:' + (-top) + 'px;width:794px';
+        view.appendChild(content);
+        sheet.appendChild(view);
+        doc.appendChild(sheet);
+      }
+      // The scale leaves the unscaled height scrollable below the last page: trim it.
+      if (stage) {
+        stage.style.height = Math.ceil(doc.offsetHeight * scale + 16) + 'px';
+        stage.style.overflow = 'hidden';
       }
     })($label, $a4PageHeight);''';
     for (final delay in const [Duration(milliseconds: 300), Duration(milliseconds: 1500)]) {
