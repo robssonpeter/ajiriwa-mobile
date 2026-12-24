@@ -1219,5 +1219,16 @@
   "askAssistantAboutFix": "Nisaidie kwenye jambo hili kutoka kwenye uchambuzi wa ombi langu la kazi hii: \"{title}\". Maandishi yaliyopendekezwa ni: \"{text}\". Niulize unachohitaji kujua kuhusu uzoefu wangu halisi, kisha unisaidie kuliandika.",
   "assistantFixReady": "Tayari kwa: {title}",
   "fixImprovedWithAi": "Imeboreshwa kwa AI",
-  "scoreExpected": "+{points} zinatarajiwa · Kagua tena kuthibitisha"
+  "scoreExpected": "+{points} zinatarajiwa · Kagua tena kuthibitisha",
+  "featureAnalysis": "uchambuzi wa ombi",
+  "analysisPreviewBanner": "Hakiki ya bure: marekebisho moja yamefunguliwa. Fungua uchambuzi kamili ili utumie marekebisho yote ya kazi hii.",
+  "unlockAnalysis": "Fungua uchambuzi kamili",
+  "keywordSheetWhy": "Tangazo la kazi linahitaji hili, na CV yako bado haionyeshi. Liongeze tu kama ni kweli.",
+  "keywordAddSkill": "Ongeza \"{keyword}\" kwenye ujuzi wangu",
+  "keywordMentionInLetter": "Litaje kwenye barua yangu ya maombi (kwa msaada wa Mhudumu)",
+  "keywordDontHave": "Sina hili",
+  "keywordAdded": "Imeongezwa kwenye ujuzi wako.",
+  "keywordTapHint": "Bonyeza neno ulilo nalo kweli ili uliongeze kwenye ombi lako.",
+  "keywordFixTitle": "Onyesha \"{keyword}\" kwenye barua yako ya maombi",
+  "keywordAskAssistant": "Nisaidie kuonyesha \"{keyword}\" kwenye barua yangu ya maombi ya kazi hii. Niulize nimelitumia wapi kweli, kisha uandike sentensi moja ya barua yangu."
 }

@@ -1101,6 +1101,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
       context,
       MaterialPageRoute(
         builder: (_) => PreApplyAnalysisScreen(
+          jobId: _jobDetails?.id,
           jobSlug: widget.slug,
           jobTitle: _jobDetails?.title ?? '',
           coverLetter: (_editorKey.currentState?.getPlainText() ?? '').isNotEmpty

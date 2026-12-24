@@ -1847,5 +1847,19 @@
   "@assistantFixReady": {"placeholders": {"title": {"type": "String"}}},
   "fixImprovedWithAi": "Improved with AI",
   "scoreExpected": "+{points} expected · Check again to confirm",
-  "@scoreExpected": {"placeholders": {"points": {"type": "int"}}}
+  "@scoreExpected": {"placeholders": {"points": {"type": "int"}}},
+  "featureAnalysis": "application analysis",
+  "analysisPreviewBanner": "Free preview: one fix is open. Unlock the full analysis to use all the fixes for this job.",
+  "unlockAnalysis": "Unlock full analysis",
+  "keywordSheetWhy": "The job advert asks for this, and your CV doesn't show it yet. Only add it if it's true.",
+  "keywordAddSkill": "Add \"{keyword}\" to my skills",
+  "@keywordAddSkill": {"placeholders": {"keyword": {"type": "String"}}},
+  "keywordMentionInLetter": "Mention it in my cover letter (with Mhudumu)",
+  "keywordDontHave": "I don't have this",
+  "keywordAdded": "Added to your skills.",
+  "keywordTapHint": "Tap a keyword you really have to add it to your application.",
+  "keywordFixTitle": "Show \"{keyword}\" in your cover letter",
+  "@keywordFixTitle": {"placeholders": {"keyword": {"type": "String"}}},
+  "keywordAskAssistant": "Help me show \"{keyword}\" in my cover letter for this job. Ask me where I have really used it, then write one sentence for my cover letter.",
+  "@keywordAskAssistant": {"placeholders": {"keyword": {"type": "String"}}}
 }

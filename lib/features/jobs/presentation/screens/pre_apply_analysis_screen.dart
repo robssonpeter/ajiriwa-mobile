@@ -1,3 +1,8 @@
+import '../../../assistant/presentation/assistant_screen.dart';
+import '../../../assistant/data/assistant_api.dart';
+import '../../../resume/domain/repositories/resume_repository.dart';
+import '../../../resume/domain/entities/skill.dart';
+import '../../../payments/presentation/unlock_feature.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
@@ -5,7 +10,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection_container.dart';
-import '../../../../core/navigation/app_router.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../payments/presentation/upgrade_access.dart';
 import '../../domain/entities/pre_apply_analysis.dart';
@@ -40,6 +44,8 @@ class AnalysisHandlers {
 }
 
 class PreApplyAnalysisScreen extends StatelessWidget {
+  /// For buying the full analysis for this one job.
+  final int? jobId;
   final String jobSlug;
   final String jobTitle;
   final String? coverLetter;
@@ -56,6 +62,7 @@ class PreApplyAnalysisScreen extends StatelessWidget {
 
   const PreApplyAnalysisScreen({
     Key? key,
+    this.jobId,
     required this.jobSlug,
     required this.jobTitle,
     this.coverLetter,
@@ -84,6 +91,7 @@ class PreApplyAnalysisScreen extends StatelessWidget {
         return bloc;
       },
       child: _PreApplyAnalysisView(
+        jobId: jobId,
         jobSlug: jobSlug,
         jobTitle: jobTitle,
         handlers: handlers,
@@ -99,11 +107,12 @@ class PreApplyAnalysisScreen extends StatelessWidget {
 }
 
 class _PreApplyAnalysisView extends StatefulWidget {
+  final int? jobId;
   final String jobSlug;
   final String jobTitle;
   final AnalysisHandlers handlers;
   final RunAnalysisEvent Function() recheck;
-  const _PreApplyAnalysisView({required this.jobSlug, required this.jobTitle, required this.handlers, required this.recheck});
+  const _PreApplyAnalysisView({this.jobId, required this.jobSlug, required this.jobTitle, required this.handlers, required this.recheck});
 
   @override
   State<_PreApplyAnalysisView> createState() => _PreApplyAnalysisViewState();
@@ -120,6 +129,66 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
   /// Points the fixes applied in this visit are expected to add (until Check again scores it).
   final Map<String, int> _gains = {};
   int get _expectedGain => _gains.values.fold(0, (a, b) => a + b);
+
+  /// What the user did with each missing keyword in this visit.
+  final Map<String, _KeywordChoice> _keywords = {};
+
+  /// The free preview opens one fix: buy the full analysis for this job (or a plan), then show it.
+  Future<void> _unlock() async {
+    final bloc = context.read<PreApplyBloc>();
+    final unlocked = await offerFeatureUnlock(
+      context,
+      featureKey: 'pre_application_analysis',
+      featureName: context.l10n.featureAnalysis,
+      jobId: widget.jobId,
+      onSeePlans: () => context.push('/subscription'),
+    );
+    // Paid: the server reveals the stored analysis (no second wait).
+    if (unlocked && mounted) bloc.add(recheck());
+  }
+
+  Future<void> _onKeyword(String keyword) async {
+    final choice = await showModalBottomSheet<_KeywordChoice>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheet) => _KeywordSheet(keyword: keyword, canMention: handlers.onCoverLetterFix != null),
+    );
+    if (choice == null || !mounted) return;
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    switch (choice) {
+      case _KeywordChoice.skill:
+        final result = await sl<ResumeRepository>().addSkill(Skill(name: keyword, rating: 3));
+        if (!mounted) return;
+        result.fold(
+          (_) => messenger.showSnackBar(SnackBar(content: Text(l10n.somethingWentWrong))),
+          (_) {
+            setState(() => _keywords[keyword] = _KeywordChoice.skill);
+            messenger.showSnackBar(SnackBar(content: Text(l10n.keywordAdded)));
+          },
+        );
+      case _KeywordChoice.letter:
+        // Work out one true sentence with Mhudumu; Use this there puts it into the cover letter.
+        final text = await Navigator.of(context).push<String>(MaterialPageRoute(
+          builder: (_) => AssistantScreen(
+            screen: AssistantScreenContext(
+              path: '/browse/jobs?job=$jobSlug',
+              title: jobTitle,
+              data: {'job_slug': jobSlug, 'job_title': jobTitle, 'analysis_fix': l10n.keywordFixTitle(keyword)},
+            ),
+            jobTitle: jobTitle,
+            firstMessage: l10n.keywordAskAssistant(keyword),
+            fixTitle: l10n.keywordFixTitle(keyword),
+          ),
+        ));
+        if (text == null || text.trim().isEmpty || !mounted) return;
+        handlers.onCoverLetterFix?.call('', text.trim());
+        setState(() => _keywords[keyword] = _KeywordChoice.letter);
+        messenger.showSnackBar(SnackBar(content: Text(l10n.fixAddedToApplication)));
+      case _KeywordChoice.notMine:
+        setState(() => _keywords[keyword] = _KeywordChoice.notMine);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -285,8 +354,10 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
               child: Text(context.l10n.fixesIntro,
                   style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
             ),
+            if (analysis.locked) _PreviewBanner(onUnlock: _unlock),
             for (final fix in analysis.fixes)
               FixCard(
+                onUnlock: _unlock,
                 fix: fix,
                 jobSlug: jobSlug,
                 jobTitle: jobTitle,
@@ -357,18 +428,14 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
                   Wrap(
                     spacing: 8,
                     runSpacing: 4,
-                    children: analysis.missingKeywords.map((kw) => _KeywordChip(kw, matched: false)).toList(),
+                    children: analysis.missingKeywords
+                        .map((kw) => _MissingKeywordChip(kw, choice: _keywords[kw], onTap: () => _onKeyword(kw)))
+                        .toList(),
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    context.l10n.onlyAddSkills,
+                    context.l10n.keywordTapHint,
                     style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
-                  ),
-                  const SizedBox(height: 4),
-                  TextButton(
-                    onPressed: () => context.pushNamed(AppRouter.resumeEditSkills), // Back returns here
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: Alignment.centerLeft),
-                    child: Text(context.l10n.addSkillsIHave),
                   ),
                 ],
               ),
@@ -533,6 +600,118 @@ class _ScoreCard extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// What was done with a missing keyword.
+enum _KeywordChoice { skill, letter, notMine }
+
+/// A keyword from the advert the CV does not show: tap to deal with it.
+class _MissingKeywordChip extends StatelessWidget {
+  final String keyword;
+  final _KeywordChoice? choice;
+  final VoidCallback onTap;
+
+  const _MissingKeywordChip(this.keyword, {required this.choice, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final done = choice == _KeywordChoice.skill || choice == _KeywordChoice.letter;
+    final dismissed = choice == _KeywordChoice.notMine;
+    return ActionChip(
+      onPressed: choice == null ? onTap : null,
+      avatar: Icon(
+        done ? Icons.check_circle : (dismissed ? Icons.remove_circle_outline : Icons.add_circle_outline),
+        size: 18,
+        color: done ? scheme.primary : scheme.onSurfaceVariant,
+      ),
+      label: Text(
+        keyword,
+        style: TextStyle(decoration: dismissed ? TextDecoration.lineThrough : null),
+      ),
+    );
+  }
+}
+
+/// What to do about one missing keyword: only what is true.
+class _KeywordSheet extends StatelessWidget {
+  final String keyword;
+  final bool canMention;
+
+  const _KeywordSheet({required this.keyword, required this.canMention});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = context.l10n;
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(keyword, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 8),
+            Text(l10n.keywordSheetWhy, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+            const SizedBox(height: 20),
+            FilledButton.icon(
+              onPressed: () => Navigator.of(context).pop(_KeywordChoice.skill),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.keywordAddSkill(keyword)),
+            ),
+            if (canMention) ...[
+              const SizedBox(height: 8),
+              FilledButton.tonalIcon(
+                onPressed: () => Navigator.of(context).pop(_KeywordChoice.letter),
+                icon: const Icon(Icons.chat_bubble_outline_rounded),
+                label: Text(l10n.keywordMentionInLetter),
+              ),
+            ],
+            const SizedBox(height: 8),
+            OutlinedButton(
+              onPressed: () => Navigator.of(context).pop(_KeywordChoice.notMine),
+              child: Text(l10n.keywordDontHave),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A free preview: one fix is open; the rest unlock with the full analysis.
+class _PreviewBanner extends StatelessWidget {
+  final VoidCallback onUnlock;
+
+  const _PreviewBanner({required this.onUnlock});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final l10n = context.l10n;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      color: scheme.secondaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              Icon(Icons.lock_open_rounded, color: scheme.onSecondaryContainer),
+              const SizedBox(width: 10),
+              Expanded(child: Text(l10n.analysisPreviewBanner, style: TextStyle(color: scheme.onSecondaryContainer))),
+            ]),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(onPressed: onUnlock, child: Text(l10n.unlockAnalysis)),
             ),
           ],
         ),
