@@ -1230,5 +1230,10 @@
   "keywordAdded": "Imeongezwa kwenye ujuzi wako.",
   "keywordTapHint": "Bonyeza neno ulilo nalo kweli ili uliongeze kwenye ombi lako.",
   "keywordFixTitle": "Onyesha \"{keyword}\" kwenye barua yako ya maombi",
-  "keywordAskAssistant": "Nisaidie kuonyesha \"{keyword}\" kwenye barua yangu ya maombi ya kazi hii. Niulize nimelitumia wapi kweli, kisha uandike sentensi moja ya barua yangu."
+  "keywordAskAssistant": "Nisaidie kuonyesha \"{keyword}\" kwenye barua yangu ya maombi ya kazi hii. Niulize nimelitumia wapi kweli, kisha uandike sentensi moja ya barua yangu.",
+  "analysisStepJob": "Inasoma mahitaji ya {job}",
+  "analysisStepCv": "Inayalinganisha na CV na wasifu wako",
+  "analysisStepLetter": "Inakagua barua yako ya maombi na majibu yako",
+  "analysisStepNoLetter": "Bado hakuna barua ya maombi: tutakupendekezea",
+  "analysisStepScore": "Inapima unavyoendana na kuandika marekebisho yako"
 }

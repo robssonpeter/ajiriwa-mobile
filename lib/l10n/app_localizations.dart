@@ -6709,6 +6709,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Help me show \"{keyword}\" in my cover letter for this job. Ask me where I have really used it, then write one sentence for my cover letter.'**
   String keywordAskAssistant(String keyword);
+
+  /// No description provided for @analysisStepJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the requirements for {job}'**
+  String analysisStepJob(String job);
+
+  /// No description provided for @analysisStepCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing them with your CV and profile'**
+  String get analysisStepCv;
+
+  /// No description provided for @analysisStepLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewing your cover letter and answers'**
+  String get analysisStepLetter;
+
+  /// No description provided for @analysisStepNoLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'No cover letter yet: we\'ll suggest one'**
+  String get analysisStepNoLetter;
+
+  /// No description provided for @analysisStepScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Scoring your match and writing your fixes'**
+  String get analysisStepScore;
 }
 
 class _AppLocalizationsDelegate

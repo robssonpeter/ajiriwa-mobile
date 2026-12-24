@@ -17,6 +17,7 @@ import '../bloc/pre_apply_bloc.dart';
 import '../bloc/pre_apply_event.dart';
 import '../bloc/pre_apply_state.dart';
 import '../widgets/analysis_fix_card.dart';
+import '../widgets/analysis_progress.dart';
 
 /// What the analysis can do to the application it was opened from: a fix is applied straight into
 /// it, and a re-check reads its current state.
@@ -204,7 +205,10 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
           }
 
           if (state is PreApplyAnalyzing) {
-            return const _AnalyzingView();
+            return AnalysisProgress(
+              jobTitle: jobTitle,
+              hasCoverLetter: (handlers.coverLetter?.call() ?? '').trim().isNotEmpty,
+            );
           }
 
           if (state is PreApplyNoExisting) {
@@ -488,36 +492,6 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
 
 /// What the analysis screen asks the apply form to do when it closes.
 enum PreApplyAction { writeCoverLetter }
-
-class _AnalyzingView extends StatelessWidget {
-  const _AnalyzingView();
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const CircularProgressIndicator(),
-            const SizedBox(height: 24),
-            Text(
-              context.l10n.analyzing,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 8),
-            Text(
-              context.l10n.analyzingDetail,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
 
 class _ScoreCard extends StatelessWidget {
   final PreApplyAnalysis analysis;

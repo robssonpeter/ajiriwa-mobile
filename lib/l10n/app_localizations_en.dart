@@ -3730,4 +3730,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String keywordAskAssistant(String keyword) {
     return 'Help me show \"$keyword\" in my cover letter for this job. Ask me where I have really used it, then write one sentence for my cover letter.';
   }
+
+  @override
+  String analysisStepJob(String job) {
+    return 'Reading the requirements for $job';
+  }
+
+  @override
+  String get analysisStepCv => 'Comparing them with your CV and profile';
+
+  @override
+  String get analysisStepLetter => 'Reviewing your cover letter and answers';
+
+  @override
+  String get analysisStepNoLetter => 'No cover letter yet: we\'ll suggest one';
+
+  @override
+  String get analysisStepScore => 'Scoring your match and writing your fixes';
 }

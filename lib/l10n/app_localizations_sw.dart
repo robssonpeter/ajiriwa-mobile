@@ -3732,4 +3732,24 @@ class AppLocalizationsSw extends AppLocalizations {
   String keywordAskAssistant(String keyword) {
     return 'Nisaidie kuonyesha \"$keyword\" kwenye barua yangu ya maombi ya kazi hii. Niulize nimelitumia wapi kweli, kisha uandike sentensi moja ya barua yangu.';
   }
+
+  @override
+  String analysisStepJob(String job) {
+    return 'Inasoma mahitaji ya $job';
+  }
+
+  @override
+  String get analysisStepCv => 'Inayalinganisha na CV na wasifu wako';
+
+  @override
+  String get analysisStepLetter =>
+      'Inakagua barua yako ya maombi na majibu yako';
+
+  @override
+  String get analysisStepNoLetter =>
+      'Bado hakuna barua ya maombi: tutakupendekezea';
+
+  @override
+  String get analysisStepScore =>
+      'Inapima unavyoendana na kuandika marekebisho yako';
 }

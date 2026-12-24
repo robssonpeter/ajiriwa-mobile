@@ -1861,5 +1861,11 @@
   "keywordFixTitle": "Show \"{keyword}\" in your cover letter",
   "@keywordFixTitle": {"placeholders": {"keyword": {"type": "String"}}},
   "keywordAskAssistant": "Help me show \"{keyword}\" in my cover letter for this job. Ask me where I have really used it, then write one sentence for my cover letter.",
-  "@keywordAskAssistant": {"placeholders": {"keyword": {"type": "String"}}}
+  "@keywordAskAssistant": {"placeholders": {"keyword": {"type": "String"}}},
+  "analysisStepJob": "Reading the requirements for {job}",
+  "@analysisStepJob": {"placeholders": {"job": {"type": "String"}}},
+  "analysisStepCv": "Comparing them with your CV and profile",
+  "analysisStepLetter": "Reviewing your cover letter and answers",
+  "analysisStepNoLetter": "No cover letter yet: we'll suggest one",
+  "analysisStepScore": "Scoring your match and writing your fixes"
 }
