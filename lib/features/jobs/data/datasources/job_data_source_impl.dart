@@ -477,7 +477,9 @@ class JobDataSourceImpl implements JobDataSource {
       return PreApplyAnalysisModel.fromJson(response as Map<String, dynamic>);
     } catch (e, st) {
       appLogger.e('Pre-Apply Analysis Error', error: e, stackTrace: st);
-      if (e is ServerException) rethrow;
+      // "Not included" / re-checks used up must reach the screen as such (it offers to buy);
+      // re-labelled as a ServerException it showed "Analysis failed: FeatureLockedException".
+      if (e is ServerException || e is AuthException) rethrow;
       throw ServerException('Analysis failed: ${e.runtimeType}');
     }
   }
