@@ -31,6 +31,11 @@ void main() {
     expect(cvUnlockRoute(_payments('web')), CvUnlockRoute.website);
     expect(cvUnlockRoute(_payments('hidden')), CvUnlockRoute.none);
     expect(cvUnlockRoute(_payments('in_app', store: true)), CvUnlockRoute.none);
+    // Store mode: plans are Google Play subscriptions
+    expect(
+      cvUnlockRoute(AppConfig(apiClient: _NoNetwork(), storeBuild: true, storeBillingSupported: true)..apply({'mode': 'store'})),
+      CvUnlockRoute.plans,
+    );
   });
 
   testWidgets('the direct build offers the plans', (tester) async {

@@ -6002,6 +6002,42 @@ abstract class AppLocalizations {
   /// **'CV saved'**
   String get cvSavedToPhone;
 
+  /// No description provided for @storeCycleWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get storeCycleWeekly;
+
+  /// No description provided for @storeCycleMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get storeCycleMonthly;
+
+  /// No description provided for @storeCycleYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get storeCycleYearly;
+
+  /// No description provided for @chooseBillingPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'How often do you want to pay?'**
+  String get chooseBillingPeriod;
+
+  /// No description provided for @manageStoreSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your subscription in Google Play'**
+  String get manageStoreSubscription;
+
+  /// No description provided for @planActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{plan} is now active on your account.'**
+  String planActive(String plan);
+
   /// No description provided for @assistantTitle.
   ///
   /// In en, this message translates to:

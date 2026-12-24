@@ -33,6 +33,8 @@ class UpgradeButton extends StatelessWidget {
       builder: (context, _) {
         switch (appConfig.paymentMode) {
           case PaymentMode.inApp:
+          // The plans screen sells them as Google Play subscriptions in store mode
+          case PaymentMode.store:
             return OutlinedButton.icon(
               onPressed: onInApp,
               icon: const Icon(Icons.workspace_premium_rounded, size: 18),
@@ -45,7 +47,6 @@ class UpgradeButton extends StatelessWidget {
               label: Text(context.l10n.upgradeOnWebsite),
             );
           case PaymentMode.hidden:
-          case PaymentMode.store:
             return const SizedBox.shrink();
         }
       },

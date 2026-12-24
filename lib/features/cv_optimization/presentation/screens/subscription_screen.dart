@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/utils/money.dart';
 import '../../../payments/data/payments_api.dart';
+import '../../../payments/data/store_billing.dart';
+import '../../../../core/config/app_config.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../payments/presentation/payment_sheet.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shimmer/shimmer.dart';
@@ -25,11 +28,93 @@ class SubscriptionScreen extends StatefulWidget {
 }
 
 class _SubscriptionScreenState extends State<SubscriptionScreen> {
+  /// Store builds sell plans as Google Play subscriptions, at Google's prices.
+  bool get _store => sl<AppConfig>().paymentMode == PaymentMode.store;
+
+  /// The plans sold in the store and their billing periods; null while loading or unavailable.
+  Map<int, List<StorePlanOffer>>? _storeOffers;
+  bool _storeLoading = false;
+
   @override
   void initState() {
     super.initState();
     context.read<CvOptimizationBloc>().add(LoadSubscriptionPlans(feature: widget.feature));
+    if (_store) _loadStoreOffers();
   }
+
+  Future<void> _loadStoreOffers() async {
+    setState(() => _storeLoading = true);
+    final offers = await sl<StoreBilling>().planOffers();
+    if (!mounted) return;
+    setState(() {
+      _storeOffers = offers ?? const {};
+      _storeLoading = false;
+    });
+  }
+
+  String _cycleLabel(String cycle) => switch (cycle) {
+        'weekly' => context.l10n.storeCycleWeekly,
+        'annual' => context.l10n.storeCycleYearly,
+        _ => context.l10n.storeCycleMonthly,
+      };
+
+  /// Google Play: choose the billing period (when there is more than one) and subscribe.
+  Future<void> _subscribeInStore(SubscriptionPlan plan) async {
+    final offers = _storeOffers?[plan.id] ?? const <StorePlanOffer>[];
+    if (offers.isEmpty) return;
+    final offer = offers.length == 1
+        ? offers.first
+        : await showModalBottomSheet<StorePlanOffer>(
+            context: context,
+            builder: (sheet) => SafeArea(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Text(context.l10n.chooseBillingPeriod,
+                        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                  ),
+                  for (final o in offers)
+                    ListTile(
+                      title: Text(_cycleLabel(o.cycle)),
+                      trailing: Text(o.priceLabel, style: const TextStyle(fontWeight: FontWeight.w700)),
+                      onTap: () => Navigator.pop(sheet, o),
+                    ),
+                  const SizedBox(height: 8),
+                ],
+              ),
+            ),
+          );
+    if (offer == null || !mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
+    final l10n = context.l10n;
+    messenger.showSnackBar(SnackBar(content: Text(l10n.paymentStarting)));
+    final outcome = await sl<StoreBilling>().subscribe(offer);
+    messenger.hideCurrentSnackBar();
+    switch (outcome) {
+      case StoreOutcome.granted:
+      case StoreOutcome.alreadyOwned:
+        messenger.showSnackBar(SnackBar(content: Text(l10n.planActive(plan.name)), backgroundColor: Colors.green));
+        navigator.pop();
+      case StoreOutcome.pending:
+        messenger.showSnackBar(SnackBar(content: Text(l10n.paymentPending)));
+      case StoreOutcome.cancelled:
+        break;
+      case StoreOutcome.failed:
+        messenger.showSnackBar(SnackBar(content: Text(l10n.paymentFailedTryAgain), backgroundColor: Colors.red));
+    }
+  }
+
+  Widget _manageInStore() => TextButton.icon(
+        onPressed: () => launchUrl(
+          Uri.parse('https://play.google.com/store/account/subscriptions?package=net.ajiriwa.app'),
+          mode: LaunchMode.externalApplication,
+        ),
+        icon: const Icon(Icons.open_in_new, size: 18),
+        label: Text(context.l10n.manageStoreSubscription),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -84,6 +169,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
 
   /// Choose how to pay (M-Pesa, card or other mobile money) and pay for the plan.
   Future<void> _pay(SubscriptionPlan plan) async {
+    if (_store) return _subscribeInStore(plan);
     final api = sl<PaymentsApi>();
     final paid = await showPaymentSheet(
       context,
@@ -95,14 +181,18 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     );
     if (!paid || !mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('${plan.name} is now active on your account.')),
+      SnackBar(content: Text(context.l10n.planActive(plan.name))),
     );
     Navigator.of(context).pop();
   }
 
   Widget _buildPlansList(BuildContext context, List<SubscriptionPlan> plans) {
-    final candidatePlans = plans.where((p) =>
-        p.userType == null || p.userType == 'candidate' || p.userType == 'both').toList();
+    if (_store && (_storeLoading || _storeOffers == null)) return _buildSkeleton();
+    final candidatePlans = plans
+        .where((p) => p.userType == null || p.userType == 'candidate' || p.userType == 'both')
+        // In the store, only the plans Google Play sells (with their prices)
+        .where((p) => !_store || (_storeOffers?[p.id]?.isNotEmpty ?? false))
+        .toList();
 
     return CustomScrollView(
       slivers: [
@@ -116,6 +206,10 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             ),
           ),
         ),
+        if (_store)
+          SliverToBoxAdapter(
+            child: Padding(padding: const EdgeInsets.only(bottom: 24), child: Center(child: _manageInStore())),
+          ),
       ],
     );
   }
@@ -223,6 +317,16 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                         ],
                       ),
                     ),
+                    if (_store)
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          for (final o in _storeOffers?[plan.id] ?? const <StorePlanOffer>[])
+                            Text('${_cycleLabel(o.cycle)} · ${o.priceLabel}',
+                                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppTheme.primaryColor)),
+                        ],
+                      )
+                    else
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
@@ -240,7 +344,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     ),
                   ],
                 ),
-                if (plan.yearlyPrice != null && plan.yearlyPrice! > 0) ...[
+                if (!_store && plan.yearlyPrice != null && plan.yearlyPrice! > 0) ...[
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),

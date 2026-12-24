@@ -3327,6 +3327,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cvSavedToPhone => 'CV saved';
 
   @override
+  String get storeCycleWeekly => 'Weekly';
+
+  @override
+  String get storeCycleMonthly => 'Monthly';
+
+  @override
+  String get storeCycleYearly => 'Yearly';
+
+  @override
+  String get chooseBillingPeriod => 'How often do you want to pay?';
+
+  @override
+  String get manageStoreSubscription =>
+      'Manage your subscription in Google Play';
+
+  @override
+  String planActive(String plan) {
+    return '$plan is now active on your account.';
+  }
+
+  @override
   String get assistantTitle => 'Ajiriwa assistant';
 
   @override

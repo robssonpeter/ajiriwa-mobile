@@ -49,6 +49,7 @@ Future<bool> offerFeatureUnlock(
     case PaymentMode.store:
       return _offerStorePurchase(
         context,
+        onSeePlans: onSeePlans,
         featureKey: featureKey,
         featureName: featureName,
         jobId: jobId,
@@ -235,8 +236,10 @@ class _UnlockOffer extends StatelessWidget {
 
 /// Google Play purchase of a feature sold once (store builds, "store" mode). The price is the
 /// store's, in the person's currency; the server unlocks it once Google confirms the payment.
+/// "See plans" leads to the plans, sold as Google Play subscriptions.
 Future<bool> _offerStorePurchase(
   BuildContext context, {
+  required VoidCallback onSeePlans,
   required String featureKey,
   required String featureName,
   int? jobId,
@@ -273,9 +276,14 @@ Future<bool> _offerStorePurchase(
       price: null,
       priceLabel: product.price,
       reason: reason,
-      showPlans: false,
+      // Plans are Google Play subscriptions too
+      showPlans: true,
     ),
   );
+  if (choice == _Choice.seePlans) {
+    onSeePlans();
+    return false;
+  }
   if (choice != _Choice.payOnce || !context.mounted) return false;
 
   final messenger = ScaffoldMessenger.of(context);

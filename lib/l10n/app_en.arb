@@ -1655,20 +1655,57 @@
   "coverLetterStageFixing": "Correcting details we could not confirm",
   "useAnotherCv": "Use another CV",
   "cvPercentComplete": "{percent}% complete",
-  "@cvPercentComplete": {"placeholders": {"percent": {"type": "int"}}},
+  "@cvPercentComplete": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
   "customizeCv": "Customize",
   "cvPageLabel": "Page {number}",
-  "@cvPageLabel": {"placeholders": {"number": {"type": "int"}}},
+  "@cvPageLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "cvSavedToPhone": "CV saved",
+  "storeCycleWeekly": "Weekly",
+  "storeCycleMonthly": "Monthly",
+  "storeCycleYearly": "Yearly",
+  "chooseBillingPeriod": "How often do you want to pay?",
+  "manageStoreSubscription": "Manage your subscription in Google Play",
+  "planActive": "{plan} is now active on your account.",
+  "@planActive": {
+    "placeholders": {
+      "plan": {
+        "type": "String"
+      }
+    }
+  },
   "assistantTitle": "Ajiriwa assistant",
   "assistantOpenTooltip": "Ask the Ajiriwa assistant",
   "assistantAskAboutJob": "Ask the assistant about this job",
   "assistantGreeting": "Hi {name}, how can I help?",
-  "@assistantGreeting": {"placeholders": {"name": {"type": "String"}}},
+  "@assistantGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "assistantGreetingNoName": "How can I help?",
   "assistantIntro": "Ask me about jobs, your CV or your applications. I can also make changes for you.",
   "assistantIntroJob": "Ask me anything about {job}.",
-  "@assistantIntroJob": {"placeholders": {"job": {"type": "String"}}},
+  "@assistantIntroJob": {
+    "placeholders": {
+      "job": {
+        "type": "String"
+      }
+    }
+  },
   "assistantStartFindJobs": "Find jobs that fit my CV",
   "assistantStartImproveCv": "How can I improve my CV?",
   "assistantStartApplications": "How are my applications doing?",
@@ -1695,23 +1732,47 @@
   "assistantErrorFailed": "The assistant couldn't answer. Please try again.",
   "assistantOpen": "Open",
   "assistantOpenScreen": "Open {screen}",
-  "@assistantOpenScreen": {"placeholders": {"screen": {"type": "String"}}},
+  "@assistantOpenScreen": {
+    "placeholders": {
+      "screen": {
+        "type": "String"
+      }
+    }
+  },
   "assistantHelpful": "Helpful",
   "assistantNotHelpful": "Not helpful",
   "assistantSaveFailed": "Couldn't save the job. Please try again.",
   "assistantDraft": "Not sent yet",
   "assistantCurrentTemplate": "Current",
   "assistantUseTemplate": "Use the {name} template for my CV",
-  "@assistantUseTemplate": {"placeholders": {"name": {"type": "String"}}},
+  "@assistantUseTemplate": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "assistantCoverLetter": "Cover letter",
   "assistantCoverLetterFor": "Cover letter for {job}",
-  "@assistantCoverLetterFor": {"placeholders": {"job": {"type": "String"}}},
+  "@assistantCoverLetterFor": {
+    "placeholders": {
+      "job": {
+        "type": "String"
+      }
+    }
+  },
   "assistantShowAll": "Show all",
   "assistantShowLess": "Show less",
   "assistantCopy": "Copy",
   "assistantCopied": "Copied",
   "assistantApplied": "Application sent for {job}",
-  "@assistantApplied": {"placeholders": {"job": {"type": "String"}}},
+  "@assistantApplied": {
+    "placeholders": {
+      "job": {
+        "type": "String"
+      }
+    }
+  },
   "assistantAppliedNoJob": "Application sent",
   "assistantUpgradeTitle": "This needs a plan",
   "assistantUpgradeBody": "Editing your CV, writing cover letters and optimizing your CV through the assistant come with a plan that includes the CV assistant.",

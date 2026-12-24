@@ -12,6 +12,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 
 import 'helpers/localized_app.dart';
@@ -55,7 +56,10 @@ class _Play implements BillingPlatform {
   Future<ProductDetailsResponse> queryProductDetails(Set<String> ids) async => ProductDetailsResponse(
         productDetails: [
           for (final id in ids)
-            ProductDetails(id: id, title: 'Cover letter', description: '', price: 'TSh 500', rawPrice: 500, currencyCode: 'TZS'),
+            if (id.startsWith('plan_'))
+              ..._subscription(id)
+            else
+              ProductDetails(id: id, title: 'Cover letter', description: '', price: 'TSh 500', rawPrice: 500, currencyCode: 'TZS'),
         ],
         notFoundIDs: const [],
       );
@@ -67,11 +71,49 @@ class _Play implements BillingPlatform {
     return true;
   }
   @override
+  Future<bool> buyNonConsumable({required PurchaseParam purchaseParam}) async {
+    lastParam = purchaseParam;
+    scheduleMicrotask(() => _stream.add([_purchase(purchaseParam.productDetails.id, answer)]));
+    return true;
+  }
+  @override
   Future<void> completePurchase(PurchaseDetails purchase) async => completed.add(purchase);
   @override
   Future<void> restorePurchases() async {
     if (unfinished.isNotEmpty) scheduleMicrotask(() => _stream.add(unfinished));
   }
+}
+
+/// A Play subscription with a weekly and a monthly base plan, plus a promotional offer to ignore.
+List<GooglePlayProductDetails> _subscription(String id) {
+  SubscriptionOfferDetailsWrapper offer(String basePlan, String price, {String? offerId}) => SubscriptionOfferDetailsWrapper(
+        basePlanId: basePlan,
+        offerId: offerId,
+        offerTags: const [],
+        offerIdToken: '$basePlan-token',
+        pricingPhases: [
+          PricingPhaseWrapper(
+            billingCycleCount: 0,
+            billingPeriod: basePlan == 'weekly' ? 'P1W' : 'P1M',
+            formattedPrice: price,
+            priceAmountMicros: 1000000,
+            priceCurrencyCode: 'TZS',
+            recurrenceMode: RecurrenceMode.infiniteRecurring,
+          ),
+        ],
+      );
+  return GooglePlayProductDetails.fromProductDetails(ProductDetailsWrapper(
+    description: '',
+    name: 'Pro',
+    productId: id,
+    productType: ProductType.subs,
+    title: 'Pro',
+    subscriptionOfferDetails: [
+      offer('weekly', 'TSh 1,500'),
+      offer('monthly', 'TSh 5,000'),
+      offer('monthly', 'TSh 2,500', offerId: 'intro'),
+    ],
+  ));
 }
 
 PurchaseDetails _purchase(String productId, PurchaseStatus status) => PurchaseDetails(
@@ -162,7 +204,7 @@ void main() {
     expect(t.play.completed, hasLength(1));
   });
 
-  testWidgets('the store offer shows the store price and no plans', (tester) async {
+  testWidgets('the store offer shows the store price, and the plans (now store subscriptions)', (tester) async {
     final t = _setup({
       'GET /feature-purchase/price': (status: 200, body: {'buyable': true, 'price': 500, 'owned': false}),
       'POST /store/intents': (status: 200, body: _intent),
@@ -193,10 +235,58 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Pay TSh 500 once'), findsOneWidget);
-    expect(find.text('See subscription plans'), findsNothing);
+    expect(find.text('See subscription plans'), findsOneWidget);
 
     await tester.tap(find.text('Pay TSh 500 once'));
     await tester.pumpAndSettle();
     expect(unlocked, isTrue);
+  });
+
+  group('plans as subscriptions', () {
+    const plans = {
+      'reference': 'u7.abc',
+      'plans': [
+        {'plan_id': 3, 'product_id': 'plan_3', 'base_plans': {'weekly': 'weekly', 'monthly': 'monthly'}},
+      ],
+    };
+
+    test('each plan comes with its billing periods at the store price, promotions left out', () async {
+      final t = _setup({'GET /store/plans': (status: 200, body: plans)});
+
+      final offers = await t.billing.planOffers();
+
+      expect(offers!.keys, [3]);
+      expect(offers[3]!.map((o) => '${o.cycle} ${o.priceLabel}'), ['weekly TSh 1,500', 'monthly TSh 5,000']);
+    });
+
+    test('subscribing passes the account reference and the server sets the plan', () async {
+      final t = _setup({
+        'GET /store/plans': (status: 200, body: plans),
+        'POST /store/subscriptions': (status: 200, body: {'granted': true, 'plan_id': 3}),
+      });
+      final offers = await t.billing.planOffers();
+      final monthly = offers![3]!.firstWhere((o) => o.cycle == 'monthly');
+
+      final outcome = await t.billing.subscribe(monthly);
+
+      expect(outcome, StoreOutcome.granted);
+      final param = t.play.lastParam as GooglePlayPurchaseParam;
+      expect(param.applicationUserName, 'u7.abc');
+      expect((param.productDetails as GooglePlayProductDetails).offerToken, 'monthly-token');
+      final sent = t.server.requests.last;
+      expect(sent.path, '/store/subscriptions');
+      expect((sent.data as Map)['purchase_token'], 'token-123');
+      expect(t.play.completed, hasLength(1));
+    });
+
+    test('a subscription renewed or bought elsewhere is sent to the subscription endpoint at launch', () async {
+      final t = _setup({'POST /store/subscriptions': (status: 200, body: {'granted': true})});
+      t.play.unfinished = [_purchase('plan_3', PurchaseStatus.restored)];
+
+      await t.billing.start();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+
+      expect(t.server.requests.single.path, '/store/subscriptions');
+    });
   });
 }
