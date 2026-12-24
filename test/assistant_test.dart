@@ -329,6 +329,45 @@ void main() {
       expect(last.top, greaterThanOrEqualTo(list.top));
     });
 
+    testWidgets('opened on an analysis fix, the agreed text comes back with Use this', (tester) async {
+      api.replies.add([
+        const DoneFrame(ReplyParts(text: 'Here is the final version.', fixText: 'Sold software to 40 shops.')),
+      ]);
+      await tester.binding.setSurfaceSize(const Size(420, 900));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      String? returned;
+      await tester.pumpWidget(BlocProvider<AuthBloc>.value(
+        value: _FakeAuth(1),
+        child: MaterialApp(
+          localizationsDelegates: testLocalizationsDelegates,
+          supportedLocales: testSupportedLocales,
+          locale: const Locale('en'),
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () async => returned = await Navigator.of(context).push<String>(MaterialPageRoute(
+                  builder: (_) => const AssistantScreen(
+                    screen: AssistantScreenContext(path: '/browse/jobs?job=x'),
+                    firstMessage: 'Help me with this fix',
+                    fixTitle: 'Connect your skills to sales',
+                  ),
+                )),
+                child: const Text('OPEN'),
+              ),
+            ),
+          ),
+        ),
+      ));
+      await tester.tap(find.text('OPEN'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Ready for: Connect your skills to sales'), findsOneWidget);
+      expect(find.text('Sold software to 40 shops.'), findsOneWidget);
+      await tester.tap(find.text('Use this'));
+      await tester.pumpAndSettle();
+      expect(returned, 'Sold software to 40 shops.');
+    });
+
     testWidgets('a feature that needs a plan offers the plans', (tester) async {
       api.replies.add([const CardFrame(UpgradeCard()), const DoneFrame(ReplyParts(text: ''))]);
       await open(tester);

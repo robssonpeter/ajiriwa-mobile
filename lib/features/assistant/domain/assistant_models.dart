@@ -264,7 +264,10 @@ class ReplyParts {
   final List<String> followUp;
   final AssistantLink? link;
 
-  const ReplyParts({required this.text, this.options = const [], this.followUp = const [], this.link});
+  /// The text agreed for an analysis fix, when the chat was opened on one.
+  final String? fixText;
+
+  const ReplyParts({required this.text, this.options = const [], this.followUp = const [], this.link, this.fixText});
 
   static ReplyParts fromJson(Map<String, dynamic> json) {
     final nav = json['navigate'];
@@ -281,6 +284,7 @@ class ReplyParts {
       link: nav is Map && nav['route'] is String && (nav['route'] as String).isNotEmpty
           ? AssistantLink(nav['route'] as String, title: _str(nav['title']))
           : null,
+      fixText: _str(json['fix_text']),
     );
   }
 }

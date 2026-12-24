@@ -20,6 +20,9 @@ class ChatEntry {
   final AssistantLink? link;
   final int? eventId;
 
+  /// Text agreed for the analysis fix the chat was opened on, ready to use.
+  final String? fixText;
+
   /// The 👍/👎 the user gave, if any.
   final bool? helpful;
 
@@ -34,6 +37,7 @@ class ChatEntry {
     this.followUp = const [],
     this.link,
     this.eventId,
+    this.fixText,
     this.helpful,
     this.streaming = false,
   });
@@ -45,6 +49,7 @@ class ChatEntry {
     List<String>? followUp,
     AssistantLink? link,
     int? eventId,
+    String? fixText,
     bool? helpful,
     bool? streaming,
   }) =>
@@ -56,6 +61,7 @@ class ChatEntry {
         followUp: followUp ?? this.followUp,
         link: link ?? this.link,
         eventId: eventId ?? this.eventId,
+        fixText: fixText ?? this.fixText,
         helpful: helpful ?? this.helpful,
         streaming: streaming ?? this.streaming,
       );
@@ -170,6 +176,7 @@ class AssistantCubit extends Cubit<AssistantState> {
                     options: reply.options,
                     followUp: reply.followUp,
                     link: reply.link,
+                    fixText: reply.fixText,
                   ));
             }
             _finish(error: error != null ? AssistantError.failed : null);

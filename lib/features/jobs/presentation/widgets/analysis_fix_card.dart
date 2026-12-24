@@ -78,9 +78,10 @@ class _FixCardState extends State<FixCard> {
     messenger.showSnackBar(SnackBar(content: Text(fix.isCv ? l10n.fixAddedToCv : l10n.fixAddedToApplication)));
   }
 
-  void _ask() {
+  /// Talk the fix through with Mhudumu; the text agreed there comes back and is used here.
+  Future<void> _ask() async {
     final fix = widget.fix;
-    Navigator.of(context).push(MaterialPageRoute(
+    final agreed = await Navigator.of(context).push<String>(MaterialPageRoute(
       builder: (_) => AssistantScreen(
         screen: AssistantScreenContext(
           path: '/browse/jobs?job=${widget.jobSlug}',
@@ -89,8 +90,12 @@ class _FixCardState extends State<FixCard> {
         ),
         jobTitle: widget.jobTitle,
         firstMessage: context.l10n.askAssistantAboutFix(fix.title, _text.text.trim()),
+        fixTitle: fix.title,
       ),
     ));
+    if (agreed == null || agreed.trim().isEmpty || !mounted || _applied) return;
+    setState(() => _text.text = agreed.trim());
+    await _use();
   }
 
   @override

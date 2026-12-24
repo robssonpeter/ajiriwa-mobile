@@ -6631,6 +6631,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Help me with this point from the analysis of my application for this job: \"{title}\". The suggested text is: \"{text}\". Ask me what you need to know about my real experience, then help me write it.'**
   String askAssistantAboutFix(String title, String text);
+
+  /// No description provided for @assistantFixReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for: {title}'**
+  String assistantFixReady(String title);
 }
 
 class _AppLocalizationsDelegate

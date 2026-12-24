@@ -28,7 +28,11 @@ class AssistantScreen extends StatefulWidget {
   /// A question asked as soon as it opens (e.g. help with one fix from the application analysis).
   final String? firstMessage;
 
-  const AssistantScreen({super.key, this.screen, this.jobTitle, this.firstMessage});
+  /// Opened on one fix of the application analysis: when the text is agreed, Use this closes the
+  /// chat and returns it (Navigator.pop with the text).
+  final String? fixTitle;
+
+  const AssistantScreen({super.key, this.screen, this.jobTitle, this.firstMessage, this.fixTitle});
 
   /// Opens the assistant about [location] (the app screen it is opened from).
   static void open(BuildContext context, {required String location, String? jobTitle, String? firstMessage}) {
@@ -198,6 +202,9 @@ class _AssistantScreenState extends State<AssistantScreen> {
                                   actions: _actions,
                                   onFollow: _follow,
                                   onRate: (helpful) => _cubit.rate(i, helpful),
+                                  fixTitle: widget.fixTitle,
+                                  onUseFixText:
+                                      widget.fixTitle == null ? null : (text) => Navigator.of(context).pop(text),
                                 ),
                               ),
                             ),
@@ -300,7 +307,17 @@ class _Bubble extends StatelessWidget {
   final ValueChanged<AssistantLink> onFollow;
   final ValueChanged<bool> onRate;
 
-  const _Bubble({required this.entry, required this.actions, required this.onFollow, required this.onRate});
+  final String? fixTitle;
+  final ValueChanged<String>? onUseFixText;
+
+  const _Bubble({
+    required this.entry,
+    required this.actions,
+    required this.onFollow,
+    required this.onRate,
+    this.fixTitle,
+    this.onUseFixText,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -332,6 +349,33 @@ class _Bubble extends StatelessWidget {
         children: [
           if (entry.text.trim().isNotEmpty) AssistantMarkdown(entry.text),
           for (final card in entry.cards) AssistantCardView(card: card, actions: actions),
+          // The text agreed for the analysis fix: one tap puts it into the application.
+          if (entry.fixText != null && onUseFixText != null && !entry.streaming)
+            Card(
+              margin: const EdgeInsets.only(top: 8),
+              color: theme.colorScheme.primaryContainer,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l10n.assistantFixReady(fixTitle ?? ''),
+                        style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.onPrimaryContainer)),
+                    const SizedBox(height: 6),
+                    Text(entry.fixText!,
+                        style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onPrimaryContainer)),
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: FilledButton.icon(
+                        onPressed: () => onUseFixText!(entry.fixText!),
+                        icon: const Icon(Icons.check_rounded, size: 18),
+                        label: Text(l10n.fixUseThis),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           if (link != null && destination != null && !entry.streaming)
             Padding(
               padding: const EdgeInsets.only(top: 8),
