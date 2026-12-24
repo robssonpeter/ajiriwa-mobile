@@ -38,4 +38,20 @@ class AnalysisFixesApi {
       return FixResult(ok: false, message: e is ServerException ? e.message : null);
     }
   }
+
+  /// A missing keyword acted on: "skill" adds it to the skills (profile and the job's CV, which
+  /// the analysis reads), "dismiss" is "I don't have this". Remembered for the job, also on re-check.
+  Future<FixResult> keyword({required String jobSlug, required String keyword, required String choice}) async {
+    try {
+      final response = await apiClient.post('/pre-apply-analysis/keyword', data: {
+        'job_slug': jobSlug,
+        'keyword': keyword,
+        'choice': choice,
+      });
+      final map = response is Map ? response : const {};
+      return FixResult(ok: map['ok'] != false, message: map['message'] as String?);
+    } catch (e) {
+      return FixResult(ok: false, message: e is ServerException ? e.message : null);
+    }
+  }
 }

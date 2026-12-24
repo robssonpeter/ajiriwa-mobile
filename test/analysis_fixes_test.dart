@@ -22,6 +22,10 @@ class _FakeFixes implements AnalysisFixesApi {
   }
 
   @override
+  Future<FixResult> keyword({required String jobSlug, required String keyword, required String choice}) async =>
+      const FixResult(ok: true);
+
+  @override
   ApiClient get apiClient => throw UnimplementedError();
 }
 
@@ -70,6 +74,13 @@ void main() {
     expect(a.fixes.last.screeningId, 12);
     expect(a.fixes.last.locked, isTrue);
     expect(a.cantFix.single.howToHandle, 'I bring two years of related work.');
+    expect(a.analyzedAt, isNull);
+    final stored = PreApplyAnalysisModel.fromJson({
+      'id': 9,
+      'analysis': {'screening_score': 50},
+      'analyzed_at': '2026-12-24T09:10:00+00:00',
+    });
+    expect(stored.analyzedAt?.toUtc(), DateTime.utc(2026, 12, 24, 9, 10));
   });
 
   testWidgets('a fix with blanks is not used until they are filled; then it goes into the job CV', (tester) async {

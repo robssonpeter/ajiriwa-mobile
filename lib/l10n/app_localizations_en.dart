@@ -3747,4 +3747,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get analysisStepScore => 'Scoring your match and writing your fixes';
+
+  @override
+  String analysisCheckedOn(String when) {
+    return 'Checked $when. Tap Check again after you change something.';
+  }
 }

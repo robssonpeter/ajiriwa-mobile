@@ -1109,7 +1109,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
               : null,
           screeningResponses: screeningMap.isNotEmpty ? screeningMap : null,
           cvOptimizationId: _jobCvId,
-          runNow: true,
+          // The last analysis of this job opens as it was (no AI call); Check again re-runs it.
+          runIfMissing: true,
           handlers: AnalysisHandlers(
             onCoverLetterFix: _applyCoverLetterFix,
             onScreeningFix: _applyScreeningFix,

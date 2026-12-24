@@ -19,6 +19,7 @@ class PreApplyAnalysisModel extends PreApplyAnalysis {
     super.cantFix,
     super.previousScore,
     super.locked,
+    super.analyzedAt,
   });
 
   factory PreApplyAnalysisModel.fromJson(Map<String, dynamic> json) {
@@ -66,6 +67,7 @@ class PreApplyAnalysisModel extends PreApplyAnalysis {
       ],
       previousScore: analysis['previous_score'] is num ? (analysis['previous_score'] as num).toInt() : null,
       locked: analysis['locked'] == true,
+      analyzedAt: DateTime.tryParse('${json['analyzed_at'] ?? ''}')?.toLocal(),
     );
   }
 
