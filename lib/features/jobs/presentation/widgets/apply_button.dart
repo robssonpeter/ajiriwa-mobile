@@ -18,6 +18,7 @@ import '../../../auth/presentation/bloc/auth_event.dart';
 import '../../../auth/presentation/bloc/auth_state.dart';
 import '../../../auth/presentation/widgets/choose_cv_sheet.dart';
 import '../../../cv_assistant/presentation/cv_locked_dialog.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Apply button widget
 class ApplyButton extends StatelessWidget {
@@ -137,14 +138,7 @@ class ApplyButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SizedBox(
-              width: 20,
-              height: 20,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-              ),
-            ),
+            AppLoader.inline(),
             SizedBox(width: 10),
             Text(
               context.l10n.checkingEligibility,
@@ -287,14 +281,7 @@ class ApplyButton extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SizedBox(
-              width: 20,
-              height: 20,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
-              ),
-            ),
+            AppLoader.inline(),
             SizedBox(width: 10),
             Text(
               context.l10n.submittingApplication,

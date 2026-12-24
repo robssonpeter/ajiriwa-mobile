@@ -16,6 +16,7 @@ import 'assistant_cubit.dart';
 import 'assistant_navigation.dart';
 import 'widgets/assistant_cards.dart';
 import 'widgets/assistant_markdown.dart';
+import '../../../core/widgets/app_loader.dart';
 
 /// The Ajiriwa assistant, full screen. Opened from the floating button on the main tabs (and
 /// from a job), it knows which screen it came from; the conversation is kept until a new chat.
@@ -418,7 +419,7 @@ class _Status extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
       child: Row(children: [
-        const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)),
+        AppLoader.inline(color: Theme.of(context).colorScheme.primary),
         const SizedBox(width: 10),
         Expanded(
             child: Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant))),

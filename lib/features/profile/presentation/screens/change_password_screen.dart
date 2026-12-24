@@ -8,6 +8,7 @@ import '../../../../core/widgets/unsaved_changes_guard.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../auth/presentation/bloc/auth_event.dart';
 import '../../../auth/presentation/bloc/auth_state.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Change Password Screen - allows users to change their password
 class ChangePasswordScreen extends StatefulWidget {
@@ -180,11 +181,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       child: ElevatedButton(
                         onPressed: isLoading ? null : _submitForm,
                         child: isLoading
-                            ? const SizedBox(
-                                height: 20,
-                                width: 20,
-                                child: CircularProgressIndicator(strokeWidth: 2),
-                              )
+                            ? const AppLoader.inline()
                             : Text(context.l10n.updatePassword),
                       ),
                     ),

@@ -8,13 +8,13 @@ import '../../../../core/config/app_config.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../payments/presentation/payment_sheet.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shimmer/shimmer.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/entities/subscription_plan.dart';
 import '../bloc/cv_optimization_bloc.dart';
 import '../bloc/cv_optimization_event.dart';
 import '../bloc/cv_optimization_state.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 class SubscriptionScreen extends StatefulWidget {
   /// What the plans are for: 'cv_assistant' lists every plan that unlocks a CV the assistant wrote
@@ -151,7 +151,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             );
           }
         },
-        builder: (context, state) {
+        builder: (context, state) => ContentReveal(
+          ready: !(state is SubscriptionPlansLoading || state is PaymentInitiating),
+          child: Builder(builder: (context) {
           if (state is SubscriptionPlansLoading || state is PaymentInitiating) {
             return _buildSkeleton();
           }
@@ -162,7 +164,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             return _buildError(context, state.message);
           }
           return _buildSkeleton();
-        },
+        })),
       ),
     );
   }
@@ -427,9 +429,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   }
 
   Widget _buildSkeleton() {
-    return Shimmer.fromColors(
-      baseColor: Theme.of(context).colorScheme.outlineVariant,
-      highlightColor: Theme.of(context).colorScheme.surface,
+    return Skeleton(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -590,7 +590,7 @@ class _PaymentWebViewScreenState extends State<PaymentWebViewScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    CircularProgressIndicator(color: AppTheme.primaryColor),
+                    AppLoader(),
                     SizedBox(height: 16),
                     Text(context.l10n.loadingSecurePayment, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
                   ],

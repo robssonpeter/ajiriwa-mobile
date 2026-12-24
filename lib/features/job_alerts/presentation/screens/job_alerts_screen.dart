@@ -11,6 +11,7 @@ import '../../domain/entities/job_alert.dart';
 import '../bloc/job_alerts_bloc.dart';
 import '../bloc/job_alerts_event.dart';
 import '../bloc/job_alerts_state.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// What a new alert starts with when it is created from a search ("alert me to jobs like these").
 class JobAlertPrefill {
@@ -111,9 +112,11 @@ class _JobAlertsView extends StatelessWidget {
             );
           }
         },
-        builder: (context, state) {
+        builder: (context, state) => ContentReveal(
+          ready: state is! JobAlertsLoading,
+          child: Builder(builder: (context) {
           if (state is JobAlertsLoading) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(child: AppLoader());
           }
 
           final alerts = _alertsFrom(state);
@@ -135,12 +138,12 @@ class _JobAlertsView extends StatelessWidget {
                 const Positioned.fill(
                   child: ColoredBox(
                     color: Colors.black26,
-                    child: Center(child: CircularProgressIndicator()),
+                    child: Center(child: AppLoader()),
                   ),
                 ),
             ],
           );
-        },
+        })),
       ),
       floatingActionButton: BlocBuilder<JobAlertsBloc, JobAlertsState>(
         builder: (context, state) {

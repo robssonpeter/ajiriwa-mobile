@@ -2,7 +2,6 @@ import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shimmer/shimmer.dart';
 
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/navigation/app_router.dart';
@@ -12,6 +11,7 @@ import '../../../jobs/presentation/screens/apply_screen.dart';
 import '../../presentation/bloc/saved_jobs_bloc.dart';
 import '../../presentation/bloc/saved_jobs_event.dart';
 import '../../presentation/bloc/saved_jobs_state.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Saved Jobs screen - shows the jobs that the user has saved for later
 class SavedJobsScreen extends StatelessWidget {
@@ -41,7 +41,9 @@ class SavedJobsScreen extends StatelessWidget {
 
   Widget _buildSavedJobsList(BuildContext context) {
     return BlocBuilder<SavedJobsBloc, SavedJobsState>(
-      builder: (context, state) {
+      builder: (context, state) => ContentReveal(
+          ready: !(state is SavedJobsInitial || state is SavedJobsLoading),
+          child: Builder(builder: (context) {
         if (state is SavedJobsInitial) {
           // Trigger loading if in initial state
           context.read<SavedJobsBloc>().add(LoadSavedJobsEvent());
@@ -284,7 +286,7 @@ class SavedJobsScreen extends StatelessWidget {
 
         // Fallback - use skeleton loader for any other state
         return _buildSkeletonJobsList();
-      },
+      })),
     );
   }
 
@@ -330,9 +332,7 @@ class SavedJobsScreen extends StatelessWidget {
       child: Container(
         width: double.infinity,
         height: 210, // Adjusted height for job card
-        child: Shimmer.fromColors(
-          baseColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-          highlightColor: Theme.of(context).colorScheme.surface,
+        child: Skeleton(
           child: Padding(
             padding: const EdgeInsets.all(16.0),
             child: Column(

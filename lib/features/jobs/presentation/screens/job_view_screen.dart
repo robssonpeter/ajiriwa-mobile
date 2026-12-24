@@ -8,7 +8,6 @@ import 'package:share_plus/share_plus.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:html/dom.dart' as dom;
 import '../../../../core/navigation/app_router.dart';
@@ -26,6 +25,7 @@ import '../widgets/apply_button.dart';
 import 'apply_screen.dart';
 import 'web_view_screen.dart';
 import '../../../../core/utils/app_logger.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Job view screen - displays job details
 class JobViewScreen extends StatelessWidget {
@@ -196,7 +196,9 @@ class JobViewScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildBody(BuildContext context, JobState state) {
+  Widget _buildBody(BuildContext context, JobState state) => ContentReveal(ready: state is JobLoaded || state is JobError, child: _buildBodyInner(context, state));
+
+  Widget _buildBodyInner(BuildContext context, JobState state) {
     if (state is JobLoading) {
       return _buildSkeletonJobDetails(context);
     } else if (state is JobLoaded) {
@@ -232,9 +234,7 @@ class JobViewScreen extends StatelessWidget {
   Widget _buildSkeletonJobDetails(BuildContext context) {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16.0),
-      child: Shimmer.fromColors(
-        baseColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-        highlightColor: Theme.of(context).colorScheme.surface,
+      child: Skeleton(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

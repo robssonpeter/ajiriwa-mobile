@@ -10,6 +10,7 @@ import '../../../../core/widgets/empty_state.dart';
 import '../../domain/entities/app_notification.dart';
 import '../notification_destination.dart';
 import '../bloc/notifications_bloc.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
@@ -111,9 +112,11 @@ class _NotificationsViewState extends State<_NotificationsView> {
         ],
       ),
       body: BlocBuilder<NotificationsBloc, NotificationsState>(
-        builder: (context, state) {
+        builder: (context, state) => ContentReveal(
+          ready: !(state is NotificationsLoading || state is NotificationsInitial),
+          child: Builder(builder: (context) {
           if (state is NotificationsLoading || state is NotificationsInitial) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(child: AppLoader());
           }
           if (state is NotificationsError) {
             return EmptyState(
@@ -147,7 +150,7 @@ class _NotificationsViewState extends State<_NotificationsView> {
                 if (index == loaded.items.length) {
                   return const Padding(
                     padding: EdgeInsets.all(16),
-                    child: Center(child: CircularProgressIndicator()),
+                    child: Center(child: AppLoader()),
                   );
                 }
                 return _NotificationTile(
@@ -157,7 +160,7 @@ class _NotificationsViewState extends State<_NotificationsView> {
               },
             ),
           );
-        },
+        })),
       ),
     );
   }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/locale_controller.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// What the analysis is doing while it runs: a page being scanned, and the steps it goes through,
 /// each ticked off in turn (as on the website). The server answers in one go with nothing to report
@@ -136,10 +137,9 @@ class _StepRow extends StatelessWidget {
                 child: switch (state) {
                   _StepState.done =>
                     Icon(Icons.check_circle, key: const ValueKey('done'), color: scheme.primary, size: 22),
-                  _StepState.active => Padding(
+                  _StepState.active => Center(
                       key: const ValueKey('active'),
-                      padding: const EdgeInsets.all(2),
-                      child: CircularProgressIndicator(strokeWidth: 2.5, color: scheme.primary),
+                      child: AppLoader.inline(color: scheme.primary, dotSize: 4.5, gap: 2),
                     ),
                   _StepState.waiting =>
                     Icon(Icons.radio_button_unchecked, key: const ValueKey('waiting'), color: scheme.outline, size: 22),

@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import '../../../applications/domain/utils/application_status.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shimmer/shimmer.dart';
 
 import '../../../../core/navigation/app_router.dart';
 import '../../../../core/theme/app_theme.dart';
@@ -14,6 +13,7 @@ import '../../../auth/domain/entities/user.dart';
 import '../../../auth/presentation/bloc/bloc.dart';
 import '../../domain/entities/dashboard.dart';
 import '../bloc/bloc.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({Key? key}) : super(key: key);
@@ -62,7 +62,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
               backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               body: SafeArea(
                 child: BlocBuilder<DashboardBloc, DashboardState>(
-                  builder: (context, state) {
+                  builder: (context, state) => ContentReveal(
+          ready: !(state is DashboardLoading || state is DashboardInitial),
+          child: Builder(builder: (context) {
                     if (state is DashboardLoading || state is DashboardInitial) {
                       return SlowLoadingNotice(
                         onRetry: () => context.read<DashboardBloc>().add(LoadDashboardEvent()),
@@ -74,15 +76,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       return _buildError(context, state.message);
                     }
                     return _buildSkeleton();
-                  },
+                  })),
                 ),
               ),
             );
           } else if (authState is AuthLoading) {
-            return const Scaffold(body: Center(child: CircularProgressIndicator()));
+            return const Scaffold(body: Center(child: AppLoader()));
           } else {
             Future.microtask(() => context.goNamed(AppRouter.login));
-            return const Scaffold(body: Center(child: CircularProgressIndicator()));
+            return const Scaffold(body: Center(child: AppLoader()));
           }
         },
       ),
@@ -816,9 +818,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   // ─────────────────────────────────────────────
 
   Widget _buildSkeleton() {
-    return Shimmer.fromColors(
-      baseColor: Theme.of(context).colorScheme.outlineVariant,
-      highlightColor: Theme.of(context).colorScheme.surface,
+    return Skeleton(
       child: SingleChildScrollView(
         physics: const NeverScrollableScrollPhysics(),
         padding: const EdgeInsets.all(16),

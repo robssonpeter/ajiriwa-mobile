@@ -16,6 +16,7 @@ import '../bloc/pre_apply_event.dart';
 import '../bloc/pre_apply_state.dart';
 import '../widgets/analysis_fix_card.dart';
 import '../widgets/analysis_progress.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// What the analysis can do to the application it was opened from: a fix is applied straight into
 /// it, and a re-check reads its current state.
@@ -213,9 +214,11 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
         centerTitle: false,
       ),
       body: BlocBuilder<PreApplyBloc, PreApplyState>(
-        builder: (context, state) {
+        builder: (context, state) => ContentReveal(
+          ready: !(state is PreApplyLoading || state is PreApplyInitial || state is PreApplyAnalyzing),
+          child: Builder(builder: (context) {
           if (state is PreApplyLoading || state is PreApplyInitial) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(child: AppLoader());
           }
 
           if (state is PreApplyAnalyzing) {
@@ -238,7 +241,7 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
           }
 
           return const SizedBox.shrink();
-        },
+        })),
       ),
     );
   }
