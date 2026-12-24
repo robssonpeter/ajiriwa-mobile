@@ -56,6 +56,7 @@ class PreApplyAnalysisModel extends PreApplyAnalysis {
               screeningId: f['screening_id'] is num ? (f['screening_id'] as num).toInt() : int.tryParse('${f['screening_id'] ?? ''}'),
               applied: f['applied'] == true,
               locked: f['locked'] == true,
+              impact: f['impact'] is num ? (f['impact'] as num).toInt() : null,
             ),
       ],
       cantFix: [

@@ -3682,4 +3682,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String assistantFixReady(String title) {
     return 'Ready for: $title';
   }
+
+  @override
+  String get fixImprovedWithAi => 'Improved with AI';
+
+  @override
+  String scoreExpected(int points) {
+    return '+$points expected · Check again to confirm';
+  }
 }

@@ -1844,5 +1844,8 @@
   "askAssistantAboutFix": "Help me with this point from the analysis of my application for this job: \"{title}\". The suggested text is: \"{text}\". Ask me what you need to know about my real experience, then help me write it.",
   "@askAssistantAboutFix": {"placeholders": {"title": {"type": "String"}, "text": {"type": "String"}}},
   "assistantFixReady": "Ready for: {title}",
-  "@assistantFixReady": {"placeholders": {"title": {"type": "String"}}}
+  "@assistantFixReady": {"placeholders": {"title": {"type": "String"}}},
+  "fixImprovedWithAi": "Improved with AI",
+  "scoreExpected": "+{points} expected · Check again to confirm",
+  "@scoreExpected": {"placeholders": {"points": {"type": "int"}}}
 }

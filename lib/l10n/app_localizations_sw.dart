@@ -3684,4 +3684,12 @@ class AppLocalizationsSw extends AppLocalizations {
   String assistantFixReady(String title) {
     return 'Tayari kwa: $title';
   }
+
+  @override
+  String get fixImprovedWithAi => 'Imeboreshwa kwa AI';
+
+  @override
+  String scoreExpected(int points) {
+    return '+$points inatarajiwa · Kagua tena kuthibitisha';
+  }
 }

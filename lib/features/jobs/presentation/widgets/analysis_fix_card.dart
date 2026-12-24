@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/di/injection_container.dart';
+import '../../../../core/widgets/magic_glow.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import '../../../assistant/data/assistant_api.dart';
 import '../../../assistant/presentation/assistant_screen.dart';
@@ -20,6 +21,9 @@ class FixCard extends StatefulWidget {
   final String jobTitle;
   final AnalysisHandlers handlers;
 
+  /// Told when the fix has been applied here (for the expected score).
+  final ValueChanged<AnalysisFix>? onApplied;
+
   /// For tests; the server by default.
   final AnalysisFixesApi? api;
 
@@ -29,6 +33,7 @@ class FixCard extends StatefulWidget {
     required this.jobSlug,
     required this.jobTitle,
     required this.handlers,
+    this.onApplied,
     this.api,
   });
 
@@ -40,6 +45,9 @@ class _FixCardState extends State<FixCard> {
   late final TextEditingController _text = TextEditingController(text: widget.fix.after);
   late bool _applied = widget.fix.applied;
   bool _busy = false;
+
+  /// Applied in this visit: glows, and counts towards the expected score.
+  bool _justApplied = false;
 
   @override
   void dispose() {
@@ -57,8 +65,8 @@ class _FixCardState extends State<FixCard> {
     }
     setState(() => _busy = true);
     final fix = widget.fix;
-    final result = await (widget.api ?? sl<AnalysisFixesApi>())
-        .apply(jobSlug: widget.jobSlug, fixId: fix.id, text: text);
+    final result =
+        await (widget.api ?? sl<AnalysisFixesApi>()).apply(jobSlug: widget.jobSlug, fixId: fix.id, text: text);
     if (!mounted) return;
     setState(() => _busy = false);
     if (!result.ok) {
@@ -74,7 +82,11 @@ class _FixCardState extends State<FixCard> {
     } else if (fix.isScreening && fix.screeningId != null) {
       handlers.onScreeningFix?.call(fix.screeningId!, text);
     }
-    setState(() => _applied = true);
+    setState(() {
+      _applied = true;
+      _justApplied = true;
+    });
+    widget.onApplied?.call(fix);
     messenger.showSnackBar(SnackBar(content: Text(fix.isCv ? l10n.fixAddedToCv : l10n.fixAddedToApplication)));
   }
 
@@ -110,70 +122,79 @@ class _FixCardState extends State<FixCard> {
             ? l10n.fixTargetCoverLetter
             : l10n.fixTargetScreening;
 
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(children: [
-              Icon(_applied ? Icons.check_circle : Icons.auto_fix_high_rounded,
-                  size: 20, color: _applied ? scheme.primary : scheme.tertiary),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(fix.title, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
-              ),
-            ]),
-            if (fix.why.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 6, left: 28),
-                child: Text(fix.why, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
-              ),
-            const SizedBox(height: 12),
-            if (fix.locked)
-              Row(children: [
-                Icon(Icons.lock_outline, size: 18, color: scheme.onSurfaceVariant),
-                const SizedBox(width: 8),
-                Expanded(child: Text(l10n.fixLocked, style: theme.textTheme.bodySmall)),
-              ])
-            else ...[
-              TextField(
-                controller: _text,
-                enabled: !_applied,
-                minLines: 2,
-                maxLines: 8,
-                textCapitalization: TextCapitalization.sentences,
-                decoration: InputDecoration(
-                  labelText: where,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                  helperText: _blank.hasMatch(_text.text) ? l10n.fixBlanksHint : null,
-                  helperMaxLines: 2,
-                ),
-                onChanged: (_) => setState(() {}),
-              ),
-              const SizedBox(height: 8),
-              Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                if (_applied)
-                  Chip(
-                    avatar: Icon(Icons.check, size: 18, color: scheme.primary),
-                    label: Text(l10n.fixApplied),
-                  )
-                else
-                  FilledButton(
-                    onPressed: _busy ? null : _use,
-                    child: _busy
-                        ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                        : Text(l10n.fixUseThis),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: MagicGlow(
+        active: _justApplied,
+        child: Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(children: [
+                  Icon(_applied ? Icons.check_circle : Icons.auto_fix_high_rounded,
+                      size: 20, color: _applied ? scheme.primary : scheme.tertiary),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(fix.title, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
                   ),
-                TextButton.icon(
-                  onPressed: _ask,
-                  icon: const Icon(Icons.chat_bubble_outline_rounded, size: 18),
-                  label: Text(l10n.fixAskAssistant),
-                ),
-              ]),
-            ],
-          ],
+                ]),
+                if (fix.why.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 6, left: 28),
+                    child: Text(fix.why, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+                  ),
+                const SizedBox(height: 12),
+                if (fix.locked)
+                  Row(children: [
+                    Icon(Icons.lock_outline, size: 18, color: scheme.onSurfaceVariant),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(l10n.fixLocked, style: theme.textTheme.bodySmall)),
+                  ])
+                else ...[
+                  TextField(
+                    controller: _text,
+                    enabled: !_applied,
+                    minLines: 2,
+                    maxLines: 8,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: InputDecoration(
+                      labelText: where,
+                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                      helperText: _blank.hasMatch(_text.text) ? l10n.fixBlanksHint : null,
+                      helperMaxLines: 2,
+                    ),
+                    onChanged: (_) => setState(() {}),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                    if (_applied)
+                      Chip(
+                        avatar: Icon(_justApplied ? Icons.auto_awesome : Icons.check, size: 18, color: scheme.primary),
+                        label: Text([
+                          _justApplied ? l10n.fixImprovedWithAi : l10n.fixApplied,
+                          if (_justApplied && (fix.impact ?? 0) > 0) '+${fix.impact}',
+                        ].join(' · ')),
+                      )
+                    else
+                      FilledButton(
+                        onPressed: _busy ? null : _use,
+                        child: _busy
+                            ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                            : Text(l10n.fixUseThis),
+                      ),
+                    TextButton.icon(
+                      onPressed: _ask,
+                      icon: const Icon(Icons.chat_bubble_outline_rounded, size: 18),
+                      label: Text(l10n.fixAskAssistant),
+                    ),
+                  ]),
+                ],
+              ],
+            ),
+          ),
         ),
       ),
     );

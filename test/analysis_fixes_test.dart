@@ -12,10 +12,12 @@ import 'helpers/localized_app.dart';
 class _FakeFixes implements AnalysisFixesApi {
   final calls = <(String, String?)>[];
   int? optimizationId;
+  String? failWith;
 
   @override
   Future<FixResult> apply({required String jobSlug, required String fixId, String? text}) async {
     calls.add((fixId, text));
+    if (failWith != null) return FixResult(ok: false, message: failWith);
     return FixResult(ok: true, optimizationId: optimizationId);
   }
 
@@ -34,6 +36,7 @@ const _cvFix = AnalysisFix(
 );
 
 const _letterFix = AnalysisFix(
+  impact: 6,
   id: 'f2',
   target: 'cover_letter',
   title: 'Say why you want to sell',
@@ -50,7 +53,7 @@ void main() {
         'screening_score': 48,
         'previous_score': 41,
         'fixes': [
-          {'id': 'f1', 'target': 'cv_summary', 'title': 'T', 'why': 'W', 'action': 'replace', 'before': 'b', 'after': 'a'},
+          {'id': 'f1', 'target': 'cv_summary', 'title': 'T', 'why': 'W', 'action': 'replace', 'before': 'b', 'after': 'a', 'impact': 7},
           {'id': 'f3', 'target': 'screening', 'screening_id': 12, 'title': 'Q', 'after': 'answer', 'locked': true},
         ],
         'cant_fix': [
@@ -62,6 +65,8 @@ void main() {
     expect(a.previousScore, 41);
     expect(a.fixes.map((f) => f.id), ['f1', 'f3']);
     expect(a.fixes.first.isCv, isTrue);
+    expect(a.fixes.first.impact, 7);
+    expect(a.fixes.last.impact, isNull);
     expect(a.fixes.last.screeningId, 12);
     expect(a.fixes.last.locked, isTrue);
     expect(a.cantFix.single.howToHandle, 'I bring two years of related work.');
@@ -94,7 +99,7 @@ void main() {
 
     expect(api.calls.single, ('f1', 'A business manager who has sold software to 40 customers.'));
     expect(cvId, 77);
-    expect(find.text('Added'), findsOneWidget);
+    expect(find.text('Improved with AI'), findsOneWidget);
   });
 
   testWidgets('a cover letter fix goes straight into the letter', (tester) async {
@@ -114,5 +119,20 @@ void main() {
     await tester.tap(find.text('Use this'));
     await tester.pumpAndSettle();
     expect(letter, ('', 'I enjoy meeting targets and keeping customers coming back.'));
+    // Marked as improved by the AI, with what it is expected to add to the score.
+    expect(find.text('Improved with AI · +6'), findsOneWidget);
+  });
+
+  testWidgets('when the server refuses, its reason is shown and the fix can be tried again', (tester) async {
+    final api = _FakeFixes()..failWith = 'That part of your CV has changed since the check.';
+    await tester.pumpWidget(localizedApp(Scaffold(
+      body: SingleChildScrollView(
+        child: FixCard(fix: _letterFix, jobSlug: 'sales-job', jobTitle: 'Sales', api: api, handlers: const AnalysisHandlers()),
+      ),
+    )));
+    await tester.tap(find.text('Use this'));
+    await tester.pump();
+    expect(find.text('That part of your CV has changed since the check.'), findsOneWidget);
+    expect(find.text('Use this'), findsOneWidget);
   });
 }
