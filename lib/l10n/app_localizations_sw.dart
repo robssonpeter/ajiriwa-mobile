@@ -3529,4 +3529,58 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get assistantOutcomeWithdrawn => 'Umeondoa ombi';
+
+  @override
+  String get cvoTitle => 'Boresha CV yako';
+
+  @override
+  String get cvoIntro =>
+      'Tunaiandika upya CV yako kwa ajili ya kazi hii: maneno muhimu ambayo mwajiri anatafuta, na uzoefu wako unaohusika zaidi kwanza. CV yako ya awali inabaki kama ilivyo.';
+
+  @override
+  String get cvoRefineLabel => 'Kuna jambo la kuzingatia? (si lazima)';
+
+  @override
+  String get cvoOptimizeAgain => 'Boresha tena';
+
+  @override
+  String get cvoVersions => 'CV zako zilizoboreshwa';
+
+  @override
+  String cvoVersion(int version) {
+    return 'Toleo la $version';
+  }
+
+  @override
+  String get cvoNewest => 'Jipya zaidi';
+
+  @override
+  String get cvoViewCv => 'Tazama CV';
+
+  @override
+  String get cvoApplyWithThis => 'Omba kwa CV hii';
+
+  @override
+  String get cvoWorking =>
+      'Tunaboresha CV yako… kwa kawaida huchukua chini ya dakika moja.';
+
+  @override
+  String get cvoFailed => 'Uboreshaji huu haukufanikiwa. Jaribu tena.';
+
+  @override
+  String get applyOptimizedBanner =>
+      'CV yako iliyoboreshwa kwa ajili ya kazi hii itatumwa pamoja na ombi hili.';
+
+  @override
+  String get applyUsingNormalCv =>
+      'CV yako ya kawaida itatumwa pamoja na ombi hili.';
+
+  @override
+  String get applyViewOptimized => 'Tazama CV iliyoboreshwa';
+
+  @override
+  String get applyUseNormalCv => 'Tumia CV yangu ya kawaida';
+
+  @override
+  String get applyUseOptimizedAgain => 'Tumia CV iliyoboreshwa';
 }

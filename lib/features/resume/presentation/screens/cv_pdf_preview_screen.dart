@@ -1,3 +1,4 @@
+import 'package:file_picker/file_picker.dart';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
@@ -43,6 +44,12 @@ class CvPdfPreviewScreen extends StatefulWidget {
   /// A template to preview other than the one saved on the profile.
   final String? template;
 
+  /// The bar's title (default: "Your CV").
+  final String? title;
+
+  /// When set, a Save button stores the PDF on the phone under this name.
+  final String? saveFileName;
+
   /// For tests; the server by default.
   final CvPdfLoader loader;
   final CvDownloadCheck canLeaveApp;
@@ -51,6 +58,8 @@ class CvPdfPreviewScreen extends StatefulWidget {
   const CvPdfPreviewScreen({
     super.key,
     this.template,
+    this.title,
+    this.saveFileName,
     this.loader = loadCvPreviewPdf,
     this.canLeaveApp = cvCanLeaveApp,
     this.pdfBuilder,
@@ -115,11 +124,33 @@ class _CvPdfPreviewScreenState extends State<CvPdfPreviewScreen> {
     }
   }
 
+  Future<void> _save() async {
+    final bytes = _bytes;
+    final name = widget.saveFileName;
+    if (bytes == null || name == null) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final savedText = context.l10n.cvSavedToPhone;
+    final saved = await FilePicker.platform.saveFile(
+      dialogTitle: context.l10n.download,
+      fileName: name,
+      type: FileType.custom,
+      allowedExtensions: const ['pdf'],
+      bytes: bytes,
+    );
+    if (saved != null) messenger.showSnackBar(SnackBar(content: Text(savedText)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.yourCv)),
+      appBar: AppBar(
+        title: Text(widget.title ?? l10n.yourCv),
+        actions: [
+          if (widget.saveFileName != null && _bytes != null)
+            IconButton(tooltip: l10n.download, icon: const Icon(Icons.download_rounded), onPressed: _save),
+        ],
+      ),
       body: _body(context),
     );
   }

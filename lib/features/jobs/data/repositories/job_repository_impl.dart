@@ -143,6 +143,7 @@ class JobRepositoryImpl implements JobRepository {
     String? coverLetter,
     List<Map<String, dynamic>>? attachments,
     int? candidateId,
+    int? cvOptimizationId,
   }) async {
     if (await networkInfo.isConnected) {
       try {
@@ -170,6 +171,7 @@ class JobRepositoryImpl implements JobRepository {
           resumeId: resumeId,
           coverLetter: coverLetter,
           attachments: attachmentModels,
+          cvOptimizationId: cvOptimizationId,
         );
 
         // Call the data source

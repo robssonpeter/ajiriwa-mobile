@@ -41,6 +41,7 @@ abstract class JobRepository {
     String? coverLetter,
     List<Map<String, dynamic>>? attachments,
     int? candidateId,
+    int? cvOptimizationId,
   });
 
   /// Record apply intent for external URL or instruction-based applications

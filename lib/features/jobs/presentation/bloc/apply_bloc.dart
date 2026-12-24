@@ -184,6 +184,7 @@ class ApplyBloc extends Bloc<ApplyEvent, ApplyState> {
       coverLetter: event.coverLetter,
       attachments: event.attachments,
       candidateId: event.candidateId,
+      cvOptimizationId: event.cvOptimizationId,
     );
     result.fold(
       (failure) => emit(ApplyFailure(

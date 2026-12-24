@@ -1,3 +1,7 @@
+import '../../../cv_optimization/data/optimized_cv_pdf.dart';
+import '../../../cv_optimization/domain/entities/cv_optimization.dart';
+import '../../../cv_optimization/domain/repositories/cv_optimization_repository.dart';
+import '../widgets/optimized_cv_banner.dart';
 import '../widgets/application_sent_view.dart';
 import '../../../applications/domain/utils/application_status.dart';
 import '../../../../core/l10n/locale_controller.dart';
@@ -60,6 +64,11 @@ class ApplyScreen extends StatefulWidget {
 
 class _ApplyScreenState extends State<ApplyScreen> {
   final GlobalKey<CoverLetterEditorState> _editorKey = GlobalKey<CoverLetterEditorState>();
+
+  /// The newest completed optimized CV for this job and profile, if any; sent unless the user goes
+  /// back to their usual CV (as on the website).
+  CvOptimization? _optimization;
+  bool _useOptimized = true;
   final List<Map<String, dynamic>> _selectedCertificates = [];
   final List<Map<String, dynamic>> _screeningAnswers = [];
 
@@ -176,6 +185,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
           // Restore form data if available
           _restoreFormData(state);
         } else if (state is ApplyContextLoaded) {
+          _loadOptimization(state.applyContext.job.id);
           setState(() {
             _jobDetails = state.applyContext.job;
             _candidate = state.applyContext.candidate;
@@ -419,6 +429,14 @@ class _ApplyScreenState extends State<ApplyScreen> {
             ),
           ),
           const SizedBox(height: 12),
+          if (_optimization != null) ...[
+            OptimizedCvBanner(
+              useOptimized: _useOptimized,
+              onView: () => _viewOptimization(context, _optimization!),
+              onUseOptimized: (value) => setState(() => _useOptimized = value),
+            ),
+            const SizedBox(height: 12),
+          ],
           _buildCvCard(context),
           const SizedBox(height: 16),
 
@@ -1164,9 +1182,37 @@ class _ApplyScreenState extends State<ApplyScreen> {
           coverLetter: _editorKey.currentState?.getHtml() ?? '',
           attachments: attachments,
           candidateId: widget.candidateId,
+          cvOptimizationId: _useOptimized ? _optimization?.id : null,
         ),
       );
     }
+  }
+
+  /// Finds the CV the candidate optimized for this job: the newest completed one made from the
+  /// profile that is applying.
+  Future<void> _loadOptimization(int jobId) async {
+    if (jobId <= 0) return;
+    try {
+      final all = await sl<CvOptimizationRepository>().getOptimizationsForJob(jobId);
+      final auth = context.read<AuthBloc>().state;
+      final profileId = widget.candidateId ?? (auth is Authenticated ? auth.user.selectedCandidateId : null);
+      final usable = all.where((o) => o.isCompleted && (profileId == null || o.candidateId == profileId)).toList()
+        ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+      if (!mounted || usable.isEmpty) return;
+      setState(() => _optimization = usable.first);
+    } catch (_) {
+      // No optimized CV to offer: the profile is sent, as before.
+    }
+  }
+
+  void _viewOptimization(BuildContext context, CvOptimization opt) {
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => CvPdfPreviewScreen(
+        title: context.l10n.optimizedCvVersion(opt.version),
+        loader: (_) => loadOptimizedCvPdf(opt.id),
+        canLeaveApp: () async => true,
+      ),
+    ));
   }
 
   Widget _buildCvCard(BuildContext context) {

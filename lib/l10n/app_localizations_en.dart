@@ -3528,4 +3528,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assistantOutcomeWithdrawn => 'Withdrawn';
+
+  @override
+  String get cvoTitle => 'Optimize your CV';
+
+  @override
+  String get cvoIntro =>
+      'We rewrite your CV for this job: the keywords the employer looks for and your most relevant experience first. Your original CV stays as it is.';
+
+  @override
+  String get cvoRefineLabel => 'Anything to focus on? (optional)';
+
+  @override
+  String get cvoOptimizeAgain => 'Optimize again';
+
+  @override
+  String get cvoVersions => 'Your optimized CVs';
+
+  @override
+  String cvoVersion(int version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get cvoNewest => 'Latest';
+
+  @override
+  String get cvoViewCv => 'View CV';
+
+  @override
+  String get cvoApplyWithThis => 'Apply with this CV';
+
+  @override
+  String get cvoWorking =>
+      'Optimizing your CV… this usually takes under a minute.';
+
+  @override
+  String get cvoFailed => 'This optimization didn\'t work. Try again.';
+
+  @override
+  String get applyOptimizedBanner =>
+      'Your CV optimized for this job will be sent with this application.';
+
+  @override
+  String get applyUsingNormalCv =>
+      'Your usual CV will be sent with this application.';
+
+  @override
+  String get applyViewOptimized => 'View optimized CV';
+
+  @override
+  String get applyUseNormalCv => 'Use my usual CV';
+
+  @override
+  String get applyUseOptimizedAgain => 'Use the optimized CV';
 }
