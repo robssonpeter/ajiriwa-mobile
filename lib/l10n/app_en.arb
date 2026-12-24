@@ -1867,5 +1867,7 @@
   "analysisStepCv": "Comparing them with your CV and profile",
   "analysisStepLetter": "Reviewing your cover letter and answers",
   "analysisStepNoLetter": "No cover letter yet: we'll suggest one",
-  "analysisStepScore": "Scoring your match and writing your fixes"
+  "analysisStepScore": "Scoring your match and writing your fixes",
+  "analysisCheckedOn": "Checked {when}. Tap Check again after you change something.",
+  "@analysisCheckedOn": {"placeholders": {"when": {"type": "String"}}}
 }

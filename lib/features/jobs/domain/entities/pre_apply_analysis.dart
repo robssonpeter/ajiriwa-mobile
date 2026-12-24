@@ -28,6 +28,9 @@ class PreApplyAnalysis extends Equatable {
   /// A free preview: only some fixes can be used until the analysis is unlocked.
   final bool locked;
 
+  /// When this analysis was made (shown so a stored one is not mistaken for a fresh check).
+  final DateTime? analyzedAt;
+
   const PreApplyAnalysis({
     this.id,
     required this.score,
@@ -46,6 +49,7 @@ class PreApplyAnalysis extends Equatable {
     this.cantFix = const [],
     this.previousScore,
     this.locked = false,
+    this.analyzedAt,
   });
 
   Color get scoreColor {

@@ -1,7 +1,6 @@
+import '../../data/analysis_fixes_api.dart';
 import '../../../assistant/presentation/assistant_screen.dart';
 import '../../../assistant/data/assistant_api.dart';
-import '../../../resume/domain/repositories/resume_repository.dart';
-import '../../../resume/domain/entities/skill.dart';
 import '../../../payments/presentation/unlock_feature.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../core/l10n/locale_controller.dart';
@@ -58,6 +57,10 @@ class PreApplyAnalysisScreen extends StatelessWidget {
   /// an earlier result.
   final bool runNow;
 
+  /// Show the stored analysis of this job if there is one, and run a new check only when there is
+  /// none (the apply screen: opening it again must not spend another AI call).
+  final bool runIfMissing;
+
   /// Set when opened from the apply screen, so fixes go straight into the application.
   final AnalysisHandlers handlers;
 
@@ -70,40 +73,50 @@ class PreApplyAnalysisScreen extends StatelessWidget {
     this.screeningResponses,
     this.cvOptimizationId,
     this.runNow = false,
+    this.runIfMissing = false,
     this.handlers = const AnalysisHandlers(),
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) {
-        final bloc = sl<PreApplyBloc>();
-        // If we have content to analyse, run fresh analysis; otherwise load existing
-        if (runNow || coverLetter != null || screeningResponses != null) {
-          bloc.add(RunAnalysisEvent(
+        create: (_) {
+          final bloc = sl<PreApplyBloc>();
+          // If we have content to analyse, run fresh analysis; otherwise load existing
+          if (runNow || (!runIfMissing && (coverLetter != null || screeningResponses != null))) {
+            bloc.add(RunAnalysisEvent(
+              jobSlug: jobSlug,
+              coverLetter: coverLetter,
+              screeningResponses: screeningResponses,
+              cvOptimizationId: cvOptimizationId,
+            ));
+          } else {
+            bloc.add(LoadExistingAnalysisEvent(jobSlug));
+          }
+          return bloc;
+        },
+        child: BlocListener<PreApplyBloc, PreApplyState>(
+          // Nothing stored for this job yet: check it now.
+          listenWhen: (_, state) => runIfMissing && state is PreApplyNoExisting,
+          listener: (context, _) => context.read<PreApplyBloc>().add(RunAnalysisEvent(
+                jobSlug: jobSlug,
+                coverLetter: handlers.coverLetter?.call() ?? coverLetter,
+                screeningResponses: handlers.screeningResponses?.call() ?? screeningResponses,
+                cvOptimizationId: cvOptimizationId,
+              )),
+          child: _PreApplyAnalysisView(
+            jobId: jobId,
             jobSlug: jobSlug,
-            coverLetter: coverLetter,
-            screeningResponses: screeningResponses,
-            cvOptimizationId: cvOptimizationId,
-          ));
-        } else {
-          bloc.add(LoadExistingAnalysisEvent(jobSlug));
-        }
-        return bloc;
-      },
-      child: _PreApplyAnalysisView(
-        jobId: jobId,
-        jobSlug: jobSlug,
-        jobTitle: jobTitle,
-        handlers: handlers,
-        recheck: () => RunAnalysisEvent(
-          jobSlug: jobSlug,
-          coverLetter: handlers.coverLetter?.call() ?? coverLetter,
-          screeningResponses: handlers.screeningResponses?.call() ?? screeningResponses,
-          cvOptimizationId: cvOptimizationId,
-        ),
-      ),
-    );
+            jobTitle: jobTitle,
+            handlers: handlers,
+            recheck: () => RunAnalysisEvent(
+              jobSlug: jobSlug,
+              coverLetter: handlers.coverLetter?.call() ?? coverLetter,
+              screeningResponses: handlers.screeningResponses?.call() ?? screeningResponses,
+              cvOptimizationId: cvOptimizationId,
+            ),
+          ),
+        ));
   }
 }
 
@@ -113,7 +126,8 @@ class _PreApplyAnalysisView extends StatefulWidget {
   final String jobTitle;
   final AnalysisHandlers handlers;
   final RunAnalysisEvent Function() recheck;
-  const _PreApplyAnalysisView({this.jobId, required this.jobSlug, required this.jobTitle, required this.handlers, required this.recheck});
+  const _PreApplyAnalysisView(
+      {this.jobId, required this.jobSlug, required this.jobTitle, required this.handlers, required this.recheck});
 
   @override
   State<_PreApplyAnalysisView> createState() => _PreApplyAnalysisViewState();
@@ -159,15 +173,14 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
     final messenger = ScaffoldMessenger.of(context);
     switch (choice) {
       case _KeywordChoice.skill:
-        final result = await sl<ResumeRepository>().addSkill(Skill(name: keyword, rating: 3));
+        final result = await sl<AnalysisFixesApi>().keyword(jobSlug: jobSlug, keyword: keyword, choice: 'skill');
         if (!mounted) return;
-        result.fold(
-          (_) => messenger.showSnackBar(SnackBar(content: Text(l10n.somethingWentWrong))),
-          (_) {
-            setState(() => _keywords[keyword] = _KeywordChoice.skill);
-            messenger.showSnackBar(SnackBar(content: Text(l10n.keywordAdded)));
-          },
-        );
+        if (!result.ok) {
+          messenger.showSnackBar(SnackBar(content: Text(result.message ?? l10n.somethingWentWrong)));
+          return;
+        }
+        setState(() => _keywords[keyword] = _KeywordChoice.skill);
+        messenger.showSnackBar(SnackBar(content: Text(l10n.keywordAdded)));
       case _KeywordChoice.letter:
         // Work out one true sentence with Mhudumu; Use this there puts it into the cover letter.
         final text = await Navigator.of(context).push<String>(MaterialPageRoute(
@@ -188,6 +201,8 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
         messenger.showSnackBar(SnackBar(content: Text(l10n.fixAddedToApplication)));
       case _KeywordChoice.notMine:
         setState(() => _keywords[keyword] = _KeywordChoice.notMine);
+        // Remembered for this job, so a re-check does not list it again.
+        sl<AnalysisFixesApi>().keyword(jobSlug: jobSlug, keyword: keyword, choice: 'dismiss');
     }
   }
 
@@ -274,16 +289,12 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
             ),
             const SizedBox(height: 16),
             Text(
-              state.isSubscriptionRequired
-                  ? context.l10n.analysisNotOn
-                  : context.l10n.analysisFailed,
+              state.isSubscriptionRequired ? context.l10n.analysisNotOn : context.l10n.analysisFailed,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
             Text(
-              state.isSubscriptionRequired
-                  ? context.l10n.analysisNotSwitchedOn
-                  : state.message,
+              state.isSubscriptionRequired ? context.l10n.analysisNotSwitchedOn : state.message,
               textAlign: TextAlign.center,
               style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
@@ -316,6 +327,17 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
         children: [
           // One score, one sentence
           _ScoreCard(analysis: analysis, expectedGain: _expectedGain),
+          if (analysis.analyzedAt != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+              child: Text(
+                context.l10n.analysisCheckedOn(
+                  '${MaterialLocalizations.of(context).formatMediumDate(analysis.analyzedAt!)}, '
+                  '${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(analysis.analyzedAt!))}',
+                ),
+                style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 13),
+              ),
+            ),
           if (analysis.previousScore != null && analysis.previousScore != analysis.score)
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
@@ -455,7 +477,8 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
                 onPressed: () {
                   final target = _fixesKey.currentContext;
                   if (target != null) {
-                    Scrollable.ensureVisible(target, duration: const Duration(milliseconds: 400), curve: Curves.easeOut);
+                    Scrollable.ensureVisible(target,
+                        duration: const Duration(milliseconds: 400), curve: Curves.easeOut);
                   }
                 },
                 icon: const Icon(Icons.auto_fix_high_rounded),
@@ -633,7 +656,8 @@ class _KeywordSheet extends StatelessWidget {
           children: [
             Text(keyword, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
-            Text(l10n.keywordSheetWhy, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+            Text(l10n.keywordSheetWhy,
+                style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
             const SizedBox(height: 20),
             FilledButton.icon(
               onPressed: () => Navigator.of(context).pop(_KeywordChoice.skill),
@@ -724,7 +748,8 @@ class _GapTileState extends State<_GapTile> {
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Text('“$sentence”',
-                  style: theme.textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic, color: theme.colorScheme.onSurfaceVariant)),
+                  style: theme.textTheme.bodySmall
+                      ?.copyWith(fontStyle: FontStyle.italic, color: theme.colorScheme.onSurfaceVariant)),
             ),
           if (canAdd)
             TextButton.icon(
@@ -763,9 +788,7 @@ class _InfoCard extends StatelessWidget {
               children: [
                 Icon(icon, size: 18, color: AppTheme.primaryColor),
                 const SizedBox(width: 8),
-                Text(title,
-                    style: const TextStyle(
-                        fontSize: 15, fontWeight: FontWeight.bold)),
+                Text(title, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
               ],
             ),
             const SizedBox(height: 12),
@@ -801,7 +824,8 @@ class _BulletPoint extends StatelessWidget {
                 if (actionLabel != null && onAction != null)
                   TextButton(
                     onPressed: onAction,
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: const Size(0, 36), alignment: Alignment.centerLeft),
+                    style: TextButton.styleFrom(
+                        padding: EdgeInsets.zero, minimumSize: const Size(0, 36), alignment: Alignment.centerLeft),
                     child: Text(actionLabel!),
                   ),
               ],

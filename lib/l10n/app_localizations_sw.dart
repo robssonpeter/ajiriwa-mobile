@@ -3752,4 +3752,9 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get analysisStepScore =>
       'Inapima unavyoendana na kuandika marekebisho yako';
+
+  @override
+  String analysisCheckedOn(String when) {
+    return 'Ilikaguliwa $when. Bonyeza Kagua tena baada ya kubadilisha kitu.';
+  }
 }

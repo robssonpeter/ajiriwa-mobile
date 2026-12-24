@@ -6739,6 +6739,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scoring your match and writing your fixes'**
   String get analysisStepScore;
+
+  /// No description provided for @analysisCheckedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked {when}. Tap Check again after you change something.'**
+  String analysisCheckedOn(String when);
 }
 
 class _AppLocalizationsDelegate
