@@ -6511,6 +6511,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reminder: {title}'**
   String pushReminderTitle(String title);
+
+  /// No description provided for @cvoMatchScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches this job: {score}%'**
+  String cvoMatchScore(int score);
 }
 
 class _AppLocalizationsDelegate

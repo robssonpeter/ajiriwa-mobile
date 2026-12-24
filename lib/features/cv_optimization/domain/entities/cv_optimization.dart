@@ -14,6 +14,16 @@ class CvOptimization extends Equatable {
   final String? refinementInstruction;
   final DateTime createdAt;
 
+  /// While it runs: what the server is doing and how far it is (0-100).
+  final String? progressMessage;
+  final int? progressPercent;
+
+  /// Why it failed, when it did.
+  final String? errorMessage;
+
+  /// How well the optimized CV matches the job (0-100), when known.
+  final double? matchScore;
+
   const CvOptimization({
     required this.id,
     required this.jobId,
@@ -27,6 +37,10 @@ class CvOptimization extends Equatable {
     this.pdfStatus,
     this.refinementInstruction,
     required this.createdAt,
+    this.progressMessage,
+    this.progressPercent,
+    this.errorMessage,
+    this.matchScore,
   });
 
   bool get isCompleted => status == 'completed';
@@ -34,5 +48,5 @@ class CvOptimization extends Equatable {
   bool get isFailed => status == 'failed';
 
   @override
-  List<Object?> get props => [id, jobId, candidateId, status, version, createdAt];
+  List<Object?> get props => [id, jobId, candidateId, status, version, createdAt, progressPercent, pdfStatus];
 }

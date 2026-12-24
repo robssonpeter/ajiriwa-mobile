@@ -1196,5 +1196,6 @@
   "pushActionOpen": "Fungua",
   "pushActionRemind1h": "Nikumbushe baada ya saa 1",
   "pushActionRemindLater": "Nikumbushe baadaye",
-  "pushReminderTitle": "Ukumbusho: {title}"
+  "pushReminderTitle": "Ukumbusho: {title}",
+  "cvoMatchScore": "Inaendana na kazi hii: {score}%"
 }

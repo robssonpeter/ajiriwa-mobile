@@ -37,7 +37,8 @@ class CvOptimizationDataSourceImpl implements CvOptimizationDataSource {
   }) async {
     final body = <String, dynamic>{
       'job_id': jobId,
-      'candidate_id': candidateId,
+      // The profile to optimize (the server's name; it ignored candidate_id and took the first one).
+      if (candidateId > 0) 'base_cv_id': candidateId,
     };
     if (refinementInstruction != null && refinementInstruction.isNotEmpty) {
       body['refinement_instruction'] = refinementInstruction;

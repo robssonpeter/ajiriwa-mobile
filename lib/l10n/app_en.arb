@@ -1819,5 +1819,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "cvoMatchScore": "Matches this job: {score}%",
+  "@cvoMatchScore": {"placeholders": {"score": {"type": "int"}}}
 }
