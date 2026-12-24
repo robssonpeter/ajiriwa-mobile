@@ -135,4 +135,24 @@ void main() {
     expect(find.text('That part of your CV has changed since the check.'), findsOneWidget);
     expect(find.text('Use this'), findsOneWidget);
   });
+
+  testWidgets('a locked fix (free preview) says where to unlock it', (tester) async {
+    var unlockAsked = false;
+    await tester.pumpWidget(localizedApp(Scaffold(
+      body: SingleChildScrollView(
+        child: FixCard(
+          fix: const AnalysisFix(
+              id: 'f4', target: 'cv_summary', title: 'Lead with sales', why: '', action: 'replace', before: '', after: '', locked: true),
+          jobSlug: 'sales-job',
+          jobTitle: 'Sales',
+          api: _FakeFixes(),
+          handlers: const AnalysisHandlers(),
+          onUnlock: () => unlockAsked = true,
+        ),
+      ),
+    )));
+    expect(find.text('Use this'), findsNothing);
+    await tester.tap(find.text('Unlock full analysis'));
+    expect(unlockAsked, isTrue);
+  });
 }

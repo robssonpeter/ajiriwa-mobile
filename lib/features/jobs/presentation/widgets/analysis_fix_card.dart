@@ -24,6 +24,9 @@ class FixCard extends StatefulWidget {
   /// Told when the fix has been applied here (for the expected score).
   final ValueChanged<AnalysisFix>? onApplied;
 
+  /// A locked fix (free preview): buy the full analysis.
+  final VoidCallback? onUnlock;
+
   /// For tests; the server by default.
   final AnalysisFixesApi? api;
 
@@ -34,6 +37,7 @@ class FixCard extends StatefulWidget {
     required this.jobTitle,
     required this.handlers,
     this.onApplied,
+    this.onUnlock,
     this.api,
   });
 
@@ -148,11 +152,15 @@ class _FixCardState extends State<FixCard> {
                   ),
                 const SizedBox(height: 12),
                 if (fix.locked)
-                  Row(children: [
-                    Icon(Icons.lock_outline, size: 18, color: scheme.onSurfaceVariant),
-                    const SizedBox(width: 8),
-                    Expanded(child: Text(l10n.fixLocked, style: theme.textTheme.bodySmall)),
-                  ])
+                  Row(
+                    children: [
+                      Icon(Icons.lock_outline, size: 18, color: scheme.onSurfaceVariant),
+                      const SizedBox(width: 8),
+                      Expanded(child: Text(l10n.fixLocked, style: theme.textTheme.bodySmall)),
+                      if (widget.onUnlock != null)
+                        TextButton(onPressed: widget.onUnlock, child: Text(l10n.unlockAnalysis)),
+                    ],
+                  )
                 else ...[
                   TextField(
                     controller: _text,

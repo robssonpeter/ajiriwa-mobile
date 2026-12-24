@@ -3821,7 +3821,7 @@ abstract class AppLocalizations {
   /// No description provided for @featureAnalysis.
   ///
   /// In en, this message translates to:
-  /// **'Pre-application analysis'**
+  /// **'application analysis'**
   String get featureAnalysis;
 
   /// No description provided for @subscriptionPlans.
@@ -6649,6 +6649,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'+{points} expected · Check again to confirm'**
   String scoreExpected(int points);
+
+  /// No description provided for @analysisPreviewBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Free preview: one fix is open. Unlock the full analysis to use all the fixes for this job.'**
+  String get analysisPreviewBanner;
+
+  /// No description provided for @unlockAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock full analysis'**
+  String get unlockAnalysis;
+
+  /// No description provided for @keywordSheetWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'The job advert asks for this, and your CV doesn\'t show it yet. Only add it if it\'s true.'**
+  String get keywordSheetWhy;
+
+  /// No description provided for @keywordAddSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Add \"{keyword}\" to my skills'**
+  String keywordAddSkill(String keyword);
+
+  /// No description provided for @keywordMentionInLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Mention it in my cover letter (with Mhudumu)'**
+  String get keywordMentionInLetter;
+
+  /// No description provided for @keywordDontHave.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t have this'**
+  String get keywordDontHave;
+
+  /// No description provided for @keywordAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your skills.'**
+  String get keywordAdded;
+
+  /// No description provided for @keywordTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a keyword you really have to add it to your application.'**
+  String get keywordTapHint;
+
+  /// No description provided for @keywordFixTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show \"{keyword}\" in your cover letter'**
+  String keywordFixTitle(String keyword);
+
+  /// No description provided for @keywordAskAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Help me show \"{keyword}\" in my cover letter for this job. Ask me where I have really used it, then write one sentence for my cover letter.'**
+  String keywordAskAssistant(String keyword);
 }
 
 class _AppLocalizationsDelegate

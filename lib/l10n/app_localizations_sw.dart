@@ -2097,7 +2097,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get featureAiCoverLetters => 'Barua za maombi za AI';
 
   @override
-  String get featureAnalysis => 'Uchambuzi wa ombi';
+  String get featureAnalysis => 'uchambuzi wa ombi';
 
   @override
   String get subscriptionPlans => 'Mipango ya usajili';
@@ -3691,5 +3691,45 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String scoreExpected(int points) {
     return '+$points zinatarajiwa · Kagua tena kuthibitisha';
+  }
+
+  @override
+  String get analysisPreviewBanner =>
+      'Hakiki ya bure: rekebisho moja limefunguliwa. Fungua uchambuzi kamili ili utumie marekebisho yote ya kazi hii.';
+
+  @override
+  String get unlockAnalysis => 'Fungua uchambuzi kamili';
+
+  @override
+  String get keywordSheetWhy =>
+      'Tangazo la kazi linahitaji hili, na CV yako bado haionyeshi. Liongeze ikiwa ni kweli.';
+
+  @override
+  String keywordAddSkill(String keyword) {
+    return 'Ongeza \"$keyword\" kwenye ujuzi wangu';
+  }
+
+  @override
+  String get keywordMentionInLetter =>
+      'Litaje kwenye barua yangu ya maombi (kwa msaada wa Mhudumu)';
+
+  @override
+  String get keywordDontHave => 'Sina hili';
+
+  @override
+  String get keywordAdded => 'Imeongezwa kwenye ujuzi wako.';
+
+  @override
+  String get keywordTapHint =>
+      'Bonyeza neno ulilo nalo kweli ili uliongeze kwenye ombi lako.';
+
+  @override
+  String keywordFixTitle(String keyword) {
+    return 'Onyesha \"$keyword\" kwenye barua yako ya maombi';
+  }
+
+  @override
+  String keywordAskAssistant(String keyword) {
+    return 'Nisaidie kuonyesha \"$keyword\" kwenye barua yangu ya maombi ya kazi hii. Niulize nimelitumia wapi kweli, kisha uandike sentensi moja ya barua yangu.';
   }
 }

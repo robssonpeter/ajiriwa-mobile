@@ -2101,7 +2101,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureAiCoverLetters => 'AI cover letters';
 
   @override
-  String get featureAnalysis => 'Pre-application analysis';
+  String get featureAnalysis => 'application analysis';
 
   @override
   String get subscriptionPlans => 'Subscription Plans';
@@ -3689,5 +3689,45 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String scoreExpected(int points) {
     return '+$points expected · Check again to confirm';
+  }
+
+  @override
+  String get analysisPreviewBanner =>
+      'Free preview: one fix is open. Unlock the full analysis to use all the fixes for this job.';
+
+  @override
+  String get unlockAnalysis => 'Unlock full analysis';
+
+  @override
+  String get keywordSheetWhy =>
+      'The job advert asks for this, and your CV doesn\'t show it yet. Only add it if it\'s true.';
+
+  @override
+  String keywordAddSkill(String keyword) {
+    return 'Add \"$keyword\" to my skills';
+  }
+
+  @override
+  String get keywordMentionInLetter =>
+      'Mention it in my cover letter (with Mhudumu)';
+
+  @override
+  String get keywordDontHave => 'I don\'t have this';
+
+  @override
+  String get keywordAdded => 'Added to your skills.';
+
+  @override
+  String get keywordTapHint =>
+      'Tap a keyword you really have to add it to your application.';
+
+  @override
+  String keywordFixTitle(String keyword) {
+    return 'Show \"$keyword\" in your cover letter';
+  }
+
+  @override
+  String keywordAskAssistant(String keyword) {
+    return 'Help me show \"$keyword\" in my cover letter for this job. Ask me where I have really used it, then write one sentence for my cover letter.';
   }
 }
