@@ -6637,6 +6637,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ready for: {title}'**
   String assistantFixReady(String title);
+
+  /// No description provided for @fixImprovedWithAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Improved with AI'**
+  String get fixImprovedWithAi;
+
+  /// No description provided for @scoreExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'+{points} expected · Check again to confirm'**
+  String scoreExpected(int points);
 }
 
 class _AppLocalizationsDelegate

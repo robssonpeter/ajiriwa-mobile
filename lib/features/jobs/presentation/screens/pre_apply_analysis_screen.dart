@@ -98,14 +98,28 @@ class PreApplyAnalysisScreen extends StatelessWidget {
   }
 }
 
-class _PreApplyAnalysisView extends StatelessWidget {
+class _PreApplyAnalysisView extends StatefulWidget {
   final String jobSlug;
   final String jobTitle;
   final AnalysisHandlers handlers;
   final RunAnalysisEvent Function() recheck;
-  _PreApplyAnalysisView({required this.jobSlug, required this.jobTitle, required this.handlers, required this.recheck});
+  const _PreApplyAnalysisView({required this.jobSlug, required this.jobTitle, required this.handlers, required this.recheck});
+
+  @override
+  State<_PreApplyAnalysisView> createState() => _PreApplyAnalysisViewState();
+}
+
+class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
+  String get jobSlug => widget.jobSlug;
+  String get jobTitle => widget.jobTitle;
+  AnalysisHandlers get handlers => widget.handlers;
+  RunAnalysisEvent Function() get recheck => widget.recheck;
 
   final _fixesKey = GlobalKey();
+
+  /// Points the fixes applied in this visit are expected to add (until Check again scores it).
+  final Map<String, int> _gains = {};
+  int get _expectedGain => _gains.values.fold(0, (a, b) => a + b);
 
   @override
   Widget build(BuildContext context) {
@@ -228,7 +242,7 @@ class _PreApplyAnalysisView extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // One score, one sentence
-          _ScoreCard(analysis: analysis),
+          _ScoreCard(analysis: analysis, expectedGain: _expectedGain),
           if (analysis.previousScore != null && analysis.previousScore != analysis.score)
             Padding(
               padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
@@ -272,7 +286,13 @@ class _PreApplyAnalysisView extends StatelessWidget {
                   style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
             ),
             for (final fix in analysis.fixes)
-              FixCard(fix: fix, jobSlug: jobSlug, jobTitle: jobTitle, handlers: handlers),
+              FixCard(
+                fix: fix,
+                jobSlug: jobSlug,
+                jobTitle: jobTitle,
+                handlers: handlers,
+                onApplied: (f) => setState(() => _gains[f.id] = f.impact ?? 0),
+              ),
             const SizedBox(height: 8),
           ],
 
@@ -385,7 +405,10 @@ class _PreApplyAnalysisView extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             child: TextButton.icon(
-              onPressed: () => context.read<PreApplyBloc>().add(recheck()),
+              onPressed: () {
+                setState(_gains.clear);
+                context.read<PreApplyBloc>().add(recheck());
+              },
               icon: const Icon(Icons.refresh_rounded),
               label: Text(context.l10n.checkAgain),
             ),
@@ -431,12 +454,27 @@ class _AnalyzingView extends StatelessWidget {
 
 class _ScoreCard extends StatelessWidget {
   final PreApplyAnalysis analysis;
-  const _ScoreCard({required this.analysis});
+
+  /// Points the fixes applied since the check are expected to add.
+  final int expectedGain;
+  const _ScoreCard({required this.analysis, this.expectedGain = 0});
 
   @override
   Widget build(BuildContext context) {
     final color = analysis.scoreColor;
     final textColor = analysis.scoreTextColor;
+    final target = (analysis.score + expectedGain).clamp(0, 100);
+    // Counts up to the expected score as fixes are applied.
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: target.toDouble()),
+      duration: const Duration(milliseconds: 900),
+      curve: Curves.easeOutCubic,
+      builder: (context, shown, _) => _card(context, shown.round(), color, textColor),
+    );
+  }
+
+  Widget _card(BuildContext context, int shown, Color color, Color textColor) {
+    final scheme = Theme.of(context).colorScheme;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(20),
@@ -449,14 +487,14 @@ class _ScoreCard extends StatelessWidget {
                 fit: StackFit.expand,
                 children: [
                   CircularProgressIndicator(
-                    value: analysis.score / 100,
+                    value: shown / 100,
                     backgroundColor: Theme.of(context).colorScheme.outlineVariant,
                     valueColor: AlwaysStoppedAnimation<Color>(color),
                     strokeWidth: 8,
                   ),
                   Center(
                     child: Text(
-                      '${analysis.score}',
+                      '$shown',
                       style: TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.bold,
@@ -472,8 +510,19 @@ class _ScoreCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('${analysis.score}/100',
-                      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                  Text('$shown/100', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                  if (expectedGain > 0)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Row(children: [
+                        Icon(Icons.auto_awesome, size: 16, color: scheme.primary),
+                        const SizedBox(width: 4),
+                        Flexible(
+                          child: Text(context.l10n.scoreExpected(expectedGain),
+                              style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w600, fontSize: 13)),
+                        ),
+                      ]),
+                    ),
                   const SizedBox(height: 4),
                   Text(
                     context.l10n.shortlistChance(localizedLikelihood(context.l10n, analysis.shortlistLikelihood)),

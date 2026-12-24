@@ -87,6 +87,9 @@ class AnalysisFix extends Equatable {
   final bool applied;
   final bool locked;
 
+  /// The AI's estimate of the points this fix adds to the score, when it gave one.
+  final int? impact;
+
   const AnalysisFix({
     required this.id,
     required this.target,
@@ -98,6 +101,7 @@ class AnalysisFix extends Equatable {
     this.screeningId,
     this.applied = false,
     this.locked = false,
+    this.impact,
   });
 
   bool get isCv => target == 'cv_experience' || target == 'cv_summary';

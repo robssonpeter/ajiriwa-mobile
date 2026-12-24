@@ -1,3 +1,4 @@
+import '../../../core/error/exceptions.dart';
 import '../../../core/network/api_client.dart';
 
 /// What "Use this" on a suggested fix did.
@@ -33,7 +34,8 @@ class AnalysisFixesApi {
         optimizationId: id is num ? id.toInt() : int.tryParse('${id ?? ''}'),
       );
     } catch (e) {
-      return FixResult(ok: false, message: e.toString());
+      // The server's own reason ("Fill in the parts in [brackets] first"), not the error's type.
+      return FixResult(ok: false, message: e is ServerException ? e.message : null);
     }
   }
 }
