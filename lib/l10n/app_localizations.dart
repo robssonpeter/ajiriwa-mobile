@@ -6367,6 +6367,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Withdrawn'**
   String get assistantOutcomeWithdrawn;
+
+  /// No description provided for @pushActionStartNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Start now'**
+  String get pushActionStartNow;
+
+  /// No description provided for @pushActionViewInterview.
+  ///
+  /// In en, this message translates to:
+  /// **'View interview'**
+  String get pushActionViewInterview;
+
+  /// No description provided for @pushActionContinueApplying.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue applying'**
+  String get pushActionContinueApplying;
+
+  /// No description provided for @pushActionViewJob.
+  ///
+  /// In en, this message translates to:
+  /// **'View job'**
+  String get pushActionViewJob;
+
+  /// No description provided for @pushActionOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get pushActionOpen;
+
+  /// No description provided for @pushActionRemind1h.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me in 1 hour'**
+  String get pushActionRemind1h;
+
+  /// No description provided for @pushActionRemindLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me later'**
+  String get pushActionRemindLater;
+
+  /// No description provided for @pushReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder: {title}'**
+  String pushReminderTitle(String title);
 }
 
 class _AppLocalizationsDelegate

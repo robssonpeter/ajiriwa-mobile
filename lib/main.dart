@@ -1,3 +1,5 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'core/push/push_background.dart';
 import 'core/l10n/failure_text.dart';
 import 'l10n/app_localizations.dart';
 import 'core/widgets/language_choice.dart';
@@ -82,6 +84,9 @@ void main() {
     if (di.sl<AppConfig>().paymentMode == PaymentMode.store) {
       unawaited(di.sl<StoreBilling>().start());
     }
+
+    // Pushes arriving while the app is in the background or closed: shown with their buttons.
+    FirebaseMessaging.onBackgroundMessage(onPushInBackground);
 
     // Push notifications (no-op on platforms without Firebase config)
     await di.sl<PushService>().init(onOpenPath: AppRouter.router.go);

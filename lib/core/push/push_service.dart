@@ -10,6 +10,8 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import '../navigation/app_router.dart';
 import '../navigation/web_links.dart';
+import 'push_actions.dart';
+import 'push_background.dart';
 import '../network/api_client.dart';
 import '../utils/app_logger.dart';
 
@@ -107,7 +109,8 @@ class PushService {
             requestSoundPermission: false,
           ),
         ),
-        onDidReceiveNotificationResponse: (response) => _open(response.payload),
+        onDidReceiveNotificationResponse: _onLocalResponse,
+        onDidReceiveBackgroundNotificationResponse: onNotificationActionInBackground,
       );
 
       await _local
@@ -118,9 +121,25 @@ class PushService {
             description: 'Applications, interviews and job alerts',
             importance: Importance.high,
           ));
+
+      // The app opened from one of its own notifications (a push it showed with buttons).
+      final launch = await _local.getNotificationAppLaunchDetails();
+      final response = launch?.notificationResponse;
+      if (launch?.didNotificationLaunchApp == true && response != null) _onLocalResponse(response);
     } catch (e, st) {
       appLogger.w('Local notifications unavailable', error: e, stackTrace: st);
     }
+  }
+
+  /// A tap on one of the app's own notifications, or one of its buttons.
+  void _onLocalResponse(NotificationResponse response) {
+    final (path, data) = PushActions.readPayload(response.payload);
+    final delay = PushActions.delayFor(response.actionId);
+    if (delay != null) {
+      PushActions.remind(_local, data, delay);
+      return;
+    }
+    _open(path ?? (data.isEmpty ? null : _destination(data)));
   }
 
   /// Ask for permission (first time only) and register this device with the API. Call once
@@ -162,12 +181,19 @@ class PushService {
     await _apiClient.post('/devices', data: {
       'token': token,
       'platform': Platform.isIOS ? 'ios' : 'android',
+      // This app shows pushes itself, with buttons, so the server sends them as data (Android).
+      if (Platform.isAndroid) 'features': ['actions'],
     });
     _registeredToken = token;
   }
 
   Future<void> _showForeground(RemoteMessage message) async {
     if (!Platform.isAndroid) return;
+    // Sent as data (this app shows it itself): with its buttons.
+    if (message.notification == null) {
+      await PushActions.show(_local, message.data);
+      return;
+    }
     final title = message.notification?.title ?? message.data['title'] as String?;
     final body = message.notification?.body ?? message.data['body'] as String?;
     if (title == null && body == null) return;
@@ -186,7 +212,7 @@ class PushService {
           priority: Priority.high,
         ),
       ),
-      payload: _destination(message.data),
+      payload: PushActions.payloadFor(message.data),
     );
   }
 

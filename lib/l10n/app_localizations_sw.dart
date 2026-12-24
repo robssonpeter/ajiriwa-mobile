@@ -3529,4 +3529,30 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get assistantOutcomeWithdrawn => 'Umeondoa ombi';
+
+  @override
+  String get pushActionStartNow => 'Anza sasa';
+
+  @override
+  String get pushActionViewInterview => 'Tazama usaili';
+
+  @override
+  String get pushActionContinueApplying => 'Endelea kuomba';
+
+  @override
+  String get pushActionViewJob => 'Tazama kazi';
+
+  @override
+  String get pushActionOpen => 'Fungua';
+
+  @override
+  String get pushActionRemind1h => 'Nikumbushe baada ya saa 1';
+
+  @override
+  String get pushActionRemindLater => 'Nikumbushe baadaye';
+
+  @override
+  String pushReminderTitle(String title) {
+    return 'Ukumbusho: $title';
+  }
 }

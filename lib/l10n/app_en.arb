@@ -1781,5 +1781,14 @@
   "assistantOutcomeNoResponse": "No response",
   "assistantOutcomeAssessment": "Test requested",
   "assistantOutcomeHired": "Hired",
-  "assistantOutcomeWithdrawn": "Withdrawn"
+  "assistantOutcomeWithdrawn": "Withdrawn",
+  "pushActionStartNow": "Start now",
+  "pushActionViewInterview": "View interview",
+  "pushActionContinueApplying": "Continue applying",
+  "pushActionViewJob": "View job",
+  "pushActionOpen": "Open",
+  "pushActionRemind1h": "Remind me in 1 hour",
+  "pushActionRemindLater": "Remind me later",
+  "pushReminderTitle": "Reminder: {title}",
+  "@pushReminderTitle": {"placeholders": {"title": {"type": "String"}}}
 }
