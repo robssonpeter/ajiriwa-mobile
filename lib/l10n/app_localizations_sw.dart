@@ -3695,14 +3695,14 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get analysisPreviewBanner =>
-      'Hakiki ya bure: marekebisho moja yamefunguliwa. Fungua uchambuzi kamili ili utumie marekebisho yote ya kazi hii.';
+      'Hakiki ya bure: rekebisho moja limefunguliwa. Fungua uchambuzi kamili ili utumie marekebisho yote ya kazi hii.';
 
   @override
   String get unlockAnalysis => 'Fungua uchambuzi kamili';
 
   @override
   String get keywordSheetWhy =>
-      'Tangazo la kazi linahitaji hili, na CV yako bado haionyeshi. Liongeze tu kama ni kweli.';
+      'Tangazo la kazi linahitaji hili, na CV yako bado haionyeshi. Liongeze ikiwa ni kweli.';
 
   @override
   String keywordAddSkill(String keyword) {
