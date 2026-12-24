@@ -14,12 +14,16 @@ class JobApplyRequestModel extends Equatable {
   /// Attachments
   final List<AttachmentModel>? attachments;
 
+  /// The optimized CV to send instead of the profile, when the candidate made one for this job.
+  final int? cvOptimizationId;
+
   /// Constructor
   const JobApplyRequestModel({
     required this.screeningAnswers,
     required this.resumeId,
     this.coverLetter,
     this.attachments,
+    this.cvOptimizationId,
   });
 
   /// Convert model to JSON
@@ -27,6 +31,7 @@ class JobApplyRequestModel extends Equatable {
     // Format the data according to the backend validation requirements
     return {
       'cover_letter': coverLetter ?? '', // Required field
+      if (cvOptimizationId != null) 'cv_optimization_id': cvOptimizationId,
       'document_ids': attachments?.map((a) => a.fileId).toList() ?? [], // Array of integers
       'screening_responses': screeningAnswers.map((a) => {
         'screening_id': a.questionId,

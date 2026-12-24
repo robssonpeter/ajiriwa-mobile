@@ -12,9 +12,12 @@ class LoadOptimizations extends CvOptimizationEvent {
 
 class LoadOptimizationsForJob extends CvOptimizationEvent {
   final int jobId;
-  const LoadOptimizationsForJob(this.jobId);
+
+  /// Refresh without the loading skeleton (polling while an optimization runs).
+  final bool silent;
+  const LoadOptimizationsForJob(this.jobId, {this.silent = false});
   @override
-  List<Object?> get props => [jobId];
+  List<Object?> get props => [jobId, silent];
 }
 
 class CreateOptimization extends CvOptimizationEvent {

@@ -6368,6 +6368,102 @@ abstract class AppLocalizations {
   /// **'Withdrawn'**
   String get assistantOutcomeWithdrawn;
 
+  /// No description provided for @cvoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimize your CV'**
+  String get cvoTitle;
+
+  /// No description provided for @cvoIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'We rewrite your CV for this job: the keywords the employer looks for and your most relevant experience first. Your original CV stays as it is.'**
+  String get cvoIntro;
+
+  /// No description provided for @cvoRefineLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything to focus on? (optional)'**
+  String get cvoRefineLabel;
+
+  /// No description provided for @cvoOptimizeAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimize again'**
+  String get cvoOptimizeAgain;
+
+  /// No description provided for @cvoVersions.
+  ///
+  /// In en, this message translates to:
+  /// **'Your optimized CVs'**
+  String get cvoVersions;
+
+  /// No description provided for @cvoVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String cvoVersion(int version);
+
+  /// No description provided for @cvoNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get cvoNewest;
+
+  /// No description provided for @cvoViewCv.
+  ///
+  /// In en, this message translates to:
+  /// **'View CV'**
+  String get cvoViewCv;
+
+  /// No description provided for @cvoApplyWithThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply with this CV'**
+  String get cvoApplyWithThis;
+
+  /// No description provided for @cvoWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimizing your CV… this usually takes under a minute.'**
+  String get cvoWorking;
+
+  /// No description provided for @cvoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This optimization didn\'t work. Try again.'**
+  String get cvoFailed;
+
+  /// No description provided for @applyOptimizedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Your CV optimized for this job will be sent with this application.'**
+  String get applyOptimizedBanner;
+
+  /// No description provided for @applyUsingNormalCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Your usual CV will be sent with this application.'**
+  String get applyUsingNormalCv;
+
+  /// No description provided for @applyViewOptimized.
+  ///
+  /// In en, this message translates to:
+  /// **'View optimized CV'**
+  String get applyViewOptimized;
+
+  /// No description provided for @applyUseNormalCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my usual CV'**
+  String get applyUseNormalCv;
+
+  /// No description provided for @applyUseOptimizedAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the optimized CV'**
+  String get applyUseOptimizedAgain;
+
   /// No description provided for @pushActionStartNow.
   ///
   /// In en, this message translates to:

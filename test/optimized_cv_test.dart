@@ -1,0 +1,101 @@
+import 'dart:typed_data';
+
+import 'package:ajiriwa/core/network/api_client.dart';
+import 'package:ajiriwa/features/cv_optimization/data/optimized_cv_pdf.dart';
+import 'package:ajiriwa/features/jobs/data/models/job_apply_request_model.dart';
+import 'package:ajiriwa/features/jobs/presentation/widgets/optimized_cv_banner.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'helpers/localized_app.dart';
+
+/// The server: the PDF does not exist until generate-pdf, then is ready on the second check.
+class _FakeApi implements ApiClient {
+  final calls = <String>[];
+  int checks = 0;
+  bool generated = false;
+
+  @override
+  Future<dynamic> get(String path, {Map<String, dynamic>? queryParameters}) async {
+    calls.add('GET $path');
+    checks++;
+    if (generated && checks >= 3) {
+      return {'success': true, 'pdf_status': 'completed', 'download_url': 'https://files.example/cv.pdf?sig=1'};
+    }
+    return {'success': true, 'pdf_status': generated ? 'processing' : 'not_started'};
+  }
+
+  @override
+  Future<dynamic> post(String path, {dynamic data, Map<String, dynamic>? headers, Duration? receiveTimeout}) async {
+    calls.add('POST $path');
+    generated = true;
+    return {'success': true};
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();
+}
+
+class _PdfAdapter implements HttpClientAdapter {
+  String? requestedUrl;
+  Map<String, dynamic>? headers;
+
+  @override
+  Future<ResponseBody> fetch(RequestOptions options, Stream<Uint8List>? requestStream, Future<void>? cancelFuture) async {
+    requestedUrl = options.uri.toString();
+    headers = options.headers;
+    return ResponseBody.fromBytes([0x25, 0x50, 0x44, 0x46], 200); // %PDF
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
+
+void main() {
+  test('an optimized CV with no PDF yet is made on the server, then downloaded from its link', () async {
+    final api = _FakeApi();
+    final adapter = _PdfAdapter();
+    final bytes = await loadOptimizedCvPdf(7, api: api, download: Dio()..httpClientAdapter = adapter, interval: Duration.zero);
+
+    expect(bytes, [0x25, 0x50, 0x44, 0x46]);
+    expect(api.calls.first, 'GET /cv-optimizations/7/pdf-status');
+    expect(api.calls, contains('POST /cv-optimizations/7/generate-pdf'));
+    expect(adapter.requestedUrl, 'https://files.example/cv.pdf?sig=1');
+    expect(adapter.headers?['Authorization'], isNull, reason: 'a signed link rejects the API token');
+  });
+
+  test('applying with an optimized CV sends it; without one nothing extra is sent', () {
+    const withCv = JobApplyRequestModel(screeningAnswers: [], resumeId: null, coverLetter: 'x', cvOptimizationId: 42);
+    const without = JobApplyRequestModel(screeningAnswers: [], resumeId: null, coverLetter: 'x');
+    expect(withCv.toJson()['cv_optimization_id'], 42);
+    expect(without.toJson().containsKey('cv_optimization_id'), isFalse);
+  });
+
+  testWidgets('the apply notice says which CV goes, and switches between them', (tester) async {
+    var useOptimized = true;
+    var viewed = false;
+    await tester.pumpWidget(localizedApp(StatefulBuilder(
+      builder: (context, setState) => Scaffold(
+        body: OptimizedCvBanner(
+          useOptimized: useOptimized,
+          onView: () => viewed = true,
+          onUseOptimized: (v) => setState(() => useOptimized = v),
+        ),
+      ),
+    )));
+
+    expect(find.text('Your CV optimized for this job will be sent with this application.'), findsOneWidget);
+    await tester.tap(find.text('View optimized CV'));
+    expect(viewed, isTrue);
+
+    await tester.tap(find.text('Use my usual CV'));
+    await tester.pumpAndSettle();
+    expect(useOptimized, isFalse);
+    expect(find.text('Your usual CV will be sent with this application.'), findsOneWidget);
+
+    await tester.tap(find.text('Use the optimized CV'));
+    await tester.pumpAndSettle();
+    expect(useOptimized, isTrue);
+  });
+}

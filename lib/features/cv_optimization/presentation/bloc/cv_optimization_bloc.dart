@@ -32,7 +32,7 @@ class CvOptimizationBloc extends Bloc<CvOptimizationEvent, CvOptimizationState> 
 
   Future<void> _onLoadOptimizationsForJob(
       LoadOptimizationsForJob event, Emitter<CvOptimizationState> emit) async {
-    emit(CvOptimizationLoading());
+    if (!event.silent || state is! CvOptimizationsLoaded) emit(CvOptimizationLoading());
     try {
       final optimizations = await repository.getOptimizationsForJob(event.jobId);
       emit(CvOptimizationsLoaded(optimizations));
