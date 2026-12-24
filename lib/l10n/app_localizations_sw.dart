@@ -3760,7 +3760,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get rechecksUsedUp =>
-      'Umetumia nafasi za bure za kukagua upya kazi hii. Nunua uchambuzi tena ili ukague tena, pamoja na nafasi mpya za kukagua upya.';
+      'Umeshatumia nafasi zote za bure za kukagua kwa kazi hii. Nunua nafasi zingine ili uendelee kukagua.';
 
   @override
   String get buyAnalysisAgain => 'Nunua tena';
