@@ -3346,13 +3346,13 @@ class AppLocalizationsSw extends AppLocalizations {
   }
 
   @override
-  String get assistantTitle => 'Msaidizi wa Ajiriwa';
+  String get assistantTitle => 'Mhudumu wa Ajiriwa';
 
   @override
-  String get assistantOpenTooltip => 'Uliza msaidizi wa Ajiriwa';
+  String get assistantOpenTooltip => 'Muulize mhudumu wa Ajiriwa';
 
   @override
-  String get assistantAskAboutJob => 'Muulize msaidizi kuhusu kazi hii';
+  String get assistantAskAboutJob => 'Muulize mhudumu kuhusu kazi hii';
 
   @override
   String assistantGreeting(String name) {
@@ -3360,7 +3360,7 @@ class AppLocalizationsSw extends AppLocalizations {
   }
 
   @override
-  String get assistantGreetingNoName => 'Nikusaidie nini?';
+  String get assistantGreetingNoName => 'Nikusaidiaje?';
 
   @override
   String get assistantIntro =>
@@ -3413,7 +3413,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get assistantToolJobs => 'Inatafuta kazi…';
 
   @override
-  String get assistantToolJob => 'Inasoma tangazo la kazi…';
+  String get assistantToolJob => 'Inalisoma tangazo la kazi…';
 
   @override
   String get assistantToolSaved => 'Inaangalia kazi ulizohifadhi…';
@@ -3423,10 +3423,10 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get assistantToolCoverLetter =>
-      'Inaandika barua yako ya maombi… inaweza kuchukua dakika moja';
+      'Inakuandikia barua ya maombi… inaweza kuchukua dakika moja';
 
   @override
-  String get assistantToolApply => 'Inatuma ombi lako…';
+  String get assistantToolApply => 'Ombi lako linatumwa…';
 
   @override
   String get assistantToolAnalysis => 'Inalinganisha CV yako na kazi…';
@@ -3442,11 +3442,11 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get assistantErrorBusy =>
-      'Umetuma ujumbe mwingi kwa muda mfupi. Subiri dakika moja kisha ujaribu tena.';
+      'Umetuma jumbe nyingikwa muda mfupi. Subiri dakika moja kisha ujaribu tena.';
 
   @override
   String get assistantErrorFailed =>
-      'Msaidizi hakuweza kujibu. Tafadhali jaribu tena.';
+      'Mhudumu hakuweza kujibu. Tafadhali jaribu tena.';
 
   @override
   String get assistantOpen => 'Fungua';
@@ -3470,11 +3470,11 @@ class AppLocalizationsSw extends AppLocalizations {
   String get assistantDraft => 'Bado halijatumwa';
 
   @override
-  String get assistantCurrentTemplate => 'Inayotumika';
+  String get assistantCurrentTemplate => 'Ya Sasa';
 
   @override
   String assistantUseTemplate(String name) {
-    return 'Tumia kiolezo cha $name kwenye CV yangu';
+    return 'Tumia templeti ya $name kwenye CV yangu';
   }
 
   @override
