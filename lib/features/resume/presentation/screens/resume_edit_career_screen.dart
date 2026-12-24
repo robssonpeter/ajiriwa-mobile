@@ -10,6 +10,7 @@ import '../bloc/bloc.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/unsaved_changes_guard.dart';
 import '../widgets/resume_edit_navigation_widget.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Resume edit career screen - for editing career objective / personal summary
 class ResumeEditCareerScreen extends StatefulWidget {
@@ -405,11 +406,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                                       ? null
                                       : _fetchSuggestions,
                                   icon: _isLoadingSuggestions
-                                      ? const SizedBox(
-                                          width: 14,
-                                          height: 14,
-                                          child: CircularProgressIndicator(
-                                              strokeWidth: 2))
+                                      ? const AppLoader.inline()
                                       : const Icon(Icons.auto_awesome,
                                           size: 16),
                                   label: Text(context.l10n.getSuggestions,
@@ -457,12 +454,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                         child: ElevatedButton.icon(
                           onPressed: _isSaving ? null : _save,
                           icon: _isSaving
-                              ? const SizedBox(
-                                  width: 16,
-                                  height: 16,
-                                  child: CircularProgressIndicator(
-                                      strokeWidth: 2, color: Colors.white),
-                                )
+                              ? const AppLoader.inline()
                               : const Icon(Icons.save_outlined),
                           label:
                               Text(_isSaving ? context.l10n.saving : context.l10n.saveAndContinue),

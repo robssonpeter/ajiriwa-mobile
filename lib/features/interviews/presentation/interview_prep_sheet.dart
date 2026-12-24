@@ -6,6 +6,7 @@ import '../../../core/l10n/locale_controller.dart';
 import '../data/interviews_api.dart';
 import '../domain/interview.dart';
 import 'interviews_cubit.dart';
+import '../../../core/widgets/app_loader.dart';
 
 /// Shows (and if needed makes) preparation tips for an interview scheduled on Ajiriwa.
 Future<void> showInterviewPrep(BuildContext context, Interview interview) {
@@ -95,7 +96,7 @@ class _InterviewPrepSheetState extends State<InterviewPrepSheet> {
               padding: const EdgeInsets.symmetric(vertical: 48),
               child: Column(
                 children: [
-                  const CircularProgressIndicator(),
+                  const AppLoader(),
                   const SizedBox(height: 16),
                   Text(l10n.interviewPrepMaking),
                 ],

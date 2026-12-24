@@ -14,6 +14,7 @@ import '../../auth/presentation/bloc/auth_state.dart';
 import '../data/cv_assistant_api.dart';
 import '../domain/cv_draft.dart';
 import 'cv_assistant_cubit.dart';
+import '../../../core/widgets/app_loader.dart';
 
 /// "Make my CV for me": a short form, then the server writes a professional CV from it.
 class CvAssistantScreen extends StatelessWidget {
@@ -814,7 +815,7 @@ class _Busy extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const CircularProgressIndicator(),
+              const AppLoader(),
               const SizedBox(height: 24),
               Text(title,
                   style: Theme.of(context).textTheme.titleMedium,

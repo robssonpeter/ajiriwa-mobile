@@ -2,7 +2,6 @@ import '../../../../core/l10n/locale_controller.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shimmer/shimmer.dart';
 import '../../../resume/presentation/screens/cv_pdf_preview_screen.dart';
 import '../../data/optimized_cv_pdf.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
@@ -13,6 +12,7 @@ import '../bloc/cv_optimization_bloc.dart';
 import '../bloc/cv_optimization_event.dart';
 import '../bloc/cv_optimization_state.dart';
 import 'subscription_screen.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 class CvOptimizationScreen extends StatefulWidget {
   final int? jobId;
@@ -166,7 +166,9 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
             );
           }
         },
-        builder: (context, state) {
+        builder: (context, state) => ContentReveal(
+          ready: state is! CvOptimizationLoading,
+          child: Builder(builder: (context) {
           if (state is CvOptimizationLoading) return _buildSkeleton();
 
           final optimizations = switch (state) {
@@ -213,7 +215,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
               ],
             ),
           );
-        },
+        })),
       ),
     );
   }
@@ -260,7 +262,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
             FilledButton.icon(
               onPressed: busy ? null : _optimize,
               icon: busy
-                  ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                  ? const AppLoader.inline()
                   : Icon(_lockedSeen ? Icons.lock_outline_rounded : Icons.auto_fix_high_rounded, size: 18),
               label: Text(hasOptimized ? l10n.cvoOptimizeAgain : l10n.optimizeMyCv),
               style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14)),
@@ -293,9 +295,7 @@ class _CvOptimizationScreenState extends State<CvOptimizationScreen> {
 
   Widget _buildSkeleton() {
     final scheme = Theme.of(context).colorScheme;
-    return Shimmer.fromColors(
-      baseColor: scheme.outlineVariant,
-      highlightColor: scheme.surface,
+    return Skeleton(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

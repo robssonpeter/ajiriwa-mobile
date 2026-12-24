@@ -11,6 +11,7 @@ import '../../../../core/navigation/app_router.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/step_progress.dart';
 import '../bloc/bloc.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Sign-up in two short steps: who you are, then how you sign in.
 ///
@@ -350,11 +351,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               disabledForegroundColor: Colors.white,
             ),
             child: _isLoading
-                ? const SizedBox(
-                    height: 22,
-                    width: 22,
-                    child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
-                  )
+                ? const AppLoader.inline()
                 : Text(context.l10n.createAccount),
           ),
           const SizedBox(height: 16),

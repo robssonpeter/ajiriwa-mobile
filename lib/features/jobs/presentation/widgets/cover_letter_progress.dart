@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import '../../data/cover_letter_progress_api.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// What the cover letter's minute-long wait is doing: the server's stage ("Writing your first draft")
 /// and, once it is worth showing, the seconds so far. A bare spinner for that long read as a hang.
@@ -86,7 +87,7 @@ class _CoverLetterProgressState extends State<CoverLetterProgress> {
       padding: const EdgeInsets.only(bottom: 10),
       child: Row(
         children: [
-          const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+          AppLoader.inline(color: Theme.of(context).colorScheme.primary),
           const SizedBox(width: 10),
           Expanded(
             child: Text(

@@ -9,6 +9,7 @@ import '../../domain/entities/entities.dart';
 import '../bloc/bloc.dart';
 import '../../../../core/widgets/unsaved_changes_guard.dart';
 import '../widgets/resume_edit_navigation_widget.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Resume edit personal screen - for editing personal information
 class ResumeEditPersonalScreen extends StatefulWidget {
@@ -419,12 +420,7 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                             child: ElevatedButton.icon(
                               onPressed: _isSaving ? null : _save,
                               icon: _isSaving
-                                  ? const SizedBox(
-                                      width: 16,
-                                      height: 16,
-                                      child: CircularProgressIndicator(
-                                          strokeWidth: 2, color: Colors.white),
-                                    )
+                                  ? const AppLoader.inline()
                                   : const Icon(Icons.save_outlined),
                               label: Text(
                                   _isSaving ? context.l10n.saving : context.l10n.saveAndContinue),

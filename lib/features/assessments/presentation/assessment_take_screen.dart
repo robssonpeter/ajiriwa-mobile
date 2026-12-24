@@ -9,6 +9,7 @@ import '../../../core/di/injection_container.dart' as di;
 import '../../../core/l10n/locale_controller.dart';
 import '../domain/assessment.dart';
 import 'assessment_take_cubit.dart';
+import '../../../core/widgets/app_loader.dart';
 
 /// One assessment: its instructions, the timed test, and the result.
 class AssessmentTakeScreen extends StatelessWidget {
@@ -68,7 +69,7 @@ class _TakeViewState extends State<_TakeView> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     return BlocBuilder<AssessmentTakeCubit, TakeState>(
       builder: (context, state) => switch (state.phase) {
-        TakePhase.loading => const Scaffold(body: Center(child: CircularProgressIndicator())),
+        TakePhase.loading => const Scaffold(body: Center(child: AppLoader())),
         TakePhase.failed => Scaffold(
             appBar: AppBar(),
             body: Center(
@@ -161,7 +162,7 @@ class _Intro extends StatelessWidget {
                     onPressed: starting ? null : () => context.read<AssessmentTakeCubit>().begin(),
                     style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
                     child: starting
-                        ? const SizedBox(height: 22, width: 22, child: CircularProgressIndicator(strokeWidth: 2))
+                        ? const AppLoader.inline()
                         : Text(resuming ? l10n.assessmentContinue : l10n.assessmentStart),
                   ),
                 ),
@@ -410,7 +411,7 @@ class _Submitting extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (!state.error) ...[
-                const CircularProgressIndicator(),
+                const AppLoader(),
                 const SizedBox(height: 24),
                 Text(l10n.assessmentSubmitting),
               ] else ...[

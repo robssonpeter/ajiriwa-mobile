@@ -11,6 +11,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../applications/domain/utils/application_status.dart';
 import '../../../jobs/domain/repositories/job_repository.dart';
 import '../../domain/assistant_models.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// What a card can ask the chat screen to do.
 class CardActions {
@@ -157,7 +158,7 @@ class _JobTileState extends State<_JobTile> {
                   tooltip: l10n.saveJob,
                   onPressed: _saved ? null : _save,
                   icon: _saving
-                      ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                      ? const AppLoader.inline()
                       : Icon(_saved ? Icons.bookmark : Icons.bookmark_border,
                           color: _saved ? theme.colorScheme.primary : null),
                 )

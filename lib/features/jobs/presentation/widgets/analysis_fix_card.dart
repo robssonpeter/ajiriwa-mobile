@@ -8,6 +8,7 @@ import '../../../assistant/presentation/assistant_screen.dart';
 import '../../data/analysis_fixes_api.dart';
 import '../../domain/entities/pre_apply_analysis.dart';
 import '../screens/pre_apply_analysis_screen.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Blanks the analysis leaves for facts it does not know ("sold [which products]").
 final _blank = RegExp(r'\[[^\]]*\]');
@@ -190,7 +191,7 @@ class _FixCardState extends State<FixCard> {
                       FilledButton(
                         onPressed: _busy ? null : _use,
                         child: _busy
-                            ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                            ? const AppLoader.inline()
                             : Text(l10n.fixUseThis),
                       ),
                     TextButton.icon(

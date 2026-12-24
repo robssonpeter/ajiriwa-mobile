@@ -9,6 +9,7 @@ import '../../../../core/widgets/step_progress.dart';
 import '../bloc/onboarding_bloc.dart';
 import '../bloc/onboarding_event.dart';
 import '../bloc/onboarding_state.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 class CvUploadScreen extends StatefulWidget {
   final int candidateId;
@@ -127,11 +128,7 @@ class _CvUploadScreenState extends State<CvUploadScreen> {
                   FilledButton.icon(
                     onPressed: (_pickedFile != null && !isBusy) ? _upload : null,
                     icon: isBusy
-                        ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
-                          )
+                        ? const AppLoader.inline()
                         : const Icon(Icons.cloud_upload_rounded),
                     label: Text(isBusy ? _busyLabel(state) : context.l10n.uploadMyCv),
                     style: FilledButton.styleFrom(

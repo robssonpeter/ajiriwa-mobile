@@ -10,6 +10,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/money.dart';
 import '../data/payments_api.dart';
 import 'hosted_payment_screen.dart';
+import '../../../core/widgets/app_loader.dart';
 
 /// Starts a payment for the chosen [PayMethod]. [phone] is only given for M-Pesa.
 typedef StartPayment = Future<PaymentStart> Function(PayMethod method, String? phone);
@@ -318,7 +319,7 @@ class _PaymentSheetState extends State<_PaymentSheet> {
       case _Step.working:
         return [
           const SizedBox(height: 12),
-          const Center(child: CircularProgressIndicator()),
+          const Center(child: AppLoader()),
           const SizedBox(height: 16),
           Text(_workingText ?? context.l10n.paymentStarting, textAlign: TextAlign.center, style: TextStyle(color: scheme.onSurfaceVariant)),
           const SizedBox(height: 12),

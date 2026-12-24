@@ -10,6 +10,7 @@ import '../../../../../core/navigation/app_router.dart';
 import '../../domain/entities/entities.dart';
 import '../bloc/bloc.dart';
 import '../widgets/resume_edit_navigation_widget.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Resume edit awards / certifications screen
 class ResumeEditAwardsScreen extends StatefulWidget {
@@ -292,7 +293,7 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                                         }
                                       },
                                 icon: isSaving
-                                    ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                                    ? const AppLoader.inline()
                                     : const Icon(Icons.save_outlined),
                                 label: Text(isSaving ? 'Saving...' : context.l10n.save),
                                 style: ElevatedButton.styleFrom(

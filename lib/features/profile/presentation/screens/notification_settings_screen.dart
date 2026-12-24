@@ -7,6 +7,7 @@ import '../../../../core/navigation/app_router.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../data/notification_preferences_api.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Notification Settings Screen - allows users to configure their notification preferences
 class NotificationSettingsScreen extends StatefulWidget {
@@ -107,8 +108,10 @@ class _NotificationSettingsScreenState
           onPressed: () => context.goNamed(AppRouter.profile),
         ),
       ),
-      body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+      body: ContentReveal(
+        ready: !_isLoading,
+        child: _isLoading
+          ? const Center(child: AppLoader())
           : _loadError != null
               ? EmptyState(
                   icon: Icons.cloud_off_outlined,
@@ -159,7 +162,7 @@ class _NotificationSettingsScreenState
                       ),
                     ],
                   ),
-                ),
+                )),
     );
   }
 

@@ -31,6 +31,7 @@ import '../../../auth/presentation/widgets/choose_cv_sheet.dart';
 import '../../../applications/presentation/screens/application_details_screen.dart';
 import 'pre_apply_analysis_screen.dart';
 import '../../../resume/presentation/screens/cv_pdf_preview_screen.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Applications made in the app: the platform's own, and jobs taken by email (the platform sends
 /// the employer the email on the person's behalf).
@@ -592,9 +593,9 @@ class _ApplyScreenState extends State<ApplyScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        CircularProgressIndicator(),
+                        AppLoader(),
                         SizedBox(height: 10),
-                        Text(context.l10n.submittingEllipsis, style: TextStyle(color: Colors.black)),
+                        Text(context.l10n.submittingEllipsis, style: TextStyle(color: Theme.of(context).colorScheme.onSurface)),
                       ],
                     ),
                   ),

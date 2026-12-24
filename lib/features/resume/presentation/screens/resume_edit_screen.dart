@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../core/navigation/app_router.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Resume edit screen - main entry point for resume editing
 /// This screen redirects to the personal information section by default
@@ -20,7 +21,7 @@ class ResumeEditScreen extends StatelessWidget {
     // Show loading indicator while redirecting
     return const Scaffold(
       body: Center(
-        child: CircularProgressIndicator(),
+        child: AppLoader(),
       ),
     );
   }

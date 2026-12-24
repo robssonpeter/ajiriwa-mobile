@@ -2,8 +2,8 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shimmer/shimmer.dart';
 import '../../../../../core/navigation/app_router.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Section definition for resume edit navigation
 class _ResumeSection {
@@ -349,9 +349,7 @@ class ResumeEditSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Shimmer.fromColors(
-      baseColor: Theme.of(context).colorScheme.outlineVariant,
-      highlightColor: Theme.of(context).colorScheme.surface,
+    return Skeleton(
       child: ListView(
         padding: const EdgeInsets.all(16),
         children: [

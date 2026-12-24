@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/di/injection_container.dart';
@@ -20,6 +19,7 @@ import '../bloc/application_details_bloc.dart';
 import '../widgets/draft_application_bar.dart';
 import '../bloc/application_details_event.dart';
 import '../bloc/application_details_state.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Application details screen - displays application details and allows withdrawal
 class ApplicationDetailsScreen extends StatefulWidget {
@@ -114,11 +114,13 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
     );
   }
 
-  Widget _buildContent(BuildContext context, ApplicationDetailsState state) {
+  Widget _buildContent(BuildContext context, ApplicationDetailsState state) => ContentReveal(ready: !(state is ApplicationDetailsInitial || state is ApplicationDetailsLoading), child: _buildContentInner(context, state));
+
+  Widget _buildContentInner(BuildContext context, ApplicationDetailsState state) {
     if (state is ApplicationDetailsInitial || state is ApplicationDetailsLoading) {
       return _buildSkeletonLoader();
     } else if (state is ApplicationWithdrawing) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(child: AppLoader());
     } else if (state is ApplicationDetailsError) {
       return EmptyState(
         icon: Icons.error_outline,
@@ -494,7 +496,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                   padding: EdgeInsets.symmetric(vertical: 16),
                   child: Column(
                     children: [
-                      CircularProgressIndicator(),
+                      AppLoader(),
                       SizedBox(height: 8),
                       Text(context.l10n.generatingTips),
                     ],
@@ -772,9 +774,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
   Widget _buildSkeletonLoader() {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16.0),
-      child: Shimmer.fromColors(
-        baseColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-        highlightColor: Theme.of(context).colorScheme.surface,
+      child: Skeleton(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

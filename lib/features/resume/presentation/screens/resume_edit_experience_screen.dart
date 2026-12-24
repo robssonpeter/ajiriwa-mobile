@@ -12,6 +12,7 @@ import '../../../../core/di/injection_container.dart';
 import '../../domain/entities/entities.dart';
 import '../bloc/bloc.dart';
 import '../widgets/resume_edit_navigation_widget.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Resume edit experience screen - for editing work experience
 class ResumeEditExperienceScreen extends StatefulWidget {
@@ -207,7 +208,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                                 (val) => setSheetState(() => isAiLoading = val),
                               ),
                               icon: isAiLoading 
-                                  ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
+                                  ? const AppLoader.inline()
                                   : const Icon(Icons.auto_awesome, size: 16),
                               label: Text(context.l10n.aiSuggestions, style: TextStyle(fontSize: 12)),
                               style: TextButton.styleFrom(foregroundColor: primary),
@@ -360,7 +361,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                                           }
                                         },
                                   icon: isSaving
-                                      ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                                      ? const AppLoader.inline()
                                       : const Icon(Icons.save_outlined),
                                   label: Text(isSaving ? 'Saving...' : context.l10n.saveExperience),
                                   style: ElevatedButton.styleFrom(

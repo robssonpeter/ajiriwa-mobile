@@ -8,13 +8,13 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/deadline.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shimmer/shimmer.dart';
 
 import '../../../../core/navigation/app_router.dart';
 import '../../../../core/widgets/company_logo.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../domain/entities/job_listing.dart';
 import '../bloc/bloc.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Jobs screen - allows users to browse and search for jobs
 class JobsScreen extends StatefulWidget {
@@ -327,7 +327,9 @@ class _JobsScreenState extends State<JobsScreen> {
                   );
                 }
               },
-              builder: (context, state) {
+              builder: (context, state) => ContentReveal(
+          ready: !(state is JobsInitial || (state is JobsLoading && state.isInitialLoad)),
+          child: Builder(builder: (context) {
                 if (state is JobsInitial || (state is JobsLoading && state.isInitialLoad)) {
                   // Show skeleton loading indicators for initial load
                   return SlowLoadingNotice(
@@ -369,10 +371,10 @@ class _JobsScreenState extends State<JobsScreen> {
                 } else {
                   // Fallback
                   return const Center(
-                    child: CircularProgressIndicator(),
+                    child: AppLoader(),
                   );
                 }
-              },
+              })),
             ),
           ),
         ],
@@ -497,9 +499,7 @@ class _JobsScreenState extends State<JobsScreen> {
                           (state is JobUnsavingState && state.jobId == job.id);
 
                       if (isLoading) {
-                        return Shimmer.fromColors(
-                          baseColor: Theme.of(context).colorScheme.outlineVariant,
-                          highlightColor: Theme.of(context).colorScheme.surface,
+                        return Skeleton(
                           child: IconButton(
                             visualDensity: VisualDensity.compact,
                             icon: Icon(
@@ -924,9 +924,7 @@ class _JobsScreenState extends State<JobsScreen> {
       child: Container(
         width: double.infinity,
         height: 210, // Increased height to prevent overflow
-        child: Shimmer.fromColors(
-          baseColor: Theme.of(context).colorScheme.surfaceContainerHighest, // Darker base color for more contrast
-          highlightColor: Theme.of(context).colorScheme.surface, // Lighter highlight color for more contrast
+        child: Skeleton(
           child: Padding(
             padding: const EdgeInsets.all(16.0),
             child: SingleChildScrollView(

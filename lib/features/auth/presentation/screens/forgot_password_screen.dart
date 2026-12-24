@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/navigation/app_router.dart';
 import '../bloc/bloc.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Forgot Password screen - allows users to request a password reset
 class ForgotPasswordScreen extends StatefulWidget {
@@ -107,13 +108,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         ElevatedButton(
                           onPressed: _isLoading ? null : _handleSubmit,
                           child: _isLoading
-                              ? const SizedBox(
-                                  height: 20,
-                                  width: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
-                                )
+                              ? const AppLoader.inline()
                               : Text(context.l10n.resetPassword),
                         ),
                       ],

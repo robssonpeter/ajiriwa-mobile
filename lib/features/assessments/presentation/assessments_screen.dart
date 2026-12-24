@@ -6,6 +6,7 @@ import '../../../core/l10n/locale_controller.dart';
 import '../../../core/widgets/company_logo.dart';
 import '../data/assessments_api.dart';
 import '../domain/assessment.dart';
+import '../../../core/widgets/app_loader.dart';
 
 /// The timed assessments employers have invited the candidate to.
 class AssessmentsScreen extends StatefulWidget {
@@ -53,7 +54,7 @@ class _AssessmentsScreenState extends State<AssessmentsScreen> {
     if (invites == null) {
       body = _failed
           ? Center(child: ElevatedButton(onPressed: _load, child: Text(l10n.retry)))
-          : const Center(child: CircularProgressIndicator());
+          : const Center(child: AppLoader());
     } else if (invites.isEmpty) {
       body = ListView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -100,7 +101,7 @@ class _AssessmentsScreenState extends State<AssessmentsScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.myAssessments)),
-      body: RefreshIndicator(onRefresh: _load, child: body),
+      body: RefreshIndicator(onRefresh: _load, child: ContentReveal(ready: invites != null, child: body)),
     );
   }
 }

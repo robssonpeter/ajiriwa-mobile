@@ -4,7 +4,6 @@ import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:shimmer/shimmer.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/di/injection_container.dart';
@@ -13,6 +12,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/theme_controller.dart';
 import '../../../auth/domain/entities/user.dart';
 import '../../../auth/presentation/bloc/bloc.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Profile screen
 class ProfileScreen extends StatefulWidget {
@@ -466,9 +466,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildProfileSkeleton() {
-    return Shimmer.fromColors(
-      baseColor: Theme.of(context).colorScheme.outlineVariant,
-      highlightColor: Theme.of(context).colorScheme.surface,
+    return Skeleton(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(

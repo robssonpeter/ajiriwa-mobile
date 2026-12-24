@@ -12,6 +12,7 @@ import '../../../core/widgets/company_logo.dart';
 import '../domain/interview.dart';
 import 'interview_prep_sheet.dart';
 import 'interviews_cubit.dart';
+import '../../../core/widgets/app_loader.dart';
 
 /// Interviews the candidate has been invited to: coming up, waiting for details, and past.
 class InterviewsScreen extends StatelessWidget {
@@ -36,17 +37,19 @@ class _InterviewsView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.myInterviews)),
       body: BlocBuilder<InterviewsCubit, InterviewsState>(
-        builder: (context, state) {
+        builder: (context, state) => ContentReveal(
+          ready: state is! InterviewsLoading,
+          child: Builder(builder: (context) {
           return switch (state) {
             InterviewsLoading() =>
-              const Center(child: CircularProgressIndicator()),
+              const Center(child: AppLoader()),
             InterviewsFailed(:final message) => _Failed(message: message),
             InterviewsLoaded() => RefreshIndicator(
                 onRefresh: () => context.read<InterviewsCubit>().load(),
                 child: _Loaded(state: state),
               ),
           };
-        },
+        })),
       ),
     );
   }

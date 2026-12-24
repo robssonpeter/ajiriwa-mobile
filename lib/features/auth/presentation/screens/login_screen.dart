@@ -7,6 +7,7 @@ import 'dart:io' show Platform;
 import '../../../../core/navigation/app_router.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../bloc/bloc.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Login screen - allows users to log in to the app
 class LoginScreen extends StatefulWidget {
@@ -174,14 +175,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           disabledForegroundColor: Colors.white,
                         ),
                         child: _isLoading
-                            ? const SizedBox(
-                                height: 22,
-                                width: 22,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2.5,
-                                  color: Colors.white,
-                                ),
-                              )
+                            ? const AppLoader.inline()
                             : Text(context.l10n.loginButton),
                       ),
                     ],

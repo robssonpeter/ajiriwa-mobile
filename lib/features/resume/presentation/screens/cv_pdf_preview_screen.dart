@@ -11,6 +11,7 @@ import '../../../../core/platform/screen_security.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/pdf_pages.dart';
 import '../../../applications/domain/utils/attachment_kind.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Fetches the CV as a PDF. The server makes it the way the application PDF is made, so the
 /// preview is what an employer receives.
@@ -172,7 +173,7 @@ class _CvPdfPreviewScreenState extends State<CvPdfPreviewScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const CircularProgressIndicator(),
+            const AppLoader(),
             const SizedBox(height: 16),
             Text(l10n.preparingPdf, textAlign: TextAlign.center),
           ],

@@ -11,7 +11,6 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../domain/utils/template_thumbnail.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shimmer/shimmer.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'cv_pdf_preview_screen.dart';
@@ -21,6 +20,7 @@ import 'package:file_picker/file_picker.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/network/api_client.dart';
 import '../bloc/bloc.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Resume view screen using WebView - displays the user's resume
 class ResumeViewScreen extends StatefulWidget {
@@ -465,12 +465,23 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
           controller: _webViewController,
         ),
 
-        // Loading indicator overlay
-        if (_isLoading)
-          Container(
-            color: Theme.of(context).colorScheme.surface,
-            child: _buildResumeSkeleton(),
+        // The skeleton over it fades away once the CV has drawn.
+        IgnorePointer(
+          ignoring: !_isLoading,
+          child: AnimatedOpacity(
+            opacity: _isLoading ? 1 : 0,
+            duration: const Duration(milliseconds: 350),
+            curve: Curves.easeOut,
+            // Stops the shimmer once it is hidden.
+            child: TickerMode(
+              enabled: _isLoading,
+              child: Container(
+                color: Theme.of(context).colorScheme.surface,
+                child: _buildResumeSkeleton(),
+              ),
+            ),
           ),
+        ),
       ],
     );
   }
@@ -523,7 +534,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
                     child: ElevatedButton.icon(
                       onPressed: _downloading ? null : _downloadResume,
                       icon: _downloading
-                          ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                          ? const AppLoader.inline()
                           : const Icon(Icons.download),
                       label: Text(context.l10n.download),
                       style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 12)),
@@ -927,9 +938,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
   }
 
   Widget _buildResumeSkeleton() {
-    return Shimmer.fromColors(
-      baseColor: Theme.of(context).colorScheme.outlineVariant,
-      highlightColor: Theme.of(context).colorScheme.surface,
+    return Skeleton(
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(

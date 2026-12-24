@@ -4,7 +4,6 @@ import '../../../../core/widgets/slow_loading_notice.dart';
 import 'package:flutter/material.dart';
 import '../../domain/utils/application_status.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shimmer/shimmer.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection_container.dart';
@@ -17,6 +16,7 @@ import '../../../../core/widgets/company_logo.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../domain/entities/application.dart';
 import '../../domain/utils/application_filter.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Applications screen - shows the user's job applications and their statuses
 class ApplicationsScreen extends StatelessWidget {
@@ -54,7 +54,9 @@ class ApplicationsScreen extends StatelessWidget {
 
   Widget _buildApplicationsList(BuildContext context, String filter) {
     return BlocBuilder<ApplicationsBloc, ApplicationsState>(
-      builder: (context, state) {
+      builder: (context, state) => ContentReveal(
+          ready: !(state is ApplicationsInitial || state is ApplicationsLoading),
+          child: Builder(builder: (context) {
         if (state is ApplicationsInitial) {
           // Trigger loading if in initial state
           context.read<ApplicationsBloc>().add(const LoadApplicationsEvent());
@@ -157,7 +159,7 @@ class ApplicationsScreen extends StatelessWidget {
                       return const Center(
                         child: Padding(
                           padding: EdgeInsets.all(16.0),
-                          child: CircularProgressIndicator(),
+                          child: AppLoader(),
                         ),
                       );
                     }
@@ -182,8 +184,8 @@ class ApplicationsScreen extends StatelessWidget {
         }
 
         // Fallback
-        return const Center(child: CircularProgressIndicator());
-      },
+        return const Center(child: AppLoader());
+      })),
     );
   }
 
@@ -393,9 +395,7 @@ class ApplicationsScreen extends StatelessWidget {
       child: Container(
         width: double.infinity,
         height: 150, // Adjusted height for application card
-        child: Shimmer.fromColors(
-          baseColor: Theme.of(context).colorScheme.surfaceContainerHighest,
-          highlightColor: Theme.of(context).colorScheme.surface,
+        child: Skeleton(
           child: Padding(
             padding: const EdgeInsets.all(16.0),
             child: Column(

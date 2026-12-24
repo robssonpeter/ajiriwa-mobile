@@ -8,6 +8,7 @@ import '../../../../../core/navigation/app_router.dart';
 import '../../domain/entities/entities.dart';
 import '../bloc/bloc.dart';
 import '../widgets/resume_edit_navigation_widget.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 /// Resume edit skills screen
 class ResumeEditSkillsScreen extends StatefulWidget {
@@ -146,7 +147,7 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
                                       }
                                     },
                               icon: isSaving
-                                  ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                                  ? const AppLoader.inline()
                                   : const Icon(Icons.save_outlined),
                               label: Text(isSaving ? 'Saving...' : context.l10n.saveSkill),
                               style: ElevatedButton.styleFrom(

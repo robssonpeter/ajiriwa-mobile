@@ -14,6 +14,7 @@ import '../../domain/entities/match_style.dart';
 import '../bloc/auto_apply_bloc.dart';
 import '../bloc/auto_apply_event.dart';
 import '../bloc/auto_apply_state.dart';
+import '../../../../core/widgets/app_loader.dart';
 
 class AutoApplyScreen extends StatelessWidget {
   const AutoApplyScreen({super.key});
@@ -42,9 +43,11 @@ class _AutoApplyView extends StatelessWidget {
               ..showSnackBar(SnackBar(content: Text(state.error!)));
           }
         },
-        builder: (context, state) {
+        builder: (context, state) => ContentReveal(
+          ready: !(state is AutoApplyLoading || state is AutoApplyInitial),
+          child: Builder(builder: (context) {
           if (state is AutoApplyLoading || state is AutoApplyInitial) {
-            return const Center(child: CircularProgressIndicator());
+            return const Center(child: AppLoader());
           }
           if (state is AutoApplyError) {
             return _ErrorView(
@@ -112,7 +115,7 @@ class _AutoApplyView extends StatelessWidget {
               ],
             ),
           );
-        },
+        })),
       ),
     );
   }
