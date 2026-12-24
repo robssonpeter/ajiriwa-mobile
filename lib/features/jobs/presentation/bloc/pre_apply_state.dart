@@ -16,9 +16,13 @@ class PreApplyAnalyzing extends PreApplyState {}
 
 class PreApplyLoaded extends PreApplyState {
   final PreApplyAnalysis analysis;
-  const PreApplyLoaded(this.analysis);
+
+  /// A re-check was refused (not included, or this job's free re-checks are used up): the last
+  /// analysis stays on screen with an offer to buy again.
+  final bool recheckLocked;
+  const PreApplyLoaded(this.analysis, {this.recheckLocked = false});
   @override
-  List<Object?> get props => [analysis];
+  List<Object?> get props => [analysis, recheckLocked];
 }
 
 class PreApplyNoExisting extends PreApplyState {}

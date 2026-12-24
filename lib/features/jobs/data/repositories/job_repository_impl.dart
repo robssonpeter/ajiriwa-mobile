@@ -398,6 +398,9 @@ class JobRepositoryImpl implements JobRepository {
         cvOptimizationId: cvOptimizationId,
       );
       return Right(model.toEntity());
+    } on FeatureLockedException catch (e) {
+      // Not included, or the free re-checks for this job are used up: offer to buy, not "failed".
+      return Left(FeatureLockedFailure(e.message, e.reason));
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message));
     } catch (e) {

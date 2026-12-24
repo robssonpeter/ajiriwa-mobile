@@ -1869,5 +1869,9 @@
   "analysisStepNoLetter": "No cover letter yet: we'll suggest one",
   "analysisStepScore": "Scoring your match and writing your fixes",
   "analysisCheckedOn": "Checked {when}. Tap Check again after you change something.",
-  "@analysisCheckedOn": {"placeholders": {"when": {"type": "String"}}}
+  "@analysisCheckedOn": {"placeholders": {"when": {"type": "String"}}},
+  "rechecksUsedUp": "You've used the free re-checks for this job. Buy the analysis again to check it again, with new re-checks.",
+  "buyAnalysisAgain": "Buy again",
+  "checkAgainLeft": "Check again ({count} left)",
+  "@checkAgainLeft": {"placeholders": {"count": {"type": "int"}}}
 }

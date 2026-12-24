@@ -20,6 +20,8 @@ class PreApplyAnalysisModel extends PreApplyAnalysis {
     super.previousScore,
     super.locked,
     super.analyzedAt,
+    super.freeRechecksLeft,
+    super.unlimitedRechecks,
   });
 
   factory PreApplyAnalysisModel.fromJson(Map<String, dynamic> json) {
@@ -68,6 +70,8 @@ class PreApplyAnalysisModel extends PreApplyAnalysis {
       previousScore: analysis['previous_score'] is num ? (analysis['previous_score'] as num).toInt() : null,
       locked: analysis['locked'] == true,
       analyzedAt: DateTime.tryParse('${json['analyzed_at'] ?? ''}')?.toLocal(),
+      freeRechecksLeft: analysis['free_rechecks_left'] is num ? (analysis['free_rechecks_left'] as num).toInt() : null,
+      unlimitedRechecks: analysis['unlimited_rechecks'] == true,
     );
   }
 

@@ -31,6 +31,10 @@ class PreApplyAnalysis extends Equatable {
   /// When this analysis was made (shown so a stored one is not mistaken for a fresh check).
   final DateTime? analyzedAt;
 
+  /// Free re-checks left for this job (null when not known); none counted on a plan.
+  final int? freeRechecksLeft;
+  final bool unlimitedRechecks;
+
   const PreApplyAnalysis({
     this.id,
     required this.score,
@@ -50,6 +54,8 @@ class PreApplyAnalysis extends Equatable {
     this.previousScore,
     this.locked = false,
     this.analyzedAt,
+    this.freeRechecksLeft,
+    this.unlimitedRechecks = false,
   });
 
   Color get scoreColor {

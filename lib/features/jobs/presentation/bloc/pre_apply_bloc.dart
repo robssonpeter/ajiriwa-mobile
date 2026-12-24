@@ -1,3 +1,4 @@
+import '../../../../core/error/failures.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../domain/repositories/job_repository.dart';
@@ -34,6 +35,7 @@ class PreApplyBloc extends Bloc<PreApplyEvent, PreApplyState> {
     RunAnalysisEvent event,
     Emitter<PreApplyState> emit,
   ) async {
+    final last = state is PreApplyLoaded ? (state as PreApplyLoaded).analysis : null;
     emit(PreApplyAnalyzing());
     final result = await jobRepository.analyzeApplication(
       jobSlug: event.jobSlug,
@@ -43,7 +45,13 @@ class PreApplyBloc extends Bloc<PreApplyEvent, PreApplyState> {
     );
     result.fold(
       (failure) {
-        final isSubRequired = failure.message.toLowerCase().contains('subscription');
+        final isSubRequired =
+            failure is FeatureLockedFailure || failure.message.toLowerCase().contains('subscription');
+        // A refused re-check keeps the last analysis on screen, with the offer to buy again.
+        if (isSubRequired && last != null) {
+          emit(PreApplyLoaded(last, recheckLocked: true));
+          return;
+        }
         emit(PreApplyError(failure.message, isSubscriptionRequired: isSubRequired));
       },
       (analysis) => emit(PreApplyLoaded(analysis)),
