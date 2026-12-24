@@ -1,3 +1,4 @@
+import '../../features/assistant/presentation/assistant_screen.dart';
 import '../../features/assessments/presentation/assessment_take_screen.dart';
 import '../../features/assessments/presentation/assessments_screen.dart';
 import '../../features/cv_assistant/presentation/cv_assistant_screen.dart';
@@ -56,6 +57,7 @@ class AppRouter {
   static const String dashboard = 'dashboard';
   static const String jobs = 'jobs';
   static const String jobView = 'job_view';
+  static const String assistant = 'assistant';
   static const String applications = 'applications';
   static const String applicationView = 'application_view';
   static const String savedJobs = 'saved-jobs';
@@ -93,6 +95,7 @@ class AppRouter {
   static const String dashboardPath = '/dashboard';
   static const String jobsPath = '/jobs';
   static const String jobViewPath = '/job/:slug';
+  static const String assistantPath = '/assistant';
   static const String applicationsPath = '/applications';
   static const String interviewsPath = '/interviews';
   static const String assessmentsPath = '/assessments';
@@ -378,6 +381,15 @@ class AppRouter {
             path: forgotPasswordPath,
             name: forgotPassword,
             builder: (context, state) => const ForgotPasswordScreen(),
+          ),
+          // The Ajiriwa assistant (full screen, over the tabs)
+          GoRoute(
+            path: assistantPath,
+            name: assistant,
+            builder: (context, state) {
+              final args = state.extra is AssistantScreenArgs ? state.extra as AssistantScreenArgs : null;
+              return AssistantScreen(screen: args?.screen, jobTitle: args?.jobTitle);
+            },
           ),
           // Job view route
           GoRoute(

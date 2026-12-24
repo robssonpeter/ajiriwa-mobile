@@ -3323,4 +3323,189 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get cvSavedToPhone => 'CV imehifadhiwa';
+
+  @override
+  String get assistantTitle => 'Msaidizi wa Ajiriwa';
+
+  @override
+  String get assistantOpenTooltip => 'Uliza msaidizi wa Ajiriwa';
+
+  @override
+  String get assistantAskAboutJob => 'Muulize msaidizi kuhusu kazi hii';
+
+  @override
+  String assistantGreeting(String name) {
+    return 'Habari $name, nikusaidie nini?';
+  }
+
+  @override
+  String get assistantGreetingNoName => 'Nikusaidie nini?';
+
+  @override
+  String get assistantIntro =>
+      'Niulize kuhusu kazi, CV yako au maombi yako. Ninaweza pia kukufanyia mabadiliko.';
+
+  @override
+  String assistantIntroJob(String job) {
+    return 'Niulize chochote kuhusu $job.';
+  }
+
+  @override
+  String get assistantStartFindJobs =>
+      'Nitafutie kazi zinazoendana na CV yangu';
+
+  @override
+  String get assistantStartImproveCv => 'Nawezaje kuboresha CV yangu?';
+
+  @override
+  String get assistantStartApplications => 'Maombi yangu yanaendeleaje?';
+
+  @override
+  String get assistantStartHowTo => 'Ninatumiaje programu hii?';
+
+  @override
+  String get assistantStartFit => 'Je, ninafaa kwa kazi hii?';
+
+  @override
+  String get assistantStartJobSummary => 'Kazi hii inahitaji nini?';
+
+  @override
+  String get assistantStartCoverLetter =>
+      'Niandikie barua ya maombi ya kazi hii';
+
+  @override
+  String get assistantInputHint => 'Uliza chochote…';
+
+  @override
+  String get assistantSend => 'Tuma';
+
+  @override
+  String get assistantStop => 'Simamisha';
+
+  @override
+  String get assistantNewChat => 'Mazungumzo mapya';
+
+  @override
+  String get assistantThinking => 'Inafikiri…';
+
+  @override
+  String get assistantToolJobs => 'Inatafuta kazi…';
+
+  @override
+  String get assistantToolJob => 'Inasoma tangazo la kazi…';
+
+  @override
+  String get assistantToolSaved => 'Inaangalia kazi ulizohifadhi…';
+
+  @override
+  String get assistantToolApplications => 'Inaangalia maombi yako…';
+
+  @override
+  String get assistantToolCoverLetter =>
+      'Inaandika barua yako ya maombi… inaweza kuchukua dakika moja';
+
+  @override
+  String get assistantToolApply => 'Inatuma ombi lako…';
+
+  @override
+  String get assistantToolAnalysis => 'Inalinganisha CV yako na kazi…';
+
+  @override
+  String get assistantToolCvRead => 'Inasoma CV yako…';
+
+  @override
+  String get assistantToolCvWrite => 'Inasasisha CV yako…';
+
+  @override
+  String get assistantToolGeneric => 'Inashughulikia…';
+
+  @override
+  String get assistantErrorBusy =>
+      'Umetuma ujumbe mwingi kwa muda mfupi. Subiri dakika moja kisha ujaribu tena.';
+
+  @override
+  String get assistantErrorFailed =>
+      'Msaidizi hakuweza kujibu. Tafadhali jaribu tena.';
+
+  @override
+  String get assistantOpen => 'Fungua';
+
+  @override
+  String assistantOpenScreen(String screen) {
+    return 'Fungua $screen';
+  }
+
+  @override
+  String get assistantHelpful => 'Imesaidia';
+
+  @override
+  String get assistantNotHelpful => 'Haijasaidia';
+
+  @override
+  String get assistantSaveFailed =>
+      'Imeshindwa kuhifadhi kazi. Tafadhali jaribu tena.';
+
+  @override
+  String get assistantDraft => 'Bado halijatumwa';
+
+  @override
+  String get assistantCurrentTemplate => 'Inayotumika';
+
+  @override
+  String assistantUseTemplate(String name) {
+    return 'Tumia kiolezo cha $name kwenye CV yangu';
+  }
+
+  @override
+  String get assistantCoverLetter => 'Barua ya maombi';
+
+  @override
+  String assistantCoverLetterFor(String job) {
+    return 'Barua ya maombi ya $job';
+  }
+
+  @override
+  String get assistantShowAll => 'Onyesha yote';
+
+  @override
+  String get assistantShowLess => 'Onyesha kidogo';
+
+  @override
+  String get assistantCopy => 'Nakili';
+
+  @override
+  String get assistantCopied => 'Imenakiliwa';
+
+  @override
+  String assistantApplied(String job) {
+    return 'Ombi limetumwa kwa $job';
+  }
+
+  @override
+  String get assistantAppliedNoJob => 'Ombi limetumwa';
+
+  @override
+  String get assistantUpgradeTitle => 'Hii inahitaji kifurushi';
+
+  @override
+  String get assistantUpgradeBody =>
+      'Kuhariri CV, kuandika barua za maombi na kuboresha CV kupitia msaidizi kunapatikana kwenye kifurushi chenye msaidizi wa CV.';
+
+  @override
+  String get assistantToolPlan => 'Inaangalia kifurushi chako…';
+
+  @override
+  String get assistantOutcomePending => 'Inasubiri majibu';
+
+  @override
+  String get assistantOutcomeNoResponse => 'Hakuna majibu';
+
+  @override
+  String get assistantOutcomeAssessment => 'Umeombwa kufanya jaribio';
+
+  @override
+  String get assistantOutcomeHired => 'Umeajiriwa';
+
+  @override
+  String get assistantOutcomeWithdrawn => 'Umeondoa ombi';
 }
