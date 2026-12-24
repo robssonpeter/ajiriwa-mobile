@@ -1172,5 +1172,21 @@
   "assistantOutcomeNoResponse": "Hakuna majibu",
   "assistantOutcomeAssessment": "Umeombwa kufanya jaribio",
   "assistantOutcomeHired": "Umeajiriwa",
-  "assistantOutcomeWithdrawn": "Umeondoa ombi"
+  "assistantOutcomeWithdrawn": "Umeondoa ombi",
+  "cvoTitle": "Boresha CV yako",
+  "cvoIntro": "Tunaiandika upya CV yako kwa ajili ya kazi hii: maneno muhimu ambayo mwajiri anatafuta, na uzoefu wako unaohusika zaidi kwanza. CV yako ya awali inabaki kama ilivyo.",
+  "cvoRefineLabel": "Je kuna jambo la kuzingatia? (si lazima)",
+  "cvoOptimizeAgain": "Boresha tena",
+  "cvoVersions": "CV zako zilizoboreshwa",
+  "cvoVersion": "Toleo la {version}",
+  "cvoNewest": "Mpya kuliko zote",
+  "cvoViewCv": "Tazama CV",
+  "cvoApplyWithThis": "Omba kwa CV hii",
+  "cvoWorking": "Tunaboresha CV yako… kwa kawaida huchukua chini ya dakika moja.",
+  "cvoFailed": "Uboreshaji huu haukufanikiwa. Jaribu tena.",
+  "applyOptimizedBanner": "CV yako iliyoboreshwa kwa ajili ya kazi hii itatumwa pamoja na ombi hili.",
+  "applyUsingNormalCv": "CV yako ya kawaida itatumwa pamoja na ombi hili.",
+  "applyViewOptimized": "Tazama CV iliyoboreshwa",
+  "applyUseNormalCv": "Tumia CV yangu ya kawaida",
+  "applyUseOptimizedAgain": "Tumia CV iliyoboreshwa"
 }

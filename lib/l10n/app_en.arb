@@ -1781,5 +1781,22 @@
   "assistantOutcomeNoResponse": "No response",
   "assistantOutcomeAssessment": "Test requested",
   "assistantOutcomeHired": "Hired",
-  "assistantOutcomeWithdrawn": "Withdrawn"
+  "assistantOutcomeWithdrawn": "Withdrawn",
+  "cvoTitle": "Optimize your CV",
+  "cvoIntro": "We rewrite your CV for this job: the keywords the employer looks for and your most relevant experience first. Your original CV stays as it is.",
+  "cvoRefineLabel": "Anything to focus on? (optional)",
+  "cvoOptimizeAgain": "Optimize again",
+  "cvoVersions": "Your optimized CVs",
+  "cvoVersion": "Version {version}",
+  "@cvoVersion": {"placeholders": {"version": {"type": "int"}}},
+  "cvoNewest": "Latest",
+  "cvoViewCv": "View CV",
+  "cvoApplyWithThis": "Apply with this CV",
+  "cvoWorking": "Optimizing your CV… this usually takes under a minute.",
+  "cvoFailed": "This optimization didn't work. Try again.",
+  "applyOptimizedBanner": "Your CV optimized for this job will be sent with this application.",
+  "applyUsingNormalCv": "Your usual CV will be sent with this application.",
+  "applyViewOptimized": "View optimized CV",
+  "applyUseNormalCv": "Use my usual CV",
+  "applyUseOptimizedAgain": "Use the optimized CV"
 }

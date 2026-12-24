@@ -149,17 +149,25 @@ class JobViewScreen extends StatelessWidget {
                                       context, jobState.jobDetails),
                                   const SizedBox(height: 8),
                                   OutlinedButton.icon(
-                                    onPressed: () => !isSignedIn(context)
-                                        ? showSignInRequired(context)
-                                        : context.push(
-                                      AppRouter.cvOptimizationPath,
-                                      extra: {
-                                        'jobId': jobState.jobDetails.id,
-                                        'jobTitle': jobState.jobDetails.title,
-                                        'companyName':
-                                            jobState.jobDetails.company.name,
-                                      },
-                                    ),
+                                    onPressed: () async {
+                                      if (!isSignedIn(context)) {
+                                        showSignInRequired(context);
+                                        return;
+                                      }
+                                      final applyBloc = context.read<ApplyBloc>();
+                                      final jobId = jobState.jobDetails.id;
+                                      // "Apply with this CV" there comes back as true: start applying,
+                                      // and the apply screen uses that optimized CV.
+                                      final apply = await context.push<bool>(
+                                        AppRouter.cvOptimizationPath,
+                                        extra: {
+                                          'jobId': jobId,
+                                          'jobTitle': jobState.jobDetails.title,
+                                          'companyName': jobState.jobDetails.company.name,
+                                        },
+                                      );
+                                      if (apply == true) applyBloc.add(ApplyEligibilityRequested(jobId));
+                                    },
                                     icon: const Icon(
                                         Icons.auto_fix_high_rounded,
                                         size: 18),

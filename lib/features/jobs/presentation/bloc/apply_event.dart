@@ -74,6 +74,9 @@ class ApplySubmitted extends ApplyEvent {
   /// Candidate ID (optional)
   final int? candidateId;
 
+  /// The optimized CV to apply with, if any
+  final int? cvOptimizationId;
+
   /// Constructor
   const ApplySubmitted({
     required this.jobId,
@@ -82,10 +85,11 @@ class ApplySubmitted extends ApplyEvent {
     this.coverLetter,
     this.attachments,
     this.candidateId,
+    this.cvOptimizationId,
   });
 
   @override
-  List<Object?> get props => [jobId, screeningAnswers, resumeId, coverLetter, attachments, candidateId];
+  List<Object?> get props => [jobId, screeningAnswers, resumeId, coverLetter, attachments, candidateId, cvOptimizationId];
 }
 
 /// Event to record apply intent for external URL or instruction-based applications

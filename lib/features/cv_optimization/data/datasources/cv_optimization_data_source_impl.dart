@@ -57,7 +57,8 @@ class CvOptimizationDataSourceImpl implements CvOptimizationDataSource {
   @override
   Future<String> getPdfStatus(int id) async {
     final response = await apiClient.get('/cv-optimizations/$id/pdf-status');
-    return response['status'] as String? ?? 'pending';
+    // The server names it pdf_status; reading 'status' made every PDF look forever pending.
+    return (response['pdf_status'] ?? response['status']) as String? ?? 'pending';
   }
 
   @override
