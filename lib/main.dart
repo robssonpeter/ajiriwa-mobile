@@ -119,8 +119,8 @@ class AjiriwaApp extends StatelessWidget {
         listenWhen: (previous, current) => current is Authenticated,
         listener: (context, state) {
           final push = di.sl<PushService>();
+          // A tap that opened the app waits in AppRouter.deferredLocation; the router opens it.
           push.registerDevice();
-          push.openPending();
         },
         child: ValueListenableBuilder<Locale>(
           valueListenable: di.sl<LocaleController>(),

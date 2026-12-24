@@ -1,3 +1,4 @@
+import '../widgets/application_sent_view.dart';
 import '../../../applications/domain/utils/application_status.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
@@ -570,61 +571,34 @@ class _ApplyScreenState extends State<ApplyScreen> {
 
   // --- Requirement 2: Success Screen ---
   Widget _buildSuccessScreen(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32.0),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            const Icon(
-              Icons.check_circle_outline,
-              color: Colors.green,
-              size: 80,
+    return ApplicationSentView(
+      title: context.l10n.applicationSentTitle,
+      message: context.l10n.applicationSentMessage(_jobDetails?.title ?? context.l10n.theJob),
+      actions: [
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton.icon(
+            onPressed: () {
+              Navigator.of(context).pop();
+              context.read<ApplyBloc>().add(const ApplyReset()); // Reset state
+            },
+            icon: const Icon(Icons.search),
+            label: Text(context.l10n.browseMoreJobs),
+            style: ElevatedButton.styleFrom(
+              padding: const EdgeInsets.symmetric(vertical: 15),
             ),
-            const SizedBox(height: 24),
-            Text(
-              context.l10n.applicationSentTitle,
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              context.l10n.applicationSentMessage(_jobDetails?.title ?? context.l10n.theJob),
-              style: TextStyle(fontSize: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 40),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton.icon(
-                onPressed: () {
-                  // TODO: Implement navigation to the main jobs list screen
-                  Navigator.of(context).pop(); // Example: Pop this screen
-                  context.read<ApplyBloc>().add(const ApplyReset()); // Reset state
-                },
-                icon: const Icon(Icons.search),
-                label: Text(context.l10n.browseMoreJobs),
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 15),
-                ),
-              ),
-            ),
-            const SizedBox(height: 10),
-            SizedBox(
-              width: double.infinity,
-              child: TextButton.icon(
-                onPressed: () => _openApplication(context, int.tryParse(_applicationId ?? '')),
-                icon: const Icon(Icons.assignment),
-                label: Text(context.l10n.viewApplicationStatus),
-              ),
-            ),
-          ],
+          ),
         ),
-      ),
+        const SizedBox(height: 10),
+        SizedBox(
+          width: double.infinity,
+          child: TextButton.icon(
+            onPressed: () => _openApplication(context, int.tryParse(_applicationId ?? '')),
+            icon: const Icon(Icons.assignment),
+            label: Text(context.l10n.viewApplicationStatus),
+          ),
+        ),
+      ],
     );
   }
 

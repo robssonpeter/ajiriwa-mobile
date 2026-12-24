@@ -3346,4 +3346,186 @@ class AppLocalizationsEn extends AppLocalizations {
   String planActive(String plan) {
     return '$plan is now active on your account.';
   }
+
+  @override
+  String get assistantTitle => 'Ajiriwa assistant';
+
+  @override
+  String get assistantOpenTooltip => 'Ask the Ajiriwa assistant';
+
+  @override
+  String get assistantAskAboutJob => 'Ask the assistant about this job';
+
+  @override
+  String assistantGreeting(String name) {
+    return 'Hi $name, how can I help?';
+  }
+
+  @override
+  String get assistantGreetingNoName => 'How can I help?';
+
+  @override
+  String get assistantIntro =>
+      'Ask me about jobs, your CV or your applications. I can also make changes for you.';
+
+  @override
+  String assistantIntroJob(String job) {
+    return 'Ask me anything about $job.';
+  }
+
+  @override
+  String get assistantStartFindJobs => 'Find jobs that fit my CV';
+
+  @override
+  String get assistantStartImproveCv => 'How can I improve my CV?';
+
+  @override
+  String get assistantStartApplications => 'How are my applications doing?';
+
+  @override
+  String get assistantStartHowTo => 'How do I use the app?';
+
+  @override
+  String get assistantStartFit => 'Am I a good fit for this job?';
+
+  @override
+  String get assistantStartJobSummary => 'What does this job require?';
+
+  @override
+  String get assistantStartCoverLetter => 'Write a cover letter for this job';
+
+  @override
+  String get assistantInputHint => 'Ask anything…';
+
+  @override
+  String get assistantSend => 'Send';
+
+  @override
+  String get assistantStop => 'Stop';
+
+  @override
+  String get assistantNewChat => 'New chat';
+
+  @override
+  String get assistantThinking => 'Thinking…';
+
+  @override
+  String get assistantToolJobs => 'Looking for jobs…';
+
+  @override
+  String get assistantToolJob => 'Reading the job…';
+
+  @override
+  String get assistantToolSaved => 'Checking your saved jobs…';
+
+  @override
+  String get assistantToolApplications => 'Checking your applications…';
+
+  @override
+  String get assistantToolCoverLetter =>
+      'Writing your cover letter… this can take a minute';
+
+  @override
+  String get assistantToolApply => 'Sending your application…';
+
+  @override
+  String get assistantToolAnalysis => 'Comparing your CV with the job…';
+
+  @override
+  String get assistantToolCvRead => 'Reading your CV…';
+
+  @override
+  String get assistantToolCvWrite => 'Updating your CV…';
+
+  @override
+  String get assistantToolGeneric => 'Working on it…';
+
+  @override
+  String get assistantErrorBusy =>
+      'You\'ve sent many messages in a short time. Wait a minute and try again.';
+
+  @override
+  String get assistantErrorFailed =>
+      'The assistant couldn\'t answer. Please try again.';
+
+  @override
+  String get assistantOpen => 'Open';
+
+  @override
+  String assistantOpenScreen(String screen) {
+    return 'Open $screen';
+  }
+
+  @override
+  String get assistantHelpful => 'Helpful';
+
+  @override
+  String get assistantNotHelpful => 'Not helpful';
+
+  @override
+  String get assistantSaveFailed => 'Couldn\'t save the job. Please try again.';
+
+  @override
+  String get assistantDraft => 'Not sent yet';
+
+  @override
+  String get assistantCurrentTemplate => 'Current';
+
+  @override
+  String assistantUseTemplate(String name) {
+    return 'Use the $name template for my CV';
+  }
+
+  @override
+  String get assistantCoverLetter => 'Cover letter';
+
+  @override
+  String assistantCoverLetterFor(String job) {
+    return 'Cover letter for $job';
+  }
+
+  @override
+  String get assistantShowAll => 'Show all';
+
+  @override
+  String get assistantShowLess => 'Show less';
+
+  @override
+  String get assistantCopy => 'Copy';
+
+  @override
+  String get assistantCopied => 'Copied';
+
+  @override
+  String assistantApplied(String job) {
+    return 'Application sent for $job';
+  }
+
+  @override
+  String get assistantAppliedNoJob => 'Application sent';
+
+  @override
+  String get assistantUpgradeTitle => 'This needs a plan';
+
+  @override
+  String get assistantUpgradeBody =>
+      'Editing your CV, writing cover letters and optimizing your CV through the assistant come with a plan that includes the CV assistant.';
+
+  @override
+  String get assistantToolPlan => 'Checking your plan…';
+
+  @override
+  String get assistantOutcomePending => 'Awaiting response';
+
+  @override
+  String get assistantOutcomeNoResponse => 'No response';
+
+  @override
+  String get assistantOutcomeAssessment => 'Test requested';
+
+  @override
+  String get assistantOutcomeHired => 'Hired';
+
+  @override
+  String get assistantOutcomeWithdrawn => 'Withdrawn';
 }

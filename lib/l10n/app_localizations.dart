@@ -6037,6 +6037,336 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{plan} is now active on your account.'**
   String planActive(String plan);
+
+  /// No description provided for @assistantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ajiriwa assistant'**
+  String get assistantTitle;
+
+  /// No description provided for @assistantOpenTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the Ajiriwa assistant'**
+  String get assistantOpenTooltip;
+
+  /// No description provided for @assistantAskAboutJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the assistant about this job'**
+  String get assistantAskAboutJob;
+
+  /// No description provided for @assistantGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi {name}, how can I help?'**
+  String assistantGreeting(String name);
+
+  /// No description provided for @assistantGreetingNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'How can I help?'**
+  String get assistantGreetingNoName;
+
+  /// No description provided for @assistantIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask me about jobs, your CV or your applications. I can also make changes for you.'**
+  String get assistantIntro;
+
+  /// No description provided for @assistantIntroJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask me anything about {job}.'**
+  String assistantIntroJob(String job);
+
+  /// No description provided for @assistantStartFindJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Find jobs that fit my CV'**
+  String get assistantStartFindJobs;
+
+  /// No description provided for @assistantStartImproveCv.
+  ///
+  /// In en, this message translates to:
+  /// **'How can I improve my CV?'**
+  String get assistantStartImproveCv;
+
+  /// No description provided for @assistantStartApplications.
+  ///
+  /// In en, this message translates to:
+  /// **'How are my applications doing?'**
+  String get assistantStartApplications;
+
+  /// No description provided for @assistantStartHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I use the app?'**
+  String get assistantStartHowTo;
+
+  /// No description provided for @assistantStartFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Am I a good fit for this job?'**
+  String get assistantStartFit;
+
+  /// No description provided for @assistantStartJobSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'What does this job require?'**
+  String get assistantStartJobSummary;
+
+  /// No description provided for @assistantStartCoverLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a cover letter for this job'**
+  String get assistantStartCoverLetter;
+
+  /// No description provided for @assistantInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask anything…'**
+  String get assistantInputHint;
+
+  /// No description provided for @assistantSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get assistantSend;
+
+  /// No description provided for @assistantStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get assistantStop;
+
+  /// No description provided for @assistantNewChat.
+  ///
+  /// In en, this message translates to:
+  /// **'New chat'**
+  String get assistantNewChat;
+
+  /// No description provided for @assistantThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking…'**
+  String get assistantThinking;
+
+  /// No description provided for @assistantToolJobs.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for jobs…'**
+  String get assistantToolJobs;
+
+  /// No description provided for @assistantToolJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the job…'**
+  String get assistantToolJob;
+
+  /// No description provided for @assistantToolSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your saved jobs…'**
+  String get assistantToolSaved;
+
+  /// No description provided for @assistantToolApplications.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your applications…'**
+  String get assistantToolApplications;
+
+  /// No description provided for @assistantToolCoverLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing your cover letter… this can take a minute'**
+  String get assistantToolCoverLetter;
+
+  /// No description provided for @assistantToolApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending your application…'**
+  String get assistantToolApply;
+
+  /// No description provided for @assistantToolAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing your CV with the job…'**
+  String get assistantToolAnalysis;
+
+  /// No description provided for @assistantToolCvRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading your CV…'**
+  String get assistantToolCvRead;
+
+  /// No description provided for @assistantToolCvWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating your CV…'**
+  String get assistantToolCvWrite;
+
+  /// No description provided for @assistantToolGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Working on it…'**
+  String get assistantToolGeneric;
+
+  /// No description provided for @assistantErrorBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve sent many messages in a short time. Wait a minute and try again.'**
+  String get assistantErrorBusy;
+
+  /// No description provided for @assistantErrorFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant couldn\'t answer. Please try again.'**
+  String get assistantErrorFailed;
+
+  /// No description provided for @assistantOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get assistantOpen;
+
+  /// No description provided for @assistantOpenScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {screen}'**
+  String assistantOpenScreen(String screen);
+
+  /// No description provided for @assistantHelpful.
+  ///
+  /// In en, this message translates to:
+  /// **'Helpful'**
+  String get assistantHelpful;
+
+  /// No description provided for @assistantNotHelpful.
+  ///
+  /// In en, this message translates to:
+  /// **'Not helpful'**
+  String get assistantNotHelpful;
+
+  /// No description provided for @assistantSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the job. Please try again.'**
+  String get assistantSaveFailed;
+
+  /// No description provided for @assistantDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent yet'**
+  String get assistantDraft;
+
+  /// No description provided for @assistantCurrentTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get assistantCurrentTemplate;
+
+  /// No description provided for @assistantUseTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the {name} template for my CV'**
+  String assistantUseTemplate(String name);
+
+  /// No description provided for @assistantCoverLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover letter'**
+  String get assistantCoverLetter;
+
+  /// No description provided for @assistantCoverLetterFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover letter for {job}'**
+  String assistantCoverLetterFor(String job);
+
+  /// No description provided for @assistantShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all'**
+  String get assistantShowAll;
+
+  /// No description provided for @assistantShowLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get assistantShowLess;
+
+  /// No description provided for @assistantCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get assistantCopy;
+
+  /// No description provided for @assistantCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get assistantCopied;
+
+  /// No description provided for @assistantApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Application sent for {job}'**
+  String assistantApplied(String job);
+
+  /// No description provided for @assistantAppliedNoJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Application sent'**
+  String get assistantAppliedNoJob;
+
+  /// No description provided for @assistantUpgradeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This needs a plan'**
+  String get assistantUpgradeTitle;
+
+  /// No description provided for @assistantUpgradeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Editing your CV, writing cover letters and optimizing your CV through the assistant come with a plan that includes the CV assistant.'**
+  String get assistantUpgradeBody;
+
+  /// No description provided for @assistantToolPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your plan…'**
+  String get assistantToolPlan;
+
+  /// No description provided for @assistantOutcomePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Awaiting response'**
+  String get assistantOutcomePending;
+
+  /// No description provided for @assistantOutcomeNoResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'No response'**
+  String get assistantOutcomeNoResponse;
+
+  /// No description provided for @assistantOutcomeAssessment.
+  ///
+  /// In en, this message translates to:
+  /// **'Test requested'**
+  String get assistantOutcomeAssessment;
+
+  /// No description provided for @assistantOutcomeHired.
+  ///
+  /// In en, this message translates to:
+  /// **'Hired'**
+  String get assistantOutcomeHired;
+
+  /// No description provided for @assistantOutcomeWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawn'**
+  String get assistantOutcomeWithdrawn;
 }
 
 class _AppLocalizationsDelegate
