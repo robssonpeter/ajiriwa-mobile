@@ -3538,7 +3538,7 @@ class AppLocalizationsSw extends AppLocalizations {
       'Tunaiandika upya CV yako kwa ajili ya kazi hii: maneno muhimu ambayo mwajiri anatafuta, na uzoefu wako unaohusika zaidi kwanza. CV yako ya awali inabaki kama ilivyo.';
 
   @override
-  String get cvoRefineLabel => 'Kuna jambo la kuzingatia? (si lazima)';
+  String get cvoRefineLabel => 'Je kuna jambo la kuzingatia? (si lazima)';
 
   @override
   String get cvoOptimizeAgain => 'Boresha tena';
@@ -3552,7 +3552,7 @@ class AppLocalizationsSw extends AppLocalizations {
   }
 
   @override
-  String get cvoNewest => 'Jipya zaidi';
+  String get cvoNewest => 'Mpya kuliko zote';
 
   @override
   String get cvoViewCv => 'Tazama CV';
