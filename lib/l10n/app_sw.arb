@@ -1239,5 +1239,8 @@
   "analysisCheckedOn": "Ilikaguliwa {when}. Bonyeza Kagua tena baada ya kubadilisha kitu.",
   "rechecksUsedUp": "Umeshatumia nafasi zote za bure za kukagua kwa kazi hii. Nunua nafasi zingine ili uendelee kukagua.",
   "buyAnalysisAgain": "Nunua tena",
-  "checkAgainLeft": "Kagua tena (zimebaki {count})"
+  "checkAgainLeft": "Kagua tena (zimebaki {count})",
+  "assistantUnlockForJob": "Fungua kwa kazi hii",
+  "assistantCoverLetterLockedBody": "Mwandishi wa barua ya maombi ni huduma ya kulipia. Ifungue kwa kazi hii nami nitakuandikia barua yako mara moja.",
+  "assistantWriteCoverLetterNow": "Niandikie barua ya maombi ya kazi hii"
 }

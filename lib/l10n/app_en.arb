@@ -1873,5 +1873,8 @@
   "rechecksUsedUp": "You've used the free re-checks for this job. Buy the analysis again to check it again, with new re-checks.",
   "buyAnalysisAgain": "Buy again",
   "checkAgainLeft": "Check again ({count} left)",
-  "@checkAgainLeft": {"placeholders": {"count": {"type": "int"}}}
+  "@checkAgainLeft": {"placeholders": {"count": {"type": "int"}}},
+  "assistantUnlockForJob": "Unlock for this job",
+  "assistantCoverLetterLockedBody": "The cover letter writer is a paid feature. Unlock it for this job and I will write your letter right away.",
+  "assistantWriteCoverLetterNow": "Write my cover letter for this job"
 }

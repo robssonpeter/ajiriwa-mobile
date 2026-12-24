@@ -6763,6 +6763,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Check again ({count} left)'**
   String checkAgainLeft(int count);
+
+  /// No description provided for @assistantUnlockForJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock for this job'**
+  String get assistantUnlockForJob;
+
+  /// No description provided for @assistantCoverLetterLockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The cover letter writer is a paid feature. Unlock it for this job and I will write your letter right away.'**
+  String get assistantCoverLetterLockedBody;
+
+  /// No description provided for @assistantWriteCoverLetterNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Write my cover letter for this job'**
+  String get assistantWriteCoverLetterNow;
 }
 
 class _AppLocalizationsDelegate

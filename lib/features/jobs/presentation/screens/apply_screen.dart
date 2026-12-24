@@ -1272,8 +1272,10 @@ class _ApplyScreenState extends State<ApplyScreen> {
   void _applyCoverLetterFix(String before, String text) {
     final editor = _editorKey.currentState;
     if (editor == null) return;
-    if (editor.getPlainText().isEmpty) {
-      editor.setHtml('<p>${text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')}</p>');
+    // A whole letter (from the cover letter writer) fills an empty editor or replaces the letter;
+    // its paragraphs and sign-off lines are kept (in one <p> they ran together).
+    if (editor.getPlainText().isEmpty || isWholeLetter(text)) {
+      editor.setHtml(plainTextToLetterHtml(text));
     } else {
       editor.replaceOrInsert(before, text);
     }

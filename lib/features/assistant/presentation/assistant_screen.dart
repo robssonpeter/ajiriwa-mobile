@@ -152,6 +152,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
     openApplication: (id) => ApplicationDetailsScreen.open(Navigator.of(context), id),
     send: _send,
     openPlans: _openPlans,
+    useText: widget.fixTitle == null ? null : (text) => Navigator.of(context).pop(text),
   );
 
   @override

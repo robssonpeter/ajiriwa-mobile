@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_html/flutter_html.dart';
 
+import '../../../payments/presentation/unlock_feature.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/l10n/closing_text.dart';
 import '../../../../core/l10n/locale_controller.dart';
@@ -18,11 +19,15 @@ class CardActions {
   final void Function(String message) send;
   final VoidCallback openPlans;
 
+  /// Opened from an analysis fix: puts a text (the generated cover letter) into the application.
+  final ValueChanged<String>? useText;
+
   const CardActions({
     required this.openJob,
     required this.openApplication,
     required this.send,
     required this.openPlans,
+    this.useText,
   });
 }
 
@@ -38,9 +43,9 @@ class AssistantCardView extends StatelessWidget {
       JobsCard c => _JobsList(card: c, actions: actions),
       ApplicationsCard c => _ApplicationsList(card: c, actions: actions),
       TemplatesCard c => _Templates(card: c, actions: actions),
-      CoverLetterCard c => _CoverLetter(card: c),
+      CoverLetterCard c => _CoverLetter(card: c, onUse: actions.useText),
       AppliedCard c => _Applied(card: c, actions: actions),
-      UpgradeCard() => _Upgrade(actions: actions),
+      UpgradeCard c => _Upgrade(card: c, actions: actions),
     };
   }
 }
@@ -281,7 +286,10 @@ class _Templates extends StatelessWidget {
 class _CoverLetter extends StatefulWidget {
   final CoverLetterCard card;
 
-  const _CoverLetter({required this.card});
+  /// Opened from an analysis fix: "Use this" puts the letter (paragraphs kept) into the application.
+  final ValueChanged<String>? onUse;
+
+  const _CoverLetter({required this.card, this.onUse});
 
   @override
   State<_CoverLetter> createState() => _CoverLetterState();
@@ -341,6 +349,18 @@ class _CoverLetterState extends State<_CoverLetter> {
                 label: Text(l10n.assistantCopy),
               ),
             ]),
+            if (widget.onUse != null)
+              Align(
+                alignment: Alignment.centerRight,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: FilledButton.icon(
+                    onPressed: () => widget.onUse!(htmlToPlainText(widget.card.html)),
+                    icon: const Icon(Icons.check_rounded, size: 18),
+                    label: Text(l10n.fixUseThis),
+                  ),
+                ),
+              ),
           ],
         ),
       ),
@@ -431,9 +451,23 @@ class _Applied extends StatelessWidget {
 }
 
 class _Upgrade extends StatelessWidget {
+  final UpgradeCard card;
   final CardActions actions;
 
-  const _Upgrade({required this.actions});
+  const _Upgrade({required this.card, required this.actions});
+
+  /// The cover letter writer for this job: the usual offer (pay once, or the plans), then asks again.
+  Future<void> _buy(BuildContext context) async {
+    final l10n = context.l10n;
+    final unlocked = await offerFeatureUnlock(
+      context,
+      featureKey: card.feature!,
+      featureName: l10n.featureAiCoverLetters,
+      jobId: card.jobId,
+      onSeePlans: actions.openPlans,
+    );
+    if (unlocked) actions.send(l10n.assistantWriteCoverLetterNow);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -452,9 +486,12 @@ class _Upgrade extends StatelessWidget {
               Expanded(child: Text(l10n.assistantUpgradeTitle, style: theme.textTheme.titleSmall)),
             ]),
             const SizedBox(height: 6),
-            Text(l10n.assistantUpgradeBody, style: theme.textTheme.bodyMedium),
+            Text(card.buyableForJob ? l10n.assistantCoverLetterLockedBody : l10n.assistantUpgradeBody,
+                style: theme.textTheme.bodyMedium),
             const SizedBox(height: 8),
-            FilledButton(onPressed: actions.openPlans, child: Text(l10n.viewPlans)),
+            card.buyableForJob
+                ? FilledButton(onPressed: () => _buy(context), child: Text(l10n.assistantUnlockForJob))
+                : FilledButton(onPressed: actions.openPlans, child: Text(l10n.viewPlans)),
           ],
         ),
       ),

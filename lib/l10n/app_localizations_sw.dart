@@ -3769,4 +3769,15 @@ class AppLocalizationsSw extends AppLocalizations {
   String checkAgainLeft(int count) {
     return 'Kagua tena (zimebaki $count)';
   }
+
+  @override
+  String get assistantUnlockForJob => 'Fungua kwa kazi hii';
+
+  @override
+  String get assistantCoverLetterLockedBody =>
+      'Mwandishi wa barua ya maombi ni huduma ya kulipia. Ifungue kwa kazi hii nami nitakuandikia barua yako mara moja.';
+
+  @override
+  String get assistantWriteCoverLetterNow =>
+      'Niandikie barua ya maombi ya kazi hii';
 }
