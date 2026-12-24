@@ -1,3 +1,5 @@
+import '../../../cv_optimization/presentation/bloc/cv_optimization_bloc.dart';
+import '../../../cv_optimization/presentation/screens/cv_optimization_screen.dart';
 import '../../../cv_optimization/data/optimized_cv_pdf.dart';
 import '../../../cv_optimization/domain/entities/cv_optimization.dart';
 import '../../../cv_optimization/domain/repositories/cv_optimization_repository.dart';
@@ -68,6 +70,23 @@ class _ApplyScreenState extends State<ApplyScreen> {
   /// back to their usual CV (as on the website).
   CvOptimization? _optimization;
   bool _useOptimized = true;
+
+  /// The job's CV copy a fix from the analysis went into ("Use this" on a CV fix): sent from then on.
+  int? _fixedCvId;
+
+  /// Whether a CV made for this job exists (optimized, or fixed from the analysis).
+  bool get _hasJobCv => _optimization != null || _fixedCvId != null;
+
+  /// The job CV the application and its cover letter use, or null for the usual CV.
+  int? get _jobCvId => _useOptimized ? (_fixedCvId ?? _optimization?.id) : null;
+
+  /// Text answers, so a fix from the analysis can fill one in.
+  final Map<int, TextEditingController> _answerControllers = {};
+
+  TextEditingController _answerController(int index) => _answerControllers.putIfAbsent(
+        index,
+        () => TextEditingController(text: _screeningAnswers[index]['answer_text']?.toString() ?? ''),
+      );
   final List<Map<String, dynamic>> _selectedCertificates = [];
   final List<Map<String, dynamic>> _screeningAnswers = [];
 
@@ -158,6 +177,9 @@ class _ApplyScreenState extends State<ApplyScreen> {
     if (_draftTimer?.isActive ?? false) _flushDraft();
     _draftTimer?.cancel();
     _hasCoverLetter.dispose();
+    for (final c in _answerControllers.values) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -273,8 +295,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
     if (go == true) {
       final r = warning.retry;
       bloc.add(CoverLetterGenerated(
-          useOptimizedCv: _optimization == null ? null : _useOptimized,
-          cvOptimizationId: _optimization != null && _useOptimized ? _optimization!.id : null,
+          useOptimizedCv: _hasJobCv ? _useOptimized : null,
+          cvOptimizationId: _jobCvId,
         jobId: r.jobId,
         startingPoint: r.startingPoint,
         refineInstructions: r.refineInstructions,
@@ -298,8 +320,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
     if (retry.afterUnlock && !locked.rewritesUsedUp) {
       if (retry.refineInstructions == null) {
         bloc.add(CoverLetterGenerated(
-          useOptimizedCv: _optimization == null ? null : _useOptimized,
-          cvOptimizationId: _optimization != null && _useOptimized ? _optimization!.id : null,
+          useOptimizedCv: _hasJobCv ? _useOptimized : null,
+          cvOptimizationId: _jobCvId,
           jobId: retry.jobId,
           startingPoint: retry.startingPoint,
           refineInstructions: context.l10n.coverLetterWriteAgainInstructions,
@@ -328,8 +350,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
     );
     if (unlocked) {
       bloc.add(CoverLetterGenerated(
-          useOptimizedCv: _optimization == null ? null : _useOptimized,
-          cvOptimizationId: _optimization != null && _useOptimized ? _optimization!.id : null,
+          useOptimizedCv: _hasJobCv ? _useOptimized : null,
+          cvOptimizationId: _jobCvId,
         jobId: retry.jobId,
         startingPoint: retry.startingPoint,
         refineInstructions: retry.refineInstructions,
@@ -871,6 +893,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
       case 'number':
         return TextField(
           enabled: !isSubmitting,
+          controller: _answerController(index),
           keyboardType: TextInputType.number,
           onChanged: (value) {
             setState(() {
@@ -887,6 +910,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
       case null:
         return TextField(
           enabled: !isSubmitting,
+          controller: _answerController(index),
           maxLines: 3,
           onChanged: (value) {
             setState(() {
@@ -1083,7 +1107,19 @@ class _ApplyScreenState extends State<ApplyScreen> {
               ? _editorKey.currentState?.getHtml()
               : null,
           screeningResponses: screeningMap.isNotEmpty ? screeningMap : null,
+          cvOptimizationId: _jobCvId,
           runNow: true,
+          handlers: AnalysisHandlers(
+            onCoverLetterFix: _applyCoverLetterFix,
+            onScreeningFix: _applyScreeningFix,
+            onCvFixed: (id) => setState(() {
+              _fixedCvId = id;
+              _useOptimized = true;
+            }),
+            coverLetter: () => (_editorKey.currentState?.getPlainText() ?? '').isNotEmpty
+                ? _editorKey.currentState?.getHtml()
+                : null,
+          ),
         ),
       ),
     ).then((action) {
@@ -1179,7 +1215,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
           coverLetter: _editorKey.currentState?.getHtml() ?? '',
           attachments: attachments,
           candidateId: widget.candidateId,
-          cvOptimizationId: _useOptimized ? _optimization?.id : null,
+          cvOptimizationId: _jobCvId,
         ),
       );
     }
@@ -1202,14 +1238,61 @@ class _ApplyScreenState extends State<ApplyScreen> {
     }
   }
 
-  void _viewOptimization(BuildContext context, CvOptimization opt) {
+  void _viewJobCv(BuildContext context, int id) {
+    final opt = _optimization;
     Navigator.of(context).push(MaterialPageRoute(
       builder: (_) => CvPdfPreviewScreen(
-        title: context.l10n.optimizedCvVersion(opt.version),
-        loader: (_) => loadOptimizedCvPdf(opt.id),
+        title: opt != null && opt.id == id ? context.l10n.optimizedCvVersion(opt.version) : context.l10n.cvoTitle,
+        loader: (_) => loadOptimizedCvPdf(id),
         canLeaveApp: () async => true,
       ),
     ));
+  }
+
+  /// Optimize again from here; a new version is used when it comes back.
+  Future<void> _optimizeAgain(BuildContext context) async {
+    final job = _jobDetails;
+    if (job == null) return;
+    await Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => BlocProvider.value(
+        value: sl<CvOptimizationBloc>(),
+        child: CvOptimizationScreen(jobId: job.id, jobTitle: job.title),
+      ),
+    ));
+    if (!mounted) return;
+    _fixedCvId = null;
+    await _loadOptimization(job.id);
+    if (mounted) setState(() => _useOptimized = true);
+  }
+
+  /// A cover letter fix from the analysis: the sentence replaced, or added at the end.
+  void _applyCoverLetterFix(String before, String text) {
+    final editor = _editorKey.currentState;
+    if (editor == null) return;
+    final html = editor.getHtml();
+    String esc(String v) => v.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    final b = before.trim();
+    String updated;
+    if (b.isNotEmpty && html.contains(b)) {
+      updated = html.replaceFirst(b, esc(text));
+    } else if (b.isNotEmpty && html.contains(esc(b))) {
+      updated = html.replaceFirst(esc(b), esc(text));
+    } else {
+      updated = '$html<p>${esc(text)}</p>';
+    }
+    editor.setHtml(updated);
+    setState(() {});
+  }
+
+  /// An answer to a screening question, from a fix in the analysis.
+  void _applyScreeningFix(int screeningId, String text) {
+    final questions = widget.screening?.questions ?? const [];
+    final index = questions.indexWhere((q) => q.id == screeningId);
+    if (index < 0 || index >= _screeningAnswers.length) return;
+    setState(() {
+      _screeningAnswers[index]['answer_text'] = text;
+      _answerController(index).text = text;
+    });
   }
 
   Widget _buildCvCard(BuildContext context) {
@@ -1220,16 +1303,16 @@ class _ApplyScreenState extends State<ApplyScreen> {
         ? candidate!.professionalTitle!.trim()
         : [candidate?.firstName, candidate?.lastName].whereType<String>().join(' ');
 
-    final optimization = _optimization;
     return ApplyCvCard(
       profileName: name.isEmpty ? context.l10n.yourCv : name,
       canChange: profiles.length > 1,
-      hasOptimized: optimization != null,
+      hasOptimized: _hasJobCv,
       useOptimized: _useOptimized,
       onUseOptimized: _switchOptimized,
+      onOptimizeAgain: _jobDetails == null ? null : () => _optimizeAgain(context),
       // The CV page by page, as the PDF an employer receives: the version that will be sent
-      onPreview: () => optimization != null && _useOptimized
-          ? _viewOptimization(context, optimization)
+      onPreview: () => _jobCvId != null
+          ? _viewJobCv(context, _jobCvId!)
           : Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CvPdfPreviewScreen())),
       onChange: () => _changeProfile(context),
     );
@@ -1289,8 +1372,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
       // Direct generation
       context.read<ApplyBloc>().add(
         CoverLetterGenerated(
-          useOptimizedCv: _optimization == null ? null : _useOptimized,
-          cvOptimizationId: _optimization != null && _useOptimized ? _optimization!.id : null,
+          useOptimizedCv: _hasJobCv ? _useOptimized : null,
+          cvOptimizationId: _jobCvId,
           jobId: _jobDetails!.id,
           candidateId: widget.candidateId,
         ),
@@ -1332,8 +1415,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
               Navigator.pop(context);
               this.context.read<ApplyBloc>().add(
                 CoverLetterGenerated(
-          useOptimizedCv: _optimization == null ? null : _useOptimized,
-          cvOptimizationId: _optimization != null && _useOptimized ? _optimization!.id : null,
+          useOptimizedCv: _hasJobCv ? _useOptimized : null,
+          cvOptimizationId: _jobCvId,
                   jobId: _jobDetails!.id,
                   startingPoint: startingPoint,
                   refineInstructions: instructions.isNotEmpty ? instructions : null,

@@ -3611,4 +3611,72 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get coverLetterFromOtherCv =>
       'Barua yako ya maombi iliandikwa kutoka kwenye CV nyingine. Unaweza kuiandika upya.';
+
+  @override
+  String get fixesTitle => 'Jinsi ya kurekebisha';
+
+  @override
+  String get fixesIntro =>
+      'Kila marekebisho yameandikwa kutoka kwenye CV yako. Yahariri ukipenda, kisha bonyeza Tumia hili.';
+
+  @override
+  String get fixUseThis => 'Tumia hili';
+
+  @override
+  String get fixApplied => 'Imeongezwa';
+
+  @override
+  String get fixAskAssistant => 'Muulize Mhudumu';
+
+  @override
+  String get fixFillBlanks => 'Jaza sehemu zilizo kwenye [mabano] kwanza.';
+
+  @override
+  String get fixBlanksHint =>
+      'Badilisha sehemu zilizo kwenye [mabano] kwa taarifa zako.';
+
+  @override
+  String get fixAddedToCv =>
+      'Imeongezwa kwenye CV ya kazi hii. Wasifu wako mkuu haujabadilika.';
+
+  @override
+  String get fixAddedToApplication => 'Imeongezwa kwenye ombi lako.';
+
+  @override
+  String get fixLocked =>
+      'Fungua uchambuzi kamili ili utumie marekebisho haya.';
+
+  @override
+  String get fixTargetCv => 'CV yako';
+
+  @override
+  String get fixTargetCoverLetter => 'Barua ya maombi';
+
+  @override
+  String get fixTargetScreening => 'Jibu lako';
+
+  @override
+  String get gapsTitle => 'Mambo ambayo bado huna';
+
+  @override
+  String get gapAddToLetter => 'Ongeza kwenye barua yangu ya maombi';
+
+  @override
+  String get fixWithAi => 'Rekebisha kwa msaada wa AI';
+
+  @override
+  String get editMyself => 'Nitarekebisha mwenyewe';
+
+  @override
+  String get checkAgain => 'Kagua tena';
+
+  @override
+  String scoreWas(int previous) {
+    return 'Awali: $previous';
+  }
+
+  @override
+  String askAssistantAboutFix(String title, String text) {
+    return 'Nisaidie kwenye jambo hili kutoka kwenye uchambuzi wa ombi langu la kazi hii: \"$title\". Maandishi yaliyopendekezwa ni: \"$text\". Niulize unachohitaji kujua kuhusu uzoefu wangu halisi, kisha unisaidie kuliandika.';
+  }
 }

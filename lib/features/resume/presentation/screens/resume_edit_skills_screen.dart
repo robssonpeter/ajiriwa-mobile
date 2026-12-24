@@ -234,7 +234,9 @@ class _ResumeEditSkillsScreenState extends State<ResumeEditSkillsScreen> {
         title: Text(context.l10n.profileBuilder),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.goNamed(AppRouter.resumeEditEducation),
+          // Back to where the user came from (e.g. the application analysis); the CV editor's
+          // previous step only when this screen was reached directly.
+          onPressed: () => context.canPop() ? context.pop() : context.goNamed(AppRouter.resumeEditEducation),
         ),
         actions: [ResumeEditNavigationWidget(currentScreen: AppRouter.resumeEditSkills)],
       ),
