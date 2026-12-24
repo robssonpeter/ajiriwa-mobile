@@ -1800,9 +1800,6 @@
   "cvoApplyWithThis": "Apply with this CV",
   "cvoWorking": "Optimizing your CV… this usually takes under a minute.",
   "cvoFailed": "This optimization didn't work. Try again.",
-  "applyOptimizedBanner": "Your CV optimized for this job will be sent with this application.",
-  "applyUsingNormalCv": "Your usual CV will be sent with this application.",
-  "applyViewOptimized": "View optimized CV",
   "applyUseNormalCv": "Use my usual CV",
   "applyUseOptimizedAgain": "Use the optimized CV",
   "pushActionStartNow": "Start now",
@@ -1821,5 +1818,7 @@
     }
   },
   "cvoMatchScore": "Matches this job: {score}%",
-  "@cvoMatchScore": {"placeholders": {"score": {"type": "int"}}}
+  "@cvoMatchScore": {"placeholders": {"score": {"type": "int"}}},
+  "cvYouWillSendOptimized": "CV you will send · optimized for this job",
+  "coverLetterFromOtherCv": "Your cover letter was written from the other CV. You can rewrite it."
 }

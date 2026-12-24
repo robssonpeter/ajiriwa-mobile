@@ -3568,17 +3568,6 @@ class AppLocalizationsSw extends AppLocalizations {
   String get cvoFailed => 'Uboreshaji huu haukufanikiwa. Jaribu tena.';
 
   @override
-  String get applyOptimizedBanner =>
-      'CV yako iliyoboreshwa kwa ajili ya kazi hii itatumwa pamoja na ombi hili.';
-
-  @override
-  String get applyUsingNormalCv =>
-      'CV yako ya kawaida itatumwa pamoja na ombi hili.';
-
-  @override
-  String get applyViewOptimized => 'Tazama CV iliyoboreshwa';
-
-  @override
   String get applyUseNormalCv => 'Tumia CV yangu ya kawaida';
 
   @override
@@ -3614,4 +3603,12 @@ class AppLocalizationsSw extends AppLocalizations {
   String cvoMatchScore(int score) {
     return 'Inaendana na kazi hii kwa: $score%';
   }
+
+  @override
+  String get cvYouWillSendOptimized =>
+      'CV utakayotuma · imeboreshwa kwa kazi hii';
+
+  @override
+  String get coverLetterFromOtherCv =>
+      'Barua yako ya maombi iliandikwa kutoka kwenye CV nyingine. Unaweza kuiandika upya.';
 }

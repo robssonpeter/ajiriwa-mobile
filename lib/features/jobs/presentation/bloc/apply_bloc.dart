@@ -51,6 +51,8 @@ class ApplyBloc extends Bloc<ApplyEvent, ApplyState> {
       candidateId: event.candidateId,
       acknowledgeMismatch: event.acknowledgeMismatch,
       progressId: progressId,
+      useOptimizedCv: event.useOptimizedCv,
+      cvOptimizationId: event.cvOptimizationId,
     );
     result.fold(
       (failure) => failure is FeatureLockedFailure

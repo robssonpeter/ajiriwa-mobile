@@ -3567,17 +3567,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cvoFailed => 'This optimization didn\'t work. Try again.';
 
   @override
-  String get applyOptimizedBanner =>
-      'Your CV optimized for this job will be sent with this application.';
-
-  @override
-  String get applyUsingNormalCv =>
-      'Your usual CV will be sent with this application.';
-
-  @override
-  String get applyViewOptimized => 'View optimized CV';
-
-  @override
   String get applyUseNormalCv => 'Use my usual CV';
 
   @override
@@ -3613,4 +3602,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String cvoMatchScore(int score) {
     return 'Matches this job: $score%';
   }
+
+  @override
+  String get cvYouWillSendOptimized =>
+      'CV you will send · optimized for this job';
+
+  @override
+  String get coverLetterFromOtherCv =>
+      'Your cover letter was written from the other CV. You can rewrite it.';
 }

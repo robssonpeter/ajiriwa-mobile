@@ -72,6 +72,8 @@ abstract class JobDataSource {
     int? candidateId,
     bool acknowledgeMismatch = false,
     String? progressId,
+    bool? useOptimizedCv,
+    int? cvOptimizationId,
   });
 
   /// Run pre-application analysis for a draft application

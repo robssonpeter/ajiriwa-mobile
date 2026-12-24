@@ -4,7 +4,7 @@ import 'package:ajiriwa/core/network/api_client.dart';
 import 'package:ajiriwa/features/cv_optimization/data/models/cv_optimization_model.dart';
 import 'package:ajiriwa/features/cv_optimization/data/optimized_cv_pdf.dart';
 import 'package:ajiriwa/features/jobs/data/models/job_apply_request_model.dart';
-import 'package:ajiriwa/features/jobs/presentation/widgets/optimized_cv_banner.dart';
+import 'package:ajiriwa/features/jobs/presentation/widgets/apply_cv_card.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -85,31 +85,45 @@ void main() {
     expect(without.toJson().containsKey('cv_optimization_id'), isFalse);
   });
 
-  testWidgets('the apply notice says which CV goes, and switches between them', (tester) async {
+  testWidgets('the CV card says the optimized version of the profile goes, and switches', (tester) async {
     var useOptimized = true;
-    var viewed = false;
+    var previewed = false;
     await tester.pumpWidget(localizedApp(StatefulBuilder(
       builder: (context, setState) => Scaffold(
-        body: OptimizedCvBanner(
+        body: ApplyCvCard(
+          profileName: 'Business Manager/ System Developer',
+          canChange: true,
+          hasOptimized: true,
           useOptimized: useOptimized,
-          onView: () => viewed = true,
           onUseOptimized: (v) => setState(() => useOptimized = v),
+          onPreview: () => previewed = true,
+          onChange: () {},
         ),
       ),
     )));
 
-    expect(find.text('Your CV optimized for this job will be sent with this application.'), findsOneWidget);
-    await tester.tap(find.text('View optimized CV'));
-    expect(viewed, isTrue);
+    // One statement, not two that contradict each other: the optimized version of this profile.
+    expect(find.text('CV you will send · optimized for this job'), findsOneWidget);
+    expect(find.text('Business Manager/ System Developer'), findsOneWidget);
+    await tester.tap(find.text('Preview'));
+    expect(previewed, isTrue);
 
     await tester.tap(find.text('Use my usual CV'));
     await tester.pumpAndSettle();
     expect(useOptimized, isFalse);
-    expect(find.text('Your usual CV will be sent with this application.'), findsOneWidget);
+    expect(find.text('CV you will send · optimized for this job'), findsNothing);
 
     await tester.tap(find.text('Use the optimized CV'));
     await tester.pumpAndSettle();
     expect(useOptimized, isTrue);
+  });
+
+  testWidgets('without an optimized CV the card is as before, with no switch', (tester) async {
+    await tester.pumpWidget(localizedApp(Scaffold(
+      body: ApplyCvCard(profileName: 'Accountant', canChange: false, onPreview: () {}, onChange: () {}),
+    )));
+    expect(find.text('Use my usual CV'), findsNothing);
+    expect(find.text('Use the optimized CV'), findsNothing);
   });
 }
 

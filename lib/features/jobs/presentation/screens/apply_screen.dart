@@ -1,7 +1,6 @@
 import '../../../cv_optimization/data/optimized_cv_pdf.dart';
 import '../../../cv_optimization/domain/entities/cv_optimization.dart';
 import '../../../cv_optimization/domain/repositories/cv_optimization_repository.dart';
-import '../widgets/optimized_cv_banner.dart';
 import '../widgets/application_sent_view.dart';
 import '../../../applications/domain/utils/application_status.dart';
 import '../../../../core/l10n/locale_controller.dart';
@@ -274,6 +273,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
     if (go == true) {
       final r = warning.retry;
       bloc.add(CoverLetterGenerated(
+          useOptimizedCv: _optimization == null ? null : _useOptimized,
+          cvOptimizationId: _optimization != null && _useOptimized ? _optimization!.id : null,
         jobId: r.jobId,
         startingPoint: r.startingPoint,
         refineInstructions: r.refineInstructions,
@@ -297,6 +298,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
     if (retry.afterUnlock && !locked.rewritesUsedUp) {
       if (retry.refineInstructions == null) {
         bloc.add(CoverLetterGenerated(
+          useOptimizedCv: _optimization == null ? null : _useOptimized,
+          cvOptimizationId: _optimization != null && _useOptimized ? _optimization!.id : null,
           jobId: retry.jobId,
           startingPoint: retry.startingPoint,
           refineInstructions: context.l10n.coverLetterWriteAgainInstructions,
@@ -325,6 +328,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
     );
     if (unlocked) {
       bloc.add(CoverLetterGenerated(
+          useOptimizedCv: _optimization == null ? null : _useOptimized,
+          cvOptimizationId: _optimization != null && _useOptimized ? _optimization!.id : null,
         jobId: retry.jobId,
         startingPoint: retry.startingPoint,
         refineInstructions: retry.refineInstructions,
@@ -429,14 +434,6 @@ class _ApplyScreenState extends State<ApplyScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          if (_optimization != null) ...[
-            OptimizedCvBanner(
-              useOptimized: _useOptimized,
-              onView: () => _viewOptimization(context, _optimization!),
-              onUseOptimized: (value) => setState(() => _useOptimized = value),
-            ),
-            const SizedBox(height: 12),
-          ],
           _buildCvCard(context),
           const SizedBox(height: 16),
 
@@ -1223,15 +1220,29 @@ class _ApplyScreenState extends State<ApplyScreen> {
         ? candidate!.professionalTitle!.trim()
         : [candidate?.firstName, candidate?.lastName].whereType<String>().join(' ');
 
+    final optimization = _optimization;
     return ApplyCvCard(
       profileName: name.isEmpty ? context.l10n.yourCv : name,
       canChange: profiles.length > 1,
-      // The CV page by page, as the PDF an employer receives
-      onPreview: () => Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const CvPdfPreviewScreen()),
-      ),
+      hasOptimized: optimization != null,
+      useOptimized: _useOptimized,
+      onUseOptimized: _switchOptimized,
+      // The CV page by page, as the PDF an employer receives: the version that will be sent
+      onPreview: () => optimization != null && _useOptimized
+          ? _viewOptimization(context, optimization)
+          : Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CvPdfPreviewScreen())),
       onChange: () => _changeProfile(context),
     );
+  }
+
+  /// Sends the optimized or the usual CV. A cover letter already written came from the other one,
+  /// so say so (it can be rewritten from the CV now chosen).
+  void _switchOptimized(bool useOptimized) {
+    setState(() => _useOptimized = useOptimized);
+    final hasLetter = (_editorKey.currentState?.getPlainText() ?? '').trim().isNotEmpty;
+    if (hasLetter) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.coverLetterFromOtherCv)));
+    }
   }
 
   /// Switching profile changes who is applying, so this screen closes and the user starts
@@ -1278,6 +1289,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
       // Direct generation
       context.read<ApplyBloc>().add(
         CoverLetterGenerated(
+          useOptimizedCv: _optimization == null ? null : _useOptimized,
+          cvOptimizationId: _optimization != null && _useOptimized ? _optimization!.id : null,
           jobId: _jobDetails!.id,
           candidateId: widget.candidateId,
         ),
@@ -1319,6 +1332,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
               Navigator.pop(context);
               this.context.read<ApplyBloc>().add(
                 CoverLetterGenerated(
+          useOptimizedCv: _optimization == null ? null : _useOptimized,
+          cvOptimizationId: _optimization != null && _useOptimized ? _optimization!.id : null,
                   jobId: _jobDetails!.id,
                   startingPoint: startingPoint,
                   refineInstructions: instructions.isNotEmpty ? instructions : null,
