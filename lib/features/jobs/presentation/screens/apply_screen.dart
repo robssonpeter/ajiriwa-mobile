@@ -1267,22 +1267,16 @@ class _ApplyScreenState extends State<ApplyScreen> {
     if (mounted) setState(() => _useOptimized = true);
   }
 
-  /// A cover letter fix from the analysis: the sentence replaced, or added at the end.
+  /// A cover letter fix from the analysis: the sentence replaced where it is, or the new text added
+  /// before the closing and sign-off (edited in place: nothing else in the letter changes).
   void _applyCoverLetterFix(String before, String text) {
     final editor = _editorKey.currentState;
     if (editor == null) return;
-    final html = editor.getHtml();
-    String esc(String v) => v.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-    final b = before.trim();
-    String updated;
-    if (b.isNotEmpty && html.contains(b)) {
-      updated = html.replaceFirst(b, esc(text));
-    } else if (b.isNotEmpty && html.contains(esc(b))) {
-      updated = html.replaceFirst(esc(b), esc(text));
+    if (editor.getPlainText().isEmpty) {
+      editor.setHtml('<p>${text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')}</p>');
     } else {
-      updated = '$html<p>${esc(text)}</p>';
+      editor.replaceOrInsert(before, text);
     }
-    editor.setHtml(updated);
     setState(() {});
   }
 

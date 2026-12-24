@@ -23,6 +23,36 @@ String prepareCoverLetterHtml(String html) {
       .replaceAll(RegExp(r'(<div>\s*<br\s*/?>\s*</div>)+\s*$', caseSensitive: false), '');
 }
 
+/// Where new content goes in a letter: the start of the closing remark just above the sign-off, or
+/// of the sign-off itself; null when the letter has no sign-off. [plain] is the editor's text.
+int? closingOffset(String plain) {
+  final signOff = RegExp(
+    r'^(yours (sincerely|faithfully|truly)|sincerely|kind regards|best regards|warm regards|regards|respectfully|'
+    r'thank you|with thanks|wako( mtiifu| mwaminifu| kwa dhati)?|kwa heshima|asante)\b',
+    caseSensitive: false,
+  );
+  final closingRemark = RegExp(
+    r'(look forward|thank you for (your )?(time|consideration)|natumaini kusikia|nasubiri kusikia|nashukuru kwa muda)',
+    caseSensitive: false,
+  );
+
+  // Line starts, from the bottom; a sign-off is near the end.
+  final lines = <(int, String)>[];
+  var start = 0;
+  for (final line in plain.split('\n')) {
+    lines.add((start, line.trim()));
+    start += line.length + 1;
+  }
+  final content = lines.where((l) => l.$2.isNotEmpty).toList();
+  final tail = content.length > 6 ? content.sublist(content.length - 6) : content;
+  final signIndex = tail.lastIndexWhere((l) => signOff.hasMatch(l.$2));
+  if (signIndex < 0) return null;
+  // The closing remark right above it goes after the new content too.
+  if (signIndex > 0 && closingRemark.hasMatch(tail[signIndex - 1].$2)) return tail[signIndex - 1].$1;
+  // A remark sharing the sign-off's paragraph ("I look forward…. Sincerely,") stays with it.
+  return tail[signIndex].$1;
+}
+
 /// A rich text editor widget for cover letters.
 /// Reads and writes HTML, compatible with TipTap output from the web app.
 class CoverLetterEditor extends StatefulWidget {
@@ -114,6 +144,42 @@ class CoverLetterEditorState extends State<CoverLetterEditor> {
         }
       }
     }
+  }
+
+  /// Adds [text] as its own paragraph where a letter's new content belongs: before the closing
+  /// remark ("I look forward to hearing from you") and the sign-off ("Sincerely, Peter"), or at the
+  /// end when there is none. Edits the document in place: rebuilding the letter from HTML merged
+  /// its paragraphs, and the added text landed under the signature.
+  void insertParagraph(String text) {
+    final t = text.trim();
+    if (t.isEmpty) return;
+    _withoutKeyboard(() async {
+      final plain = _controller.document.toPlainText();
+      final at = closingOffset(plain);
+      if (at == null) {
+        // No sign-off: after the last line.
+        _controller.replaceText(plain.trimRight().length, 0, '\n\n$t', null);
+      } else {
+        _controller.replaceText(at, 0, '$t\n\n', null);
+      }
+      _onChanged();
+    });
+  }
+
+  /// Replaces [before] with [after] where it is in the letter; when [before] is not there (empty,
+  /// or the letter was edited since), adds [after] as a paragraph instead (see [insertParagraph]).
+  void replaceOrInsert(String before, String after) {
+    final b = before.trim();
+    final plain = _controller.document.toPlainText();
+    final at = b.isEmpty ? -1 : plain.indexOf(b);
+    if (at < 0) {
+      insertParagraph(after);
+      return;
+    }
+    _withoutKeyboard(() async {
+      _controller.replaceText(at, b.length, after.trim(), null);
+      _onChanged();
+    });
   }
 
   /// Replaces the editor content with the given HTML string.
