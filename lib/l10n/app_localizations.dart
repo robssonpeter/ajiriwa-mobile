@@ -6745,6 +6745,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checked {when}. Tap Check again after you change something.'**
   String analysisCheckedOn(String when);
+
+  /// No description provided for @rechecksUsedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used the free re-checks for this job. Buy the analysis again to check it again, with new re-checks.'**
+  String get rechecksUsedUp;
+
+  /// No description provided for @buyAnalysisAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy again'**
+  String get buyAnalysisAgain;
+
+  /// No description provided for @checkAgainLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again ({count} left)'**
+  String checkAgainLeft(int count);
 }
 
 class _AppLocalizationsDelegate

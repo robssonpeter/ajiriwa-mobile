@@ -3752,4 +3752,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String analysisCheckedOn(String when) {
     return 'Checked $when. Tap Check again after you change something.';
   }
+
+  @override
+  String get rechecksUsedUp =>
+      'You\'ve used the free re-checks for this job. Buy the analysis again to check it again, with new re-checks.';
+
+  @override
+  String get buyAnalysisAgain => 'Buy again';
+
+  @override
+  String checkAgainLeft(int count) {
+    return 'Check again ($count left)';
+  }
 }

@@ -1236,5 +1236,8 @@
   "analysisStepLetter": "Inakagua barua yako ya maombi na majibu yako",
   "analysisStepNoLetter": "Bado hakuna barua ya maombi: tutakupendekezea",
   "analysisStepScore": "Inapima unavyoendana na kuandika marekebisho yako",
-  "analysisCheckedOn": "Ilikaguliwa {when}. Bonyeza Kagua tena baada ya kubadilisha kitu."
+  "analysisCheckedOn": "Ilikaguliwa {when}. Bonyeza Kagua tena baada ya kubadilisha kitu.",
+  "rechecksUsedUp": "Umeshatumia nafasi zote za bure za kukagua kwa kazi hii. Nunua nafasi zingine ili uendelee kukagua.",
+  "buyAnalysisAgain": "Nunua tena",
+  "checkAgainLeft": "Kagua tena (zimebaki {count})"
 }

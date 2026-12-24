@@ -10,7 +10,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../payments/presentation/upgrade_access.dart';
 import '../../domain/entities/pre_apply_analysis.dart';
 import '../bloc/pre_apply_bloc.dart';
 import '../bloc/pre_apply_event.dart';
@@ -235,7 +234,7 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
           }
 
           if (state is PreApplyLoaded) {
-            return _buildResults(context, state.analysis);
+            return _buildResults(context, state.analysis, recheckLocked: state.recheckLocked);
           }
 
           return const SizedBox.shrink();
@@ -300,7 +299,7 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
             ),
             const SizedBox(height: 24),
             if (state.isSubscriptionRequired)
-              UpgradeButton(inAppLabel: context.l10n.viewPlans, onInApp: () => context.push('/subscription'))
+              FilledButton(onPressed: _unlock, child: Text(context.l10n.unlockAnalysis))
             else
               ElevatedButton(
                 onPressed: () => context.read<PreApplyBloc>().add(
@@ -314,7 +313,7 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
     );
   }
 
-  Widget _buildResults(BuildContext context, PreApplyAnalysis analysis) {
+  Widget _buildResults(BuildContext context, PreApplyAnalysis analysis, {bool recheckLocked = false}) {
     final reasoning = analysis.shortlistReasoning.trim();
     final summary = analysis.screeningSummary.trim();
     // The server lists each fix both as a weakness and as a tip; show every line once.
@@ -326,6 +325,7 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // One score, one sentence
+          if (recheckLocked) _RechecksUsedUp(onBuy: _unlock),
           _ScoreCard(analysis: analysis, expectedGain: _expectedGain),
           if (analysis.analyzedAt != null)
             Padding(
@@ -504,7 +504,9 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
                 context.read<PreApplyBloc>().add(recheck());
               },
               icon: const Icon(Icons.refresh_rounded),
-              label: Text(context.l10n.checkAgain),
+              label: Text(!analysis.unlimitedRechecks && analysis.freeRechecksLeft != null
+                  ? context.l10n.checkAgainLeft(analysis.freeRechecksLeft!.clamp(0, 99))
+                  : context.l10n.checkAgain),
             ),
           ),
         ],
@@ -676,6 +678,40 @@ class _KeywordSheet extends StatelessWidget {
             OutlinedButton(
               onPressed: () => Navigator.of(context).pop(_KeywordChoice.notMine),
               child: Text(l10n.keywordDontHave),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The free re-checks for this job are used up: the last analysis stays, with buying again.
+class _RechecksUsedUp extends StatelessWidget {
+  final VoidCallback onBuy;
+
+  const _RechecksUsedUp({required this.onBuy});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final l10n = context.l10n;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      color: scheme.secondaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              Icon(Icons.lock_clock_outlined, color: scheme.onSecondaryContainer),
+              const SizedBox(width: 10),
+              Expanded(child: Text(l10n.rechecksUsedUp, style: TextStyle(color: scheme.onSecondaryContainer))),
+            ]),
+            Align(
+              alignment: Alignment.centerRight,
+              child: FilledButton(onPressed: onBuy, child: Text(l10n.buyAnalysisAgain)),
             ),
           ],
         ),

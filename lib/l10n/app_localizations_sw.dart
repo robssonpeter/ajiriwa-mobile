@@ -3757,4 +3757,16 @@ class AppLocalizationsSw extends AppLocalizations {
   String analysisCheckedOn(String when) {
     return 'Ilikaguliwa $when. Bonyeza Kagua tena baada ya kubadilisha kitu.';
   }
+
+  @override
+  String get rechecksUsedUp =>
+      'Umeshatumia nafasi zote za bure za kukagua kwa kazi hii. Nunua nafasi zingine ili uendelee kukagua.';
+
+  @override
+  String get buyAnalysisAgain => 'Nunua tena';
+
+  @override
+  String checkAgainLeft(int count) {
+    return 'Kagua tena (zimebaki $count)';
+  }
 }

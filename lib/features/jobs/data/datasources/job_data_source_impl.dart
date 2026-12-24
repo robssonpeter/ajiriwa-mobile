@@ -491,7 +491,8 @@ class JobDataSourceImpl implements JobDataSource {
       if (response == null) return null;
       final data = response as Map<String, dynamic>;
       if (data.isEmpty) return null;
-      return PreApplyAnalysisModel.fromJson({'analysis': data});
+      // {id, score, analysis: {...}, analyzed_at}: wrapping it once more hid the score and fixes (0/100).
+      return PreApplyAnalysisModel.fromJson(data);
     } catch (e, st) {
       appLogger.e('Get Analysis Error', error: e, stackTrace: st);
       return null;
