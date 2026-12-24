@@ -77,4 +77,30 @@ void main() {
     final plain = editor.getPlainText();
     expect(plain.indexOf('A new sentence.'), lessThan(plain.indexOf('I look forward')));
   });
+
+  group('a whole letter from the assistant keeps its layout (it arrived as one block)', () {
+    const letter = 'Dear Hiring Manager,\n\nI am applying for the role.\n\nI have sold equipment for two years.\n\n'
+        'Sincerely,\nPeter Mgembe';
+
+    test('paragraphs become paragraphs, the sign-off keeps its line break', () {
+      expect(plainTextToLetterHtml(letter),
+          '<p>Dear Hiring Manager,</p><p>I am applying for the role.</p><p>I have sold equipment for two years.</p>'
+          '<p>Sincerely,<br>Peter Mgembe</p>');
+      expect(plainTextToLetterHtml('A & <b>'), '<p>A &amp; &lt;b&gt;</p>');
+    });
+
+    test('a whole letter is told apart from a sentence or two', () {
+      expect(isWholeLetter(letter), isTrue);
+      expect(isWholeLetter('I have sold equipment for two years.'), isFalse);
+      expect(isWholeLetter('One.\n\nTwo.\n\nThree.'), isFalse);
+    });
+
+    testWidgets('in the editor it shows as separate paragraphs', (tester) async {
+      final editor = await _editor(tester, plainTextToLetterHtml(letter));
+      final plain = editor.getPlainText();
+      expect(plain, startsWith('Dear Hiring Manager,\n'));
+      expect(plain, contains('the role.\n'));
+      expect(plain, contains('Sincerely,\nPeter Mgembe'));
+    });
+  });
 }

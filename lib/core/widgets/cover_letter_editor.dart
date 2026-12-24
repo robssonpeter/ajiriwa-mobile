@@ -23,6 +23,25 @@ String prepareCoverLetterHtml(String html) {
       .replaceAll(RegExp(r'(<div>\s*<br\s*/?>\s*</div>)+\s*$', caseSensitive: false), '');
 }
 
+/// Plain text as letter HTML: blank lines separate paragraphs, a single line break stays a line
+/// break ("Sincerely,\nPeter").
+String plainTextToLetterHtml(String text) {
+  String esc(String s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  return text
+      .trim()
+      .split(RegExp(r'\n\s*\n'))
+      .map((p) => p.trim())
+      .where((p) => p.isNotEmpty)
+      .map((p) => '<p>${p.split('\n').map((l) => esc(l.trim())).join('<br>')}</p>')
+      .join();
+}
+
+/// Whether [text] is a whole letter (several paragraphs ending in a sign-off), not a sentence or two.
+bool isWholeLetter(String text) {
+  final paragraphs = text.trim().split(RegExp(r'\n\s*\n')).where((p) => p.trim().isNotEmpty).length;
+  return paragraphs >= 3 && closingOffset('${text.trim()}\n') != null;
+}
+
 /// Where new content goes in a letter: the start of the closing remark just above the sign-off, or
 /// of the sign-off itself; null when the letter has no sign-off. [plain] is the editor's text.
 int? closingOffset(String plain) {

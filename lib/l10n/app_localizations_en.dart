@@ -3764,4 +3764,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String checkAgainLeft(int count) {
     return 'Check again ($count left)';
   }
+
+  @override
+  String get assistantUnlockForJob => 'Unlock for this job';
+
+  @override
+  String get assistantCoverLetterLockedBody =>
+      'The cover letter writer is a paid feature. Unlock it for this job and I will write your letter right away.';
+
+  @override
+  String get assistantWriteCoverLetterNow =>
+      'Write my cover letter for this job';
 }

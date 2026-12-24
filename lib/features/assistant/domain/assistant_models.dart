@@ -44,7 +44,7 @@ sealed class AssistantCard {
           applicationId: _int(json['application_id']),
         );
       case 'upgrade':
-        return const UpgradeCard();
+        return UpgradeCard(feature: json['feature'] as String?, jobId: _int(json['job_id']));
     }
     return null;
   }
@@ -87,7 +87,16 @@ class AppliedCard extends AssistantCard {
 
 /// The feature needs a plan (the CV assistant): offer the plans.
 class UpgradeCard extends AssistantCard {
-  const UpgradeCard();
+  /// The server's name for the locked feature (`cover_letter_assistance`, `cv_assistant`).
+  final String? feature;
+
+  /// The job a per-job feature would be bought for.
+  final int? jobId;
+
+  const UpgradeCard({this.feature, this.jobId});
+
+  /// Can be bought once for this job here, instead of only through the plans.
+  bool get buyableForJob => feature == 'cover_letter_assistance' && jobId != null;
 }
 
 class AssistantJob {
