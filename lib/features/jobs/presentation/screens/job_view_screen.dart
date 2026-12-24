@@ -1,3 +1,4 @@
+import '../../../assistant/presentation/assistant_screen.dart';
 import '../../domain/utils/external_visit.dart';
 import '../../../../core/widgets/sign_in_required.dart';
 import '../../../../core/l10n/locale_controller.dart';
@@ -56,6 +57,17 @@ class JobViewScreen extends StatelessWidget {
     final busy = jobState is JobSavingState || jobState is JobUnsavingState;
 
     return [
+      // Ask the assistant about this job ("am I a good fit?", a cover letter, ...)
+      if (isSignedIn(context))
+        IconButton(
+          tooltip: context.l10n.assistantAskAboutJob,
+          icon: const Icon(Icons.auto_awesome),
+          onPressed: () => AssistantScreen.open(
+            context,
+            location: AppRouter.jobViewPath.replaceFirst(':slug', job.slug),
+            jobTitle: job.title,
+          ),
+        ),
       IconButton(
         tooltip: job.isSaved ? context.l10n.removeFromSaved : context.l10n.saveJob,
         icon: Icon(job.isSaved ? Icons.bookmark : Icons.bookmark_border),
