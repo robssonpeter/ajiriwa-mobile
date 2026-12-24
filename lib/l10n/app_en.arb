@@ -1788,7 +1788,13 @@
   "cvoOptimizeAgain": "Optimize again",
   "cvoVersions": "Your optimized CVs",
   "cvoVersion": "Version {version}",
-  "@cvoVersion": {"placeholders": {"version": {"type": "int"}}},
+  "@cvoVersion": {
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
   "cvoNewest": "Latest",
   "cvoViewCv": "View CV",
   "cvoApplyWithThis": "Apply with this CV",
@@ -1798,5 +1804,20 @@
   "applyUsingNormalCv": "Your usual CV will be sent with this application.",
   "applyViewOptimized": "View optimized CV",
   "applyUseNormalCv": "Use my usual CV",
-  "applyUseOptimizedAgain": "Use the optimized CV"
+  "applyUseOptimizedAgain": "Use the optimized CV",
+  "pushActionStartNow": "Start now",
+  "pushActionViewInterview": "View interview",
+  "pushActionContinueApplying": "Continue applying",
+  "pushActionViewJob": "View job",
+  "pushActionOpen": "Open",
+  "pushActionRemind1h": "Remind me in 1 hour",
+  "pushActionRemindLater": "Remind me later",
+  "pushReminderTitle": "Reminder: {title}",
+  "@pushReminderTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  }
 }

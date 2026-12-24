@@ -3582,4 +3582,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get applyUseOptimizedAgain => 'Use the optimized CV';
+
+  @override
+  String get pushActionStartNow => 'Start now';
+
+  @override
+  String get pushActionViewInterview => 'View interview';
+
+  @override
+  String get pushActionContinueApplying => 'Continue applying';
+
+  @override
+  String get pushActionViewJob => 'View job';
+
+  @override
+  String get pushActionOpen => 'Open';
+
+  @override
+  String get pushActionRemind1h => 'Remind me in 1 hour';
+
+  @override
+  String get pushActionRemindLater => 'Remind me later';
+
+  @override
+  String pushReminderTitle(String title) {
+    return 'Reminder: $title';
+  }
 }
