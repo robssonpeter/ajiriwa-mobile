@@ -3690,6 +3690,6 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String scoreExpected(int points) {
-    return '+$points zinatarakiwa · Kagua tena kuthibitisha';
+    return '+$points zinatarajiwa · Kagua tena kuthibitisha';
   }
 }
