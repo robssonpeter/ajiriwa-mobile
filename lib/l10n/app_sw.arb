@@ -1147,7 +1147,7 @@
   "assistantToolCvRead": "Inasoma CV yako…",
   "assistantToolCvWrite": "Inasasisha CV yako…",
   "assistantToolGeneric": "Inashughulikia…",
-  "assistantErrorBusy": "Umetuma jumbe nyingikwa muda mfupi. Subiri dakika moja kisha ujaribu tena.",
+  "assistantErrorBusy": "Umetuma jumbe nyingi kwa muda mfupi. Subiri dakika moja kisha ujaribu tena.",
   "assistantErrorFailed": "Mhudumu hakuweza kujibu. Tafadhali jaribu tena.",
   "assistantOpen": "Fungua",
   "assistantOpenScreen": "Fungua {screen}",

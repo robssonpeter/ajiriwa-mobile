@@ -3442,7 +3442,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get assistantErrorBusy =>
-      'Umetuma jumbe nyingikwa muda mfupi. Subiri dakika moja kisha ujaribu tena.';
+      'Umetuma jumbe nyingi kwa muda mfupi. Subiri dakika moja kisha ujaribu tena.';
 
   @override
   String get assistantErrorFailed =>
