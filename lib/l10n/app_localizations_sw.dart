@@ -3612,6 +3612,6 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String cvoMatchScore(int score) {
-    return 'Inaendana na kazi hii: $score%';
+    return 'Inaendana na kazi hii kwa: $score%';
   }
 }
