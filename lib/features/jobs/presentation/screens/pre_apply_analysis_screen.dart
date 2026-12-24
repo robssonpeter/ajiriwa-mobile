@@ -12,6 +12,32 @@ import '../../domain/entities/pre_apply_analysis.dart';
 import '../bloc/pre_apply_bloc.dart';
 import '../bloc/pre_apply_event.dart';
 import '../bloc/pre_apply_state.dart';
+import '../widgets/analysis_fix_card.dart';
+
+/// What the analysis can do to the application it was opened from: a fix is applied straight into
+/// it, and a re-check reads its current state.
+class AnalysisHandlers {
+  /// A cover letter fix: replace [before] with [text] (or add [text] when [before] is empty).
+  final void Function(String before, String text)? onCoverLetterFix;
+
+  /// An answer to a screening question.
+  final void Function(int screeningId, String text)? onScreeningFix;
+
+  /// A CV fix went into the job's CV copy [optimizationId]: the application sends that CV now.
+  final void Function(int optimizationId)? onCvFixed;
+
+  /// The application's cover letter and answers as they are now, for "Check again".
+  final String? Function()? coverLetter;
+  final Map<String, dynamic>? Function()? screeningResponses;
+
+  const AnalysisHandlers({
+    this.onCoverLetterFix,
+    this.onScreeningFix,
+    this.onCvFixed,
+    this.coverLetter,
+    this.screeningResponses,
+  });
+}
 
 class PreApplyAnalysisScreen extends StatelessWidget {
   final String jobSlug;
@@ -25,6 +51,9 @@ class PreApplyAnalysisScreen extends StatelessWidget {
   /// an earlier result.
   final bool runNow;
 
+  /// Set when opened from the apply screen, so fixes go straight into the application.
+  final AnalysisHandlers handlers;
+
   const PreApplyAnalysisScreen({
     Key? key,
     required this.jobSlug,
@@ -33,6 +62,7 @@ class PreApplyAnalysisScreen extends StatelessWidget {
     this.screeningResponses,
     this.cvOptimizationId,
     this.runNow = false,
+    this.handlers = const AnalysisHandlers(),
   }) : super(key: key);
 
   @override
@@ -53,7 +83,17 @@ class PreApplyAnalysisScreen extends StatelessWidget {
         }
         return bloc;
       },
-      child: _PreApplyAnalysisView(jobSlug: jobSlug, jobTitle: jobTitle),
+      child: _PreApplyAnalysisView(
+        jobSlug: jobSlug,
+        jobTitle: jobTitle,
+        handlers: handlers,
+        recheck: () => RunAnalysisEvent(
+          jobSlug: jobSlug,
+          coverLetter: handlers.coverLetter?.call() ?? coverLetter,
+          screeningResponses: handlers.screeningResponses?.call() ?? screeningResponses,
+          cvOptimizationId: cvOptimizationId,
+        ),
+      ),
     );
   }
 }
@@ -61,7 +101,11 @@ class PreApplyAnalysisScreen extends StatelessWidget {
 class _PreApplyAnalysisView extends StatelessWidget {
   final String jobSlug;
   final String jobTitle;
-  const _PreApplyAnalysisView({required this.jobSlug, required this.jobTitle});
+  final AnalysisHandlers handlers;
+  final RunAnalysisEvent Function() recheck;
+  _PreApplyAnalysisView({required this.jobSlug, required this.jobTitle, required this.handlers, required this.recheck});
+
+  final _fixesKey = GlobalKey();
 
   @override
   Widget build(BuildContext context) {
@@ -185,6 +229,14 @@ class _PreApplyAnalysisView extends StatelessWidget {
         children: [
           // One score, one sentence
           _ScoreCard(analysis: analysis),
+          if (analysis.previousScore != null && analysis.previousScore != analysis.score)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 8, 4, 0),
+              child: Text(
+                context.l10n.scoreWas(analysis.previousScore!),
+                style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ),
+            ),
           if (reasoning.isNotEmpty || (summary.isNotEmpty && summary != reasoning)) ...[
             const SizedBox(height: 12),
             Padding(
@@ -206,8 +258,41 @@ class _PreApplyAnalysisView extends StatelessWidget {
             const SizedBox(height: 16),
           ],
 
+          // The fixes, ready to use (the website's "Use this"); older results only have the list below.
+          if (analysis.fixes.isNotEmpty) ...[
+            Padding(
+              key: _fixesKey,
+              padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
+              child: Text(context.l10n.fixesTitle,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+              child: Text(context.l10n.fixesIntro,
+                  style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+            ),
+            for (final fix in analysis.fixes)
+              FixCard(fix: fix, jobSlug: jobSlug, jobTitle: jobTitle, handlers: handlers),
+            const SizedBox(height: 8),
+          ],
+
+          // Requirements not met: one honest sentence each, for the cover letter
+          if (analysis.cantFix.isNotEmpty) ...[
+            _InfoCard(
+              icon: Icons.info_outline,
+              title: context.l10n.gapsTitle,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final gap in analysis.cantFix) _GapTile(gap: gap, handlers: handlers),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+          ],
+
           // What to improve, each with a way to act on it
-          if (improvements.isNotEmpty) ...[
+          if (analysis.fixes.isEmpty && improvements.isNotEmpty) ...[
             _InfoCard(
               icon: Icons.build_circle_outlined,
               title: context.l10n.toImprove,
@@ -261,7 +346,7 @@ class _PreApplyAnalysisView extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   TextButton(
-                    onPressed: () => context.pushNamed(AppRouter.resumeEditSkills),
+                    onPressed: () => context.pushNamed(AppRouter.resumeEditSkills), // Back returns here
                     style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: Alignment.centerLeft),
                     child: Text(context.l10n.addSkillsIHave),
                   ),
@@ -271,11 +356,38 @@ class _PreApplyAnalysisView extends StatelessWidget {
             const SizedBox(height: 16),
           ],
           const SizedBox(height: 8),
+          // Improve with the AI's fixes above, or go back and change things by hand.
+          if (analysis.fixes.isNotEmpty) ...[
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                onPressed: () {
+                  final target = _fixesKey.currentContext;
+                  if (target != null) {
+                    Scrollable.ensureVisible(target, duration: const Duration(milliseconds: 400), curve: Curves.easeOut);
+                  }
+                },
+                icon: const Icon(Icons.auto_fix_high_rounded),
+                label: Text(context.l10n.fixWithAi),
+              ),
+            ),
+            const SizedBox(height: 8),
+          ],
           SizedBox(
             width: double.infinity,
-            child: ElevatedButton(
+            child: OutlinedButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: Text(context.l10n.improveMyApplication),
+              child: Text(analysis.fixes.isNotEmpty ? context.l10n.editMyself : context.l10n.improveMyApplication),
+            ),
+          ),
+          const SizedBox(height: 4),
+          // See the score move after fixing things
+          SizedBox(
+            width: double.infinity,
+            child: TextButton.icon(
+              onPressed: () => context.read<PreApplyBloc>().add(recheck()),
+              icon: const Icon(Icons.refresh_rounded),
+              label: Text(context.l10n.checkAgain),
             ),
           ),
         ],
@@ -375,6 +487,57 @@ class _ScoreCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// A requirement not met, with the honest sentence the analysis wrote for the cover letter.
+class _GapTile extends StatefulWidget {
+  final AnalysisGap gap;
+  final AnalysisHandlers handlers;
+
+  const _GapTile({required this.gap, required this.handlers});
+
+  @override
+  State<_GapTile> createState() => _GapTileState();
+}
+
+class _GapTileState extends State<_GapTile> {
+  bool _added = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = context.l10n;
+    final sentence = widget.gap.howToHandle.trim();
+    final canAdd = sentence.isNotEmpty && widget.handlers.onCoverLetterFix != null;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(widget.gap.gap, style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+          if (sentence.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text('“$sentence”',
+                  style: theme.textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic, color: theme.colorScheme.onSurfaceVariant)),
+            ),
+          if (canAdd)
+            TextButton.icon(
+              style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: Alignment.centerLeft),
+              onPressed: _added
+                  ? null
+                  : () {
+                      widget.handlers.onCoverLetterFix!('', sentence);
+                      setState(() => _added = true);
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.fixAddedToApplication)));
+                    },
+              icon: Icon(_added ? Icons.check : Icons.add, size: 18),
+              label: Text(_added ? l10n.fixApplied : l10n.gapAddToLetter),
+            ),
+        ],
       ),
     );
   }

@@ -15,6 +15,10 @@ class PreApplyAnalysisModel extends PreApplyAnalysis {
     required super.cons,
     required super.recommendation,
     super.draftId,
+    super.fixes,
+    super.cantFix,
+    super.previousScore,
+    super.locked,
   });
 
   factory PreApplyAnalysisModel.fromJson(Map<String, dynamic> json) {
@@ -38,6 +42,29 @@ class PreApplyAnalysisModel extends PreApplyAnalysis {
       pros: _toStringList(analysisData['pros']),
       cons: _toStringList(analysisData['cons']),
       recommendation: analysisData['recommendation'] ?? 'Moderate',
+      fixes: [
+        for (final f in (analysis['fixes'] is List ? analysis['fixes'] as List : const []))
+          if (f is Map && f['id'] != null)
+            AnalysisFix(
+              id: '${f['id']}',
+              target: '${f['target'] ?? ''}',
+              title: '${f['title'] ?? ''}',
+              why: '${f['why'] ?? ''}',
+              action: '${f['action'] ?? 'replace'}',
+              before: '${f['before'] ?? ''}',
+              after: '${f['after'] ?? ''}',
+              screeningId: f['screening_id'] is num ? (f['screening_id'] as num).toInt() : int.tryParse('${f['screening_id'] ?? ''}'),
+              applied: f['applied'] == true,
+              locked: f['locked'] == true,
+            ),
+      ],
+      cantFix: [
+        for (final g in (analysis['cant_fix'] is List ? analysis['cant_fix'] as List : const []))
+          if (g is Map && (g['gap'] ?? '').toString().isNotEmpty)
+            AnalysisGap(gap: '${g['gap']}', howToHandle: '${g['how_to_handle'] ?? ''}'),
+      ],
+      previousScore: analysis['previous_score'] is num ? (analysis['previous_score'] as num).toInt() : null,
+      locked: analysis['locked'] == true,
     );
   }
 

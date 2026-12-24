@@ -21,6 +21,9 @@ class ApplyCvCard extends StatelessWidget {
   final VoidCallback onChange;
   final ValueChanged<bool>? onUseOptimized;
 
+  /// Optimize the CV for this job (again), from the apply screen.
+  final VoidCallback? onOptimizeAgain;
+
   const ApplyCvCard({
     super.key,
     required this.profileName,
@@ -30,6 +33,7 @@ class ApplyCvCard extends StatelessWidget {
     this.hasOptimized = false,
     this.useOptimized = false,
     this.onUseOptimized,
+    this.onOptimizeAgain,
   });
 
   @override
@@ -89,17 +93,23 @@ class ApplyCvCard extends StatelessWidget {
                 ],
               ],
             ),
-            if (hasOptimized && onUseOptimized != null)
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton.icon(
-                  onPressed: () => onUseOptimized!(!useOptimized),
-                  icon: Icon(useOptimized ? Icons.undo_rounded : Icons.auto_fix_high_rounded, size: 18),
-                  label: Text(useOptimized ? l10n.applyUseNormalCv : l10n.applyUseOptimizedAgain),
-                ),
-              )
-            else
-              const SizedBox(height: 8),
+            Wrap(
+              spacing: 4,
+              children: [
+                if (hasOptimized && onUseOptimized != null)
+                  TextButton.icon(
+                    onPressed: () => onUseOptimized!(!useOptimized),
+                    icon: Icon(useOptimized ? Icons.undo_rounded : Icons.auto_fix_high_rounded, size: 18),
+                    label: Text(useOptimized ? l10n.applyUseNormalCv : l10n.applyUseOptimizedAgain),
+                  ),
+                if (onOptimizeAgain != null)
+                  TextButton.icon(
+                    onPressed: onOptimizeAgain,
+                    icon: const Icon(Icons.auto_fix_high_rounded, size: 18),
+                    label: Text(hasOptimized ? l10n.cvoOptimizeAgain : l10n.optimizeMyCv),
+                  ),
+              ],
+            ),
           ],
         ),
       ),

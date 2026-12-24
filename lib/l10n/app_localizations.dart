@@ -6511,6 +6511,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your cover letter was written from the other CV. You can rewrite it.'**
   String get coverLetterFromOtherCv;
+
+  /// No description provided for @fixesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to fix it'**
+  String get fixesTitle;
+
+  /// No description provided for @fixesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Each fix is written from your CV. Edit it if you like, then tap Use this.'**
+  String get fixesIntro;
+
+  /// No description provided for @fixUseThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this'**
+  String get fixUseThis;
+
+  /// No description provided for @fixApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get fixApplied;
+
+  /// No description provided for @fixAskAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Mhudumu'**
+  String get fixAskAssistant;
+
+  /// No description provided for @fixFillBlanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the parts in [brackets] first.'**
+  String get fixFillBlanks;
+
+  /// No description provided for @fixBlanksHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the parts in [brackets] with your own details.'**
+  String get fixBlanksHint;
+
+  /// No description provided for @fixAddedToCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the CV for this job. Your main profile is unchanged.'**
+  String get fixAddedToCv;
+
+  /// No description provided for @fixAddedToApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your application.'**
+  String get fixAddedToApplication;
+
+  /// No description provided for @fixLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock the full analysis to use this fix.'**
+  String get fixLocked;
+
+  /// No description provided for @fixTargetCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Your CV'**
+  String get fixTargetCv;
+
+  /// No description provided for @fixTargetCoverLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover letter'**
+  String get fixTargetCoverLetter;
+
+  /// No description provided for @fixTargetScreening.
+  ///
+  /// In en, this message translates to:
+  /// **'Your answer'**
+  String get fixTargetScreening;
+
+  /// No description provided for @gapsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What you don\'t meet yet'**
+  String get gapsTitle;
+
+  /// No description provided for @gapAddToLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my cover letter'**
+  String get gapAddToLetter;
+
+  /// No description provided for @fixWithAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix with AI'**
+  String get fixWithAi;
+
+  /// No description provided for @editMyself.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit it myself'**
+  String get editMyself;
+
+  /// No description provided for @checkAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get checkAgain;
+
+  /// No description provided for @scoreWas.
+  ///
+  /// In en, this message translates to:
+  /// **'Before: {previous}'**
+  String scoreWas(int previous);
+
+  /// No description provided for @askAssistantAboutFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Help me with this point from the analysis of my application for this job: \"{title}\". The suggested text is: \"{text}\". Ask me what you need to know about my real experience, then help me write it.'**
+  String askAssistantAboutFix(String title, String text);
 }
 
 class _AppLocalizationsDelegate

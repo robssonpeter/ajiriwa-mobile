@@ -3610,4 +3610,71 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get coverLetterFromOtherCv =>
       'Your cover letter was written from the other CV. You can rewrite it.';
+
+  @override
+  String get fixesTitle => 'How to fix it';
+
+  @override
+  String get fixesIntro =>
+      'Each fix is written from your CV. Edit it if you like, then tap Use this.';
+
+  @override
+  String get fixUseThis => 'Use this';
+
+  @override
+  String get fixApplied => 'Added';
+
+  @override
+  String get fixAskAssistant => 'Ask Mhudumu';
+
+  @override
+  String get fixFillBlanks => 'Fill in the parts in [brackets] first.';
+
+  @override
+  String get fixBlanksHint =>
+      'Replace the parts in [brackets] with your own details.';
+
+  @override
+  String get fixAddedToCv =>
+      'Added to the CV for this job. Your main profile is unchanged.';
+
+  @override
+  String get fixAddedToApplication => 'Added to your application.';
+
+  @override
+  String get fixLocked => 'Unlock the full analysis to use this fix.';
+
+  @override
+  String get fixTargetCv => 'Your CV';
+
+  @override
+  String get fixTargetCoverLetter => 'Cover letter';
+
+  @override
+  String get fixTargetScreening => 'Your answer';
+
+  @override
+  String get gapsTitle => 'What you don\'t meet yet';
+
+  @override
+  String get gapAddToLetter => 'Add to my cover letter';
+
+  @override
+  String get fixWithAi => 'Fix with AI';
+
+  @override
+  String get editMyself => 'Edit it myself';
+
+  @override
+  String get checkAgain => 'Check again';
+
+  @override
+  String scoreWas(int previous) {
+    return 'Before: $previous';
+  }
+
+  @override
+  String askAssistantAboutFix(String title, String text) {
+    return 'Help me with this point from the analysis of my application for this job: \"$title\". The suggested text is: \"$text\". Ask me what you need to know about my real experience, then help me write it.';
+  }
 }

@@ -388,7 +388,7 @@ class AppRouter {
             name: assistant,
             builder: (context, state) {
               final args = state.extra is AssistantScreenArgs ? state.extra as AssistantScreenArgs : null;
-              return AssistantScreen(screen: args?.screen, jobTitle: args?.jobTitle);
+              return AssistantScreen(screen: args?.screen, jobTitle: args?.jobTitle, firstMessage: args?.firstMessage);
             },
           ),
           // Job view route

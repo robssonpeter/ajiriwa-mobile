@@ -25,10 +25,13 @@ class AssistantScreen extends StatefulWidget {
   /// The job title when opened from a job, for its suggestions.
   final String? jobTitle;
 
-  const AssistantScreen({super.key, this.screen, this.jobTitle});
+  /// A question asked as soon as it opens (e.g. help with one fix from the application analysis).
+  final String? firstMessage;
+
+  const AssistantScreen({super.key, this.screen, this.jobTitle, this.firstMessage});
 
   /// Opens the assistant about [location] (the app screen it is opened from).
-  static void open(BuildContext context, {required String location, String? jobTitle}) {
+  static void open(BuildContext context, {required String location, String? jobTitle, String? firstMessage}) {
     final screen = screenContextFor(location);
     context.push(
       AppRouter.assistantPath,
@@ -38,6 +41,7 @@ class AssistantScreen extends StatefulWidget {
             : AssistantScreenContext(
                 path: screen.path, title: jobTitle, data: {...?screen.data, 'job_title': jobTitle}),
         jobTitle: jobTitle,
+        firstMessage: firstMessage,
       ),
     );
   }
@@ -50,8 +54,9 @@ class AssistantScreen extends StatefulWidget {
 class AssistantScreenArgs {
   final AssistantScreenContext? screen;
   final String? jobTitle;
+  final String? firstMessage;
 
-  const AssistantScreenArgs(this.screen, {this.jobTitle});
+  const AssistantScreenArgs(this.screen, {this.jobTitle, this.firstMessage});
 }
 
 class _AssistantScreenState extends State<AssistantScreen> {
@@ -64,6 +69,10 @@ class _AssistantScreenState extends State<AssistantScreen> {
     super.initState();
     final auth = context.read<AuthBloc>().state;
     _cubit.ensureOwner(auth is Authenticated ? auth.user.id : null);
+    final first = widget.firstMessage;
+    if (first != null && first.trim().isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _send(first));
+    }
     // Coming back to a conversation: start at the latest message, not the first.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scroll.hasClients) _scroll.jumpTo(_scroll.position.maxScrollExtent);

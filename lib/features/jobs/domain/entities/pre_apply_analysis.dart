@@ -16,6 +16,18 @@ class PreApplyAnalysis extends Equatable {
   final String recommendation;
   final int? draftId;
 
+  /// Ready-made fixes (the text already written from the candidate's CV), most useful first.
+  final List<AnalysisFix> fixes;
+
+  /// Requirements the candidate does not meet, each with an honest cover-letter sentence.
+  final List<AnalysisGap> cantFix;
+
+  /// The score before the latest re-check, to show the change.
+  final int? previousScore;
+
+  /// A free preview: only some fixes can be used until the analysis is unlocked.
+  final bool locked;
+
   const PreApplyAnalysis({
     this.id,
     required this.score,
@@ -30,6 +42,10 @@ class PreApplyAnalysis extends Equatable {
     required this.cons,
     required this.recommendation,
     this.draftId,
+    this.fixes = const [],
+    this.cantFix = const [],
+    this.previousScore,
+    this.locked = false,
   });
 
   Color get scoreColor {
@@ -51,4 +67,54 @@ class PreApplyAnalysis extends Equatable {
         rankingScore, shortlistLikelihood, shortlistReasoning,
         improvementTips, pros, cons, recommendation, draftId,
       ];
+}
+
+
+/// One suggested change, with its text ready to use.
+class AnalysisFix extends Equatable {
+  final String id;
+
+  /// cv_experience, cv_summary, cover_letter or screening
+  final String target;
+  final String title;
+  final String why;
+
+  /// replace or add
+  final String action;
+  final String before;
+  final String after;
+  final int? screeningId;
+  final bool applied;
+  final bool locked;
+
+  const AnalysisFix({
+    required this.id,
+    required this.target,
+    required this.title,
+    required this.why,
+    required this.action,
+    required this.before,
+    required this.after,
+    this.screeningId,
+    this.applied = false,
+    this.locked = false,
+  });
+
+  bool get isCv => target == 'cv_experience' || target == 'cv_summary';
+  bool get isCoverLetter => target == 'cover_letter';
+  bool get isScreening => target == 'screening';
+
+  @override
+  List<Object?> get props => [id, applied, after];
+}
+
+/// A requirement the candidate does not meet, and how to address it honestly.
+class AnalysisGap extends Equatable {
+  final String gap;
+  final String howToHandle;
+
+  const AnalysisGap({required this.gap, required this.howToHandle});
+
+  @override
+  List<Object?> get props => [gap, howToHandle];
 }
