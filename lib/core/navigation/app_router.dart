@@ -5,6 +5,7 @@ import 'guest_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'web_links.dart';
 
 import '../../features/interviews/presentation/interviews_screen.dart';
 import '../../features/auth/presentation/bloc/bloc.dart';
@@ -144,6 +145,17 @@ class AppRouter {
   static bool onboardingSkipped = false;
 
   /// The app's single router. Built once so push-notification taps can navigate it.
+  /// Where to go once the user is signed in: a link or a notification that opened the app before the
+  /// sign-in check finished (or while signed out). Start-up passes through the login screen and then
+  /// the dashboard, and that must not swallow it.
+  static String? deferredLocation;
+
+  static String? takeDeferredLocation() {
+    final location = deferredLocation;
+    deferredLocation = null;
+    return location;
+  }
+
   static final GoRouter router = _buildRouter();
 
   /// Create the GoRouter configuration
@@ -510,6 +522,10 @@ class AppRouter {
           ),
         ],
         redirect: (context, state) {
+          // A website link opened in the app (or carried by a notification): its app screen.
+          final web = WebLinks.redirectFor(state.uri);
+          if (web != null) return web;
+
           final authState = context.read<AuthBloc>().state;
 
           final isGoingToLogin = state.matchedLocation == loginPath;
@@ -526,13 +542,23 @@ class AppRouter {
               !isGoingToRegister &&
               !isGoingToForgotPassword &&
               !isGuestBrowsable(state.matchedLocation)) {
+            // Somewhere specific (a link, a notification): go there once signed in. The dashboard is
+            // where the app starts anyway, and it must not replace a place already waiting.
+            if (state.matchedLocation != dashboardPath) deferredLocation ??= state.uri.toString();
             return loginPath;
           }
 
           // Authenticated on auth screens → redirect away
           if (authState is Authenticated && (isGoingToLogin || isGoingToRegister)) {
             final completion = authState.user.candidateDetails?['profile_completion'] as int? ?? 0;
-            return completion <= 10 && !onboardingSkipped ? onboardingChoicePath : dashboardPath;
+            if (completion <= 10 && !onboardingSkipped) return onboardingChoicePath;
+            return takeDeferredLocation() ?? dashboardPath;
+          }
+
+          // Signed in and sent to the dashboard (what happens right after start-up) while a link or a
+          // notification is waiting: open that instead.
+          if (authState is Authenticated && state.matchedLocation == dashboardPath && deferredLocation != null) {
+            return takeDeferredLocation();
           }
 
           // Authenticated, heading to main app — check if onboarding is needed

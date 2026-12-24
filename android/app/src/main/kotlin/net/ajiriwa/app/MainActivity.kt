@@ -1,5 +1,6 @@
 package net.ajiriwa.app
 
+import android.content.Intent
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -7,6 +8,8 @@ import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugins.webviewflutter.WebViewFlutterPlugin
 
 class MainActivity : FlutterActivity() {
+    private var pushTapChannel: MethodChannel? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         // Explicitly register the webview_flutter plugin to fix the "unregistered type" error.
         flutterEngine.plugins.add(WebViewFlutterPlugin())
@@ -30,5 +33,36 @@ class MainActivity : FlutterActivity() {
                     result.notImplemented()
                 }
             }
+
+        // Notification taps: FCM puts the message's data (url, type, ...) in the extras of the intent
+        // that opens this activity. The Firebase plugin's onMessageOpenedApp did not fire for taps with
+        // the app in the background (Android 17), so the app reads them from here (PushService).
+        pushTapChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "net.ajiriwa.app/push_tap")
+            .also { channel ->
+                channel.setMethodCallHandler { call, result ->
+                    if (call.method == "initialTap") result.success(takePushTap(intent)) else result.notImplemented()
+                }
+            }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        takePushTap(intent)?.let { pushTapChannel?.invokeMethod("tap", it) }
+    }
+
+    /** The data of the push this intent opened from, or null; each tap is handed over once. */
+    private fun takePushTap(intent: Intent?): Map<String, String>? {
+        val extras = intent?.extras ?: return null
+        val messageId = extras.getString("google.message_id") ?: return null
+        val data = HashMap<String, String>()
+        data["message_id"] = messageId
+        for (key in extras.keySet()) {
+            if (key.startsWith("google.") || key.startsWith("gcm.") || key == "from" || key == "collapse_key") continue
+            @Suppress("DEPRECATION")
+            val value = extras.get(key)
+            if (value is String) data[key] = value
+        }
+        intent.removeExtra("google.message_id")
+        return data
     }
 }
