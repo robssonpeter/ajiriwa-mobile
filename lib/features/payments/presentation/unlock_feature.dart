@@ -6,6 +6,7 @@ import '../../../core/di/injection_container.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/money.dart';
 import '../data/payments_api.dart';
+import '../data/store_billing.dart';
 import 'payment_sheet.dart';
 import 'upgrade_access.dart';
 
@@ -33,18 +34,31 @@ Future<bool> offerFeatureUnlock(
   String? reason,
   PaymentsApi? api,
   AppConfig? config,
+  StoreBilling? billing,
 }) async {
   final appConfig = config ?? sl<AppConfig>();
 
   switch (appConfig.paymentMode) {
     case PaymentMode.hidden:
-    case PaymentMode.store:
       // Nothing is sold in the app: say so plainly, with no price, button or link.
       await _showInfo(context, featureName: featureName, fallbackHint: fallbackHint, fallbackLabel: fallbackLabel);
       return false;
     case PaymentMode.web:
       await _showInfo(context, featureName: featureName, onUpgradeOnWeb: () => openWebUpgrade(context, config: appConfig), fallbackHint: fallbackHint);
       return false;
+    case PaymentMode.store:
+      return _offerStorePurchase(
+        context,
+        featureKey: featureKey,
+        featureName: featureName,
+        jobId: jobId,
+        reason: reason,
+        fallbackHint: fallbackHint,
+        fallbackLabel: fallbackLabel,
+        api: api,
+        config: appConfig,
+        billing: billing,
+      );
     case PaymentMode.inApp:
       break;
   }
@@ -154,7 +168,13 @@ class _UnlockOffer extends StatelessWidget {
   final double? price;
   final String? reason;
 
-  const _UnlockOffer({required this.featureName, required this.price, this.reason});
+  /// The store's own price text ("TSh 500"), shown instead of [price] for a store purchase.
+  final String? priceLabel;
+
+  /// Plans are not sold through the store yet, so the store offer has no plans button.
+  final bool showPlans;
+
+  const _UnlockOffer({required this.featureName, required this.price, this.reason, this.priceLabel, this.showPlans = true});
 
   @override
   Widget build(BuildContext context) {
@@ -187,27 +207,95 @@ class _UnlockOffer extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               reason ??
-                  (price == null
+                  (price == null && priceLabel == null
                       ? context.l10n.notIncluded
                       : context.l10n.notIncludedPayOnce),
               textAlign: TextAlign.center,
               style: TextStyle(color: scheme.onSurfaceVariant, height: 1.4),
             ),
             const SizedBox(height: 20),
-            if (price != null) ...[
+            if (price != null || priceLabel != null) ...[
               ElevatedButton(
                 onPressed: () => Navigator.pop(context, _Choice.payOnce),
-                child: Text(context.l10n.payAmountOnce(formatTzs(price!))),
+                child: Text(context.l10n.payAmountOnce(priceLabel ?? formatTzs(price!))),
               ),
               const SizedBox(height: 10),
             ],
-            OutlinedButton(
-              onPressed: () => Navigator.pop(context, _Choice.seePlans),
-              child: Text(context.l10n.seeSubscriptionPlans),
-            ),
+            if (showPlans)
+              OutlinedButton(
+                onPressed: () => Navigator.pop(context, _Choice.seePlans),
+                child: Text(context.l10n.seeSubscriptionPlans),
+              ),
           ],
         ),
       ),
     );
+  }
+}
+
+/// Google Play purchase of a feature sold once (store builds, "store" mode). The price is the
+/// store's, in the person's currency; the server unlocks it once Google confirms the payment.
+Future<bool> _offerStorePurchase(
+  BuildContext context, {
+  required String featureKey,
+  required String featureName,
+  int? jobId,
+  String? reason,
+  String? fallbackHint,
+  String? fallbackLabel,
+  PaymentsApi? api,
+  required AppConfig config,
+  StoreBilling? billing,
+}) async {
+  final payments = api ?? sl<PaymentsApi>();
+  final store = billing ?? sl<StoreBilling>();
+
+  // Bought already (on the website, or a purchase still unspent): nothing to sell.
+  try {
+    if ((await payments.quote(featureKey, jobId: jobId)).owned) return true;
+  } catch (_) {
+    // Carry on: the server checks again before any charge.
+  }
+
+  final productId = config.storeProductFor(featureKey);
+  final product = productId == null ? null : await store.product(productId);
+  if (!context.mounted) return false;
+  if (product == null) {
+    // The store does not sell this (or Play is unavailable): as when nothing is sold here.
+    await _showInfo(context, featureName: featureName, fallbackHint: fallbackHint, fallbackLabel: fallbackLabel);
+    return false;
+  }
+
+  final choice = await showModalBottomSheet<_Choice>(
+    context: context,
+    builder: (ctx) => _UnlockOffer(
+      featureName: featureName,
+      price: null,
+      priceLabel: product.price,
+      reason: reason,
+      showPlans: false,
+    ),
+  );
+  if (choice != _Choice.payOnce || !context.mounted) return false;
+
+  final messenger = ScaffoldMessenger.of(context);
+  final l10n = context.l10n;
+  messenger.showSnackBar(SnackBar(content: Text(l10n.paymentStarting)));
+  final outcome = await store.buy(featureKey: featureKey, jobId: jobId);
+  messenger.hideCurrentSnackBar();
+  switch (outcome) {
+    case StoreOutcome.granted:
+      messenger.showSnackBar(SnackBar(content: Text(l10n.paymentReceived), backgroundColor: Colors.green));
+      return true;
+    case StoreOutcome.alreadyOwned:
+      return true;
+    case StoreOutcome.pending:
+      messenger.showSnackBar(SnackBar(content: Text(l10n.paymentPending)));
+      return false;
+    case StoreOutcome.cancelled:
+      return false;
+    case StoreOutcome.failed:
+      messenger.showSnackBar(SnackBar(content: Text(l10n.paymentFailedTryAgain), backgroundColor: Colors.red));
+      return false;
   }
 }
