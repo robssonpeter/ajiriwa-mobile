@@ -1219,5 +1219,5 @@
   "askAssistantAboutFix": "Nisaidie kwenye jambo hili kutoka kwenye uchambuzi wa ombi langu la kazi hii: \"{title}\". Maandishi yaliyopendekezwa ni: \"{text}\". Niulize unachohitaji kujua kuhusu uzoefu wangu halisi, kisha unisaidie kuliandika.",
   "assistantFixReady": "Tayari kwa: {title}",
   "fixImprovedWithAi": "Imeboreshwa kwa AI",
-  "scoreExpected": "+{points} inatarajiwa · Kagua tena kuthibitisha"
+  "scoreExpected": "+{points} zinatarakiwa · Kagua tena kuthibitisha"
 }
