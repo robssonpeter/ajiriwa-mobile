@@ -3609,4 +3609,9 @@ class AppLocalizationsSw extends AppLocalizations {
   String pushReminderTitle(String title) {
     return 'Ukumbusho: $title';
   }
+
+  @override
+  String cvoMatchScore(int score) {
+    return 'Inaendana na kazi hii kwa: $score%';
+  }
 }

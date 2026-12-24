@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:ajiriwa/core/network/api_client.dart';
+import 'package:ajiriwa/features/cv_optimization/data/models/cv_optimization_model.dart';
 import 'package:ajiriwa/features/cv_optimization/data/optimized_cv_pdf.dart';
 import 'package:ajiriwa/features/jobs/data/models/job_apply_request_model.dart';
 import 'package:ajiriwa/features/jobs/presentation/widgets/optimized_cv_banner.dart';
@@ -65,6 +66,18 @@ void main() {
     expect(adapter.headers?['Authorization'], isNull, reason: 'a signed link rejects the API token');
   });
 
+  test('the server\'s optimization reads (profile is base_cv_id, focus inside user_inputs)', () {
+    final o = CvOptimizationModel.fromJson(_serverReply);
+    expect(o.id, 311);
+    expect(o.candidateId, 9);
+    expect(o.version, 2);
+    expect(o.isProcessing, isTrue);
+    expect(o.progressPercent, 40);
+    expect(o.matchScore, 86.5);
+    expect(o.refinementInstruction, 'Focus on sales');
+    expect(o.jobTitle, 'Technical Sales Representative');
+  });
+
   test('applying with an optimized CV sends it; without one nothing extra is sent', () {
     const withCv = JobApplyRequestModel(screeningAnswers: [], resumeId: null, coverLetter: 'x', cvOptimizationId: 42);
     const without = JobApplyRequestModel(screeningAnswers: [], resumeId: null, coverLetter: 'x');
@@ -99,3 +112,22 @@ void main() {
     expect(useOptimized, isTrue);
   });
 }
+
+// The server's CvJobOptimization as /jobs/{id}/cv-optimizations and POST /cv-optimizations return it.
+final _serverReply = {
+  'id': 311,
+  'user_id': 7,
+  'job_id': 5120,
+  'base_cv_id': 9,
+  'template_id': null,
+  'version': 2,
+  'match_score': '86.50',
+  'status': 'processing',
+  'progress_message': 'Rewriting experience',
+  'progress_percent': 40,
+  'error_message': null,
+  'user_inputs': {'refinement_instruction': 'Focus on sales'},
+  'pdf_status': 'not_started',
+  'created_at': '2026-12-24T07:10:00.000000Z',
+  'job': {'id': 5120, 'title': 'Technical Sales Representative'},
+};

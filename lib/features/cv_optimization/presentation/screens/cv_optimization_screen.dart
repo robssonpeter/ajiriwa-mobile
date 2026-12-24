@@ -393,9 +393,19 @@ class _OptimizationCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ClipRRect(borderRadius: BorderRadius.circular(4), child: const LinearProgressIndicator(minHeight: 6)),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      // The server's own progress when it reports one, else an indeterminate bar.
+                      child: LinearProgressIndicator(
+                        minHeight: 6,
+                        value: (opt.progressPercent ?? 0) > 0 ? opt.progressPercent!.clamp(0, 100) / 100 : null,
+                      ),
+                    ),
                     const SizedBox(height: 8),
-                    Text(l10n.cvoWorking, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+                    Text(
+                      (opt.progressPercent ?? 0) > 0 ? '${l10n.cvoWorking} ${opt.progressPercent}%' : l10n.cvoWorking,
+                      style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                    ),
                   ],
                 ),
               ),
@@ -404,6 +414,12 @@ class _OptimizationCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 8, right: 12),
                 child: Text(l10n.cvoFailed, style: theme.textTheme.bodySmall?.copyWith(color: scheme.error)),
+              ),
+            if (opt.isCompleted && opt.matchScore != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(l10n.cvoMatchScore(opt.matchScore!.round()),
+                    style: theme.textTheme.bodyMedium?.copyWith(color: scheme.primary, fontWeight: FontWeight.w600)),
               ),
             if (opt.isCompleted) ...[
               const SizedBox(height: 12),
