@@ -3677,4 +3677,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String askAssistantAboutFix(String title, String text) {
     return 'Help me with this point from the analysis of my application for this job: \"$title\". The suggested text is: \"$text\". Ask me what you need to know about my real experience, then help me write it.';
   }
+
+  @override
+  String assistantFixReady(String title) {
+    return 'Ready for: $title';
+  }
 }

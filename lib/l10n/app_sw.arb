@@ -1216,5 +1216,6 @@
   "editMyself": "Nitarekebisha mwenyewe",
   "checkAgain": "Kagua tena",
   "scoreWas": "Awali: {previous}",
-  "askAssistantAboutFix": "Nisaidie kwenye jambo hili kutoka kwenye uchambuzi wa ombi langu la kazi hii: \"{title}\". Maandishi yaliyopendekezwa ni: \"{text}\". Niulize unachohitaji kujua kuhusu uzoefu wangu halisi, kisha unisaidie kuliandika."
+  "askAssistantAboutFix": "Nisaidie kwenye jambo hili kutoka kwenye uchambuzi wa ombi langu la kazi hii: \"{title}\". Maandishi yaliyopendekezwa ni: \"{text}\". Niulize unachohitaji kujua kuhusu uzoefu wangu halisi, kisha unisaidie kuliandika.",
+  "assistantFixReady": "Tayari kwa: {title}"
 }

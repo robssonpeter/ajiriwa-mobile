@@ -3679,4 +3679,9 @@ class AppLocalizationsSw extends AppLocalizations {
   String askAssistantAboutFix(String title, String text) {
     return 'Nisaidie kwenye jambo hili kutoka kwenye uchambuzi wa ombi langu la kazi hii: \"$title\". Maandishi yaliyopendekezwa ni: \"$text\". Niulize unachohitaji kujua kuhusu uzoefu wangu halisi, kisha unisaidie kuliandika.';
   }
+
+  @override
+  String assistantFixReady(String title) {
+    return 'Tayari kwa: $title';
+  }
 }
