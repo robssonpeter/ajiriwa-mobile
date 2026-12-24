@@ -6434,24 +6434,6 @@ abstract class AppLocalizations {
   /// **'This optimization didn\'t work. Try again.'**
   String get cvoFailed;
 
-  /// No description provided for @applyOptimizedBanner.
-  ///
-  /// In en, this message translates to:
-  /// **'Your CV optimized for this job will be sent with this application.'**
-  String get applyOptimizedBanner;
-
-  /// No description provided for @applyUsingNormalCv.
-  ///
-  /// In en, this message translates to:
-  /// **'Your usual CV will be sent with this application.'**
-  String get applyUsingNormalCv;
-
-  /// No description provided for @applyViewOptimized.
-  ///
-  /// In en, this message translates to:
-  /// **'View optimized CV'**
-  String get applyViewOptimized;
-
   /// No description provided for @applyUseNormalCv.
   ///
   /// In en, this message translates to:
@@ -6517,6 +6499,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Matches this job: {score}%'**
   String cvoMatchScore(int score);
+
+  /// No description provided for @cvYouWillSendOptimized.
+  ///
+  /// In en, this message translates to:
+  /// **'CV you will send · optimized for this job'**
+  String get cvYouWillSendOptimized;
+
+  /// No description provided for @coverLetterFromOtherCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Your cover letter was written from the other CV. You can rewrite it.'**
+  String get coverLetterFromOtherCv;
 }
 
 class _AppLocalizationsDelegate

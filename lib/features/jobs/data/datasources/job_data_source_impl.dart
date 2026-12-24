@@ -422,6 +422,8 @@ class JobDataSourceImpl implements JobDataSource {
     int? candidateId,
     bool acknowledgeMismatch = false,
     String? progressId,
+    bool? useOptimizedCv,
+    int? cvOptimizationId,
   }) async {
     try {
       final response = await apiClient.post('/cover-letter/generate', data: {
@@ -431,6 +433,8 @@ class JobDataSourceImpl implements JobDataSource {
         if (candidateId != null) 'candidate_id': candidateId,
         if (acknowledgeMismatch) 'acknowledge_mismatch': true,
         if (progressId != null) 'progress_id': progressId,
+        if (useOptimizedCv != null) 'use_optimized_cv': useOptimizedCv,
+        if (cvOptimizationId != null) 'cv_optimization_id': cvOptimizationId,
       });
 
       if (response == null) {

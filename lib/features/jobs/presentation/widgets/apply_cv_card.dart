@@ -2,7 +2,8 @@ import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 
 /// Shows which CV an application will send, with a way to look at it and, for people with more
-/// than one profile, to switch.
+/// than one profile, to switch. When the candidate optimized this profile for the job, it says the
+/// optimized version goes (as on the website) and offers their usual CV instead.
 class ApplyCvCard extends StatelessWidget {
   /// The profile's title (or the candidate's name when it has none).
   final String profileName;
@@ -10,8 +11,15 @@ class ApplyCvCard extends StatelessWidget {
   /// Whether the account has other profiles to switch to.
   final bool canChange;
 
+  /// Whether an optimized version of this profile exists for the job.
+  final bool hasOptimized;
+
+  /// Whether that optimized version is the one being sent.
+  final bool useOptimized;
+
   final VoidCallback onPreview;
   final VoidCallback onChange;
+  final ValueChanged<bool>? onUseOptimized;
 
   const ApplyCvCard({
     super.key,
@@ -19,27 +27,34 @@ class ApplyCvCard extends StatelessWidget {
     required this.canChange,
     required this.onPreview,
     required this.onChange,
+    this.hasOptimized = false,
+    this.useOptimized = false,
+    this.onUseOptimized,
   });
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final l10n = context.l10n;
+    final optimized = hasOptimized && useOptimized;
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
               children: [
-                Icon(Icons.description_outlined, color: scheme.secondary),
+                Icon(optimized ? Icons.auto_fix_high_rounded : Icons.description_outlined,
+                    color: optimized ? scheme.primary : scheme.secondary),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(context.l10n.cvYouWillSend, style: TextStyle(fontSize: 13, color: scheme.onSurfaceVariant)),
+                      Text(optimized ? l10n.cvYouWillSendOptimized : l10n.cvYouWillSend,
+                          style: TextStyle(fontSize: 13, color: optimized ? scheme.primary : scheme.onSurfaceVariant)),
                       const SizedBox(height: 2),
                       Text(
                         profileName,
@@ -59,7 +74,7 @@ class ApplyCvCard extends StatelessWidget {
                   child: OutlinedButton(
                     onPressed: onPreview,
                     style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
-                    child: Text(context.l10n.preview),
+                    child: Text(l10n.preview),
                   ),
                 ),
                 if (canChange) ...[
@@ -68,12 +83,23 @@ class ApplyCvCard extends StatelessWidget {
                     child: OutlinedButton(
                       onPressed: onChange,
                       style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
-                      child: Text(context.l10n.change),
+                      child: Text(l10n.change),
                     ),
                   ),
                 ],
               ],
             ),
+            if (hasOptimized && onUseOptimized != null)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: () => onUseOptimized!(!useOptimized),
+                  icon: Icon(useOptimized ? Icons.undo_rounded : Icons.auto_fix_high_rounded, size: 18),
+                  label: Text(useOptimized ? l10n.applyUseNormalCv : l10n.applyUseOptimizedAgain),
+                ),
+              )
+            else
+              const SizedBox(height: 8),
           ],
         ),
       ),

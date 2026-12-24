@@ -84,6 +84,8 @@ abstract class JobRepository {
     int? candidateId,
     bool acknowledgeMismatch = false,
     String? progressId,
+    bool? useOptimizedCv,
+    int? cvOptimizationId,
   });
 
   /// Run pre-application analysis

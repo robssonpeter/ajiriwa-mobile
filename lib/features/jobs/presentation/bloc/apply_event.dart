@@ -225,8 +225,16 @@ class CoverLetterGenerated extends ApplyEvent {
     this.candidateId,
     this.acknowledgeMismatch = false,
     this.afterUnlock = false,
+    this.useOptimizedCv,
+    this.cvOptimizationId,
   });
 
+  /// Which CV the application will send, so the letter is written from it: false for the usual
+  /// CV, or the optimized version's id. Null leaves it to the server (its newest optimized CV).
+  final bool? useOptimizedCv;
+  final int? cvOptimizationId;
+
   @override
-  List<Object?> get props => [jobId, startingPoint, refineInstructions, candidateId, acknowledgeMismatch, afterUnlock];
+  List<Object?> get props =>
+      [jobId, startingPoint, refineInstructions, candidateId, acknowledgeMismatch, afterUnlock, useOptimizedCv, cvOptimizationId];
 }

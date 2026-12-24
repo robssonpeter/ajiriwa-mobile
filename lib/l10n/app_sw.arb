@@ -1184,9 +1184,6 @@
   "cvoApplyWithThis": "Omba kwa CV hii",
   "cvoWorking": "Tunaboresha CV yako… kwa kawaida huchukua chini ya dakika moja.",
   "cvoFailed": "Uboreshaji huu haukufanikiwa. Jaribu tena.",
-  "applyOptimizedBanner": "CV yako iliyoboreshwa kwa ajili ya kazi hii itatumwa pamoja na ombi hili.",
-  "applyUsingNormalCv": "CV yako ya kawaida itatumwa pamoja na ombi hili.",
-  "applyViewOptimized": "Tazama CV iliyoboreshwa",
   "applyUseNormalCv": "Tumia CV yangu ya kawaida",
   "applyUseOptimizedAgain": "Tumia CV iliyoboreshwa",
   "pushActionStartNow": "Anza sasa",
@@ -1197,5 +1194,7 @@
   "pushActionRemind1h": "Nikumbushe baada ya saa 1",
   "pushActionRemindLater": "Nikumbushe baadaye",
   "pushReminderTitle": "Ukumbusho: {title}",
-  "cvoMatchScore": "Inaendana na kazi hii kwa: {score}%"
+  "cvoMatchScore": "Inaendana na kazi hii kwa: {score}%",
+  "cvYouWillSendOptimized": "CV utakayotuma · imeboreshwa kwa kazi hii",
+  "coverLetterFromOtherCv": "Barua yako ya maombi iliandikwa kutoka kwenye CV nyingine. Unaweza kuiandika upya."
 }
