@@ -15,6 +15,8 @@ import '../../../../core/widgets/empty_state.dart';
 import '../../domain/entities/job_listing.dart';
 import '../bloc/bloc.dart';
 import '../../../../core/widgets/app_loader.dart';
+import '../../../../core/network/api_client.dart';
+import '../../../../core/di/injection_container.dart';
 
 /// Jobs screen - allows users to browse and search for jobs
 class JobsScreen extends StatefulWidget {
@@ -645,7 +647,8 @@ class _JobsScreenState extends State<JobsScreen> {
     if (filters.containsKey('category') && filters['category'] != null) {
       chips.add(
         Chip(
-          label: Text(context.l10n.filterCategory('${filters['category']}')),
+          label: Text(context.l10n.filterCategory(
+              _categories?[int.tryParse('${filters['category']}')] ?? '${filters['category']}')),
           deleteIcon: const Icon(Icons.close, size: 16),
           onDeleted: () {
             setState(() {
@@ -813,19 +816,69 @@ class _JobsScreenState extends State<JobsScreen> {
     );
   }
 
+  /// Category names by id, from the server (loaded when the picker first opens).
+  Map<int, String>? _categories;
+
+  Future<Map<int, String>> _loadCategories() async {
+    if (_categories != null) return _categories!;
+    final data = await sl<ApiClient>().get('/job-categories');
+    final list = data is List ? data : (data is Map && data['data'] is List ? data['data'] as List : const []);
+    final map = <int, String>{
+      for (final c in list)
+        if (c is Map && c['id'] is num && c['name'] is String) (c['id'] as num).toInt(): c['name'] as String,
+    };
+    if (map.isNotEmpty) _categories = map;
+    return map;
+  }
+
+  /// Pick a category: applied at once (it was a placeholder dialog, "not yet implemented").
   void _showCategoryFilterDialog() {
-    // TODO: Implement category filter dialog
-    showDialog(
+    showModalBottomSheet<void>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Filter by Category'),
-        content: const Text('Category filters not yet implemented'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.close),
+      useRootNavigator: true,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (sheetContext) => SafeArea(
+        child: SizedBox(
+          height: MediaQuery.of(sheetContext).size.height * 0.7,
+          child: FutureBuilder<Map<int, String>>(
+            future: _loadCategories(),
+            builder: (context, snap) {
+              if (snap.connectionState != ConnectionState.done) return const Center(child: AppLoader());
+              final categories = snap.data ?? const <int, String>{};
+              if (categories.isEmpty) {
+                return Center(child: Text(context.l10n.somethingWentWrong));
+              }
+              final entries = categories.entries.toList()..sort((a, b) => a.value.compareTo(b.value));
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                    child: Text(context.l10n.filterByCategory, style: Theme.of(context).textTheme.titleMedium),
+                  ),
+                  Expanded(
+                    child: ListView(
+                      children: [
+                        for (final e in entries)
+                          RadioListTile<int>(
+                            title: Text(e.value),
+                            value: e.key,
+                            groupValue: _category,
+                            onChanged: (value) {
+                              Navigator.pop(sheetContext);
+                              setState(() => _category = value);
+                              _applyCurrentFilters();
+                            },
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
-        ],
+        ),
       ),
     );
   }

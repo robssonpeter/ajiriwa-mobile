@@ -3780,4 +3780,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String sectionClosedDraftsCount(int count) {
     return 'Closed drafts ($count)';
   }
+
+  @override
+  String get filterByCategory => 'Filter by category';
 }

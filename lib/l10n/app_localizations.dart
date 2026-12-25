@@ -6787,6 +6787,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Closed drafts ({count})'**
   String sectionClosedDraftsCount(int count);
+
+  /// No description provided for @filterByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by category'**
+  String get filterByCategory;
 }
 
 class _AppLocalizationsDelegate

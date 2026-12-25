@@ -3785,4 +3785,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String sectionClosedDraftsCount(int count) {
     return 'Rasimu za kazi zilizofungwa ($count)';
   }
+
+  @override
+  String get filterByCategory => 'Chuja kwa kundi la kazi';
 }

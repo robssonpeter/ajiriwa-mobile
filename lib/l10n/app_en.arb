@@ -1878,5 +1878,6 @@
   "assistantCoverLetterLockedBody": "The cover letter writer is a paid feature. Unlock it for this job and I will write your letter right away.",
   "assistantWriteCoverLetterNow": "Write my cover letter for this job",
   "sectionClosedDraftsCount": "Closed drafts ({count})",
-  "@sectionClosedDraftsCount": {"placeholders": {"count": {"type": "int"}}}
+  "@sectionClosedDraftsCount": {"placeholders": {"count": {"type": "int"}}},
+  "filterByCategory": "Filter by category"
 }
