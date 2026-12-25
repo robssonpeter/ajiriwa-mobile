@@ -1892,5 +1892,6 @@
   "jobTypeTemporary": "Temporary",
   "cvTooIncompleteToApply": "Not complete enough to apply with yet",
   "thisWeek": "This week",
-  "earlier": "Earlier"
+  "earlier": "Earlier",
+  "alertNameOptional": "Alert name (optional)"
 }

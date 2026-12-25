@@ -370,12 +370,11 @@ class _AlertFormState extends State<_AlertForm> {
             TextFormField(
               controller: _nameCtrl,
               decoration: InputDecoration(
-                labelText: context.l10n.alertName,
+                // Optional: left empty, the alert is named after its keywords or place.
+                labelText: context.l10n.alertNameOptional,
                 hintText: context.l10n.alertNameHint,
                 border: OutlineInputBorder(),
               ),
-              validator: (v) =>
-                  (v == null || v.trim().isEmpty) ? context.l10n.nameRequired : null,
             ),
             const SizedBox(height: 12),
             TextFormField(
@@ -419,6 +418,13 @@ class _AlertFormState extends State<_AlertForm> {
     );
   }
 
+  String _alertName() {
+    for (final v in [_nameCtrl.text, _keywordsCtrl.text, _locationCtrl.text]) {
+      if (v.trim().isNotEmpty) return v.trim();
+    }
+    return context.l10n.jobAlerts;
+  }
+
   void _submit() {
     if (!_formKey.currentState!.validate()) return;
     Navigator.pop(context);
@@ -426,7 +432,7 @@ class _AlertFormState extends State<_AlertForm> {
     if (widget.existing != null) {
       bloc.add(UpdateJobAlertEvent(
         id: widget.existing!.id,
-        name: _nameCtrl.text.trim(),
+        name: _alertName(),
         keywords: _keywordsCtrl.text.trim().isEmpty ? null : _keywordsCtrl.text.trim(),
         location: _locationCtrl.text.trim().isEmpty ? null : _locationCtrl.text.trim(),
         isRemote: _isRemote,
@@ -434,7 +440,7 @@ class _AlertFormState extends State<_AlertForm> {
       ));
     } else {
       bloc.add(CreateJobAlertEvent(
-        name: _nameCtrl.text.trim(),
+        name: _alertName(),
         keywords: _keywordsCtrl.text.trim().isEmpty ? null : _keywordsCtrl.text.trim(),
         location: _locationCtrl.text.trim().isEmpty ? null : _locationCtrl.text.trim(),
         isRemote: _isRemote,

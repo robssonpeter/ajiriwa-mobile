@@ -1257,5 +1257,6 @@
   "jobTypeTemporary": "Ya muda",
   "cvTooIncompleteToApply": "Bado haijakamilika kiasi cha kuombea kazi",
   "thisWeek": "Wiki hii",
-  "earlier": "Awali"
+  "earlier": "Awali",
+  "alertNameOptional": "Jina la arifa (si lazima)"
 }

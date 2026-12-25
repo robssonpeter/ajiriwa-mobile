@@ -6871,6 +6871,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Earlier'**
   String get earlier;
+
+  /// No description provided for @alertNameOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert name (optional)'**
+  String get alertNameOptional;
 }
 
 class _AppLocalizationsDelegate

@@ -3823,4 +3823,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get earlier => 'Earlier';
+
+  @override
+  String get alertNameOptional => 'Alert name (optional)';
 }

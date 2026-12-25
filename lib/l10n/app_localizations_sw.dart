@@ -3829,4 +3829,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get earlier => 'Awali';
+
+  @override
+  String get alertNameOptional => 'Jina la arifa (si lazima)';
 }
