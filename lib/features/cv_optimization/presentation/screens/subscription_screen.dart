@@ -386,17 +386,31 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                 const SizedBox(height: 16),
                 SizedBox(
                   width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () => _pay(plan),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: isPopular ? AppTheme.primaryDeep : const Color(0xFF1F2937),
-                      foregroundColor: Colors.white,
-                      padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                      textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
-                    ),
-                    child: Text(context.l10n.subscribeTo(plan.name)),
-                  ),
+                  // The popular plan gets the solid button; the others an outlined one in the brand colour
+                  // (it was a navy button that matched nothing else in the app).
+                  child: isPopular
+                      ? ElevatedButton(
+                          onPressed: () => _pay(plan),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppTheme.primaryDeep,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                          ),
+                          child: Text(context.l10n.subscribeTo(plan.name)),
+                        )
+                      : OutlinedButton(
+                          onPressed: () => _pay(plan),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: Theme.of(context).colorScheme.primary,
+                            side: BorderSide(color: Theme.of(context).colorScheme.primary),
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                          ),
+                          child: Text(context.l10n.subscribeTo(plan.name)),
+                        ),
                 ),
               ],
             ),
