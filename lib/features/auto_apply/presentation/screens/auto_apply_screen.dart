@@ -15,6 +15,7 @@ import '../bloc/auto_apply_bloc.dart';
 import '../bloc/auto_apply_event.dart';
 import '../bloc/auto_apply_state.dart';
 import '../../../../core/widgets/app_loader.dart';
+import '../../../payments/presentation/upgrade_access.dart';
 
 class AutoApplyScreen extends StatelessWidget {
   const AutoApplyScreen({super.key});
@@ -174,12 +175,20 @@ class _StatusCard extends StatelessWidget {
             const SizedBox(height: 4),
             Text(
               locked
-                  ? context.l10n.notSwitchedOn
+                  ? context.l10n.aaComesWithPlan
                   : config.enabled
                       ? context.l10n.aaOnDescription(config.maxApplicationsPerDay)
                       : context.l10n.aaOffDescription,
               style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
+            // Not a dead end: where Auto-Apply can be had (the dashboard advertises it).
+            if (locked) ...[
+              const SizedBox(height: 12),
+              UpgradeButton(
+                inAppLabel: context.l10n.viewPlans,
+                onInApp: () => context.push(AppRouter.subscriptionPath),
+              ),
+            ],
           ],
         ),
       ),

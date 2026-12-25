@@ -6799,6 +6799,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try other words, or clear the filters.'**
   String get noJobsMatchHint;
+
+  /// No description provided for @aaComesWithPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-Apply comes with a plan that includes it. Once it is on, it applies to matching jobs for you every day.'**
+  String get aaComesWithPlan;
 }
 
 class _AppLocalizationsDelegate

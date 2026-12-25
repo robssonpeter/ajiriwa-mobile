@@ -3791,4 +3791,8 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get noJobsMatchHint => 'Jaribu maneno mengine, au ondoa vichujio.';
+
+  @override
+  String get aaComesWithPlan =>
+      'Kuomba kiotomatiki kunakuja na mpango unaokijumuisha. Kikiwashwa, kinakuombea kazi zinazokufaa kila siku.';
 }
