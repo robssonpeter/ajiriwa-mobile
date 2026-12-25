@@ -4039,4 +4039,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aaAskApplications =>
       'What do the daily limit, tailored CV, cover letter note and follow-up do in Auto-Apply?';
+
+  @override
+  String get aaRecommended => 'Recommended';
 }

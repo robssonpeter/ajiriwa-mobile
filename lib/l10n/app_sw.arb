@@ -1315,7 +1315,8 @@
   "aaTour4Title": "Unachopendelea",
   "aaTour4Text": "Nafasi za kazi, kiwango cha ulinganifu na kikomo cha siku ndivyo vinaamua tunachoomba. Vingine ni hiari: maeneo, vichujio, CV iliyoboreshwa, maelekezo ya barua ya maombi na ufuatiliaji.",
   "aaTour4Ask": "Ni mapendeleo gani ya Auto-Apply yaliyo muhimu zaidi, na ya hiari yanafanya nini?",
-  "aaAskMatchStyle": "Kuna tofauti gani kati ya Sahihi, watani na Pana kwenye Auto-Apply?",
+  "aaAskMatchStyle": "Kuna tofauti gani kati ya Sahihi, Wastani na Pana kwenye Auto-Apply?",
   "aaAskPreferences": "Majina ya kazi, maeneo na sekta vinabadilishaje kazi ambazo Auto-Apply inaomba?",
-  "aaAskApplications": "Kikomo cha siku, CV iliyoboreshwa, maelekezo ya barua ya maombi na ufuatiliaji vinafanya nini kwenye Auto-Apply?"
+  "aaAskApplications": "Kikomo cha siku, CV iliyoboreshwa, maelekezo ya barua ya maombi na ufuatiliaji vinafanya nini kwenye Auto-Apply?",
+  "aaRecommended": "Inapendekezwa"
 }

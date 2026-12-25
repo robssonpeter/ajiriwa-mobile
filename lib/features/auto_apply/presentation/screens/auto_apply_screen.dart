@@ -746,9 +746,9 @@ class _MatchStylePicker extends StatelessWidget {
                                     color: AppTheme.primaryDeep,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
-                                  child: const Text(
-                                    'RECOMMENDED',
-                                    style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                                  child: Text(
+                                    context.l10n.aaRecommended.toUpperCase(),
+                                    style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
                                   ),
                                 ),
                               ],
@@ -902,20 +902,23 @@ class _ActivationSheetState extends State<_ActivationSheet> {
               onPressed: () => _step == 0 ? Navigator.pop(context) : _go(_step - 1),
               child: Text(_step == 0 ? l10n.notNow : l10n.cvaBack),
             ),
-            const Spacer(),
-            ElevatedButton(
-              onPressed: () => last
-                  ? Navigator.pop(
-                      context,
-                      AutoApplyPatch(
-                        enabled: true,
-                        preferredJobTitles: _titles,
-                        matchStyle: _style,
-                        maxApplicationsPerDay: _perDay,
-                      ),
-                    )
-                  : _go(_step + 1),
-              child: Text(last ? l10n.aaTurnOn : (_step == 1 && _titles.isEmpty ? l10n.aaSkipRoles : l10n.next)),
+            const SizedBox(width: 12),
+            // Expanded: the theme makes buttons full width, which a Row can't give (it drew nothing).
+            Expanded(
+              child: ElevatedButton(
+                onPressed: () => last
+                    ? Navigator.pop(
+                        context,
+                        AutoApplyPatch(
+                          enabled: true,
+                          preferredJobTitles: _titles,
+                          matchStyle: _style,
+                          maxApplicationsPerDay: _perDay,
+                        ),
+                      )
+                    : _go(_step + 1),
+                child: Text(last ? l10n.aaTurnOn : (_step == 1 && _titles.isEmpty ? l10n.aaSkipRoles : l10n.next)),
+              ),
             ),
           ]),
         ],

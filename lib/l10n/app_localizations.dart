@@ -7231,6 +7231,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What do the daily limit, tailored CV, cover letter note and follow-up do in Auto-Apply?'**
   String get aaAskApplications;
+
+  /// No description provided for @aaRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get aaRecommended;
 }
 
 class _AppLocalizationsDelegate

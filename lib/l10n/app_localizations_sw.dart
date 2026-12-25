@@ -4039,7 +4039,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get aaAskMatchStyle =>
-      'Kuna tofauti gani kati ya Sahihi, watani na Pana kwenye Auto-Apply?';
+      'Kuna tofauti gani kati ya Sahihi, Wastani na Pana kwenye Auto-Apply?';
 
   @override
   String get aaAskPreferences =>
@@ -4048,4 +4048,7 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get aaAskApplications =>
       'Kikomo cha siku, CV iliyoboreshwa, maelekezo ya barua ya maombi na ufuatiliaji vinafanya nini kwenye Auto-Apply?';
+
+  @override
+  String get aaRecommended => 'Inapendekezwa';
 }
