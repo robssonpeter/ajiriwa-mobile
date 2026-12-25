@@ -269,6 +269,8 @@ class _JobsScreenState extends State<JobsScreen> {
                 if (state is JobSaveErrorState) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
+          // With an action a SnackBar stays until tapped (Flutter 3.32+); it stayed for minutes and blocked taps.
+          persist: false,
                       content: Text(state.wasSaving
                           ? context.l10n.errorSavingJob(state.message)
                           : context.l10n.errorUnsavingJob(state.message)),
@@ -292,6 +294,8 @@ class _JobsScreenState extends State<JobsScreen> {
                 else if (state is JobSavedSuccessState) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
+          // With an action a SnackBar stays until tapped (Flutter 3.32+); it stayed for minutes and blocked taps.
+          persist: false,
                       content: Text(context.l10n.jobAddedToSaved(state.jobTitle)),
                       backgroundColor: Colors.green,
                       action: SnackBarAction(
@@ -310,6 +314,8 @@ class _JobsScreenState extends State<JobsScreen> {
                 else if (state is JobUnsavedSuccessState) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
+          // With an action a SnackBar stays until tapped (Flutter 3.32+); it stayed for minutes and blocked taps.
+          persist: false,
                       content: Text(context.l10n.jobRemovedFromSaved(state.jobTitle)),
                       action: SnackBarAction(
                         label: context.l10n.undo,
