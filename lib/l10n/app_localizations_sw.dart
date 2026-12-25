@@ -3870,7 +3870,7 @@ class AppLocalizationsSw extends AppLocalizations {
   }
 
   @override
-  String get aaLockedTitle => 'Ajiriwa ikuombee kazi';
+  String get aaLockedTitle => 'Acha Ajiriwa ikuombee kazi';
 
   @override
   String get aaBenefitMatch =>
@@ -3882,7 +3882,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get aaBenefitTrack =>
-      'Unaona kila ombi hapa, siku kwa siku, pamoja na majibu ya waajiri.';
+      'Kula ombi unaliona hapa, siku kwa siku, pamoja na majibu ya waajiri.';
 
   @override
   String get aaSeePlan => 'Angalia mpango unaoijumuisha';
@@ -3892,7 +3892,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String aaMatchedCount(int count) {
-    return '$count zinazolingana';
+    return '$count zimewianishwa';
   }
 
   @override
