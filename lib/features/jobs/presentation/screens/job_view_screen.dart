@@ -27,6 +27,7 @@ import 'web_view_screen.dart';
 import '../../../../core/utils/app_logger.dart';
 import '../../../../core/widgets/app_loader.dart';
 import '../../../../core/l10n/job_type.dart';
+import '../../../../core/analytics/activity_tracker.dart';
 
 /// Job view screen - displays job details
 class JobViewScreen extends StatelessWidget {
@@ -82,6 +83,7 @@ class JobViewScreen extends StatelessWidget {
                   return;
                 }
                 context.read<JobBloc>().add(ToggleJobSavedEvent(jobId: job.id, isSaved: job.isSaved));
+                ActivityTracker.instance.track(job.isSaved ? 'job_unsaved' : 'job_saved', props: {'job_id': job.id, 'from': 'job'});
                 ScaffoldMessenger.of(context)
                   ..hideCurrentSnackBar()
                   ..showSnackBar(SnackBar(
@@ -1161,12 +1163,15 @@ class _PrepareApplicationCard extends StatelessWidget {
             const SizedBox(height: 8),
             Wrap(spacing: 8, runSpacing: 4, children: [
               FilledButton.tonalIcon(
-                onPressed: () => AssistantScreen.open(
-                  context,
-                  location: AppRouter.jobViewPath.replaceFirst(':slug', job.slug),
-                  jobTitle: job.title,
-                  firstMessage: l10n.writeCoverLetterForThisJob,
-                ),
+                onPressed: () {
+                  ActivityTracker.instance.track('prepare_cover_letter_tapped', props: {'job_id': job.id, 'apply_method': job.applyMethod});
+                  AssistantScreen.open(
+                    context,
+                    location: AppRouter.jobViewPath.replaceFirst(':slug', job.slug),
+                    jobTitle: job.title,
+                    firstMessage: l10n.writeCoverLetterForThisJob,
+                  );
+                },
                 icon: const Icon(Icons.edit_note_rounded, size: 18),
                 label: Text(l10n.writeCoverLetterShort),
               ),

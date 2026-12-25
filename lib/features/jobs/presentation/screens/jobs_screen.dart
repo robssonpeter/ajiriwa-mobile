@@ -19,6 +19,7 @@ import '../../../../core/widgets/app_loader.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../core/di/injection_container.dart';
 import '../../../../core/l10n/job_type.dart';
+import '../../../../core/analytics/activity_tracker.dart';
 
 /// Jobs screen - allows users to browse and search for jobs
 class JobsScreen extends StatefulWidget {
@@ -761,6 +762,14 @@ class _JobsScreenState extends State<JobsScreen> {
 
   /// Apply current filters excluding the specified filter
   void _applyCurrentFilters({String? excludeFilter}) {
+    final query = _searchController.text.trim();
+    ActivityTracker.instance.track('job_search', props: {
+      if (query.isNotEmpty) 'query': query.length > 100 ? query.substring(0, 100) : query,
+      'category': _category != null,
+      'job_type': _jobType != null,
+      'location': (_location ?? '').isNotEmpty,
+      'salary': _minSalary != null || _maxSalary != null,
+    });
     context.read<JobsBloc>().add(ApplyFiltersEvent(
       query: excludeFilter == 'query' ? null : (_searchController.text.isNotEmpty ? _searchController.text : null),
       location: excludeFilter == 'location' ? null : _location,

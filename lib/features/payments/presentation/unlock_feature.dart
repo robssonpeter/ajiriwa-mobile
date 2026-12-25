@@ -9,6 +9,7 @@ import '../data/payments_api.dart';
 import '../data/store_billing.dart';
 import 'payment_sheet.dart';
 import 'upgrade_access.dart';
+import '../../../core/analytics/activity_tracker.dart';
 
 /// What the user chose on the unlock offer.
 enum _Choice { payOnce, seePlans }
@@ -82,6 +83,8 @@ Future<bool> offerFeatureUnlock(
     context: context,
     builder: (ctx) => _UnlockOffer(featureName: featureName, price: price, reason: reason),
   );
+  // Which locked features people meet, and what they do about it (Admin > App Activity).
+  ActivityTracker.instance.track('unlock_offer', props: {'feature': featureKey, 'choice': choice?.name ?? 'dismissed'});
   if (choice == null) return false;
 
   if (choice == _Choice.seePlans) {
@@ -90,7 +93,7 @@ Future<bool> offerFeatureUnlock(
   }
   if (!context.mounted || price == null) return false;
 
-  return showPaymentSheet(
+  final paid = await showPaymentSheet(
     context,
     title: context.l10n.unlockFeature(featureName),
     subtitle: jobId != null ? context.l10n.payOnceForJob : context.l10n.payOnce,
@@ -98,6 +101,8 @@ Future<bool> offerFeatureUnlock(
     start: (method, phone) => payments.buyFeature(featureKey, method, jobId: jobId, phone: phone),
     confirmPaid: () async => (await payments.quote(featureKey, jobId: jobId)).owned,
   );
+  ActivityTracker.instance.track('unlock_paid', props: {'feature': featureKey, 'paid': paid});
+  return paid;
 }
 
 /// "This isn't in your plan", for modes where the app does not sell anything itself. With
