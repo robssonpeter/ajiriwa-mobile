@@ -3981,7 +3981,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get aaSkipRoles => 'Ruka';
 
   @override
-  String get aaShowAround => 'Nionyeshe';
+  String get aaShowAround => 'Nionyeshe mazingira';
 
   @override
   String aaTourStep(int n, int count) {
@@ -4010,7 +4010,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get aaTour2Text =>
-      'Kazi tulizolinganisha lakini bado hatujaziomba, inayolingana zaidi kwanza. Za juu zinatumwa kwenye mzunguko ujao; zilizobaki zinasubiri kikomo cha siku. Gusa moja kuona kazi.';
+      'Kazi tulizooanisha lakini bado hatujaziomba, inayolingana zaidi kwanza. Za juu zinatumwa kwenye mzunguko ujao; zilizobaki zinasubiri kikomo cha siku. Gusa moja kuona kazi.';
 
   @override
   String get aaTour2Ask => 'Auto-Apply inaamuaje kazi za kuomba?';
@@ -4039,7 +4039,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get aaAskMatchStyle =>
-      'Kuna tofauti gani kati ya Precise, Balanced na Broad kwenye Auto-Apply?';
+      'Kuna tofauti gani kati ya Sahihi, watani na Pana kwenye Auto-Apply?';
 
   @override
   String get aaAskPreferences =>
