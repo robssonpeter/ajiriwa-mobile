@@ -3832,4 +3832,35 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get alertNameOptional => 'Jina la arifa (si lazima)';
+
+  @override
+  String get share => 'Shiriki';
+
+  @override
+  String get preparingCoverLetterPdf => 'Inaandaa PDF ya barua yako ya maombi…';
+
+  @override
+  String get coverLetterSavedToPhone =>
+      'Barua ya maombi imehifadhiwa kwenye simu yako';
+
+  @override
+  String get downloadPdf => 'Pakua PDF';
+
+  @override
+  String get prepareApplicationTitle => 'Andaa maombi yako';
+
+  @override
+  String get prepareApplicationBodyUrl =>
+      'Kazi hii inaombwa kwenye tovuti ya mwajiri. Andikiwa barua ya maombi ya kazi hii, tayari kupakua kama PDF na kuipakia.';
+
+  @override
+  String get prepareApplicationBodyInstructions =>
+      'Fuata maelekezo ya tangazo kuomba. Andikiwa barua ya maombi ya kazi hii, tayari kupakua kama PDF na kuiambatisha.';
+
+  @override
+  String get writeCoverLetterShort => 'Niandikie barua';
+
+  @override
+  String get writeCoverLetterForThisJob =>
+      'Niandikie barua ya maombi ya kazi hii';
 }

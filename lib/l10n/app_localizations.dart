@@ -6877,6 +6877,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Alert name (optional)'**
   String get alertNameOptional;
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @preparingCoverLetterPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing your cover letter PDF…'**
+  String get preparingCoverLetterPdf;
+
+  /// No description provided for @coverLetterSavedToPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover letter saved to your phone'**
+  String get coverLetterSavedToPhone;
+
+  /// No description provided for @downloadPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Download PDF'**
+  String get downloadPdf;
+
+  /// No description provided for @prepareApplicationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare your application'**
+  String get prepareApplicationTitle;
+
+  /// No description provided for @prepareApplicationBodyUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'You apply for this job on the employer\'s website. Get a cover letter written for it, ready to download as a PDF and upload.'**
+  String get prepareApplicationBodyUrl;
+
+  /// No description provided for @prepareApplicationBodyInstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow the advert\'s instructions to apply. Get a cover letter written for it, ready to download as a PDF and attach.'**
+  String get prepareApplicationBodyInstructions;
+
+  /// No description provided for @writeCoverLetterShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Write my cover letter'**
+  String get writeCoverLetterShort;
+
+  /// No description provided for @writeCoverLetterForThisJob.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a cover letter for this job'**
+  String get writeCoverLetterForThisJob;
 }
 
 class _AppLocalizationsDelegate

@@ -12,6 +12,8 @@ import '../../../applications/domain/utils/application_status.dart';
 import '../../../jobs/domain/repositories/job_repository.dart';
 import '../../domain/assistant_models.dart';
 import '../../../../core/widgets/app_loader.dart';
+import '../../../resume/presentation/screens/cv_pdf_preview_screen.dart';
+import '../../data/cover_letter_pdf.dart';
 
 /// What a card can ask the chat screen to do.
 class CardActions {
@@ -352,6 +354,16 @@ class _CoverLetterState extends State<_CoverLetter> {
                 label: Text(l10n.assistantCopy),
               ),
             ]),
+            // As a PDF to attach or upload: for jobs applied for elsewhere, copying was all there was.
+            if (widget.card.jobId != null)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: () => openCoverLetterPdf(context, html: widget.card.html, jobId: widget.card.jobId, jobTitle: widget.card.jobTitle),
+                  icon: const Icon(Icons.picture_as_pdf_outlined, size: 18),
+                  label: Text(l10n.downloadPdf),
+                ),
+              ),
             if (widget.onUse != null)
               Align(
                 alignment: Alignment.centerRight,
@@ -500,4 +512,20 @@ class _Upgrade extends StatelessWidget {
       ),
     );
   }
+}
+
+
+/// The letter's PDF in the app's PDF viewer, with Share and Save.
+void openCoverLetterPdf(BuildContext context, {required String html, required int? jobId, String? jobTitle}) {
+  final l10n = context.l10n;
+  Navigator.of(context).push(MaterialPageRoute(
+    builder: (_) => CvPdfPreviewScreen(
+      title: jobTitle == null ? l10n.assistantCoverLetter : l10n.assistantCoverLetterFor(jobTitle),
+      saveFileName: coverLetterFileName(jobTitle),
+      loadingText: l10n.preparingCoverLetterPdf,
+      savedText: l10n.coverLetterSavedToPhone,
+      loader: (_) => loadCoverLetterPdf(html: html, jobId: jobId, jobTitle: jobTitle),
+      canLeaveApp: () async => true,
+    ),
+  ));
 }

@@ -3826,4 +3826,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alertNameOptional => 'Alert name (optional)';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get preparingCoverLetterPdf => 'Preparing your cover letter PDF…';
+
+  @override
+  String get coverLetterSavedToPhone => 'Cover letter saved to your phone';
+
+  @override
+  String get downloadPdf => 'Download PDF';
+
+  @override
+  String get prepareApplicationTitle => 'Prepare your application';
+
+  @override
+  String get prepareApplicationBodyUrl =>
+      'You apply for this job on the employer\'s website. Get a cover letter written for it, ready to download as a PDF and upload.';
+
+  @override
+  String get prepareApplicationBodyInstructions =>
+      'Follow the advert\'s instructions to apply. Get a cover letter written for it, ready to download as a PDF and attach.';
+
+  @override
+  String get writeCoverLetterShort => 'Write my cover letter';
+
+  @override
+  String get writeCoverLetterForThisJob => 'Write a cover letter for this job';
 }

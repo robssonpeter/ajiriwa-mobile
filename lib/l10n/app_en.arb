@@ -1893,5 +1893,14 @@
   "cvTooIncompleteToApply": "Not complete enough to apply with yet",
   "thisWeek": "This week",
   "earlier": "Earlier",
-  "alertNameOptional": "Alert name (optional)"
+  "alertNameOptional": "Alert name (optional)",
+  "share": "Share",
+  "preparingCoverLetterPdf": "Preparing your cover letter PDF…",
+  "coverLetterSavedToPhone": "Cover letter saved to your phone",
+  "downloadPdf": "Download PDF",
+  "prepareApplicationTitle": "Prepare your application",
+  "prepareApplicationBodyUrl": "You apply for this job on the employer's website. Get a cover letter written for it, ready to download as a PDF and upload.",
+  "prepareApplicationBodyInstructions": "Follow the advert's instructions to apply. Get a cover letter written for it, ready to download as a PDF and attach.",
+  "writeCoverLetterShort": "Write my cover letter",
+  "writeCoverLetterForThisJob": "Write a cover letter for this job"
 }
