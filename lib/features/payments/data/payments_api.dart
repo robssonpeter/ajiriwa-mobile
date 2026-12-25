@@ -69,7 +69,9 @@ class PaymentsApi {
   /// The user's Ajiriwa balance in TZS, or null if it could not be read.
   Future<double?> balance() async {
     try {
-      final response = await apiClient.get('/v1/balance');
+      // /api/v1/balance: the client's base URL already ends in /api/v1 ('/v1/balance' went to
+      // /api/v1/v1/balance, a 404, so the balance option never showed).
+      final response = await apiClient.get('/balance');
       return _findNumber(response, const ['balance', 'ajiriwa_balance', 'amount']);
     } catch (_) {
       return null;
