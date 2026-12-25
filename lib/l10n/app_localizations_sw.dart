@@ -3834,7 +3834,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get alertNameOptional => 'Jina la arifa (si lazima)';
 
   @override
-  String get share => 'Shiriki';
+  String get share => 'Shirikisha';
 
   @override
   String get preparingCoverLetterPdf => 'Inaandaa PDF ya barua yako ya maombi…';
@@ -3858,7 +3858,7 @@ class AppLocalizationsSw extends AppLocalizations {
       'Fuata maelekezo ya tangazo kuomba. Andikiwa barua ya maombi ya kazi hii, tayari kupakua kama PDF na kuiambatisha.';
 
   @override
-  String get writeCoverLetterShort => 'Niandikie barua';
+  String get writeCoverLetterShort => 'Niandikie barua ya maombi';
 
   @override
   String get writeCoverLetterForThisJob =>
