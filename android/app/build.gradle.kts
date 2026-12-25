@@ -60,6 +60,8 @@ android {
             // rather than quietly signed with the debug key, which Google Play and Google Sign-In
             // would not accept.
             signingConfig = if (hasReleaseKey) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
+            // Keep rules for plugins R8 would otherwise break (see the file).
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
 }
