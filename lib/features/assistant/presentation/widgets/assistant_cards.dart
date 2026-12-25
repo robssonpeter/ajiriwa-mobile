@@ -209,7 +209,9 @@ class _ApplicationsList extends StatelessWidget {
           for (final (i, a) in card.applications.indexed) ...[
             if (i > 0) const Divider(height: 1),
             ListTile(
-              title: Text(a.jobTitle ?? '—', style: theme.textTheme.titleSmall),
+              // The advert was removed: say so (it showed "—").
+              title: Text((a.jobTitle?.trim().isNotEmpty ?? false) ? a.jobTitle! : context.l10n.jobNoLongerAvailable,
+                  style: theme.textTheme.titleSmall),
               subtitle: Text(
                 [a.company, applicationStateText(l10n, a), a.appliedOn].whereType<String>().join(' · '),
                 style: theme.textTheme.bodySmall,
