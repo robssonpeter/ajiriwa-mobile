@@ -544,6 +544,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
+        // Settles on a card (card 250 + gap 12); it stopped anywhere, leaving a card cut at the edge.
+        physics: const _SnapToCardPhysics(itemExtent: 262),
         itemCount: jobs.length,
         itemBuilder: (context, index) => _buildJobCard(context, jobs[index]),
       ),
@@ -1008,3 +1010,35 @@ class _JobBadge {
   const _JobBadge(this.label, this.color);
 }
 
+
+
+/// Horizontal scrolling that comes to rest with a card aligned to the start.
+class _SnapToCardPhysics extends ScrollPhysics {
+  final double itemExtent;
+
+  const _SnapToCardPhysics({required this.itemExtent, super.parent});
+
+  @override
+  _SnapToCardPhysics applyTo(ScrollPhysics? ancestor) =>
+      _SnapToCardPhysics(itemExtent: itemExtent, parent: buildParent(ancestor));
+
+  @override
+  Simulation? createBallisticSimulation(ScrollMetrics position, double velocity) {
+    if ((velocity <= 0 && position.pixels <= position.minScrollExtent) ||
+        (velocity >= 0 && position.pixels >= position.maxScrollExtent)) {
+      return super.createBallisticSimulation(position, velocity);
+    }
+    var page = position.pixels / itemExtent;
+    if (velocity.abs() > toleranceFor(position).velocity) {
+      page = velocity > 0 ? page.floorToDouble() + 1 : page.ceilToDouble() - 1;
+    } else {
+      page = page.roundToDouble();
+    }
+    final target = (page * itemExtent).clamp(position.minScrollExtent, position.maxScrollExtent);
+    if ((target - position.pixels).abs() < 0.5) return null;
+    return ScrollSpringSimulation(spring, position.pixels, target, velocity, tolerance: toleranceFor(position));
+  }
+
+  @override
+  bool get allowImplicitScrolling => false;
+}
