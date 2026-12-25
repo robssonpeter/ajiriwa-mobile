@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Ajiriwa mark for the launch screen (approved design #15). The app's opening animation
+     (SplashOverlay) starts from this exact picture. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="288dp" android:height="288dp"
+    android:viewportWidth="1152" android:viewportHeight="1152">
+    <path android:fillColor="#FFFAFCFB"
+        android:pathData="M576,239 a337,337 0 1,0 0.01,0 Z"/>
+    <path android:strokeColor="#FFD6D6D6" android:strokeWidth="31"
+        android:pathData="M576,223.5 a352.5,352.5 0 1,0 0.01,0"/>
+    <path android:strokeColor="#FF10B981" android:strokeWidth="31"
+        android:pathData="M825.3,326.7 A352.5,352.5 0 0,1 825.3,825.3"/>
+    <path android:fillColor="#FF10B981"
+        android:pathData="M576,402 a174,174 0 1,0 0.01,0 Z"/>
+</vector>
