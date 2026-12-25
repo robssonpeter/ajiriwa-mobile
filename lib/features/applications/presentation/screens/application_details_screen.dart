@@ -1133,7 +1133,6 @@ List<(String, String, bool)> _historyEntries(BuildContext context, dynamic detai
 
 String _historyDate(AppLocalizations l10n, DateTime at) {
   final date = DateFormat('d MMM y, h:mm a', l10n.localeName).format(at);
-  final ago = localizedAgo(l10n, at);
-  // Past a few days "ago" is itself a date ("17/8/2026"): don't say it twice.
-  return ago.contains('/') ? date : '$date ($ago)';
+  // Past a week "ago" is itself a date: don't say it twice.
+  return DateTime.now().difference(at).inDays >= 7 ? date : '$date (${localizedAgo(l10n, at)})';
 }

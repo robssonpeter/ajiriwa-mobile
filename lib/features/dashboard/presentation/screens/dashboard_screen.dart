@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import '../widgets/first_run_checklist.dart';
 import '../../../../core/widgets/slow_loading_notice.dart';
@@ -928,7 +929,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       if (diff == 1) return context.l10n.yesterday;
       if (diff < 7) return context.l10n.timeAgoDays(diff);
       if (diff < 30) return context.l10n.timeAgoWeeks((diff / 7).floor());
-      return '${date.day}/${date.month}/${date.year}';
+      return DateFormat.yMMMd(context.l10n.localeName).format(date);
     } catch (_) {
       return dateStr;
     }

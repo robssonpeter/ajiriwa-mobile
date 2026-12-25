@@ -227,7 +227,7 @@ void main() {
       expect(localizedAgo(sw, now.subtract(const Duration(minutes: 5)), now: now), 'dakika 5 zilizopita');
       expect(localizedAgo(sw, now.subtract(const Duration(hours: 3)), now: now), 'saa 3 zilizopita');
       expect(localizedAgo(en, now.subtract(const Duration(days: 2)), now: now), '2 days ago');
-      expect(localizedAgo(sw, now.subtract(const Duration(days: 30)), now: now), '21/11/2026');
+      expect(localizedAgo(sw, now.subtract(const Duration(days: 30)), now: now), '21 Nov 2026');
       expect(localizedAgo(sw, null), '');
     });
 
