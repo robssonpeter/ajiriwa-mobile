@@ -53,6 +53,11 @@ class AutoApplyStatusModel extends AutoApplyStatus {
     required super.setupCompleted,
     required super.stats,
     required super.recent,
+    super.queue,
+    super.queueTotal,
+    super.remainingToday,
+    super.nextRunAt,
+    super.days,
   });
 
   factory AutoApplyStatusModel.fromJson(Map<String, dynamic> json) {
@@ -70,8 +75,30 @@ class AutoApplyStatusModel extends AutoApplyStatus {
         appliedTotal: (stats['applied_total'] as num?)?.toInt() ?? 0,
       ),
       recent: recent.map((e) => _job(e as Map<String, dynamic>)).toList(),
+      queue: ((json['queue'] as List<dynamic>?) ?? const [])
+          .whereType<Map<String, dynamic>>()
+          .map((q) => QueuedJob(
+                jobId: (q['job_id'] as num).toInt(),
+                slug: q['slug'] as String? ?? '',
+                title: q['title'] as String? ?? '',
+                company: q['company'] as String?,
+                location: q['location'] as String?,
+                matchPercentage: q['match_percentage'] as num?,
+                deadline: DateTime.tryParse('${q['deadline'] ?? ''}'),
+              ))
+          .toList(),
+      queueTotal: (json['queue_total'] as num?)?.toInt() ?? 0,
+      remainingToday: (json['remaining_today'] as num?)?.toInt() ?? 0,
+      nextRunAt: DateTime.tryParse('${json['next_run_at'] ?? ''}')?.toLocal(),
+      days: ((json['days'] as List<dynamic>?) ?? const [])
+          .whereType<Map<String, dynamic>>()
+          .map((d) => DayCount(DateTime.tryParse('${d['date']}') ?? DateTime.now(), (d['count'] as num?)?.toInt() ?? 0))
+          .toList(),
     );
   }
+
+  /// One applied job (also used for GET /auto-apply/applied?date=).
+  static AutoAppliedJob job(Map<String, dynamic> json) => _job(json);
 
   static AutoAppliedJob _job(Map<String, dynamic> json) {
     return AutoAppliedJob(

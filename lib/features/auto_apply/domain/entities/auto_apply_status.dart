@@ -162,6 +162,41 @@ class AutoAppliedJob extends Equatable {
   List<Object?> get props => [jobId, slug, title, company, location, matchPercentage, appliedAt, applicationId, status];
 }
 
+/// A matched job waiting for an Auto-Apply run.
+class QueuedJob extends Equatable {
+  final int jobId;
+  final String slug;
+  final String title;
+  final String? company;
+  final String? location;
+  final num? matchPercentage;
+  final DateTime? deadline;
+
+  const QueuedJob({
+    required this.jobId,
+    required this.slug,
+    required this.title,
+    this.company,
+    this.location,
+    this.matchPercentage,
+    this.deadline,
+  });
+
+  @override
+  List<Object?> get props => [jobId, slug, title, company, location, matchPercentage, deadline];
+}
+
+/// How many applications Auto-Apply sent on one day.
+class DayCount extends Equatable {
+  final DateTime date;
+  final int count;
+
+  const DayCount(this.date, this.count);
+
+  @override
+  List<Object?> get props => [date, count];
+}
+
 /// Everything the Auto-Apply screen shows.
 class AutoApplyStatus extends Equatable {
   final AutoApplyConfig config;
@@ -177,6 +212,19 @@ class AutoApplyStatus extends Equatable {
   final AutoApplyStats stats;
   final List<AutoAppliedJob> recent;
 
+  /// The matches the next run would apply to, best first (the server uses the scheduler's rules).
+  final List<QueuedJob> queue;
+  final int queueTotal;
+
+  /// How many more the daily limit allows today.
+  final int remainingToday;
+
+  /// When this candidate's next hourly run is (null while off).
+  final DateTime? nextRunAt;
+
+  /// Applications per day, the last 30 days (oldest first).
+  final List<DayCount> days;
+
   const AutoApplyStatus({
     required this.config,
     required this.canAutoApply,
@@ -184,6 +232,11 @@ class AutoApplyStatus extends Equatable {
     required this.setupCompleted,
     required this.stats,
     required this.recent,
+    this.queue = const [],
+    this.queueTotal = 0,
+    this.remainingToday = 0,
+    this.nextRunAt,
+    this.days = const [],
   });
 
   AutoApplyStatus copyWith({AutoApplyConfig? config, bool? setupCompleted}) => AutoApplyStatus(
@@ -193,8 +246,14 @@ class AutoApplyStatus extends Equatable {
         setupCompleted: setupCompleted ?? this.setupCompleted,
         stats: stats,
         recent: recent,
+        queue: queue,
+        queueTotal: queueTotal,
+        remainingToday: remainingToday,
+        nextRunAt: nextRunAt,
+        days: days,
       );
 
   @override
-  List<Object?> get props => [config, canAutoApply, canOptimizeCv, setupCompleted, stats, recent];
+  List<Object?> get props =>
+      [config, canAutoApply, canOptimizeCv, setupCompleted, stats, recent, queue, queueTotal, remainingToday, nextRunAt, days];
 }

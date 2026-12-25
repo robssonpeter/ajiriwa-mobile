@@ -1,3 +1,5 @@
+import '../../data/datasources/auto_apply_data_source.dart';
+import 'package:intl/intl.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../core/l10n/time_ago.dart';
 import '../../../../core/l10n/locale_controller.dart';
@@ -92,27 +94,16 @@ class _AutoApplyView extends StatelessWidget {
                   ),
                 ] else ...[
                   _StatsRow(stats: loaded.status.stats),
-                  const SizedBox(height: 12),
-                  _SettingsCard(status: loaded.status, saving: loaded.saving),
                   const SizedBox(height: 20),
-                  Text(context.l10n.recentlyApplied, style: Theme.of(context).textTheme.titleMedium),
-                  const SizedBox(height: 8),
+                  // What it will do next, then what it has done day by day.
+                  if (loaded.status.config.enabled) ...[
+                    _UpNext(status: loaded.status),
+                    const SizedBox(height: 20),
+                  ],
+                  _Activity(status: loaded.status),
+                  const SizedBox(height: 20),
+                  _SettingsCard(status: loaded.status, saving: loaded.saving),
                 ],
-                if (!loaded.status.canAutoApply && !loaded.status.config.enabled)
-                  const SizedBox.shrink()
-                else if (loaded.status.recent.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 24),
-                    child: Text(
-                      loaded.status.config.enabled
-                          ? context.l10n.aaNothingYet
-                          : context.l10n.aaTurnOnHint,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
-                    ),
-                  )
-                else
-                  ...loaded.status.recent.map((job) => _AppliedJobTile(job: job)),
               ],
             ),
           );
@@ -122,11 +113,21 @@ class _AutoApplyView extends StatelessWidget {
   }
 }
 
-class _StatusCard extends StatelessWidget {
+class _StatusCard extends StatefulWidget {
   final AutoApplyStatus status;
   final bool saving;
 
   const _StatusCard({required this.status, required this.saving});
+
+  @override
+  State<_StatusCard> createState() => _StatusCardState();
+}
+
+class _StatusCardState extends State<_StatusCard> {
+  /// The locked switch flicks on for a moment before the explanation opens (it just refused).
+  bool _flick = false;
+
+  AutoApplyStatus get status => widget.status;
 
   Future<void> _toggle(BuildContext context, bool value) async {
     final bloc = context.read<AutoApplyBloc>();
@@ -146,10 +147,21 @@ class _StatusCard extends StatelessWidget {
     bloc.add(UpdateAutoApplySettingsEvent(AutoApplyPatch(enabled: value)));
   }
 
+  Future<void> _lockedTap() async {
+    setState(() => _flick = true);
+    await Future<void>.delayed(const Duration(milliseconds: 420));
+    if (!mounted) return;
+    setState(() => _flick = false);
+    await Future<void>.delayed(const Duration(milliseconds: 180));
+    if (mounted) await showAutoApplyLockedSheet(context);
+  }
+
   @override
   Widget build(BuildContext context) {
     final config = status.config;
     final locked = !status.canAutoApply && !config.enabled;
+    final l10n = context.l10n;
+    final next = status.nextRunAt;
 
     return Card(
       child: Padding(
@@ -167,26 +179,40 @@ class _StatusCard extends StatelessWidget {
                   child: Text('Auto-Apply', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                 ),
                 Switch(
-                  value: config.enabled,
-                  onChanged: locked || saving ? null : (value) => _toggle(context, value),
+                  value: config.enabled || _flick,
+                  // Locked: it tries, slides back, and explains (it used to just not move).
+                  onChanged: widget.saving ? null : (locked ? (_) => _lockedTap() : (value) => _toggle(context, value)),
                 ),
               ],
             ),
             const SizedBox(height: 4),
             Text(
               locked
-                  ? context.l10n.aaComesWithPlan
+                  ? l10n.aaComesWithPlan
                   : config.enabled
-                      ? context.l10n.aaOnDescription(config.maxApplicationsPerDay)
-                      : context.l10n.aaOffDescription,
+                      ? l10n.aaOnDescription(config.maxApplicationsPerDay)
+                      : l10n.aaOffDescription,
               style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
-            // Not a dead end: where Auto-Apply can be had (the dashboard advertises it).
+            if (config.enabled && next != null) ...[
+              const SizedBox(height: 10),
+              Row(children: [
+                Icon(Icons.schedule_rounded, size: 18, color: Theme.of(context).colorScheme.primary),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    l10n.aaNextRound(DateFormat.Hm(l10n.localeName).format(next), status.remainingToday),
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ]),
+            ],
+            // Not a dead end: the plan that includes Auto-Apply (the dashboard advertises it).
             if (locked) ...[
               const SizedBox(height: 12),
               UpgradeButton(
-                inAppLabel: context.l10n.viewPlans,
-                onInApp: () => context.push(AppRouter.subscriptionPath),
+                inAppLabel: l10n.viewPlans,
+                onInApp: () => openAutoApplyPlans(context),
               ),
             ],
           ],
@@ -194,6 +220,88 @@ class _StatusCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The plans screen showing only the plans that include Auto-Apply.
+const autoApplyPlansPath = '${AppRouter.subscriptionPath}?feature=job_autoapply';
+
+/// Opens the plans with Auto-Apply and reloads the screen on the way back (a plan bought there
+/// unlocks it; before, it stayed locked until pulled to refresh).
+Future<void> openAutoApplyPlans(BuildContext context) async {
+  final bloc = context.read<AutoApplyBloc>();
+  await context.push(autoApplyPlansPath);
+  if (!bloc.isClosed) bloc.add(LoadAutoApplyEvent());
+}
+
+/// What Auto-Apply does and where to get it, when someone tries to switch it on without it.
+Future<void> showAutoApplyLockedSheet(BuildContext context) {
+  return showModalBottomSheet<void>(
+    context: context,
+    useRootNavigator: true,
+    showDragHandle: true,
+    isScrollControlled: true,
+    builder: (sheetContext) {
+      final l10n = sheetContext.l10n;
+      final scheme = Theme.of(sheetContext).colorScheme;
+      Widget benefit(IconData icon, String text) => Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(color: scheme.primary.withValues(alpha: 0.12), shape: BoxShape.circle),
+                child: Icon(icon, size: 20, color: scheme.primary),
+              ),
+              const SizedBox(width: 12),
+              Expanded(child: Padding(padding: const EdgeInsets.only(top: 6), child: Text(text))),
+            ]),
+          );
+      return SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(
+                child: Container(
+                  width: 72,
+                  height: 72,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(colors: [scheme.primary, const Color(0xFF047857)]),
+                    boxShadow: [BoxShadow(color: scheme.primary.withValues(alpha: 0.35), blurRadius: 24)],
+                  ),
+                  child: const Icon(Icons.auto_awesome, color: Colors.white, size: 34),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Center(
+                child: Text(l10n.aaLockedTitle,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(sheetContext).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+              ),
+              const SizedBox(height: 20),
+              benefit(Icons.travel_explore_rounded, l10n.aaBenefitMatch),
+              benefit(Icons.send_rounded, l10n.aaBenefitApply),
+              benefit(Icons.insights_rounded, l10n.aaBenefitTrack),
+              const SizedBox(height: 4),
+              SizedBox(
+                width: double.infinity,
+                child: UpgradeButton(
+                  inAppLabel: l10n.aaSeePlan,
+                  onInApp: () {
+                    Navigator.pop(sheetContext);
+                    openAutoApplyPlans(context);
+                  },
+                ),
+              ),
+              Center(child: TextButton(onPressed: () => Navigator.pop(sheetContext), child: Text(l10n.notNow))),
+            ],
+          ),
+        ),
+      );
+    },
+  );
 }
 
 class _StatsRow extends StatelessWidget {
@@ -813,6 +921,207 @@ class _ErrorView extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+
+/// The matched jobs waiting for a run: the first ones go out in the next round (as many as the
+/// daily limit still allows), the rest wait for the limit.
+class _UpNext extends StatelessWidget {
+  final AutoApplyStatus status;
+
+  const _UpNext({required this.status});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final time = status.nextRunAt == null ? '' : DateFormat.Hm(l10n.localeName).format(status.nextRunAt!);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(children: [
+          Expanded(child: Text(l10n.aaUpNext, style: Theme.of(context).textTheme.titleMedium)),
+          if (status.queueTotal > 0)
+            Text(l10n.aaMatchedCount(status.queueTotal), style: TextStyle(color: scheme.onSurfaceVariant)),
+        ]),
+        const SizedBox(height: 8),
+        if (status.queue.isEmpty)
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(children: [
+                Icon(Icons.hourglass_empty_rounded, color: scheme.onSurfaceVariant),
+                const SizedBox(width: 12),
+                Expanded(child: Text(l10n.aaUpNextEmpty, style: TextStyle(color: scheme.onSurfaceVariant))),
+              ]),
+            ),
+          )
+        else
+          ...status.queue.asMap().entries.map((e) {
+            final job = e.value;
+            final nextRound = e.key < status.remainingToday;
+            return Card(
+              margin: const EdgeInsets.only(bottom: 8),
+              child: ListTile(
+                onTap: job.slug.isEmpty
+                    ? null
+                    : () => context.push(AppRouter.jobViewPath.replaceFirst(':slug', Uri.encodeComponent(job.slug))),
+                leading: _MatchRing(percent: (job.matchPercentage ?? 0).toInt()),
+                title: Text(job.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+                subtitle: Text(
+                  [
+                    if ((job.company ?? '').isNotEmpty) job.company!,
+                    nextRound ? l10n.aaInNextRound(time) : l10n.aaAfterLimit,
+                  ].join(' · '),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                trailing: Icon(nextRound ? Icons.schedule_send_rounded : Icons.more_time_rounded,
+                    color: nextRound ? scheme.primary : scheme.onSurfaceVariant),
+              ),
+            );
+          }),
+      ],
+    );
+  }
+}
+
+/// A small ring showing the match percentage.
+class _MatchRing extends StatelessWidget {
+  final int percent;
+
+  const _MatchRing({required this.percent});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return SizedBox(
+      width: 44,
+      height: 44,
+      child: Stack(alignment: Alignment.center, children: [
+        CircularProgressIndicator(
+          value: percent / 100,
+          strokeWidth: 4,
+          backgroundColor: scheme.outlineVariant,
+          color: scheme.primary,
+        ),
+        Text('$percent%', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+      ]),
+    );
+  }
+}
+
+/// The last 14 days as a strip (how many went out each day); pick a day to see what was sent.
+class _Activity extends StatefulWidget {
+  final AutoApplyStatus status;
+
+  const _Activity({required this.status});
+
+  @override
+  State<_Activity> createState() => _ActivityState();
+}
+
+class _ActivityState extends State<_Activity> {
+  late DateTime _day = DateUtils.dateOnly(DateTime.now());
+  Future<List<AutoAppliedJob>>? _items;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void didUpdateWidget(_Activity old) {
+    super.didUpdateWidget(old);
+    if (old.status != widget.status) _load(); // refreshed
+  }
+
+  void _load() => _items = sl<AutoApplyDataSource>().appliedOn(_day);
+
+  void _pick(DateTime day) => setState(() {
+        _day = day;
+        _load();
+      });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final today = DateUtils.dateOnly(DateTime.now());
+    final counts = {for (final d in widget.status.days) DateUtils.dateOnly(d.date): d.count};
+    final days = List.generate(14, (i) => today.subtract(Duration(days: 13 - i)));
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l10n.aaActivity, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 76,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            reverse: true, // today on the right, swipe back for earlier days
+            itemCount: days.length,
+            separatorBuilder: (_, __) => const SizedBox(width: 8),
+            itemBuilder: (context, i) {
+              final day = days[days.length - 1 - i];
+              final n = counts[day] ?? 0;
+              final selected = day == _day;
+              return InkWell(
+                borderRadius: BorderRadius.circular(14),
+                onTap: () => _pick(day),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  width: 56,
+                  decoration: BoxDecoration(
+                    color: selected ? scheme.primary : scheme.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    Text(
+                      day == today ? l10n.today : DateFormat.E(l10n.localeName).format(day),
+                      style: TextStyle(fontSize: 12, color: selected ? Colors.white : scheme.onSurfaceVariant),
+                    ),
+                    Text('${day.day}',
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: selected ? Colors.white : null)),
+                    Text(n == 0 ? '–' : '$n',
+                        style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: selected ? Colors.white : (n > 0 ? scheme.primary : scheme.onSurfaceVariant))),
+                  ]),
+                ),
+              );
+            },
+          ),
+        ),
+        const SizedBox(height: 10),
+        FutureBuilder<List<AutoAppliedJob>>(
+          future: _items,
+          builder: (context, snap) {
+            if (snap.connectionState != ConnectionState.done) {
+              return const Padding(padding: EdgeInsets.all(20), child: Center(child: AppLoader()));
+            }
+            final items = snap.data ?? const <AutoAppliedJob>[];
+            if (items.isEmpty) {
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: Center(
+                  child: Text(
+                    widget.status.config.enabled ? l10n.aaNoneThatDay : l10n.aaTurnOnHint,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: scheme.onSurfaceVariant),
+                  ),
+                ),
+              );
+            }
+            return ContentReveal(child: Column(children: [for (final job in items) _AppliedJobTile(job: job)]));
+          },
+        ),
+      ],
     );
   }
 }

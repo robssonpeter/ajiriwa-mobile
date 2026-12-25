@@ -69,7 +69,9 @@ class PaymentsApi {
   /// The user's Ajiriwa balance in TZS, or null if it could not be read.
   Future<double?> balance() async {
     try {
-      final response = await apiClient.get('/v1/balance');
+      // /api/v1/balance: the client's base URL already ends in /api/v1 ('/v1/balance' went to
+      // /api/v1/v1/balance, a 404, so the balance option never showed).
+      final response = await apiClient.get('/balance');
       return _findNumber(response, const ['balance', 'ajiriwa_balance', 'amount']);
     } catch (_) {
       return null;
@@ -109,7 +111,13 @@ class PaymentsApi {
     String billingCycle = 'monthly',
   }) async {
     if (method == PayMethod.balance) {
-      throw ServerException('Plans cannot be paid from the Ajiriwa balance in the app yet.');
+      // The website's charge: the price comes from the plan, the balance is checked and deducted in
+      // one go, and the plan is on when it answers (402 with a message when the balance is short).
+      final response = await apiClient.post('/subscription/charge', data: {
+        'plan_id': planId,
+        'billing_cycle': billingCycle,
+      });
+      return _parse(response, method);
     }
     final isMpesa = method == PayMethod.mpesa;
     final response = await apiClient.post(
@@ -154,7 +162,8 @@ class PaymentsApi {
     return PaymentStart(
       // Balance payments and already-owned unlocks settle at once; an M-Pesa call that returns
       // success has already been confirmed by the customer on their phone.
-      completed: json['already_owned'] == true || (method == PayMethod.mpesa && json['success'] == true),
+      completed: json['already_owned'] == true ||
+          ((method == PayMethod.mpesa || method == PayMethod.balance) && json['success'] == true),
       redirectUrl: (url != null && url.isNotEmpty) ? url : null,
       trackingId: (tracking != null && tracking.isNotEmpty) ? tracking : null,
       conversationId: json['conversation_id']?.toString(),

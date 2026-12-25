@@ -1902,5 +1902,21 @@
   "prepareApplicationBodyUrl": "You apply for this job on the employer's website. Get a cover letter written for it, ready to download as a PDF and upload.",
   "prepareApplicationBodyInstructions": "Follow the advert's instructions to apply. Get a cover letter written for it, ready to download as a PDF and attach.",
   "writeCoverLetterShort": "Write my cover letter",
-  "writeCoverLetterForThisJob": "Write a cover letter for this job"
+  "writeCoverLetterForThisJob": "Write a cover letter for this job",
+  "aaNextRound": "Next round at {time} · {count} left today",
+  "@aaNextRound": {"placeholders": {"time": {"type": "String"}, "count": {"type": "int"}}},
+  "aaLockedTitle": "Let Ajiriwa apply for you",
+  "aaBenefitMatch": "Every day we find jobs that match your CV and preferences.",
+  "aaBenefitApply": "We apply for you with your CV, and a tailored CV when your plan has it.",
+  "aaBenefitTrack": "You see every application here, day by day, with the employers’ replies.",
+  "aaSeePlan": "See the plan that includes it",
+  "aaUpNext": "Up next",
+  "aaMatchedCount": "{count} matched",
+  "@aaMatchedCount": {"placeholders": {"count": {"type": "int"}}},
+  "aaUpNextEmpty": "No new matches waiting. We look for new jobs every 30 minutes.",
+  "aaInNextRound": "In the next round, {time}",
+  "@aaInNextRound": {"placeholders": {"time": {"type": "String"}}},
+  "aaAfterLimit": "After today’s limit",
+  "aaActivity": "Activity",
+  "aaNoneThatDay": "Nothing was sent that day."
 }

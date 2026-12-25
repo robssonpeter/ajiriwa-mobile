@@ -182,7 +182,7 @@ void main() {
     test('finds the balance wherever the server nests it', () async {
       final api = PaymentsApi(
         apiClient: _client({
-          'GET /v1/balance': (status: 200, body: {'success': true, 'data': {'user_id': 1, 'balance': '1250.00'}}),
+          'GET /balance': (status: 200, body: {'success': true, 'data': {'user_id': 1, 'balance': '1250.00'}}),
         }).client,
       );
 
@@ -226,7 +226,7 @@ void main() {
       SharedPreferences.setMockInitialValues({});
       api = PaymentsApi(
         apiClient: _client({
-          'GET /v1/balance': (status: 200, body: {'balance': 1000}),
+          'GET /balance': (status: 200, body: {'balance': 1000}),
         }).client,
       );
       if (sl.isRegistered<PaymentsApi>()) sl.unregister<PaymentsApi>();

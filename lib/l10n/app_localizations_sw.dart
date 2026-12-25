@@ -3863,4 +3863,53 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get writeCoverLetterForThisJob =>
       'Niandikie barua ya maombi ya kazi hii';
+
+  @override
+  String aaNextRound(String time, int count) {
+    return 'Mzunguko ujao saa $time · zimebaki $count leo';
+  }
+
+  @override
+  String get aaLockedTitle => 'Acha Ajiriwa ikuombee kazi';
+
+  @override
+  String get aaBenefitMatch =>
+      'Kila siku tunatafuta kazi zinazolingana na CV yako na unachopendelea.';
+
+  @override
+  String get aaBenefitApply =>
+      'Tunakuombea kwa CV yako, na CV iliyoboreshwa kama mpango wako unayo.';
+
+  @override
+  String get aaBenefitTrack =>
+      'Kula ombi unaliona hapa, siku kwa siku, pamoja na majibu ya waajiri.';
+
+  @override
+  String get aaSeePlan => 'Angalia mpango unaoijumuisha';
+
+  @override
+  String get aaUpNext => 'Zinazofuata';
+
+  @override
+  String aaMatchedCount(int count) {
+    return '$count zimewianishwa';
+  }
+
+  @override
+  String get aaUpNextEmpty =>
+      'Hakuna kazi mpya zinazosubiri. Tunatafuta kazi mpya kila dakika 30.';
+
+  @override
+  String aaInNextRound(String time) {
+    return 'Kwenye mzunguko ujao, saa $time';
+  }
+
+  @override
+  String get aaAfterLimit => 'Baada ya kikomo cha leo';
+
+  @override
+  String get aaActivity => 'Shughuli';
+
+  @override
+  String get aaNoneThatDay => 'Hakuna ombi lililotumwa siku hiyo.';
 }

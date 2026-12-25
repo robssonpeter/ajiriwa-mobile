@@ -178,7 +178,8 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
       title: context.l10n.subscribeTo(plan.name),
       subtitle: context.l10n.billedMonthly,
       amount: plan.effectivePrice,
-      allowBalance: false,
+      // Plans can be paid from the Ajiriwa balance too (this sheet is the direct build's; the Play
+      // build sells plans through Google Play instead).
       start: (method, phone) => api.payPlan(plan.id, method, phone: phone),
     );
     if (!paid || !mounted) return;
@@ -203,7 +204,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
           sliver: SliverList(
             delegate: SliverChildBuilderDelegate(
-              (context, index) => _buildPlanCard(context, candidatePlans[index], index),
+              (context, index) => _buildPlanCard(context, candidatePlans[index], index, candidatePlans.length),
               childCount: candidatePlans.length,
             ),
           ),
@@ -252,8 +253,10 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     );
   }
 
-  Widget _buildPlanCard(BuildContext context, SubscriptionPlan plan, int index) {
-    final isPopular = index == 1;
+  Widget _buildPlanCard(BuildContext context, SubscriptionPlan plan, int index, int count) {
+    // "Most popular" marks the middle of a real tier list; a list filtered to one feature (Auto-Apply)
+    // put it on whatever came second, a person's own custom plan.
+    final isPopular = count >= 3 && index == 1;
     final price = plan.effectivePrice;
     final hasOffer = plan.offerPrice != null && plan.offerPrice! < plan.price;
 
