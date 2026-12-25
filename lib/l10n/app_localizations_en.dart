@@ -3775,4 +3775,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get assistantWriteCoverLetterNow =>
       'Write my cover letter for this job';
+
+  @override
+  String sectionClosedDraftsCount(int count) {
+    return 'Closed drafts ($count)';
+  }
+
+  @override
+  String get filterByCategory => 'Filter by category';
+
+  @override
+  String get noJobsMatchHint => 'Try other words, or clear the filters.';
+
+  @override
+  String get aaComesWithPlan =>
+      'Auto-Apply comes with a plan that includes it. Once it is on, it applies to matching jobs for you every day.';
 }

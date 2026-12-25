@@ -1,3 +1,4 @@
+import 'dart:async';
 import '../../../../core/widgets/sign_in_required.dart';
 import '../../../../core/l10n/time_ago.dart';
 import '../../../../core/l10n/closing_text.dart';
@@ -15,6 +16,8 @@ import '../../../../core/widgets/empty_state.dart';
 import '../../domain/entities/job_listing.dart';
 import '../bloc/bloc.dart';
 import '../../../../core/widgets/app_loader.dart';
+import '../../../../core/network/api_client.dart';
+import '../../../../core/di/injection_container.dart';
 
 /// Jobs screen - allows users to browse and search for jobs
 class JobsScreen extends StatefulWidget {
@@ -27,6 +30,7 @@ class JobsScreen extends StatefulWidget {
 
 class _JobsScreenState extends State<JobsScreen> {
   final TextEditingController _searchController = TextEditingController();
+  Timer? _searchDebounce;
   final ScrollController _scrollController = ScrollController();
   bool _showFilters = false;
 
@@ -51,6 +55,7 @@ class _JobsScreenState extends State<JobsScreen> {
 
   @override
   void dispose() {
+    _searchDebounce?.cancel();
     _searchController.dispose();
     _scrollController.dispose();
     super.dispose();
@@ -109,13 +114,26 @@ class _JobsScreenState extends State<JobsScreen> {
                       ? const SizedBox.shrink()
                       : IconButton(
                           icon: const Icon(Icons.clear),
-                          onPressed: () => _searchController.clear(),
+                          onPressed: () {
+                            _searchDebounce?.cancel();
+                            _searchController.clear();
+                            _applyCurrentFilters(); // back to the full list (it kept the old results)
+                          },
                         ),
                 ),
               ),
-              onSubmitted: (value) {
-                // Search for jobs with the entered query
-                context.read<JobsBloc>().add(LoadJobsEvent(query: value));
+              textInputAction: TextInputAction.search,
+              // Searches as you type (after a short pause) and keeps the filters; it only searched
+              // on Enter, and Enter dropped the filters.
+              onChanged: (_) {
+                _searchDebounce?.cancel();
+                _searchDebounce = Timer(const Duration(milliseconds: 500), () {
+                  if (mounted) _applyCurrentFilters();
+                });
+              },
+              onSubmitted: (_) {
+                _searchDebounce?.cancel();
+                _applyCurrentFilters();
               },
             ),
           ),
@@ -269,6 +287,8 @@ class _JobsScreenState extends State<JobsScreen> {
                 if (state is JobSaveErrorState) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
+          // With an action a SnackBar stays until tapped (Flutter 3.32+); it stayed for minutes and blocked taps.
+          persist: false,
                       content: Text(state.wasSaving
                           ? context.l10n.errorSavingJob(state.message)
                           : context.l10n.errorUnsavingJob(state.message)),
@@ -292,6 +312,8 @@ class _JobsScreenState extends State<JobsScreen> {
                 else if (state is JobSavedSuccessState) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
+          // With an action a SnackBar stays until tapped (Flutter 3.32+); it stayed for minutes and blocked taps.
+          persist: false,
                       content: Text(context.l10n.jobAddedToSaved(state.jobTitle)),
                       backgroundColor: Colors.green,
                       action: SnackBarAction(
@@ -310,6 +332,8 @@ class _JobsScreenState extends State<JobsScreen> {
                 else if (state is JobUnsavedSuccessState) {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
+          // With an action a SnackBar stays until tapped (Flutter 3.32+); it stayed for minutes and blocked taps.
+          persist: false,
                       content: Text(context.l10n.jobRemovedFromSaved(state.jobTitle)),
                       action: SnackBarAction(
                         label: context.l10n.undo,
@@ -383,11 +407,19 @@ class _JobsScreenState extends State<JobsScreen> {
   }
 
   Widget _buildJobsList(JobsLoaded state, {bool isLoadingMore = false}) {
-    final allJobs = [...state.sponsoredJobs, ...state.jobs];
+    // Sponsored jobs only on the plain list: pinned above a search or filter result they ignored
+    // what the person asked for (the server leaves them out too).
+    final narrowed = state.filters.values.any((v) => v != null && '$v'.isNotEmpty);
+    final sponsoredJobs = narrowed ? const <JobListing>[] : state.sponsoredJobs;
+    final allJobs = [...sponsoredJobs, ...state.jobs];
 
     if (allJobs.isEmpty) {
-      return Center(
-        child: Text(context.l10n.noJobsFound),
+      return EmptyState(
+        icon: Icons.search_off_rounded,
+        title: context.l10n.noJobsFound,
+        message: narrowed ? context.l10n.noJobsMatchHint : null,
+        actionLabel: narrowed ? context.l10n.clearAll : null,
+        onAction: narrowed ? _clearAllFilters : null,
       );
     }
 
@@ -409,7 +441,7 @@ class _JobsScreenState extends State<JobsScreen> {
         final job = allJobs[index];
 
         // Check if this is a sponsored job
-        final isSponsored = index < state.sponsoredJobs.length;
+        final isSponsored = index < sponsoredJobs.length;
 
         // Build the job card
         return _buildJobCard(job, isSponsored);
@@ -639,7 +671,8 @@ class _JobsScreenState extends State<JobsScreen> {
     if (filters.containsKey('category') && filters['category'] != null) {
       chips.add(
         Chip(
-          label: Text(context.l10n.filterCategory('${filters['category']}')),
+          label: Text(context.l10n.filterCategory(
+              _categories?[int.tryParse('${filters['category']}')] ?? '${filters['category']}')),
           deleteIcon: const Icon(Icons.close, size: 16),
           onDeleted: () {
             setState(() {
@@ -703,23 +736,26 @@ class _JobsScreenState extends State<JobsScreen> {
         ActionChip(
           label: Text(context.l10n.clearAll),
           avatar: const Icon(Icons.clear_all, size: 16),
-          onPressed: () {
-            setState(() {
-              _searchController.clear();
-              _location = null;
-              _jobType = null;
-              _category = null;
-              _industry = null;
-              _minSalary = null;
-              _maxSalary = null;
-            });
-            context.read<JobsBloc>().add(ClearFiltersEvent());
-          },
+          onPressed: _clearAllFilters,
         ),
       );
     }
 
     return chips;
+  }
+
+  void _clearAllFilters() {
+    _searchDebounce?.cancel();
+    setState(() {
+      _searchController.clear();
+      _location = null;
+      _jobType = null;
+      _category = null;
+      _industry = null;
+      _minSalary = null;
+      _maxSalary = null;
+    });
+    context.read<JobsBloc>().add(ClearFiltersEvent());
   }
 
   /// Apply current filters excluding the specified filter
@@ -807,19 +843,69 @@ class _JobsScreenState extends State<JobsScreen> {
     );
   }
 
+  /// Category names by id, from the server (loaded when the picker first opens).
+  Map<int, String>? _categories;
+
+  Future<Map<int, String>> _loadCategories() async {
+    if (_categories != null) return _categories!;
+    final data = await sl<ApiClient>().get('/job-categories');
+    final list = data is List ? data : (data is Map && data['data'] is List ? data['data'] as List : const []);
+    final map = <int, String>{
+      for (final c in list)
+        if (c is Map && c['id'] is num && c['name'] is String) (c['id'] as num).toInt(): c['name'] as String,
+    };
+    if (map.isNotEmpty) _categories = map;
+    return map;
+  }
+
+  /// Pick a category: applied at once (it was a placeholder dialog, "not yet implemented").
   void _showCategoryFilterDialog() {
-    // TODO: Implement category filter dialog
-    showDialog(
+    showModalBottomSheet<void>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Filter by Category'),
-        content: const Text('Category filters not yet implemented'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: Text(context.l10n.close),
+      useRootNavigator: true,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (sheetContext) => SafeArea(
+        child: SizedBox(
+          height: MediaQuery.of(sheetContext).size.height * 0.7,
+          child: FutureBuilder<Map<int, String>>(
+            future: _loadCategories(),
+            builder: (context, snap) {
+              if (snap.connectionState != ConnectionState.done) return const Center(child: AppLoader());
+              final categories = snap.data ?? const <int, String>{};
+              if (categories.isEmpty) {
+                return Center(child: Text(context.l10n.somethingWentWrong));
+              }
+              final entries = categories.entries.toList()..sort((a, b) => a.value.compareTo(b.value));
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                    child: Text(context.l10n.filterByCategory, style: Theme.of(context).textTheme.titleMedium),
+                  ),
+                  Expanded(
+                    child: ListView(
+                      children: [
+                        for (final e in entries)
+                          RadioListTile<int>(
+                            title: Text(e.value),
+                            value: e.key,
+                            groupValue: _category,
+                            onChanged: (value) {
+                              Navigator.pop(sheetContext);
+                              setState(() => _category = value);
+                              _applyCurrentFilters();
+                            },
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
-        ],
+        ),
       ),
     );
   }

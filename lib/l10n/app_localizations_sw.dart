@@ -3780,4 +3780,19 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get assistantWriteCoverLetterNow =>
       'Niandikie barua ya maombi ya kazi hii';
+
+  @override
+  String sectionClosedDraftsCount(int count) {
+    return 'Rasimu za kazi zilizofungwa ($count)';
+  }
+
+  @override
+  String get filterByCategory => 'Chuja kwa kundi la kazi';
+
+  @override
+  String get noJobsMatchHint => 'Jaribu maneno mengine, au ondoa vichujio.';
+
+  @override
+  String get aaComesWithPlan =>
+      'Kuomba kiotomatiki kunakuja na mpango unaokijumuisha. Kikiwashwa, kinakuombea kazi zinazokufaa kila siku.';
 }

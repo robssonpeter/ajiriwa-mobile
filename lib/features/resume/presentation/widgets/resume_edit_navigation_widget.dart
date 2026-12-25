@@ -132,7 +132,8 @@ class ResumeEditNavigationWidget extends StatelessWidget {
                       Navigator.pop(ctx);
                       if (section.routeName == currentScreen) return;
                       if (beforeNavigate != null && !await beforeNavigate!()) return;
-                      if (context.mounted) context.goNamed(section.routeName);
+                      // Replace the step (not go): the page the builder was opened from stays underneath for Back.
+                      if (context.mounted) context.pushReplacementNamed(section.routeName);
                     },
                   );
                 },
@@ -310,7 +311,7 @@ class ResumeNavButtons extends StatelessWidget {
           if (prevRoute != null)
             Expanded(
               child: OutlinedButton.icon(
-                onPressed: () => context.goNamed(prevRoute!),
+                onPressed: () => context.pushReplacementNamed(prevRoute!),
                 icon: const Icon(Icons.arrow_back, size: 16),
                 label: Text(context.l10n.previous),
                 style: OutlinedButton.styleFrom(
@@ -325,7 +326,7 @@ class ResumeNavButtons extends StatelessWidget {
           if (nextRoute != null)
             Expanded(
               child: ElevatedButton.icon(
-                onPressed: isSaving ? null : () => context.goNamed(nextRoute!),
+                onPressed: isSaving ? null : () => context.pushReplacementNamed(nextRoute!),
                 icon: const Icon(Icons.arrow_forward, size: 16),
                 label: Text(context.l10n.next),
                 style: ElevatedButton.styleFrom(

@@ -245,7 +245,7 @@ class _ResumeEditLanguageScreenState extends State<ResumeEditLanguageScreen> {
         title: Text(context.l10n.profileBuilder),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.goNamed(AppRouter.resumeEditSkills),
+          onPressed: () => context.canPop() ? context.pop() : context.goNamed(AppRouter.resumeEditSkills),
         ),
         actions: [ResumeEditNavigationWidget(currentScreen: AppRouter.resumeEditLanguage)],
       ),

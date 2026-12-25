@@ -423,7 +423,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
       _menuTile(
         icon: Icons.help_outline,
         title: context.l10n.helpCenter,
-        onTap: () => _launchUrl('https://ajiriwa.net/help'),
+        // /help does not exist on the website (it opened a 404); the FAQ page does.
+        onTap: () => _launchUrl('https://www.ajiriwa.net/faqs'),
       ),
       _menuTile(
         icon: Icons.mail_outline,
@@ -441,7 +442,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Future<void> _launchUrl(String url) async {
     final uri = Uri.parse(url);
     if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
+      // Web pages open in an in-app tab, so Back returns to the app; mail opens the mail app.
+      await launchUrl(uri, mode: uri.scheme.startsWith('http') ? LaunchMode.inAppBrowserView : LaunchMode.externalApplication);
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(context.l10n.couldNotOpenUrl(url))),

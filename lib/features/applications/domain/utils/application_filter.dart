@@ -29,8 +29,11 @@ class ApplicationFilter {
     required bool loadingMore,
     int screenful = 8,
   }) {
-    if (filter == all) return false; // the All tab fills from the first page, and scrolling loads more
     if (!hasMore || loadingMore) return false;
+    // The All tab groups everything (unfinished, submitted, closed drafts): with only some pages
+    // loaded, submitted applications from later pages were slotted in mid-list, out of sight, and
+    // the tab looked as if it had one. It loads them all (a few small pages).
+    if (filter == all) return true;
     return visibleInTab < screenful;
   }
 }

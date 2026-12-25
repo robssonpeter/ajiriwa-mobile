@@ -59,7 +59,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
 
   Future<void> _goBack() async {
     if (!await _confirmLeave() || !mounted) return;
-    context.goNamed(AppRouter.resumeEditPersonal);
+    context.canPop() ? context.pop() : context.goNamed(AppRouter.resumeEditPersonal);
   }
 
   Future<void> _fetchSuggestions() async {
@@ -354,7 +354,7 @@ class _ResumeEditCareerScreenState extends State<ResumeEditCareerScreen> {
                 ),
               );
               _currentText = _objectiveController.text;
-              context.goNamed(AppRouter.resumeEditExperience);
+              context.pushReplacementNamed(AppRouter.resumeEditExperience);
             } else if (state is ResumeError) {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(

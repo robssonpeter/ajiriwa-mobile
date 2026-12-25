@@ -6781,6 +6781,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Write my cover letter for this job'**
   String get assistantWriteCoverLetterNow;
+
+  /// No description provided for @sectionClosedDraftsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed drafts ({count})'**
+  String sectionClosedDraftsCount(int count);
+
+  /// No description provided for @filterByCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by category'**
+  String get filterByCategory;
+
+  /// No description provided for @noJobsMatchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try other words, or clear the filters.'**
+  String get noJobsMatchHint;
+
+  /// No description provided for @aaComesWithPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-Apply comes with a plan that includes it. Once it is on, it applies to matching jobs for you every day.'**
+  String get aaComesWithPlan;
 }
 
 class _AppLocalizationsDelegate

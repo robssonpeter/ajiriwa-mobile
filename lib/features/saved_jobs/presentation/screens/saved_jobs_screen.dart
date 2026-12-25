@@ -99,6 +99,8 @@ class SavedJobsScreen extends StatelessWidget {
                   context.read<SavedJobsBloc>().add(RemoveFromSavedJobsEvent(jobId: job.id));
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
+          // With an action a SnackBar stays until tapped (Flutter 3.32+); it stayed for minutes and blocked taps.
+          persist: false,
                       content: Text(context.l10n.jobRemovedFromSaved(job.title)),
                       action: SnackBarAction(
                         label: context.l10n.undo,
@@ -179,6 +181,8 @@ class SavedJobsScreen extends StatelessWidget {
                                   context.read<SavedJobsBloc>().add(RemoveFromSavedJobsEvent(jobId: job.id));
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
+          // With an action a SnackBar stays until tapped (Flutter 3.32+); it stayed for minutes and blocked taps.
+          persist: false,
                                       content: Text(context.l10n.jobRemovedFromSaved(job.title)),
                                       action: SnackBarAction(
                                         label: context.l10n.undo,

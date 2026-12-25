@@ -350,7 +350,7 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
         title: Text(context.l10n.profileBuilder),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.goNamed(AppRouter.resumeEditLanguage),
+          onPressed: () => context.canPop() ? context.pop() : context.goNamed(AppRouter.resumeEditLanguage),
         ),
         actions: [ResumeEditNavigationWidget(currentScreen: AppRouter.resumeEditAwards)],
       ),

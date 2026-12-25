@@ -419,7 +419,7 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
         title: Text(context.l10n.profileBuilder),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.goNamed(AppRouter.resumeEditCareer),
+          onPressed: () => context.canPop() ? context.pop() : context.goNamed(AppRouter.resumeEditCareer),
         ),
         actions: [
           ResumeEditNavigationWidget(currentScreen: AppRouter.resumeEditExperience),

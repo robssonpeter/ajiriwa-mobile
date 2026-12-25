@@ -19,6 +19,14 @@ import '../../domain/utils/application_filter.dart';
 import '../../../../core/widgets/app_loader.dart';
 
 /// Applications screen - shows the user's job applications and their statuses
+/// Whether the All tab shows its drafts for closed jobs (folded by default; kept for the session).
+final ValueNotifier<bool> _closedDraftsOpen = ValueNotifier<bool>(false);
+
+class _ClosedDraftsToggle {
+  final int count;
+  const _ClosedDraftsToggle(this.count);
+}
+
 class ApplicationsScreen extends StatelessWidget {
   /// Constructor
   const ApplicationsScreen({Key? key}) : super(key: key);
@@ -53,6 +61,13 @@ class ApplicationsScreen extends StatelessWidget {
   }
 
   Widget _buildApplicationsList(BuildContext context, String filter) {
+    return ValueListenableBuilder<bool>(
+      valueListenable: _closedDraftsOpen,
+      builder: (context, _, __) => _buildApplicationsListBody(context, filter),
+    );
+  }
+
+  Widget _buildApplicationsListBody(BuildContext context, String filter) {
     return BlocBuilder<ApplicationsBloc, ApplicationsState>(
       builder: (context, state) => ContentReveal(
           ready: !(state is ApplicationsInitial || state is ApplicationsLoading),
@@ -130,7 +145,9 @@ class ApplicationsScreen extends StatelessWidget {
               rows.addAll(groups.submitted);
             }
             if (groups.closedDrafts.isNotEmpty) {
-              rows..add(context.l10n.sectionClosedDrafts)..addAll(groups.closedDrafts);
+              // Folded by default: dozens of drafts for closed jobs buried the list.
+              rows.add(_ClosedDraftsToggle(groups.closedDrafts.length));
+              if (_closedDraftsOpen.value) rows.addAll(groups.closedDrafts);
             }
           } else {
             rows.addAll(filteredApplications);
@@ -166,6 +183,7 @@ class ApplicationsScreen extends StatelessWidget {
 
                     final row = rows[index];
                     if (row is String) return _buildSectionHeader(context, row);
+                    if (row is _ClosedDraftsToggle) return _buildClosedDraftsToggle(context, row.count);
                     return _buildApplicationCard(context, row as Application);
                   },
                 ),
@@ -186,6 +204,27 @@ class ApplicationsScreen extends StatelessWidget {
         // Fallback
         return const Center(child: AppLoader());
       })),
+    );
+  }
+
+  Widget _buildClosedDraftsToggle(BuildContext context, int count) {
+    final open = _closedDraftsOpen.value;
+    final color = Theme.of(context).colorScheme.onSurfaceVariant;
+    return InkWell(
+      borderRadius: BorderRadius.circular(8),
+      onTap: () => _closedDraftsOpen.value = !open,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
+        child: Row(children: [
+          Expanded(
+            child: Text(
+              context.l10n.sectionClosedDraftsCount(count),
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: color),
+            ),
+          ),
+          Icon(open ? Icons.expand_less : Icons.expand_more, color: color),
+        ]),
+      ),
     );
   }
 
@@ -242,7 +281,8 @@ class ApplicationsScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      application.jobTitle,
+                      // The advert was removed: say so rather than show a card with no title.
+                      application.jobTitle.trim().isEmpty ? context.l10n.jobNoLongerAvailable : application.jobTitle,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16, height: 1.25),
