@@ -52,8 +52,9 @@ void main() {
       expect(more(ApplicationFilter.submitted, 0, loading: true), isFalse);
     });
 
-    test('the All tab never auto-pages: the first page fills it and scrolling loads the rest', () {
-      expect(more(ApplicationFilter.all, 0), isFalse);
+    test('the All tab loads every page, so its groups are complete (it showed 1 of 9 submitted)', () {
+      expect(more(ApplicationFilter.all, 20), isTrue);
+      expect(more(ApplicationFilter.all, 20, hasMore: false), isFalse);
     });
   });
 

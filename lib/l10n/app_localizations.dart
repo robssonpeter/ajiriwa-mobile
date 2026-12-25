@@ -6781,6 +6781,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Write my cover letter for this job'**
   String get assistantWriteCoverLetterNow;
+
+  /// No description provided for @sectionClosedDraftsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed drafts ({count})'**
+  String sectionClosedDraftsCount(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -3775,4 +3775,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get assistantWriteCoverLetterNow =>
       'Write my cover letter for this job';
+
+  @override
+  String sectionClosedDraftsCount(int count) {
+    return 'Closed drafts ($count)';
+  }
 }

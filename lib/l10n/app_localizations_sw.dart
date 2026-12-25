@@ -3780,4 +3780,9 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get assistantWriteCoverLetterNow =>
       'Niandikie barua ya maombi ya kazi hii';
+
+  @override
+  String sectionClosedDraftsCount(int count) {
+    return 'Rasimu za kazi zilizofungwa ($count)';
+  }
 }

@@ -1242,5 +1242,6 @@
   "checkAgainLeft": "Kagua tena (zimebaki {count})",
   "assistantUnlockForJob": "Fungua kwa kazi hii",
   "assistantCoverLetterLockedBody": "Mwandishi wa barua ya maombi ni huduma ya kulipia. Ifungue kwa kazi hii nami nitakuandikia barua yako mara moja.",
-  "assistantWriteCoverLetterNow": "Niandikie barua ya maombi ya kazi hii"
+  "assistantWriteCoverLetterNow": "Niandikie barua ya maombi ya kazi hii",
+  "sectionClosedDraftsCount": "Rasimu za kazi zilizofungwa ({count})"
 }
