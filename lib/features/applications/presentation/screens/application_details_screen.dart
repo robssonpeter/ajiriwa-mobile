@@ -222,14 +222,7 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    context.l10n.applicationIdLabel('${applicationDetails.id}'),
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-                  ),
+
                   const SizedBox(height: 8),
                   Text(
                     '${applicationDetails.applicationStatus == 'Drafted' ? context.l10n.draftSavedLabel : context.l10n.appliedOnShort}: ${applicationDetails.applicationDateTime} (${applicationDetails.timeAgo})',

@@ -26,6 +26,7 @@ import 'apply_screen.dart';
 import 'web_view_screen.dart';
 import '../../../../core/utils/app_logger.dart';
 import '../../../../core/widgets/app_loader.dart';
+import '../../../../core/l10n/job_type.dart';
 
 /// Job view screen - displays job details
 class JobViewScreen extends StatelessWidget {
@@ -70,7 +71,9 @@ class JobViewScreen extends StatelessWidget {
         ),
       IconButton(
         tooltip: job.isSaved ? context.l10n.removeFromSaved : context.l10n.saveJob,
-        icon: Icon(job.isSaved ? Icons.bookmark : Icons.bookmark_border),
+        // Saved reads as saved: the brand colour, and a short confirmation (it went grey, silently).
+        icon: Icon(job.isSaved ? Icons.bookmark : Icons.bookmark_border,
+            color: job.isSaved ? Theme.of(context).colorScheme.primary : null),
         onPressed: busy
             ? null
             : () {
@@ -79,6 +82,14 @@ class JobViewScreen extends StatelessWidget {
                   return;
                 }
                 context.read<JobBloc>().add(ToggleJobSavedEvent(jobId: job.id, isSaved: job.isSaved));
+                ScaffoldMessenger.of(context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(SnackBar(
+                    duration: const Duration(seconds: 2),
+                    content: Text(job.isSaved
+                        ? context.l10n.jobRemovedFromSaved(job.title)
+                        : context.l10n.jobAddedToSaved(job.title)),
+                  ));
               },
       ),
       IconButton(
@@ -514,7 +525,7 @@ class JobViewScreen extends StatelessWidget {
                       _buildFactChip(context, Icons.location_on_outlined,
                           jobDetails.location),
                       _buildFactChip(
-                          context, Icons.work_outline, jobDetails.type.name),
+                          context, Icons.work_outline, localizedJobType(context.l10n, jobDetails.type.name)),
                       if (jobDetails.deadline.isNotEmpty)
                         _buildFactChip(context, Icons.event_outlined,
                             context.l10n.closesOnDay(_prettyDate(context, jobDetails.deadline))),

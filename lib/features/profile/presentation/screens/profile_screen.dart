@@ -13,6 +13,7 @@ import '../../../../core/theme/theme_controller.dart';
 import '../../../auth/domain/entities/user.dart';
 import '../../../auth/presentation/bloc/bloc.dart';
 import '../../../../core/widgets/app_loader.dart';
+import '../../../auth/domain/entities/user_display.dart';
 
 /// Profile screen
 class ProfileScreen extends StatefulWidget {
@@ -93,9 +94,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Widget _buildProfileHeader(BuildContext context, User user) {
-    final hasPhoto = user.photoUrl != null &&
-        user.photoUrl!.isNotEmpty &&
-        !user.photoUrl!.contains('ui-avatars.com');
+    final photo = user.displayPhotoUrl;
+    final hasPhoto = photo != null;
     final headline = user.headline?.trim();
 
     return SizedBox(
@@ -106,10 +106,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
             radius: 48,
             backgroundColor: AppTheme.primaryDeep,
             // The photo sits over the initial, so a photo that fails to load falls back to it.
-            foregroundImage: hasPhoto ? NetworkImage(user.photoUrl!) : null,
+            foregroundImage: hasPhoto ? NetworkImage(photo) : null,
             onForegroundImageError: hasPhoto ? (_, __) {} : null,
             child: Text(
-              user.name.isNotEmpty ? user.name[0].toUpperCase() : '?',
+              user.displayFullName.isNotEmpty ? user.displayFullName[0].toUpperCase() : '?',
               style: const TextStyle(
                   fontSize: 34,
                   fontWeight: FontWeight.w800,
@@ -118,7 +118,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           const SizedBox(height: 14),
           Text(
-            user.name,
+            user.displayFullName,
             textAlign: TextAlign.center,
             style: TextStyle(
                 fontSize: 22,

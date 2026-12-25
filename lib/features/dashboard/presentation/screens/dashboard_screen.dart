@@ -14,6 +14,7 @@ import '../../../auth/presentation/bloc/bloc.dart';
 import '../../domain/entities/dashboard.dart';
 import '../bloc/bloc.dart';
 import '../../../../core/widgets/app_loader.dart';
+import '../../../auth/domain/entities/user_display.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({Key? key}) : super(key: key);
@@ -241,7 +242,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   // ─────────────────────────────────────────────
 
   Widget _buildHeader(BuildContext context, User user, Dashboard dashboard) {
-    final firstName = user.name.split(' ').first;
+    final firstName = user.displayFirstName;
     final hasMultipleProfiles =
         user.candidates != null && user.candidates!.length > 1;
     final pc = dashboard.profileCompletion;
@@ -359,12 +360,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
             const Icon(Icons.person_outline,
                 size: 14, color: AppTheme.primaryColor),
             const SizedBox(width: 6),
-            Text(
-              selected?['label'] ?? context.l10n.defaultCv,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: Theme.of(context).colorScheme.secondary,
+            Flexible(
+              child: Text(
+                // The title tells the profiles apart (both were "Peter Mgembe").
+                user.selectedProfileTitle ?? selected?['label'] ?? context.l10n.defaultCv,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: Theme.of(context).colorScheme.secondary,
+                ),
               ),
             ),
             const SizedBox(width: 4),
@@ -407,20 +412,21 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   Widget _buildAvatar(User user) {
-    final initials = user.name
+    final initials = user.displayFullName
         .trim()
         .split(' ')
         .where((p) => p.isNotEmpty)
         .take(2)
         .map((p) => p[0].toUpperCase())
         .join();
-    final hasPhoto = user.photoUrl != null && user.photoUrl!.isNotEmpty;
+    final photo = user.displayPhotoUrl;
+    final hasPhoto = photo != null;
 
     return CircleAvatar(
       radius: 26,
       backgroundColor: AppTheme.primaryDeep,
       // The photo is drawn over the initials, so a photo that fails to load falls back to them.
-      foregroundImage: hasPhoto ? NetworkImage(user.photoUrl!) : null,
+      foregroundImage: hasPhoto ? NetworkImage(photo) : null,
       onForegroundImageError: hasPhoto ? (_, __) {} : null,
       child: Text(
         initials,
@@ -538,6 +544,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
+        // Settles on a card (card 250 + gap 12); it stopped anywhere, leaving a card cut at the edge.
+        physics: const _SnapToCardPhysics(itemExtent: 262),
         itemCount: jobs.length,
         itemBuilder: (context, index) => _buildJobCard(context, jobs[index]),
       ),
@@ -1002,3 +1010,35 @@ class _JobBadge {
   const _JobBadge(this.label, this.color);
 }
 
+
+
+/// Horizontal scrolling that comes to rest with a card aligned to the start.
+class _SnapToCardPhysics extends ScrollPhysics {
+  final double itemExtent;
+
+  const _SnapToCardPhysics({required this.itemExtent, super.parent});
+
+  @override
+  _SnapToCardPhysics applyTo(ScrollPhysics? ancestor) =>
+      _SnapToCardPhysics(itemExtent: itemExtent, parent: buildParent(ancestor));
+
+  @override
+  Simulation? createBallisticSimulation(ScrollMetrics position, double velocity) {
+    if ((velocity <= 0 && position.pixels <= position.minScrollExtent) ||
+        (velocity >= 0 && position.pixels >= position.maxScrollExtent)) {
+      return super.createBallisticSimulation(position, velocity);
+    }
+    var page = position.pixels / itemExtent;
+    if (velocity.abs() > toleranceFor(position).velocity) {
+      page = velocity > 0 ? page.floorToDouble() + 1 : page.ceilToDouble() - 1;
+    } else {
+      page = page.roundToDouble();
+    }
+    final target = (page * itemExtent).clamp(position.minScrollExtent, position.maxScrollExtent);
+    if ((target - position.pixels).abs() < 0.5) return null;
+    return ScrollSpringSimulation(spring, position.pixels, target, velocity, tolerance: toleranceFor(position));
+  }
+
+  @override
+  bool get allowImplicitScrolling => false;
+}

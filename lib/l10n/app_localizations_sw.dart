@@ -3798,4 +3798,29 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get currentStatus => 'Hali ya sasa';
+
+  @override
+  String get sponsored => 'Imedhaminiwa';
+
+  @override
+  String get jobTypeFullTime => 'Muda wote';
+
+  @override
+  String get jobTypePartTime => 'Muda mfupi';
+
+  @override
+  String get jobTypeContract => 'Mkataba';
+
+  @override
+  String get jobTypeInternship => 'Mafunzo kazini';
+
+  @override
+  String get jobTypeFreelance => 'Kujitegemea';
+
+  @override
+  String get jobTypeTemporary => 'Ya muda';
+
+  @override
+  String get cvTooIncompleteToApply =>
+      'Bado haijakamilika kiasi cha kuombea kazi';
 }

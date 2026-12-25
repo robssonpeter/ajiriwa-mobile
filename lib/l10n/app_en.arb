@@ -1882,5 +1882,13 @@
   "filterByCategory": "Filter by category",
   "noJobsMatchHint": "Try other words, or clear the filters.",
   "aaComesWithPlan": "Auto-Apply comes with a plan that includes it. Once it is on, it applies to matching jobs for you every day.",
-  "currentStatus": "Current status"
+  "currentStatus": "Current status",
+  "sponsored": "Sponsored",
+  "jobTypeFullTime": "Full-time",
+  "jobTypePartTime": "Part-time",
+  "jobTypeContract": "Contract",
+  "jobTypeInternship": "Internship",
+  "jobTypeFreelance": "Freelance",
+  "jobTypeTemporary": "Temporary",
+  "cvTooIncompleteToApply": "Not complete enough to apply with yet"
 }

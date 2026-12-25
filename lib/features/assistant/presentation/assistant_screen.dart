@@ -17,6 +17,7 @@ import 'assistant_navigation.dart';
 import 'widgets/assistant_cards.dart';
 import 'widgets/assistant_markdown.dart';
 import '../../../core/widgets/app_loader.dart';
+import '../../auth/domain/entities/user_display.dart';
 
 /// The Ajiriwa assistant, full screen. Opened from the floating button on the main tabs (and
 /// from a job), it knows which screen it came from; the conversation is kept until a new chat.
@@ -255,7 +256,7 @@ class _Welcome extends StatelessWidget {
     final theme = Theme.of(context);
     final l10n = context.l10n;
     final auth = context.read<AuthBloc>().state;
-    final name = auth is Authenticated ? auth.user.name.trim().split(' ').first : '';
+    final name = auth is Authenticated ? auth.user.displayFirstName : '';
     final starters = jobTitle != null
         ? [l10n.assistantStartFit, l10n.assistantStartJobSummary, l10n.assistantStartCoverLetter]
         : [

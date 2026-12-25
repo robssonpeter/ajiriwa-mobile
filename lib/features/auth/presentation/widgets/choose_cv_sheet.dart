@@ -42,10 +42,17 @@ Widget _profileTile(BuildContext context, Map<String, dynamic> profile, int? sel
     if (completion is num) context.l10n.cvPercentComplete(completion.toInt()),
   ].join(' · ');
 
+  // A nearly empty profile would send an empty CV: say so before it is picked.
+  final tooIncomplete = completion is num && completion < 20;
   return ListTile(
     leading: const Icon(Icons.person_outline),
     title: Text(profile['label']?.toString() ?? 'CV #$id'),
-    subtitle: details.isEmpty ? null : Text(details),
+    subtitle: details.isEmpty && !tooIncomplete
+        ? null
+        : Text(
+            [if (details.isNotEmpty) details, if (tooIncomplete) context.l10n.cvTooIncompleteToApply].join('\n'),
+            style: tooIncomplete ? TextStyle(color: Theme.of(context).colorScheme.error) : null,
+          ),
     trailing: id == selectedId ? const Icon(Icons.check_circle) : null,
     onTap: () => Navigator.pop(context, id == selectedId || id is! int ? null : id),
   );

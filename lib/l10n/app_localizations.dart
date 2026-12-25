@@ -6811,6 +6811,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Current status'**
   String get currentStatus;
+
+  /// No description provided for @sponsored.
+  ///
+  /// In en, this message translates to:
+  /// **'Sponsored'**
+  String get sponsored;
+
+  /// No description provided for @jobTypeFullTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Full-time'**
+  String get jobTypeFullTime;
+
+  /// No description provided for @jobTypePartTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Part-time'**
+  String get jobTypePartTime;
+
+  /// No description provided for @jobTypeContract.
+  ///
+  /// In en, this message translates to:
+  /// **'Contract'**
+  String get jobTypeContract;
+
+  /// No description provided for @jobTypeInternship.
+  ///
+  /// In en, this message translates to:
+  /// **'Internship'**
+  String get jobTypeInternship;
+
+  /// No description provided for @jobTypeFreelance.
+  ///
+  /// In en, this message translates to:
+  /// **'Freelance'**
+  String get jobTypeFreelance;
+
+  /// No description provided for @jobTypeTemporary.
+  ///
+  /// In en, this message translates to:
+  /// **'Temporary'**
+  String get jobTypeTemporary;
+
+  /// No description provided for @cvTooIncompleteToApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete enough to apply with yet'**
+  String get cvTooIncompleteToApply;
 }
 
 class _AppLocalizationsDelegate

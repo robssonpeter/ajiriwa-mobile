@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -169,6 +170,14 @@ class _InviteCard extends StatelessWidget {
                 children: [
                   _fact(context, Icons.timer_outlined, l10n.assessmentMinutes(invite.timeLimitMinutes)),
                   _fact(context, Icons.help_outline, l10n.assessmentQuestionsCount(invite.questionCount)),
+                  // The deadline, on the card as on the intro screen (it was only there).
+                  if (invite.status != AssessmentStatus.completed && invite.expiresAt != null)
+                    _fact(
+                      context,
+                      Icons.event_outlined,
+                      l10n.assessmentDueBy(
+                          DateFormat.yMMMd(Localizations.localeOf(context).toString()).format(invite.expiresAt!.toLocal())),
+                    ),
                   if (invite.status == AssessmentStatus.completed && invite.pendingReview)
                     _fact(context, Icons.hourglass_top_outlined, l10n.assessmentBeingMarked)
                   else if (invite.status == AssessmentStatus.completed && invite.scorePercent != null)
@@ -187,7 +196,8 @@ class _InviteCard extends StatelessWidget {
         children: [
           Icon(icon, size: 16, color: Theme.of(context).colorScheme.onSurfaceVariant),
           const SizedBox(width: 6),
-          Text(text, style: const TextStyle(fontSize: 13)),
+          // Wraps on narrow screens (the deadline line overflowed).
+          Flexible(child: Text(text, style: const TextStyle(fontSize: 13))),
         ],
       );
 }
