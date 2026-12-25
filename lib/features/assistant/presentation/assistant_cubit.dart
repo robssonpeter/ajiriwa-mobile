@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../data/assistant_api.dart';
 import '../domain/assistant_models.dart';
+import '../../../core/analytics/activity_tracker.dart';
 
 /// Why a reply failed, so the screen can say it in the app's language.
 enum AssistantError { offline, busy, failed }
@@ -122,6 +123,7 @@ class AssistantCubit extends Cubit<AssistantState> {
   }
 
   Future<void> send(String text, {AssistantScreenContext? screen}) async {
+    ActivityTracker.instance.track('assistant_message', props: {'from': screen?.path ?? ''});
     final question = text.trim();
     if (question.isEmpty || state.busy) return;
     _lastQuestion = question;

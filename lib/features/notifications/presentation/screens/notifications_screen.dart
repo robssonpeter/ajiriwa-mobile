@@ -11,6 +11,7 @@ import '../../domain/entities/app_notification.dart';
 import '../notification_destination.dart';
 import '../bloc/notifications_bloc.dart';
 import '../../../../core/widgets/app_loader.dart';
+import '../../../../core/analytics/activity_tracker.dart';
 
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
@@ -51,6 +52,7 @@ class _NotificationsViewState extends State<_NotificationsView> {
   }
 
   void _open(BuildContext context, AppNotification n) {
+    ActivityTracker.instance.track('notification_opened', props: {'kind': n.kind ?? '', 'from': 'list'});
     if (!n.read) context.read<NotificationsBloc>().add(MarkNotificationReadEvent(n.id));
 
     final path = NotificationDestination.resolve(n);

@@ -32,6 +32,7 @@ import '../../../applications/presentation/screens/application_details_screen.da
 import 'pre_apply_analysis_screen.dart';
 import '../../../resume/presentation/screens/cv_pdf_preview_screen.dart';
 import '../../../../core/widgets/app_loader.dart';
+import '../../../../core/analytics/activity_tracker.dart';
 
 /// Applications made in the app: the platform's own, and jobs taken by email (the platform sends
 /// the employer the email on the person's behalf).
@@ -116,6 +117,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
     super.initState();
     _initializeScreeningAnswers();
     _loadApplyContext();
+    ActivityTracker.instance.track('apply_started', props: {'job': widget.slug, 'method': widget.applicationMethod});
   }
 
   void _initializeScreeningAnswers() {
@@ -189,6 +191,11 @@ class _ApplyScreenState extends State<ApplyScreen> {
     return BlocConsumer<ApplyBloc, ApplyState>(
       listener: (context, state) {
         if (state is ApplySuccess) {
+          ActivityTracker.instance.track('application_submitted', props: {
+            'job_id': _jobDetails?.id ?? 0,
+            'wrote_cl': (_editorKey.currentState?.getPlainText() ?? '').isNotEmpty,
+            'tailored_resume': _optimization != null,
+          });
           // Requirement 2: Set success state and application ID
           setState(() {
             _applicationSent = true;

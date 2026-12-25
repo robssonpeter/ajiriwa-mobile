@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/repositories/job_repository.dart';
 import 'pre_apply_event.dart';
 import 'pre_apply_state.dart';
+import '../../../../core/analytics/activity_tracker.dart';
 
 class PreApplyBloc extends Bloc<PreApplyEvent, PreApplyState> {
   final JobRepository jobRepository;
@@ -36,6 +37,7 @@ class PreApplyBloc extends Bloc<PreApplyEvent, PreApplyState> {
     Emitter<PreApplyState> emit,
   ) async {
     final last = state is PreApplyLoaded ? (state as PreApplyLoaded).analysis : null;
+    ActivityTracker.instance.track('analysis_run', props: {'recheck': last != null});
     emit(PreApplyAnalyzing());
     final result = await jobRepository.analyzeApplication(
       jobSlug: event.jobSlug,

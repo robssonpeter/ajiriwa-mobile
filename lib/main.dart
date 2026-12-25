@@ -1,3 +1,6 @@
+import 'core/network/api_client.dart';
+import 'core/analytics/screen_tracking.dart';
+import 'core/analytics/activity_tracker.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'core/push/push_background.dart';
 import 'core/l10n/failure_text.dart';
@@ -72,6 +75,8 @@ void main() {
 
     // Initialize dependencies
     await di.init();
+    // What people do in the app, sent in batches (Admin > App Activity). Never blocks start-up.
+    unawaited(ActivityTracker.instance.init(api: di.sl<ApiClient>()).then((_) => startScreenTracking()));
     await di.sl<ThemeController>().load();
     await di.sl<LocaleController>().load();
     // Standard error messages are made far from any screen, so they read the language from here.

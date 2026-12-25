@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/repositories/job_repository.dart';
 import 'job_event.dart';
 import 'job_state.dart';
+import '../../../../core/analytics/activity_tracker.dart';
 
 /// Job bloc
 class JobBloc extends Bloc<JobEvent, JobState> {
@@ -42,7 +43,10 @@ class JobBloc extends Bloc<JobEvent, JobState> {
     final result = await jobRepository.getJobDetails(event.slug);
     result.fold(
       (failure) => emit(JobError(failure.toString())),
-      (jobDetails) => emit(JobLoaded(jobDetails)),
+      (jobDetails) {
+        ActivityTracker.instance.track('job_viewed', props: {'job_id': jobDetails.id, 'apply_method': jobDetails.applyMethod});
+        emit(JobLoaded(jobDetails));
+      },
     );
   }
 

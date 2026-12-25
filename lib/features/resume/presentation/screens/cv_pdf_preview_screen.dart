@@ -13,6 +13,7 @@ import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/pdf_pages.dart';
 import '../../../applications/domain/utils/attachment_kind.dart';
 import '../../../../core/widgets/app_loader.dart';
+import '../../../../core/analytics/activity_tracker.dart';
 
 /// Fetches the CV as a PDF. The server makes it the way the application PDF is made, so the
 /// preview is what an employer receives.
@@ -136,6 +137,7 @@ class _CvPdfPreviewScreenState extends State<CvPdfPreviewScreen> {
     final bytes = _bytes;
     final name = widget.saveFileName;
     if (bytes == null || name == null) return;
+    ActivityTracker.instance.track('pdf_shared', props: {'doc': name.startsWith('Cover_Letter') ? 'cover_letter' : 'cv'});
     await SharePlus.instance.share(ShareParams(
       files: [XFile.fromData(bytes, name: name, mimeType: 'application/pdf')],
       fileNameOverrides: [name],
@@ -146,6 +148,7 @@ class _CvPdfPreviewScreenState extends State<CvPdfPreviewScreen> {
     final bytes = _bytes;
     final name = widget.saveFileName;
     if (bytes == null || name == null) return;
+    ActivityTracker.instance.track('pdf_saved', props: {'doc': name.startsWith('Cover_Letter') ? 'cover_letter' : 'cv'});
     final messenger = ScaffoldMessenger.of(context);
     final savedText = widget.savedText ?? context.l10n.cvSavedToPhone;
     final saved = await FilePicker.platform.saveFile(
