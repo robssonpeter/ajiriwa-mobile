@@ -1,3 +1,4 @@
+import 'dart:async';
 import '../../../../core/widgets/sign_in_required.dart';
 import '../../../../core/l10n/time_ago.dart';
 import '../../../../core/l10n/closing_text.dart';
@@ -29,6 +30,7 @@ class JobsScreen extends StatefulWidget {
 
 class _JobsScreenState extends State<JobsScreen> {
   final TextEditingController _searchController = TextEditingController();
+  Timer? _searchDebounce;
   final ScrollController _scrollController = ScrollController();
   bool _showFilters = false;
 
@@ -53,6 +55,7 @@ class _JobsScreenState extends State<JobsScreen> {
 
   @override
   void dispose() {
+    _searchDebounce?.cancel();
     _searchController.dispose();
     _scrollController.dispose();
     super.dispose();
@@ -111,13 +114,26 @@ class _JobsScreenState extends State<JobsScreen> {
                       ? const SizedBox.shrink()
                       : IconButton(
                           icon: const Icon(Icons.clear),
-                          onPressed: () => _searchController.clear(),
+                          onPressed: () {
+                            _searchDebounce?.cancel();
+                            _searchController.clear();
+                            _applyCurrentFilters(); // back to the full list (it kept the old results)
+                          },
                         ),
                 ),
               ),
-              onSubmitted: (value) {
-                // Search for jobs with the entered query
-                context.read<JobsBloc>().add(LoadJobsEvent(query: value));
+              textInputAction: TextInputAction.search,
+              // Searches as you type (after a short pause) and keeps the filters; it only searched
+              // on Enter, and Enter dropped the filters.
+              onChanged: (_) {
+                _searchDebounce?.cancel();
+                _searchDebounce = Timer(const Duration(milliseconds: 500), () {
+                  if (mounted) _applyCurrentFilters();
+                });
+              },
+              onSubmitted: (_) {
+                _searchDebounce?.cancel();
+                _applyCurrentFilters();
               },
             ),
           ),
@@ -391,11 +407,19 @@ class _JobsScreenState extends State<JobsScreen> {
   }
 
   Widget _buildJobsList(JobsLoaded state, {bool isLoadingMore = false}) {
-    final allJobs = [...state.sponsoredJobs, ...state.jobs];
+    // Sponsored jobs only on the plain list: pinned above a search or filter result they ignored
+    // what the person asked for (the server leaves them out too).
+    final narrowed = state.filters.values.any((v) => v != null && '$v'.isNotEmpty);
+    final sponsoredJobs = narrowed ? const <JobListing>[] : state.sponsoredJobs;
+    final allJobs = [...sponsoredJobs, ...state.jobs];
 
     if (allJobs.isEmpty) {
-      return Center(
-        child: Text(context.l10n.noJobsFound),
+      return EmptyState(
+        icon: Icons.search_off_rounded,
+        title: context.l10n.noJobsFound,
+        message: narrowed ? context.l10n.noJobsMatchHint : null,
+        actionLabel: narrowed ? context.l10n.clearAll : null,
+        onAction: narrowed ? _clearAllFilters : null,
       );
     }
 
@@ -417,7 +441,7 @@ class _JobsScreenState extends State<JobsScreen> {
         final job = allJobs[index];
 
         // Check if this is a sponsored job
-        final isSponsored = index < state.sponsoredJobs.length;
+        final isSponsored = index < sponsoredJobs.length;
 
         // Build the job card
         return _buildJobCard(job, isSponsored);
@@ -712,23 +736,26 @@ class _JobsScreenState extends State<JobsScreen> {
         ActionChip(
           label: Text(context.l10n.clearAll),
           avatar: const Icon(Icons.clear_all, size: 16),
-          onPressed: () {
-            setState(() {
-              _searchController.clear();
-              _location = null;
-              _jobType = null;
-              _category = null;
-              _industry = null;
-              _minSalary = null;
-              _maxSalary = null;
-            });
-            context.read<JobsBloc>().add(ClearFiltersEvent());
-          },
+          onPressed: _clearAllFilters,
         ),
       );
     }
 
     return chips;
+  }
+
+  void _clearAllFilters() {
+    _searchDebounce?.cancel();
+    setState(() {
+      _searchController.clear();
+      _location = null;
+      _jobType = null;
+      _category = null;
+      _industry = null;
+      _minSalary = null;
+      _maxSalary = null;
+    });
+    context.read<JobsBloc>().add(ClearFiltersEvent());
   }
 
   /// Apply current filters excluding the specified filter

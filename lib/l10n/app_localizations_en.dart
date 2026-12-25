@@ -3783,4 +3783,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get filterByCategory => 'Filter by category';
+
+  @override
+  String get noJobsMatchHint => 'Try other words, or clear the filters.';
 }

@@ -6793,6 +6793,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Filter by category'**
   String get filterByCategory;
+
+  /// No description provided for @noJobsMatchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try other words, or clear the filters.'**
+  String get noJobsMatchHint;
 }
 
 class _AppLocalizationsDelegate

@@ -1879,5 +1879,6 @@
   "assistantWriteCoverLetterNow": "Write my cover letter for this job",
   "sectionClosedDraftsCount": "Closed drafts ({count})",
   "@sectionClosedDraftsCount": {"placeholders": {"count": {"type": "int"}}},
-  "filterByCategory": "Filter by category"
+  "filterByCategory": "Filter by category",
+  "noJobsMatchHint": "Try other words, or clear the filters."
 }

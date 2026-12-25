@@ -3788,4 +3788,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get filterByCategory => 'Chuja kwa kundi la kazi';
+
+  @override
+  String get noJobsMatchHint => 'Jaribu maneno mengine, au ondoa vichujio.';
 }
