@@ -161,12 +161,17 @@ class AppRouter {
 
   static final GoRouter router = _buildRouter();
 
+  /// The navigator inside the tab shell (tabs, notifications, application details). MainScreen
+  /// handles system Back with it: see MainScreen._onBack.
+  static final GlobalKey<NavigatorState> shellNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'shell');
+
   /// Create the GoRouter configuration
   static GoRouter _buildRouter() => GoRouter(
         initialLocation: dashboardPath,
         routes: [
           // Main scaffold with bottom navigation
           ShellRoute(
+            navigatorKey: shellNavigatorKey,
             builder: (context, state, child) => MainScreen(
               location: state.uri.toString(),
               child: child,

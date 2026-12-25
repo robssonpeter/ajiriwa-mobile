@@ -61,11 +61,34 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   @override
+  /// System Back while the tab shell is the top page. Left to the router, Back closed the app after a
+  /// full-screen page (an assessment, the CV preview) had been opened from a tab and closed again,
+  /// and on any tab other than the dashboard. Now: close what is open inside the shell (a page,
+  /// sheet or dialog, respecting their own Back handling), else go to the dashboard, and only leave
+  /// the app from the dashboard.
+  Future<bool> _onBack() async {
+    // A page above the shell (outside the tabs) handles its own Back.
+    if (!(ModalRoute.of(context)?.isCurrent ?? true)) return false;
+    final shell = AppRouter.shellNavigatorKey.currentState;
+    if (shell != null && shell.canPop()) {
+      await shell.maybePop();
+      return true;
+    }
+    if (!location.startsWith(AppRouter.dashboardPath)) {
+      context.go(AppRouter.dashboardPath);
+      return true;
+    }
+    return false;
+  }
+
+  @override
   Widget build(BuildContext context) {
     // Guests can browse jobs; instead of tabs they get a way to sign in or register.
     final signedIn = context.watch<AuthBloc>().state is Authenticated;
 
-    return Scaffold(
+    return BackButtonListener(
+      onBackButtonPressed: _onBack,
+      child: Scaffold(
       body: NotificationListener<UserScrollNotification>(onNotification: _onScroll, child: widget.child),
       // The Ajiriwa assistant, from every tab; it is told which screen it was opened from.
       floatingActionButton: signedIn
@@ -127,6 +150,7 @@ class _MainScreenState extends State<MainScreen> {
                 ],
               ),
             ),
+    ),
     );
   }
 
