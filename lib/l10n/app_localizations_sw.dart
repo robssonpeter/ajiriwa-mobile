@@ -3823,4 +3823,10 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get cvTooIncompleteToApply =>
       'Bado haijakamilika kiasi cha kuombea kazi';
+
+  @override
+  String get thisWeek => 'Wiki hii';
+
+  @override
+  String get earlier => 'Awali';
 }

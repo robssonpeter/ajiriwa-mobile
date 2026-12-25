@@ -6859,6 +6859,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Not complete enough to apply with yet'**
   String get cvTooIncompleteToApply;
+
+  /// No description provided for @thisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get thisWeek;
+
+  /// No description provided for @earlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get earlier;
 }
 
 class _AppLocalizationsDelegate

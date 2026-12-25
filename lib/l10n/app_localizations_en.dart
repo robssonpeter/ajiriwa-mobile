@@ -3817,4 +3817,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cvTooIncompleteToApply => 'Not complete enough to apply with yet';
+
+  @override
+  String get thisWeek => 'This week';
+
+  @override
+  String get earlier => 'Earlier';
 }

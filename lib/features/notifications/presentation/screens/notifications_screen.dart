@@ -153,9 +153,32 @@ class _NotificationsViewState extends State<_NotificationsView> {
                     child: Center(child: AppLoader()),
                   );
                 }
-                return _NotificationTile(
-                  notification: loaded.items[index],
-                  onTap: () => _open(context, loaded.items[index]),
+                final item = loaded.items[index];
+                // A heading where the list moves on to an older group (Today / This week / Earlier).
+                final group = _group(item.createdAt);
+                final startsGroup = index == 0 || _group(loaded.items[index - 1].createdAt) != group;
+                final tile = _NotificationTile(notification: item, onTap: () => _open(context, item));
+                if (!startsGroup) return tile;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(4, index == 0 ? 0 : 8, 4, 10),
+                      child: Text(
+                        switch (group) {
+                          0 => context.l10n.today,
+                          1 => context.l10n.thisWeek,
+                          _ => context.l10n.earlier,
+                        },
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                    tile,
+                  ],
                 );
               },
             ),
@@ -164,6 +187,15 @@ class _NotificationsViewState extends State<_NotificationsView> {
       ),
     );
   }
+}
+
+/// 0 today, 1 within the last 7 days, 2 earlier (or unknown).
+int _group(DateTime? at) {
+  if (at == null) return 2;
+  final now = DateTime.now();
+  final local = at.toLocal();
+  if (local.year == now.year && local.month == now.month && local.day == now.day) return 0;
+  return now.difference(local).inDays < 7 ? 1 : 2;
 }
 
 class _NotificationTile extends StatelessWidget {

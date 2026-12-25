@@ -1255,5 +1255,7 @@
   "jobTypeInternship": "Mafunzo kazini",
   "jobTypeFreelance": "Kujitegemea",
   "jobTypeTemporary": "Ya muda",
-  "cvTooIncompleteToApply": "Bado haijakamilika kiasi cha kuombea kazi"
+  "cvTooIncompleteToApply": "Bado haijakamilika kiasi cha kuombea kazi",
+  "thisWeek": "Wiki hii",
+  "earlier": "Awali"
 }
