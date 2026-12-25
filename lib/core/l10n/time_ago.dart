@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import '../../l10n/app_localizations.dart';
 
 /// Turns the server's English "5 minutes ago" into the app's language.
@@ -27,7 +28,8 @@ String localizeTimeAgo(AppLocalizations l10n, String text) {
   };
 }
 
-/// "just now", "5 minutes ago", ... for a moment in time; an older date is shown as d/m/y.
+/// "just now", "5 minutes ago", ... for a moment in time; an older date reads "17 Aug 2026"
+/// (it was 17/8/2026, which reads differently in different places).
 String localizedAgo(AppLocalizations l10n, DateTime? time, {DateTime? now}) {
   if (time == null) return '';
   final diff = (now ?? DateTime.now()).difference(time);
@@ -35,5 +37,5 @@ String localizedAgo(AppLocalizations l10n, DateTime? time, {DateTime? now}) {
   if (diff.inHours < 1) return l10n.timeAgoMinutes(diff.inMinutes);
   if (diff.inDays < 1) return l10n.timeAgoHours(diff.inHours);
   if (diff.inDays < 7) return l10n.timeAgoDays(diff.inDays);
-  return '${time.day}/${time.month}/${time.year}';
+  return DateFormat.yMMMd(l10n.localeName).format(time);
 }

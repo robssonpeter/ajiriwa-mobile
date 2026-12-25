@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import '../../../../core/widgets/unsaved_changes_guard.dart';
 import 'package:flutter/material.dart';
@@ -463,7 +464,7 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
                         try {
                           if (award.date.isNotEmpty) {
                             final d = DateTime.parse(award.date);
-                            dateStr = '${d.day}/${d.month}/${d.year}';
+                            dateStr = DateFormat.yMMMd(context.l10n.localeName).format(d);
                           }
                         } catch (_) {
                           dateStr = award.date;
