@@ -193,7 +193,7 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                   ),
                 );
                 _dirty = false;
-                context.goNamed(AppRouter.resumeEditCareer);
+                context.pushReplacementNamed(AppRouter.resumeEditCareer);
               } else if (state is ResumeError) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
