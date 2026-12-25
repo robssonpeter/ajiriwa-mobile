@@ -212,7 +212,7 @@ class _StatusCardState extends State<_StatusCard> {
               const SizedBox(height: 12),
               UpgradeButton(
                 inAppLabel: l10n.viewPlans,
-                onInApp: () => context.push(autoApplyPlansPath),
+                onInApp: () => openAutoApplyPlans(context),
               ),
             ],
           ],
@@ -224,6 +224,14 @@ class _StatusCardState extends State<_StatusCard> {
 
 /// The plans screen showing only the plans that include Auto-Apply.
 const autoApplyPlansPath = '${AppRouter.subscriptionPath}?feature=job_autoapply';
+
+/// Opens the plans with Auto-Apply and reloads the screen on the way back (a plan bought there
+/// unlocks it; before, it stayed locked until pulled to refresh).
+Future<void> openAutoApplyPlans(BuildContext context) async {
+  final bloc = context.read<AutoApplyBloc>();
+  await context.push(autoApplyPlansPath);
+  if (!bloc.isClosed) bloc.add(LoadAutoApplyEvent());
+}
 
 /// What Auto-Apply does and where to get it, when someone tries to switch it on without it.
 Future<void> showAutoApplyLockedSheet(BuildContext context) {
@@ -283,7 +291,7 @@ Future<void> showAutoApplyLockedSheet(BuildContext context) {
                   inAppLabel: l10n.aaSeePlan,
                   onInApp: () {
                     Navigator.pop(sheetContext);
-                    context.push(autoApplyPlansPath);
+                    openAutoApplyPlans(context);
                   },
                 ),
               ),
