@@ -1,3 +1,6 @@
+import '../../../../l10n/app_localizations.dart';
+import '../../../../core/l10n/time_ago.dart';
+import 'package:intl/intl.dart';
 import '../../domain/utils/attachment_kind.dart';
 import 'attachment_viewer_screen.dart';
 import '../../domain/utils/application_status.dart';
@@ -331,45 +334,39 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    // Display current status as history item
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 16.0),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            width: 12,
-                            height: 12,
-                            margin: const EdgeInsets.only(top: 5, right: 8),
-                            decoration: BoxDecoration(
-                              color: Colors.blue,
-                              shape: BoxShape.circle,
+                    // Every recorded step with its own date, newest first (it showed only the current
+                    // status, dated when the application was sent).
+                    for (final entry in _historyEntries(context, applicationDetails))
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 16.0),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              width: 12,
+                              height: 12,
+                              margin: const EdgeInsets.only(top: 5, right: 8),
+                              decoration: BoxDecoration(
+                                color: entry.$3 ? Theme.of(context).colorScheme.primary : Theme.of(context).colorScheme.outline,
+                                shape: BoxShape.circle,
+                              ),
                             ),
-                          ),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  localizedApplicationStatus(context.l10n, applicationDetails.status),
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 16,
-                                  ),
-                                ),
-                                Text(
-                                  '${applicationDetails.applicationDateTime} (${applicationDetails.timeAgo})',
-                                  style: TextStyle(
-                                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                                    fontSize: 14,
-                                  ),
-                                ),
-                              ],
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(entry.$1, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                                  if (entry.$2.isNotEmpty)
+                                    Text(
+                                      entry.$2,
+                                      style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 14),
+                                    ),
+                                ],
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ),
@@ -1110,4 +1107,40 @@ class _ApplicationDetailsScreenState extends State<ApplicationDetailsScreen> {
       ),
     );
   }
+}
+
+
+/// The application's recorded steps as (title, date line, is newest), newest first. Falls back to the
+/// current status when the server sent none it could read.
+List<(String, String, bool)> _historyEntries(BuildContext context, dynamic details) {
+  final l10n = context.l10n;
+  final entries = <(String, String, DateTime?, int?)>[];
+  for (final raw in (details.logs as List)) {
+    if (raw is! Map) continue;
+    final status = raw['status'];
+    final label = '${raw['label'] ?? ''}'.trim();
+    final title = status is num ? localizedApplicationStatus(l10n, status.toInt()) : label;
+    if (title.isEmpty) continue;
+    final at = DateTime.tryParse('${raw['created_at'] ?? ''}')?.toLocal();
+    entries.add((title, at == null ? '${raw['log_date'] ?? ''}' : _historyDate(l10n, at), at, status is num ? status.toInt() : null));
+  }
+  entries.sort((a, b) => (b.$3 ?? DateTime(0)).compareTo(a.$3 ?? DateTime(0)));
+  // Not every change is logged (Selected was missing): the current status always leads.
+  final current = details.status as int?;
+  if (entries.isNotEmpty && current != null && entries.first.$4 != current) {
+    entries.insert(0, (localizedApplicationStatus(l10n, current), l10n.currentStatus, null, current));
+  }
+  if (entries.isEmpty) {
+    return [
+      (localizedApplicationStatus(l10n, details.status as int?), '${details.applicationDateTime} (${details.timeAgo})', true)
+    ];
+  }
+  return [for (var i = 0; i < entries.length; i++) (entries[i].$1, entries[i].$2, i == 0)];
+}
+
+String _historyDate(AppLocalizations l10n, DateTime at) {
+  final date = DateFormat('d MMM y, h:mm a', l10n.localeName).format(at);
+  final ago = localizedAgo(l10n, at);
+  // Past a few days "ago" is itself a date ("17/8/2026"): don't say it twice.
+  return ago.contains('/') ? date : '$date ($ago)';
 }

@@ -3790,4 +3790,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aaComesWithPlan =>
       'Auto-Apply comes with a plan that includes it. Once it is on, it applies to matching jobs for you every day.';
+
+  @override
+  String get currentStatus => 'Current status';
 }

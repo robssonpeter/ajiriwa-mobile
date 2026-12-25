@@ -6805,6 +6805,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Auto-Apply comes with a plan that includes it. Once it is on, it applies to matching jobs for you every day.'**
   String get aaComesWithPlan;
+
+  /// No description provided for @currentStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Current status'**
+  String get currentStatus;
 }
 
 class _AppLocalizationsDelegate
