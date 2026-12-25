@@ -4050,5 +4050,5 @@ class AppLocalizationsSw extends AppLocalizations {
       'Kikomo cha siku, CV iliyoboreshwa, maelekezo ya barua ya maombi na ufuatiliaji vinafanya nini kwenye Auto-Apply?';
 
   @override
-  String get aaRecommended => 'Inapendekezwa';
+  String get aaRecommended => 'Inayopendekezwa';
 }
