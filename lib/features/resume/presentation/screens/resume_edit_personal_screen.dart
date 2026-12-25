@@ -434,9 +434,9 @@ class _ResumeEditPersonalScreenState extends State<ResumeEditPersonalScreen> {
                             ),
                           ),
 
-                          ResumeNavButtons(
-                            nextRoute: AppRouter.resumeEditCareer,
-                          ),
+                          // No separate Next here: two identical green buttons ("Save & Continue", "Next")
+                          // read as the same thing. Other steps are reachable from Sections.
+                          const SizedBox(height: 16),
 
                           const SizedBox(height: 16),
                         ],
