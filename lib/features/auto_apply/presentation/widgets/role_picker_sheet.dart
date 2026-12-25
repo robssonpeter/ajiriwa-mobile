@@ -87,6 +87,7 @@ class _RolePickerSheetState extends State<_RolePickerSheet> {
   }
 
   Future<void> _suggest() async {
+    FocusScope.of(context).unfocus(); // the keyboard hid most of the suggestions
     setState(() {
       _suggesting = true;
       _suggestError = null;
