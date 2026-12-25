@@ -3855,4 +3855,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get writeCoverLetterForThisJob => 'Write a cover letter for this job';
+
+  @override
+  String aaNextRound(String time, int count) {
+    return 'Next round at $time · $count left today';
+  }
+
+  @override
+  String get aaLockedTitle => 'Let Ajiriwa apply for you';
+
+  @override
+  String get aaBenefitMatch =>
+      'Every day we find jobs that match your CV and preferences.';
+
+  @override
+  String get aaBenefitApply =>
+      'We apply for you with your CV, and a tailored CV when your plan has it.';
+
+  @override
+  String get aaBenefitTrack =>
+      'You see every application here, day by day, with the employers’ replies.';
+
+  @override
+  String get aaSeePlan => 'See the plan that includes it';
+
+  @override
+  String get aaUpNext => 'Up next';
+
+  @override
+  String aaMatchedCount(int count) {
+    return '$count matched';
+  }
+
+  @override
+  String get aaUpNextEmpty =>
+      'No new matches waiting. We look for new jobs every 30 minutes.';
+
+  @override
+  String aaInNextRound(String time) {
+    return 'In the next round, $time';
+  }
+
+  @override
+  String get aaAfterLimit => 'After today’s limit';
+
+  @override
+  String get aaActivity => 'Activity';
+
+  @override
+  String get aaNoneThatDay => 'Nothing was sent that day.';
 }

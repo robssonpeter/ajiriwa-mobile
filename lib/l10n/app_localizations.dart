@@ -6931,6 +6931,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Write a cover letter for this job'**
   String get writeCoverLetterForThisJob;
+
+  /// No description provided for @aaNextRound.
+  ///
+  /// In en, this message translates to:
+  /// **'Next round at {time} · {count} left today'**
+  String aaNextRound(String time, int count);
+
+  /// No description provided for @aaLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let Ajiriwa apply for you'**
+  String get aaLockedTitle;
+
+  /// No description provided for @aaBenefitMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day we find jobs that match your CV and preferences.'**
+  String get aaBenefitMatch;
+
+  /// No description provided for @aaBenefitApply.
+  ///
+  /// In en, this message translates to:
+  /// **'We apply for you with your CV, and a tailored CV when your plan has it.'**
+  String get aaBenefitApply;
+
+  /// No description provided for @aaBenefitTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'You see every application here, day by day, with the employers’ replies.'**
+  String get aaBenefitTrack;
+
+  /// No description provided for @aaSeePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'See the plan that includes it'**
+  String get aaSeePlan;
+
+  /// No description provided for @aaUpNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next'**
+  String get aaUpNext;
+
+  /// No description provided for @aaMatchedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} matched'**
+  String aaMatchedCount(int count);
+
+  /// No description provided for @aaUpNextEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No new matches waiting. We look for new jobs every 30 minutes.'**
+  String get aaUpNextEmpty;
+
+  /// No description provided for @aaInNextRound.
+  ///
+  /// In en, this message translates to:
+  /// **'In the next round, {time}'**
+  String aaInNextRound(String time);
+
+  /// No description provided for @aaAfterLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'After today’s limit'**
+  String get aaAfterLimit;
+
+  /// No description provided for @aaActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get aaActivity;
+
+  /// No description provided for @aaNoneThatDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was sent that day.'**
+  String get aaNoneThatDay;
 }
 
 class _AppLocalizationsDelegate

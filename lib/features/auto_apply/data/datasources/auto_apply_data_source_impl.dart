@@ -1,6 +1,7 @@
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../core/utils/app_logger.dart';
+import '../../domain/entities/auto_apply_status.dart';
 import '../models/auto_apply_status_model.dart';
 import 'auto_apply_data_source.dart';
 
@@ -34,5 +35,13 @@ class AutoApplyDataSourceImpl implements AutoApplyDataSource {
       if (e is ServerException || e is AuthException) rethrow;
       throw ServerException('Failed to save Auto-Apply settings: ${e.runtimeType}');
     }
+  }
+
+  @override
+  Future<List<AutoAppliedJob>> appliedOn(DateTime day) async {
+    final date = '${day.year.toString().padLeft(4, '0')}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';
+    final response = await apiClient.get('/auto-apply/applied', queryParameters: {'date': date});
+    final list = response is Map<String, dynamic> ? (response['applications'] as List<dynamic>? ?? const []) : const [];
+    return list.whereType<Map<String, dynamic>>().map(AutoApplyStatusModel.job).toList();
   }
 }
