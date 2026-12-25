@@ -264,7 +264,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       _menuTile(
         icon: Icons.upload_file_outlined,
-        title: context.l10n.uploadDocuments,
+        title: context.l10n.certificationsAndAwards,
         onTap: () => context.pushNamed(AppRouter.resumeEditAwards),
       ),
     ]);
@@ -356,7 +356,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: Text('${context.l10n.language} / Language', style: Theme.of(ctx).textTheme.titleMedium),
+                  // In both languages, so someone in the wrong one can find it (it read "Language / Language").
+                  child: Text(
+                    Localizations.localeOf(context).languageCode == 'sw' ? 'Lugha / Language' : 'Language / Lugha',
+                    style: Theme.of(ctx).textTheme.titleMedium,
+                  ),
                 ),
               ),
               LanguageOptions(

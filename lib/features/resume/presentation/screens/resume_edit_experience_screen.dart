@@ -293,7 +293,6 @@ class _ResumeEditExperienceScreenState extends State<ResumeEditExperienceScreen>
                                 SwitchListTile(
                                   title: Text(context.l10n.currentlyWorkHere, style: TextStyle(fontSize: 14)),
                                   value: isCurrent,
-                                  activeColor: primary,
                                   contentPadding: EdgeInsets.zero,
                                   onChanged: (v) => setSheetState(() {
                                     isCurrent = v;

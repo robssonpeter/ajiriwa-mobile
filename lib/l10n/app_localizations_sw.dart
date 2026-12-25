@@ -3795,4 +3795,7 @@ class AppLocalizationsSw extends AppLocalizations {
   @override
   String get aaComesWithPlan =>
       'Kuomba kiotomatiki kunakuja na mpango unaokijumuisha. Ikiwashwa, inakuombea kazi zinazokufaa kila siku.';
+
+  @override
+  String get currentStatus => 'Hali ya sasa';
 }

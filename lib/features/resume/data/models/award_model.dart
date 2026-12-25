@@ -38,8 +38,9 @@ class AwardModel extends Award {
     return AwardModel(
       id: json['id'] as int?,
       name: json['name'] as String? ?? '',
-      issuer: json['issuer'] as String? ?? '',
-      date: json['date'] as String? ?? '',
+      // The server names them institution / completion_date (issuer / date read as empty).
+      issuer: json['institution'] as String? ?? json['issuer'] as String? ?? '',
+      date: (json['completion_date'] ?? json['date']) as String? ?? '',
       description: json['description'] as String?,
       categoryId: json['category_id'] as int?,
       category: json['category'] as String?,
@@ -58,6 +59,9 @@ class AwardModel extends Award {
       'name': name,
       'issuer': issuer,
       'date': date,
+      // What the server stores (it ignored issuer/date, so the institution and date were lost).
+      'institution': issuer,
+      if (date.isNotEmpty) 'completion_date': date,
       'description': description,
       'category_id': categoryId,
       'category': category,

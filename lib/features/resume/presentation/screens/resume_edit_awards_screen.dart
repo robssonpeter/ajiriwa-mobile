@@ -365,15 +365,16 @@ class _ResumeEditAwardsScreenState extends State<ResumeEditAwardsScreen> {
               _candidateId = state.response.data['candidate_id'] as int? ?? state.response.selectedCandidateId;
               _countries = state.response.countries ?? {};
               _industries = state.response.industries ?? [];
-              final list = state.response.data['awards'] as List<dynamic>?;
+              // The server sends them as `certificates` (read as `awards`, the list was always empty).
+              final list = (state.response.data['certificates'] ?? state.response.data['awards']) as List<dynamic>?;
               if (list != null) {
                 _awards = list.map((e) {
                   final m = e as Map<String, dynamic>;
                   return Award(
                     id: m['id'] as int?,
                     name: m['name'] as String? ?? '',
-                    issuer: m['issuer'] as String? ?? '',
-                    date: m['date'] as String? ?? '',
+                    issuer: m['institution'] as String? ?? m['issuer'] as String? ?? '',
+                    date: (m['completion_date'] ?? m['date']) as String? ?? '',
                     description: m['description'] as String?,
                     countryId: m['country_id'] as String?,
                     country: m['country'] as String?,

@@ -1246,5 +1246,6 @@
   "sectionClosedDraftsCount": "Rasimu za kazi zilizofungwa ({count})",
   "filterByCategory": "Chuja kwa kundi la kazi",
   "noJobsMatchHint": "Jaribu maneno mengine, au ondoa vichujio.",
-  "aaComesWithPlan": "Kuomba kiotomatiki kunakuja na mpango unaokijumuisha. Ikiwashwa, inakuombea kazi zinazokufaa kila siku."
+  "aaComesWithPlan": "Kuomba kiotomatiki kunakuja na mpango unaokijumuisha. Ikiwashwa, inakuombea kazi zinazokufaa kila siku.",
+  "currentStatus": "Hali ya sasa"
 }
