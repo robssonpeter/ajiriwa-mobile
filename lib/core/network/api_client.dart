@@ -141,6 +141,11 @@ class ApiClient {
   dynamic _handleResponse(Response? response) {
     if (response == null) return null;
 
+    // Any 2xx is success. Only 200/201 were accepted: the events endpoint's 202 Accepted read as a
+    // server error, so the activity tracker kept re-sending batches the server had stored.
+    final status = response.statusCode ?? 0;
+    if (status >= 200 && status < 300) return response.data;
+
     switch (response.statusCode) {
       case 200:
       case 201:

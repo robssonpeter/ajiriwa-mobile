@@ -117,7 +117,11 @@ class ActivityTracker with WidgetsBindingObserver {
     final api = _api;
     if (api == null || _sending || _queue.isEmpty) return;
     _sending = true;
+    // Taken out of the saved queue before sending: if the app is closed mid-send, a restored queue
+    // must not send the same events again (it doubled the counts). A failure puts them back.
     final batch = _queue.take(_batchSize).toList();
+    _queue.removeRange(0, batch.length);
+    _saveQueue();
     try {
       await api.post('/events', data: {
         'install_id': _installId,
@@ -126,10 +130,10 @@ class ActivityTracker with WidgetsBindingObserver {
         if (_version != null) 'app_version': _version,
         'events': batch,
       });
-      _queue.removeRange(0, batch.length);
-      _saveQueue();
     } catch (_) {
-      // Offline or server trouble: keep the events and try again later.
+      // Offline or server trouble: keep the events (first, in order) and try again later.
+      _queue.insertAll(0, batch);
+      if (_queue.length > _maxQueue) _queue.removeRange(_maxQueue, _queue.length);
       _saveQueue();
     } finally {
       _sending = false;
