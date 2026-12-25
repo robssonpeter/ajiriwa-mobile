@@ -58,4 +58,13 @@ void main() {
     await tracker.flush();
     expect((api.sent.single['events'] as List).map((e) => e['name']), contains('job_saved'));
   });
+
+  test('a batch being sent is no longer in the saved queue (no double counting after a restart)', () async {
+    tracker.track('job_viewed', props: {'job_id': 1});
+    final sending = tracker.flush();
+    // While the request is in flight, a restart would restore only what is not being sent.
+    expect(tracker.queuedForTest, isEmpty);
+    await sending;
+    expect(api.sent, hasLength(1));
+  });
 }
