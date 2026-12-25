@@ -3794,5 +3794,5 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get aaComesWithPlan =>
-      'Kuomba kiotomatiki kunakuja na mpango unaokijumuisha. Kikiwashwa, kinakuombea kazi zinazokufaa kila siku.';
+      'Kuomba kiotomatiki kunakuja na mpango unaokijumuisha. Ikiwashwa, inakuombea kazi zinazokufaa kila siku.';
 }
