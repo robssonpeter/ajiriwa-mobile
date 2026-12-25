@@ -70,7 +70,9 @@ class JobViewScreen extends StatelessWidget {
         ),
       IconButton(
         tooltip: job.isSaved ? context.l10n.removeFromSaved : context.l10n.saveJob,
-        icon: Icon(job.isSaved ? Icons.bookmark : Icons.bookmark_border),
+        // Saved reads as saved: the brand colour, and a short confirmation (it went grey, silently).
+        icon: Icon(job.isSaved ? Icons.bookmark : Icons.bookmark_border,
+            color: job.isSaved ? Theme.of(context).colorScheme.primary : null),
         onPressed: busy
             ? null
             : () {
@@ -79,6 +81,14 @@ class JobViewScreen extends StatelessWidget {
                   return;
                 }
                 context.read<JobBloc>().add(ToggleJobSavedEvent(jobId: job.id, isSaved: job.isSaved));
+                ScaffoldMessenger.of(context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(SnackBar(
+                    duration: const Duration(seconds: 2),
+                    content: Text(job.isSaved
+                        ? context.l10n.jobRemovedFromSaved(job.title)
+                        : context.l10n.jobAddedToSaved(job.title)),
+                  ));
               },
       ),
       IconButton(
