@@ -1044,7 +1044,12 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
                   ),
                   itemCount: _templates.length,
                   itemBuilder: (ctx2, index) {
-                    final template = _templates[index];
+                    // The theme in use comes first, so it is visible (selected) when the chooser opens.
+                    final ordered = [
+                      ..._templates.where((t) => t['key'] == _currentTemplateKey),
+                      ..._templates.where((t) => t['key'] != _currentTemplateKey),
+                    ];
+                    final template = ordered[index];
                     final isSelected = template['key'] == _currentTemplateKey;
                     final thumbUrl = template['thumbnail']?.toString() ?? '';
                     final isOwned = template['owned'] as bool? ?? true;
