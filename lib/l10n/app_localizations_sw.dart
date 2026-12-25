@@ -3912,4 +3912,143 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get aaNoneThatDay => 'Hakuna ombi lililotumwa siku hiyo.';
+
+  @override
+  String get aaAddRoles => 'Ongeza nafasi za kazi';
+
+  @override
+  String get aaRoleTypeHint => 'Anza kuandika, mf. Mhasibu';
+
+  @override
+  String aaAddTyped(String title) {
+    return 'Ongeza “$title”';
+  }
+
+  @override
+  String get aaSuggestFromCv => 'Pendekeza nafasi kutoka kwenye CV yangu';
+
+  @override
+  String get aaSuggesting => 'Tunasoma CV yako…';
+
+  @override
+  String get aaSuggestedForYou =>
+      'Zilizopendekezwa kutoka kwenye CV yako: gusa kuchagua';
+
+  @override
+  String get aaSuggestNone =>
+      'Hakuna mapendekezo yaliyopatikana. Andika nafasi unazotaka badala yake.';
+
+  @override
+  String get aaSuggestFailed =>
+      'Hatukuweza kusoma CV yako sasa hivi. Andika nafasi unazotaka badala yake.';
+
+  @override
+  String aaAddCount(int count) {
+    return 'Ongeza $count';
+  }
+
+  @override
+  String get aaSetupIntroTitle => 'Jinsi Auto-Apply inavyofanya kazi';
+
+  @override
+  String get aaHowMatch =>
+      'Kila dakika 30 tunatafuta kazi mpya zinazolingana na CV yako na nafasi unazochagua.';
+
+  @override
+  String get aaHowSend =>
+      'Kila saa tunaomba kazi zinazolingana zaidi, kwa jina lako na kwa CV yako, hadi kikomo chako cha siku. Haya ni maombi halisi ambayo waajiri wataona.';
+
+  @override
+  String get aaHowControl =>
+      'Kila tunachotuma kinaonekana hapa. Badilisha unachotaka au izime wakati wowote.';
+
+  @override
+  String get aaRolesIntro =>
+      'Tunaomba kazi zenye majina kama haya. Andika kuona majina halisi ya kazi, au tukupendekezee kutoka kwenye CV yako.';
+
+  @override
+  String get aaNoRolesWarning =>
+      'Bila nafasi zozote, tunaweza kuomba kazi yoyote inayolingana na CV yako, hata ya fani nyingine.';
+
+  @override
+  String get aaPerDayHelp =>
+      'Anza na idadi ndogo: unaweza kuiongeza ukipenda tunachotuma.';
+
+  @override
+  String get aaTurnOn => 'Washa Auto-Apply';
+
+  @override
+  String get aaSkipRoles => 'Ruka';
+
+  @override
+  String get aaShowAround => 'Nionyeshe mazingira';
+
+  @override
+  String aaTourStep(int n, int count) {
+    return '$n kati ya $count';
+  }
+
+  @override
+  String get aaEndTour => 'Maliza maelezo';
+
+  @override
+  String get aaAskAbout => 'Uliza kuhusu hili';
+
+  @override
+  String get aaTour1Title => 'Kuwasha, kuzima, na mzunguko ujao';
+
+  @override
+  String get aaTour1Text =>
+      'Swichi hii inawasha au kuzima Auto-Apply. Chini yake: mzunguko ujao utakapofanyika na maombi mangapi kikomo cha leo bado kinaruhusu.';
+
+  @override
+  String get aaTour1Ask =>
+      'Auto-Apply inafanya kazi mara ngapi, na kikomo cha siku kinahesabiwaje?';
+
+  @override
+  String get aaTour2Title => 'Zinazofuata';
+
+  @override
+  String get aaTour2Text =>
+      'Kazi tulizooanisha lakini bado hatujaziomba, inayolingana zaidi kwanza. Za juu zinatumwa kwenye mzunguko ujao; zilizobaki zinasubiri kikomo cha siku. Gusa moja kuona kazi.';
+
+  @override
+  String get aaTour2Ask => 'Auto-Apply inaamuaje kazi za kuomba?';
+
+  @override
+  String get aaTour3Title => 'Shughuli';
+
+  @override
+  String get aaTour3Text =>
+      'Kila tulichotuma, siku kwa siku. Gusa siku kuona maombi hayo na hali ya kila moja.';
+
+  @override
+  String get aaTour3Ask =>
+      'Nawezaje kufuatilia maombi yaliyotumwa na Auto-Apply, na nitaona majibu ya waajiri?';
+
+  @override
+  String get aaTour4Title => 'Unachopendelea';
+
+  @override
+  String get aaTour4Text =>
+      'Nafasi za kazi, kiwango cha ulinganifu na kikomo cha siku ndivyo vinaamua tunachoomba. Vingine ni hiari: maeneo, vichujio, CV iliyoboreshwa, maelekezo ya barua ya maombi na ufuatiliaji.';
+
+  @override
+  String get aaTour4Ask =>
+      'Ni mapendeleo gani ya Auto-Apply yaliyo muhimu zaidi, na ya hiari yanafanya nini?';
+
+  @override
+  String get aaAskMatchStyle =>
+      'Kuna tofauti gani kati ya Sahihi, Wastani na Pana kwenye Auto-Apply?';
+
+  @override
+  String get aaAskPreferences =>
+      'Majina ya kazi, maeneo na sekta vinabadilishaje kazi ambazo Auto-Apply inaomba?';
+
+  @override
+  String get aaAskApplications =>
+      'Kikomo cha siku, CV iliyoboreshwa, maelekezo ya barua ya maombi na ufuatiliaji vinafanya nini kwenye Auto-Apply?';
+
+  @override
+  String get aaRecommended => 'Inayopendekezwa';
 }

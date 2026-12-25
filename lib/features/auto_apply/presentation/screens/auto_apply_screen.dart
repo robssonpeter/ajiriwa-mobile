@@ -13,6 +13,8 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/unsaved_changes_guard.dart';
 import '../../domain/entities/auto_apply_status.dart';
 import '../../domain/entities/match_style.dart';
+import '../widgets/role_picker_sheet.dart';
+import '../../../assistant/presentation/assistant_screen.dart';
 import '../bloc/auto_apply_bloc.dart';
 import '../bloc/auto_apply_event.dart';
 import '../bloc/auto_apply_state.dart';
@@ -31,14 +33,56 @@ class AutoApplyScreen extends StatelessWidget {
   }
 }
 
-class _AutoApplyView extends StatelessWidget {
+class _AutoApplyView extends StatefulWidget {
   const _AutoApplyView();
 
   @override
+  State<_AutoApplyView> createState() => _AutoApplyViewState();
+}
+
+/// A short walkthrough of the screen (after the first switch-on, or from the help button): it
+/// scrolls to each part, outlines it, says what it is, and can hand that question to the assistant.
+class _AutoApplyViewState extends State<_AutoApplyView> {
+  final _targets = List.generate(4, (_) => GlobalKey());
+  int? _tour;
+
+  void _startTour() => _showStep(0);
+
+  Future<void> _showStep(int? step) async {
+    setState(() => _tour = step);
+    if (step == null) return;
+    await Future<void>.delayed(const Duration(milliseconds: 60));
+    final target = _targets[step].currentContext;
+    if (target != null && target.mounted) {
+      await Scrollable.ensureVisible(target,
+          alignment: 0.12, duration: const Duration(milliseconds: 380), curve: Curves.easeInOutCubic);
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final steps = [
+      (l10n.aaTour1Title, l10n.aaTour1Text, l10n.aaTour1Ask),
+      (l10n.aaTour2Title, l10n.aaTour2Text, l10n.aaTour2Ask),
+      (l10n.aaTour3Title, l10n.aaTour3Text, l10n.aaTour3Ask),
+      (l10n.aaTour4Title, l10n.aaTour4Text, l10n.aaTour4Ask),
+    ];
+    final enabled = switch (context.watch<AutoApplyBloc>().state) {
+      AutoApplyLoaded(:final status) => status.config.enabled,
+      _ => false,
+    };
     return Scaffold(
-      appBar: AppBar(title: const Text('Auto-Apply')),
-      body: BlocConsumer<AutoApplyBloc, AutoApplyState>(
+      appBar: AppBar(title: const Text('Auto-Apply'), actions: [
+        if (enabled)
+          IconButton(
+            tooltip: l10n.aaShowAround,
+            icon: const Icon(Icons.help_outline_rounded),
+            onPressed: _tour == null ? _startTour : null,
+          ),
+      ]),
+      body: Stack(children: [
+        Positioned.fill(child: BlocConsumer<AutoApplyBloc, AutoApplyState>(
         listener: (context, state) {
           if (state is AutoApplyLoaded && state.error != null) {
             ScaffoldMessenger.of(context)
@@ -69,7 +113,11 @@ class _AutoApplyView extends StatelessWidget {
               physics: const AlwaysScrollableScrollPhysics(),
               padding: const EdgeInsets.all(16),
               children: [
-                _StatusCard(status: loaded.status, saving: loaded.saving),
+                _TourTarget(
+                  key: _targets[0],
+                  active: _tour == 0,
+                  child: _StatusCard(status: loaded.status, saving: loaded.saving, onSetUp: _startTour),
+                ),
                 const SizedBox(height: 12),
                 if (!loaded.status.canAutoApply && !loaded.status.config.enabled) ...[
                   // Not available for this account: nothing to set up, so keep the preferences
@@ -97,17 +145,132 @@ class _AutoApplyView extends StatelessWidget {
                   const SizedBox(height: 20),
                   // What it will do next, then what it has done day by day.
                   if (loaded.status.config.enabled) ...[
-                    _UpNext(status: loaded.status),
+                    _TourTarget(key: _targets[1], active: _tour == 1, child: _UpNext(status: loaded.status)),
                     const SizedBox(height: 20),
                   ],
-                  _Activity(status: loaded.status),
+                  _TourTarget(key: _targets[2], active: _tour == 2, child: _Activity(status: loaded.status)),
                   const SizedBox(height: 20),
-                  _SettingsCard(status: loaded.status, saving: loaded.saving),
+                  _TourTarget(
+                    key: _targets[3],
+                    active: _tour == 3,
+                    child: _SettingsCard(status: loaded.status, saving: loaded.saving),
+                  ),
+                  // Room to scroll the last part above the walkthrough card.
+                  if (_tour != null) const SizedBox(height: 260),
                 ],
               ],
             ),
           );
         })),
+        )),
+        if (_tour != null)
+          Positioned(
+            left: 12,
+            right: 12,
+            bottom: 12,
+            child: SafeArea(
+              top: false,
+              child: _TourCard(
+                index: _tour!,
+                count: steps.length,
+                title: steps[_tour!].$1,
+                text: steps[_tour!].$2,
+                onAsk: () => AssistantScreen.open(context, location: '/auto-apply', firstMessage: steps[_tour!].$3),
+                onBack: _tour! > 0 ? () => _showStep(_tour! - 1) : null,
+                onNext: () => _showStep(_tour! + 1 < steps.length ? _tour! + 1 : null),
+                onClose: () => _showStep(null),
+              ),
+            ),
+          ),
+      ]),
+    );
+  }
+}
+
+/// Outlines a part of the screen while the walkthrough is on it.
+class _TourTarget extends StatelessWidget {
+  final bool active;
+  final Widget child;
+
+  const _TourTarget({super.key, required this.active, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 250),
+      padding: EdgeInsets.all(active ? 4 : 0),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: active ? scheme.primary : Colors.transparent, width: 2),
+        boxShadow: active ? [BoxShadow(color: scheme.primary.withValues(alpha: 0.3), blurRadius: 18)] : const [],
+      ),
+      child: child,
+    );
+  }
+}
+
+/// The walkthrough's card: what this part is, with "Ask about this" for anything it doesn't answer.
+class _TourCard extends StatelessWidget {
+  final int index;
+  final int count;
+  final String title;
+  final String text;
+  final VoidCallback onAsk;
+  final VoidCallback? onBack;
+  final VoidCallback onNext;
+  final VoidCallback onClose;
+
+  const _TourCard({
+    required this.index,
+    required this.count,
+    required this.title,
+    required this.text,
+    required this.onAsk,
+    required this.onBack,
+    required this.onNext,
+    required this.onClose,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final last = index == count - 1;
+    return Material(
+      elevation: 12,
+      color: scheme.surfaceContainerHigh,
+      borderRadius: BorderRadius.circular(20),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 8, 12),
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 200),
+          child: Column(
+            key: ValueKey(index),
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(children: [
+                Text(l10n.aaTourStep(index + 1, count),
+                    style: TextStyle(color: scheme.primary, fontWeight: FontWeight.w700)),
+                const Spacer(),
+                IconButton(tooltip: l10n.aaEndTour, icon: const Icon(Icons.close_rounded), onPressed: onClose),
+              ]),
+              Text(title, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+              const SizedBox(height: 6),
+              Padding(padding: const EdgeInsets.only(right: 8), child: Text(text)),
+              const SizedBox(height: 8),
+              Row(children: [
+                TextButton.icon(onPressed: onAsk, icon: const Icon(Icons.forum_outlined, size: 18), label: Text(l10n.aaAskAbout)),
+                const Spacer(),
+                if (onBack != null) TextButton(onPressed: onBack, child: Text(l10n.cvaBack)),
+                const SizedBox(width: 4),
+                FilledButton(onPressed: onNext, child: Text(last ? l10n.done : l10n.next)),
+                const SizedBox(width: 8),
+              ]),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -117,7 +280,10 @@ class _StatusCard extends StatefulWidget {
   final AutoApplyStatus status;
   final bool saving;
 
-  const _StatusCard({required this.status, required this.saving});
+  /// After the first-time setup: start the walkthrough.
+  final VoidCallback? onSetUp;
+
+  const _StatusCard({required this.status, required this.saving, this.onSetUp});
 
   @override
   State<_StatusCard> createState() => _StatusCardState();
@@ -133,14 +299,23 @@ class _StatusCardState extends State<_StatusCard> {
     final bloc = context.read<AutoApplyBloc>();
 
     // First activation goes through the short setup (roles + match style), like the web.
-    if (value && !status.setupCompleted) {
+    if (value && (!status.setupCompleted || _forceSetup)) {
       final patch = await showModalBottomSheet<AutoApplyPatch>(
         context: context,
         isScrollControlled: true,
         showDragHandle: true,
         builder: (_) => _ActivationSheet(initial: status.config),
       );
-      if (patch != null) bloc.add(UpdateAutoApplySettingsEvent(patch));
+      if (patch == null) return;
+      bloc.add(UpdateAutoApplySettingsEvent(patch));
+      // Show them around once it's on (the next round and the queue are loaded by then).
+      await bloc.stream.firstWhere((s) => s is AutoApplyLoaded && !s.saving).timeout(
+            const Duration(seconds: 15),
+            onTimeout: () => bloc.state,
+          );
+      if (mounted && bloc.state is AutoApplyLoaded && (bloc.state as AutoApplyLoaded).status.config.enabled) {
+        widget.onSetUp?.call();
+      }
       return;
     }
 
@@ -221,6 +396,9 @@ class _StatusCardState extends State<_StatusCard> {
     );
   }
 }
+
+/// Test builds only (--dart-define=AA_FORCE_SETUP=true): always show the first-time setup.
+const _forceSetup = bool.fromEnvironment('AA_FORCE_SETUP');
 
 /// The plans screen showing only the plans that include Auto-Apply.
 const autoApplyPlansPath = '${AppRouter.subscriptionPath}?feature=job_autoapply';
@@ -365,7 +543,7 @@ class _SettingsCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _SectionTitle(context.l10n.matchStyle),
+            _SectionTitle(context.l10n.matchStyle, ask: context.l10n.aaAskMatchStyle),
             const SizedBox(height: 4),
             Text(
               context.l10n.matchStyleQuestion,
@@ -377,11 +555,12 @@ class _SettingsCard extends StatelessWidget {
               onChanged: (style) => save(AutoApplyPatch(matchStyle: style)),
             ),
             const SizedBox(height: 24),
-            _SectionTitle(context.l10n.jobPreferences),
+            _SectionTitle(context.l10n.jobPreferences, ask: context.l10n.aaAskPreferences),
             const SizedBox(height: 12),
             _ChipEditor(
               title: context.l10n.jobTitles,
-              hint: 'e.g. Accountant',
+              hint: '',
+              rolePicker: true,
               help: context.l10n.leaveEmptyAll,
               values: config.preferredJobTitles,
               onChanged: (v) => save(AutoApplyPatch(preferredJobTitles: v)),
@@ -445,7 +624,7 @@ class _SettingsCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            _SectionTitle(context.l10n.navApplications),
+            _SectionTitle(context.l10n.navApplications, ask: context.l10n.aaAskApplications),
             const SizedBox(height: 8),
             _SliderTile(
               label: context.l10n.maxPerDay,
@@ -495,11 +674,25 @@ class _SettingsCard extends StatelessWidget {
 class _SectionTitle extends StatelessWidget {
   final String text;
 
-  const _SectionTitle(this.text);
+  /// A question for the assistant about this section (the "?" beside the title).
+  final String? ask;
+
+  const _SectionTitle(this.text, {this.ask});
 
   @override
-  Widget build(BuildContext context) =>
-      Text(text, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16));
+  Widget build(BuildContext context) {
+    final title = Text(text, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16));
+    if (ask == null) return title;
+    return Row(children: [
+      Expanded(child: title),
+      IconButton(
+        tooltip: context.l10n.aaAskAbout,
+        visualDensity: VisualDensity.compact,
+        icon: Icon(Icons.help_outline_rounded, size: 20, color: Theme.of(context).colorScheme.primary),
+        onPressed: () => AssistantScreen.open(context, location: '/auto-apply', firstMessage: ask),
+      ),
+    ]);
+  }
 }
 
 /// The three named match levels. Raw percentages are never shown.
@@ -553,9 +746,9 @@ class _MatchStylePicker extends StatelessWidget {
                                     color: AppTheme.primaryDeep,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
-                                  child: const Text(
-                                    'RECOMMENDED',
-                                    style: TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
+                                  child: Text(
+                                    context.l10n.aaRecommended.toUpperCase(),
+                                    style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold),
                                   ),
                                 ),
                               ],
@@ -586,50 +779,149 @@ class _ActivationSheet extends StatefulWidget {
   State<_ActivationSheet> createState() => _ActivationSheetState();
 }
 
+/// First switch-on, in three steps like the website: what it does (it sends real applications),
+/// the roles to look for, then how close a match and how many a day.
 class _ActivationSheetState extends State<_ActivationSheet> {
   late List<String> _titles = List.of(widget.initial.preferredJobTitles);
   late MatchStyle _style = widget.initial.matchStyle;
+  late int _perDay = widget.initial.maxApplicationsPerDay.clamp(1, 20);
+  int _step = 0;
+
+  void _go(int step) => setState(() => _step = step);
+
+  Widget _how(IconData icon, String text) {
+    final scheme = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(color: scheme.primary.withValues(alpha: 0.12), shape: BoxShape.circle),
+          child: Icon(icon, size: 20, color: scheme.primary),
+        ),
+        const SizedBox(width: 12),
+        Expanded(child: Padding(padding: const EdgeInsets.only(top: 6), child: Text(text))),
+      ]),
+    );
+  }
+
+  List<Widget> _intro(AppLocalizations l10n) => [
+        Text(l10n.aaSetupIntroTitle, style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 16),
+        _how(Icons.travel_explore_rounded, l10n.aaHowMatch),
+        _how(Icons.send_rounded, l10n.aaHowSend),
+        _how(Icons.toggle_on_outlined, l10n.aaHowControl),
+      ];
+
+  List<Widget> _roles(AppLocalizations l10n) => [
+        Text(l10n.whatRoles, style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 6),
+        Text(l10n.aaRolesIntro, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+        const SizedBox(height: 16),
+        _ChipEditor(
+          title: l10n.jobTitles,
+          hint: '',
+          rolePicker: true,
+          values: _titles,
+          onChanged: (v) => setState(() => _titles = v),
+        ),
+        if (_titles.isEmpty) ...[
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: Colors.amber.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Icon(Icons.info_outline_rounded, color: Colors.amber, size: 20),
+              const SizedBox(width: 8),
+              Expanded(child: Text(l10n.aaNoRolesWarning)),
+            ]),
+          ),
+        ],
+      ];
+
+  List<Widget> _match(AppLocalizations l10n) => [
+        Text(l10n.matchBefore, style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 12),
+        _MatchStylePicker(selected: _style, onChanged: (s) => setState(() => _style = s)),
+        const SizedBox(height: 12),
+        _SliderTile(
+          label: l10n.maxPerDay,
+          value: _perDay,
+          min: 1,
+          max: 20,
+          suffix: '',
+          onCommit: (v) => setState(() => _perDay = v),
+        ),
+        Text(l10n.aaPerDayHelp, style: TextStyle(fontSize: 14, color: Theme.of(context).colorScheme.onSurfaceVariant)),
+      ];
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final last = _step == 2;
     return Padding(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.of(context).viewInsets.bottom),
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(context.l10n.activateAutoApply, style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 4),
-            Text(
-              context.l10n.activateIntro,
-              style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
-            ),
-            const SizedBox(height: 20),
-            _ChipEditor(
-              title: context.l10n.whatRoles,
-              hint: 'e.g. Accountant',
-              help: context.l10n.weWillPrioritise,
-              values: _titles,
-              onChanged: (v) => setState(() => _titles = v),
-            ),
-            const SizedBox(height: 20),
-            Text(context.l10n.matchBefore),
-            const SizedBox(height: 10),
-            _MatchStylePicker(selected: _style, onChanged: (s) => setState(() => _style = s)),
-            const SizedBox(height: 8),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                onPressed: () => Navigator.pop(
-                  context,
-                  AutoApplyPatch(enabled: true, preferredJobTitles: _titles, matchStyle: _style),
+      padding: EdgeInsets.fromLTRB(20, 0, 20, 16 + MediaQuery.of(context).viewInsets.bottom),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Progress: three dots, the done ones long and green.
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            for (var i = 0; i < 3; i++)
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 250),
+                margin: const EdgeInsets.symmetric(horizontal: 3),
+                height: 6,
+                width: i <= _step ? 24 : 10,
+                decoration: BoxDecoration(
+                  color: i <= _step ? scheme.primary : scheme.outlineVariant,
+                  borderRadius: BorderRadius.circular(3),
                 ),
-                child: Text(context.l10n.activate),
+              ),
+          ]),
+          const SizedBox(height: 16),
+          Flexible(
+            child: SingleChildScrollView(
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 220),
+                child: Column(
+                  key: ValueKey(_step),
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: switch (_step) { 0 => _intro(l10n), 1 => _roles(l10n), _ => _match(l10n) },
+                ),
               ),
             ),
-          ],
-        ),
+          ),
+          const SizedBox(height: 16),
+          Row(children: [
+            TextButton(
+              onPressed: () => _step == 0 ? Navigator.pop(context) : _go(_step - 1),
+              child: Text(_step == 0 ? l10n.notNow : l10n.cvaBack),
+            ),
+            const SizedBox(width: 12),
+            // Expanded: the theme makes buttons full width, which a Row can't give (it drew nothing).
+            Expanded(
+              child: ElevatedButton(
+                onPressed: () => last
+                    ? Navigator.pop(
+                        context,
+                        AutoApplyPatch(
+                          enabled: true,
+                          preferredJobTitles: _titles,
+                          matchStyle: _style,
+                          maxApplicationsPerDay: _perDay,
+                        ),
+                      )
+                    : _go(_step + 1),
+                child: Text(last ? l10n.aaTurnOn : (_step == 1 && _titles.isEmpty ? l10n.aaSkipRoles : l10n.next)),
+              ),
+            ),
+          ]),
+        ],
       ),
     );
   }
@@ -778,15 +1070,24 @@ class _ChipEditor extends StatelessWidget {
   final List<String> values;
   final ValueChanged<List<String>> onChanged;
 
+  /// Roles: real job titles as you type and AI suggestions from the CV, instead of a bare text box.
+  final bool rolePicker;
+
   const _ChipEditor({
     required this.title,
     required this.hint,
     this.help,
     required this.values,
     required this.onChanged,
+    this.rolePicker = false,
   });
 
   Future<void> _add(BuildContext context) async {
+    if (rolePicker) {
+      final added = await showRolePicker(context, existing: values);
+      if (added != null && added.isNotEmpty) onChanged([...values, ...added]);
+      return;
+    }
     final controller = TextEditingController();
     final added = await showDialog<String>(
       context: context,

@@ -7009,6 +7009,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing was sent that day.'**
   String get aaNoneThatDay;
+
+  /// No description provided for @aaAddRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Add roles'**
+  String get aaAddRoles;
+
+  /// No description provided for @aaRoleTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start typing, e.g. Accountant'**
+  String get aaRoleTypeHint;
+
+  /// No description provided for @aaAddTyped.
+  ///
+  /// In en, this message translates to:
+  /// **'Add “{title}”'**
+  String aaAddTyped(String title);
+
+  /// No description provided for @aaSuggestFromCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest roles from my CV'**
+  String get aaSuggestFromCv;
+
+  /// No description provided for @aaSuggesting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading your CV…'**
+  String get aaSuggesting;
+
+  /// No description provided for @aaSuggestedForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested from your CV: tap to pick'**
+  String get aaSuggestedForYou;
+
+  /// No description provided for @aaSuggestNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No suggestions came back. Type the roles you want instead.'**
+  String get aaSuggestNone;
+
+  /// No description provided for @aaSuggestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not read your CV right now. Type the roles you want instead.'**
+  String get aaSuggestFailed;
+
+  /// No description provided for @aaAddCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {count}'**
+  String aaAddCount(int count);
+
+  /// No description provided for @aaSetupIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How Auto-Apply works'**
+  String get aaSetupIntroTitle;
+
+  /// No description provided for @aaHowMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 30 minutes we look for new jobs that match your CV and the roles you choose.'**
+  String get aaHowMatch;
+
+  /// No description provided for @aaHowSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Once an hour we apply to the best matches, in your name and with your CV, up to your daily limit. These are real applications that employers will see.'**
+  String get aaHowSend;
+
+  /// No description provided for @aaHowControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything we send shows up here. Change your choices or switch it off any time.'**
+  String get aaHowControl;
+
+  /// No description provided for @aaRolesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'We apply to jobs with titles like these. Type to see real job titles, or let us suggest some from your CV.'**
+  String get aaRolesIntro;
+
+  /// No description provided for @aaNoRolesWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'With no roles, we may apply to any job that matches your CV, even in other fields.'**
+  String get aaNoRolesWarning;
+
+  /// No description provided for @aaPerDayHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Start low: you can raise it once you like what we send.'**
+  String get aaPerDayHelp;
+
+  /// No description provided for @aaTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Auto-Apply'**
+  String get aaTurnOn;
+
+  /// No description provided for @aaSkipRoles.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get aaSkipRoles;
+
+  /// No description provided for @aaShowAround.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me around'**
+  String get aaShowAround;
+
+  /// No description provided for @aaTourStep.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {count}'**
+  String aaTourStep(int n, int count);
+
+  /// No description provided for @aaEndTour.
+  ///
+  /// In en, this message translates to:
+  /// **'End the tour'**
+  String get aaEndTour;
+
+  /// No description provided for @aaAskAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about this'**
+  String get aaAskAbout;
+
+  /// No description provided for @aaTour1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'On, off, and the next round'**
+  String get aaTour1Title;
+
+  /// No description provided for @aaTour1Text.
+  ///
+  /// In en, this message translates to:
+  /// **'This switch turns Auto-Apply on or off. Below it: when the next round runs and how many applications today’s limit still allows.'**
+  String get aaTour1Text;
+
+  /// No description provided for @aaTour1Ask.
+  ///
+  /// In en, this message translates to:
+  /// **'How often does Auto-Apply run, and how is the daily limit counted?'**
+  String get aaTour1Ask;
+
+  /// No description provided for @aaTour2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next'**
+  String get aaTour2Title;
+
+  /// No description provided for @aaTour2Text.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs we matched but have not applied to yet, best match first. The top ones go out in the next round; the rest wait for the daily limit. Tap one to see the job.'**
+  String get aaTour2Text;
+
+  /// No description provided for @aaTour2Ask.
+  ///
+  /// In en, this message translates to:
+  /// **'How does Auto-Apply decide which jobs to apply to?'**
+  String get aaTour2Ask;
+
+  /// No description provided for @aaTour3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get aaTour3Title;
+
+  /// No description provided for @aaTour3Text.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything we sent, day by day. Tap a day to see those applications and how each one is going.'**
+  String get aaTour3Text;
+
+  /// No description provided for @aaTour3Ask.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I follow the applications Auto-Apply sent, and will I see employers’ replies?'**
+  String get aaTour3Ask;
+
+  /// No description provided for @aaTour4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your preferences'**
+  String get aaTour4Title;
+
+  /// No description provided for @aaTour4Text.
+  ///
+  /// In en, this message translates to:
+  /// **'The roles, match style and daily limit decide what we apply to. The rest is optional: locations, filters, a tailored CV, a cover letter note and follow-ups.'**
+  String get aaTour4Text;
+
+  /// No description provided for @aaTour4Ask.
+  ///
+  /// In en, this message translates to:
+  /// **'Which Auto-Apply preferences matter most, and what do the optional ones do?'**
+  String get aaTour4Ask;
+
+  /// No description provided for @aaAskMatchStyle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the difference between Precise, Balanced and Broad in Auto-Apply?'**
+  String get aaAskMatchStyle;
+
+  /// No description provided for @aaAskPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'How do job titles, locations and industries change what Auto-Apply applies to?'**
+  String get aaAskPreferences;
+
+  /// No description provided for @aaAskApplications.
+  ///
+  /// In en, this message translates to:
+  /// **'What do the daily limit, tailored CV, cover letter note and follow-up do in Auto-Apply?'**
+  String get aaAskApplications;
+
+  /// No description provided for @aaRecommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Recommended'**
+  String get aaRecommended;
 }
 
 class _AppLocalizationsDelegate

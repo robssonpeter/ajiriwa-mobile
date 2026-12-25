@@ -9,4 +9,10 @@ abstract class AutoApplyDataSource {
 
   /// What Auto-Apply sent on [day].
   Future<List<AutoAppliedJob>> appliedOn(DateTime day);
+
+  /// Real job titles on Ajiriwa containing [query] (for the roles typeahead).
+  Future<List<String>> jobTitles(String query);
+
+  /// Roles suggested by AI from the candidate's CV.
+  Future<List<String>> suggestTitles();
 }
