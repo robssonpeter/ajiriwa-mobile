@@ -540,6 +540,14 @@ class JobViewScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
 
+          // Applied for elsewhere (a website, or the advert's own instructions): the in-app apply
+          // screen, where "Write it for me" lives, never opens, so the help is offered here.
+          if (isSignedIn(context) && const {'url', 'description'}.contains(jobDetails.applyMethod.toLowerCase()))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 20),
+              child: _PrepareApplicationCard(job: jobDetails),
+            ),
+
           Text(context.l10n.aboutThisJob,
               style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 10),
@@ -1114,6 +1122,58 @@ class _StartApplyWhenLoadedState extends State<_StartApplyWhenLoaded> {
         context.read<ApplyBloc>().add(ApplyEligibilityRequested(job.id));
       },
       child: widget.child,
+    );
+  }
+}
+
+
+/// For a job applied for outside Ajiriwa: a cover letter written for it (the paid writer, through
+/// the assistant, with a PDF to attach). Tailoring the CV is the "Optimize CV" button below.
+class _PrepareApplicationCard extends StatelessWidget {
+  final JobDetails job;
+
+  const _PrepareApplicationCard({required this.job});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              Icon(Icons.auto_awesome, size: 20, color: scheme.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(l10n.prepareApplicationTitle,
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+              ),
+            ]),
+            const SizedBox(height: 6),
+            Text(
+              job.applyMethod.toLowerCase() == 'url' ? l10n.prepareApplicationBodyUrl : l10n.prepareApplicationBodyInstructions,
+              style: TextStyle(color: scheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 8),
+            Wrap(spacing: 8, runSpacing: 4, children: [
+              FilledButton.tonalIcon(
+                onPressed: () => AssistantScreen.open(
+                  context,
+                  location: AppRouter.jobViewPath.replaceFirst(':slug', job.slug),
+                  jobTitle: job.title,
+                  firstMessage: l10n.writeCoverLetterForThisJob,
+                ),
+                icon: const Icon(Icons.edit_note_rounded, size: 18),
+                label: Text(l10n.writeCoverLetterShort),
+              ),
+            ]),
+          ],
+        ),
+      ),
     );
   }
 }

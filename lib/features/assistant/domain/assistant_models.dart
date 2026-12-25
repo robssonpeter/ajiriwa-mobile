@@ -36,7 +36,7 @@ sealed class AssistantCard {
       case 'cover_letter':
         final html = json['html'];
         return html is String && html.trim().isNotEmpty
-            ? CoverLetterCard(html: html, jobTitle: json['job_title'] as String?)
+            ? CoverLetterCard(html: html, jobTitle: json['job_title'] as String?, jobId: _int(json['job_id']))
             : null;
       case 'applied':
         return AppliedCard(
@@ -75,7 +75,10 @@ class CoverLetterCard extends AssistantCard {
   final String html;
   final String? jobTitle;
 
-  const CoverLetterCard({required this.html, this.jobTitle});
+  /// The job it was written for: the PDF download checks the purchase against it.
+  final int? jobId;
+
+  const CoverLetterCard({required this.html, this.jobTitle, this.jobId});
 }
 
 class AppliedCard extends AssistantCard {

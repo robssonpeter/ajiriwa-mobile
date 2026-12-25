@@ -1,3 +1,4 @@
+import 'package:share_plus/share_plus.dart';
 import 'package:file_picker/file_picker.dart';
 import 'dart:typed_data';
 
@@ -56,6 +57,10 @@ class CvPdfPreviewScreen extends StatefulWidget {
   final CvDownloadCheck canLeaveApp;
   final Widget Function(BuildContext context, Uint8List bytes)? pdfBuilder;
 
+  /// Wording for a document other than the CV (a cover letter): while it loads, and once saved.
+  final String? loadingText;
+  final String? savedText;
+
   const CvPdfPreviewScreen({
     super.key,
     this.template,
@@ -64,6 +69,8 @@ class CvPdfPreviewScreen extends StatefulWidget {
     this.loader = loadCvPreviewPdf,
     this.canLeaveApp = cvCanLeaveApp,
     this.pdfBuilder,
+    this.loadingText,
+    this.savedText,
   });
 
   @override
@@ -125,12 +132,22 @@ class _CvPdfPreviewScreenState extends State<CvPdfPreviewScreen> {
     }
   }
 
+  Future<void> _share() async {
+    final bytes = _bytes;
+    final name = widget.saveFileName;
+    if (bytes == null || name == null) return;
+    await SharePlus.instance.share(ShareParams(
+      files: [XFile.fromData(bytes, name: name, mimeType: 'application/pdf')],
+      fileNameOverrides: [name],
+    ));
+  }
+
   Future<void> _save() async {
     final bytes = _bytes;
     final name = widget.saveFileName;
     if (bytes == null || name == null) return;
     final messenger = ScaffoldMessenger.of(context);
-    final savedText = context.l10n.cvSavedToPhone;
+    final savedText = widget.savedText ?? context.l10n.cvSavedToPhone;
     final saved = await FilePicker.platform.saveFile(
       dialogTitle: context.l10n.download,
       fileName: name,
@@ -148,8 +165,11 @@ class _CvPdfPreviewScreenState extends State<CvPdfPreviewScreen> {
       appBar: AppBar(
         title: Text(widget.title ?? l10n.yourCv),
         actions: [
-          if (widget.saveFileName != null && _bytes != null)
+          if (widget.saveFileName != null && _bytes != null) ...[
+            // Share: straight into an email or a chat (to attach for a job applied for elsewhere).
+            IconButton(tooltip: l10n.share, icon: const Icon(Icons.share_outlined), onPressed: _share),
             IconButton(tooltip: l10n.download, icon: const Icon(Icons.download_rounded), onPressed: _save),
+          ],
         ],
       ),
       body: _body(context),
@@ -175,7 +195,7 @@ class _CvPdfPreviewScreenState extends State<CvPdfPreviewScreen> {
           children: [
             const AppLoader(),
             const SizedBox(height: 16),
-            Text(l10n.preparingPdf, textAlign: TextAlign.center),
+            Text(widget.loadingText ?? l10n.preparingPdf, textAlign: TextAlign.center),
           ],
         ),
       );
