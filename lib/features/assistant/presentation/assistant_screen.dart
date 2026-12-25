@@ -168,10 +168,10 @@ class _AssistantScreenState extends State<AssistantScreen> {
         builder: (context, state) {
           final last = state.entries.lastOrNull;
           final chips = (!state.busy && last != null && !last.fromUser)
-              ? [
+              ? distinctChips([
                   ...last.options.map((o) => (o.label, o.value)),
                   ...last.followUp.map((f) => (f, f)),
-                ]
+                ])
               : const <(String, String)>[];
 
           return Scaffold(
@@ -511,4 +511,26 @@ class _Composer extends StatelessWidget {
       ),
     );
   }
+}
+
+
+/// Drops suggestions that say the same thing twice ("Write cover letter" and "Write a cover letter
+/// for me" both showed): compared without small words, case or punctuation.
+List<(String, String)> distinctChips(List<(String, String)> chips) {
+  const small = {'a', 'an', 'the', 'my', 'me', 'for', 'to', 'of', 'please', 'kwa', 'yangu', 'wangu'};
+  String key(String label) => label
+      .toLowerCase()
+      .replaceAll(RegExp(r'[^a-z0-9 ]'), ' ')
+      .split(' ')
+      .where((w) => w.isNotEmpty && !small.contains(w))
+      .join(' ');
+  final seen = <String>[];
+  final out = <(String, String)>[];
+  for (final chip in chips) {
+    final k = key(chip.$1);
+    if (k.isEmpty || seen.contains(k)) continue;
+    seen.add(k);
+    out.add(chip);
+  }
+  return out;
 }

@@ -380,4 +380,14 @@ void main() {
       expect(find.widgetWithText(FilledButton, 'View Plans'), findsOneWidget);
     });
   });
+
+  test('suggestions that say the same thing show once', () {
+    final chips = distinctChips([
+      ('Write cover letter', 'a'),
+      ('Apply now', 'b'),
+      ('Write a cover letter for me', 'c'),
+      ('Optimize my CV', 'd'),
+    ]);
+    expect(chips.map((c) => c.$1), ['Write cover letter', 'Apply now', 'Optimize my CV']);
+  });
 }
