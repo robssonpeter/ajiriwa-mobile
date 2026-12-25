@@ -3904,4 +3904,139 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aaNoneThatDay => 'Nothing was sent that day.';
+
+  @override
+  String get aaAddRoles => 'Add roles';
+
+  @override
+  String get aaRoleTypeHint => 'Start typing, e.g. Accountant';
+
+  @override
+  String aaAddTyped(String title) {
+    return 'Add “$title”';
+  }
+
+  @override
+  String get aaSuggestFromCv => 'Suggest roles from my CV';
+
+  @override
+  String get aaSuggesting => 'Reading your CV…';
+
+  @override
+  String get aaSuggestedForYou => 'Suggested from your CV: tap to pick';
+
+  @override
+  String get aaSuggestNone =>
+      'No suggestions came back. Type the roles you want instead.';
+
+  @override
+  String get aaSuggestFailed =>
+      'We could not read your CV right now. Type the roles you want instead.';
+
+  @override
+  String aaAddCount(int count) {
+    return 'Add $count';
+  }
+
+  @override
+  String get aaSetupIntroTitle => 'How Auto-Apply works';
+
+  @override
+  String get aaHowMatch =>
+      'Every 30 minutes we look for new jobs that match your CV and the roles you choose.';
+
+  @override
+  String get aaHowSend =>
+      'Once an hour we apply to the best matches, in your name and with your CV, up to your daily limit. These are real applications that employers will see.';
+
+  @override
+  String get aaHowControl =>
+      'Everything we send shows up here. Change your choices or switch it off any time.';
+
+  @override
+  String get aaRolesIntro =>
+      'We apply to jobs with titles like these. Type to see real job titles, or let us suggest some from your CV.';
+
+  @override
+  String get aaNoRolesWarning =>
+      'With no roles, we may apply to any job that matches your CV, even in other fields.';
+
+  @override
+  String get aaPerDayHelp =>
+      'Start low: you can raise it once you like what we send.';
+
+  @override
+  String get aaTurnOn => 'Turn on Auto-Apply';
+
+  @override
+  String get aaSkipRoles => 'Skip';
+
+  @override
+  String get aaShowAround => 'Show me around';
+
+  @override
+  String aaTourStep(int n, int count) {
+    return '$n of $count';
+  }
+
+  @override
+  String get aaEndTour => 'End the tour';
+
+  @override
+  String get aaAskAbout => 'Ask about this';
+
+  @override
+  String get aaTour1Title => 'On, off, and the next round';
+
+  @override
+  String get aaTour1Text =>
+      'This switch turns Auto-Apply on or off. Below it: when the next round runs and how many applications today’s limit still allows.';
+
+  @override
+  String get aaTour1Ask =>
+      'How often does Auto-Apply run, and how is the daily limit counted?';
+
+  @override
+  String get aaTour2Title => 'Up next';
+
+  @override
+  String get aaTour2Text =>
+      'Jobs we matched but have not applied to yet, best match first. The top ones go out in the next round; the rest wait for the daily limit. Tap one to see the job.';
+
+  @override
+  String get aaTour2Ask => 'How does Auto-Apply decide which jobs to apply to?';
+
+  @override
+  String get aaTour3Title => 'Activity';
+
+  @override
+  String get aaTour3Text =>
+      'Everything we sent, day by day. Tap a day to see those applications and how each one is going.';
+
+  @override
+  String get aaTour3Ask =>
+      'How do I follow the applications Auto-Apply sent, and will I see employers’ replies?';
+
+  @override
+  String get aaTour4Title => 'Your preferences';
+
+  @override
+  String get aaTour4Text =>
+      'The roles, match style and daily limit decide what we apply to. The rest is optional: locations, filters, a tailored CV, a cover letter note and follow-ups.';
+
+  @override
+  String get aaTour4Ask =>
+      'Which Auto-Apply preferences matter most, and what do the optional ones do?';
+
+  @override
+  String get aaAskMatchStyle =>
+      'What is the difference between Precise, Balanced and Broad in Auto-Apply?';
+
+  @override
+  String get aaAskPreferences =>
+      'How do job titles, locations and industries change what Auto-Apply applies to?';
+
+  @override
+  String get aaAskApplications =>
+      'What do the daily limit, tailored CV, cover letter note and follow-up do in Auto-Apply?';
 }

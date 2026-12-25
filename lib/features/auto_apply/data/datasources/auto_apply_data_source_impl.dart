@@ -44,4 +44,17 @@ class AutoApplyDataSourceImpl implements AutoApplyDataSource {
     final list = response is Map<String, dynamic> ? (response['applications'] as List<dynamic>? ?? const []) : const [];
     return list.whereType<Map<String, dynamic>>().map(AutoApplyStatusModel.job).toList();
   }
+
+  @override
+  Future<List<String>> jobTitles(String query) async {
+    final response = await apiClient.get('/auto-apply/job-titles', queryParameters: {'q': query});
+    return response is List ? response.map((e) => e.toString()).toList() : const [];
+  }
+
+  @override
+  Future<List<String>> suggestTitles() async {
+    final response = await apiClient.post('/auto-apply/suggest-job-titles');
+    final list = response is Map ? response['job_titles'] : null;
+    return list is List ? list.map((e) => e.toString().trim()).where((e) => e.isNotEmpty).toSet().toList() : const [];
+  }
 }
