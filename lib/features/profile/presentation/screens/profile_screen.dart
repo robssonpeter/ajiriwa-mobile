@@ -264,7 +264,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       ),
       _menuTile(
         icon: Icons.upload_file_outlined,
-        title: context.l10n.uploadDocuments,
+        title: context.l10n.certificationsAndAwards,
         onTap: () => context.pushNamed(AppRouter.resumeEditAwards),
       ),
     ]);

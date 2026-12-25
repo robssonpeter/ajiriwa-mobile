@@ -357,7 +357,7 @@ class ResumeRemoteDataSourceImpl implements ResumeRemoteDataSource {
         '/certificates',
         data: data,
       );
-      return response['success'] == true;
+      return response['success'] == true || response['certificate'] != null || response['message'] != null;
     } on ServerException {
       rethrow;
     } catch (e) {
@@ -382,7 +382,7 @@ class ResumeRemoteDataSourceImpl implements ResumeRemoteDataSource {
           '/certificates/${award.id}',
           data: data,
         );
-        return response['success'] == true;
+        return response['success'] == true || response['certificate'] != null || response['message'] != null;
       } else {
         data = award.toJson();
         if (candidateId != null) {
@@ -392,7 +392,7 @@ class ResumeRemoteDataSourceImpl implements ResumeRemoteDataSource {
           '/certificates/${award.id}',
           data: data,
         );
-        return response['success'] == true;
+        return response['success'] == true || response['certificate'] != null || response['message'] != null;
       }
     } on ServerException {
       rethrow;
@@ -408,7 +408,7 @@ class ResumeRemoteDataSourceImpl implements ResumeRemoteDataSource {
       final response = await apiClient.delete(
         '/certificates/$awardId',
       );
-      return response['success'] == true;
+      return response['success'] == true || response['certificate'] != null || response['message'] != null;
     } on ServerException {
       rethrow;
     } catch (e) {
