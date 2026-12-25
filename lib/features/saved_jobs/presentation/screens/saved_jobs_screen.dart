@@ -12,6 +12,9 @@ import '../../presentation/bloc/saved_jobs_bloc.dart';
 import '../../presentation/bloc/saved_jobs_event.dart';
 import '../../presentation/bloc/saved_jobs_state.dart';
 import '../../../../core/widgets/app_loader.dart';
+import '../../../../core/widgets/company_logo.dart';
+import '../../../../core/utils/deadline.dart';
+import '../../../../core/l10n/closing_text.dart';
 
 /// Saved Jobs screen - shows the jobs that the user has saved for later
 class SavedJobsScreen extends StatelessWidget {
@@ -138,20 +141,8 @@ class SavedJobsScreen extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              Container(
-                                width: 40,
-                                height: 40,
-                                decoration: BoxDecoration(
-                                  color: Theme.of(context).colorScheme.outlineVariant,
-                                  borderRadius: BorderRadius.circular(8.0),
-                                ),
-                                child: job.company.logoUrl != null && job.company.logoUrl!.isNotEmpty
-                                    ? Image.network(
-                                        job.company.logoUrl!,
-                                        errorBuilder: (context, error, stackTrace) => const Icon(Icons.business),
-                                      )
-                                    : const Icon(Icons.business),
-                              ),
+                              // The same logo as the Jobs list (a generic building icon before).
+                              CompanyLogo(url: job.company.logoUrl, name: job.company.name, size: 40),
                               const SizedBox(width: 16),
                               Expanded(
                                 child: Column(
@@ -206,16 +197,21 @@ class SavedJobsScreen extends StatelessWidget {
                             ],
                           ),
                           const SizedBox(height: 8),
-                          Row(
+                          // Like the Jobs list: when it closes, and the salary only when there is one (it said
+                          // "Salary not specified", or dollars).
+                          Wrap(
+                            spacing: 16,
+                            runSpacing: 6,
                             children: [
-                              _buildJobDetail(context,
-                                Icons.attach_money, 
-                                job.minSalary != null && job.maxSalary != null
-                                    ? '\$${job.minSalary}k - \$${job.maxSalary}k'
-                                    : context.l10n.salaryNotSpecified
-                              ),
-                              const SizedBox(width: 16),
-                              _buildJobDetail(context, Icons.access_time, job.timeAgo),
+                              if (closingInfo(job.deadline) case final closing?)
+                                _buildJobDetail(
+                                  context,
+                                  Icons.event_outlined,
+                                  localizedClosing(context.l10n, closing, Localizations.localeOf(context).languageCode),
+                                ),
+                              if (job.minSalary != null && job.maxSalary != null)
+                                _buildJobDetail(context, Icons.payments_outlined, 'TZS ${job.minSalary} – ${job.maxSalary}'),
+                              if (job.timeAgo.isNotEmpty) _buildJobDetail(context, Icons.access_time, job.timeAgo),
                             ],
                           ),
                           const SizedBox(height: 16),
