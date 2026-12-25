@@ -205,7 +205,6 @@ class _AlertCard extends StatelessWidget {
                 ),
                 Switch(
                   value: alert.isActive,
-                  activeColor: AppTheme.primaryColor,
                   onChanged: (value) {
                     context.read<JobAlertsBloc>().add(UpdateJobAlertEvent(
                           id: alert.id,
@@ -402,7 +401,6 @@ class _AlertFormState extends State<_AlertForm> {
               contentPadding: EdgeInsets.zero,
               title: Text(context.l10n.remoteOnly),
               value: _isRemote,
-              activeColor: AppTheme.primaryColor,
               onChanged: (v) => setState(() => _isRemote = v),
             ),
             const SizedBox(height: 16),

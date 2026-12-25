@@ -287,7 +287,6 @@ class _ResumeEditEducationScreenState extends State<ResumeEditEducationScreen> {
                               SwitchListTile(
                                 title: Text(context.l10n.currentlyStudying, style: TextStyle(fontSize: 14)),
                                 value: isCurrent,
-                                activeColor: primary,
                                 contentPadding: EdgeInsets.zero,
                                 onChanged: (v) => setSheetState(() {
                                   isCurrent = v;
