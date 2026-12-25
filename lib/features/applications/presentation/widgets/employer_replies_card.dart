@@ -106,18 +106,27 @@ class _EmployerReplyTileState extends State<EmployerReplyTile> {
         ],
         if (reply.actionRequired.isNotEmpty) ...[
           const SizedBox(height: 8),
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: scheme.errorContainer.withValues(alpha: 0.4),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Text(
-              '${context.l10n.actionNeeded}: ${reply.actionRequired}',
-              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-            ),
-          ),
+          // Urgent while fresh; a request from weeks ago (an interview long past) no longer shouts red.
+          Builder(builder: (context) {
+            final stale = reply.receivedAt != null &&
+                DateTime.now().difference(reply.receivedAt!) > const Duration(days: 14);
+            return Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: stale ? scheme.surfaceContainerHighest : scheme.errorContainer.withValues(alpha: 0.4),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                '${context.l10n.actionNeeded}: ${reply.actionRequired}',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: stale ? FontWeight.w400 : FontWeight.w600,
+                  color: stale ? scheme.onSurfaceVariant : null,
+                ),
+              ),
+            );
+          }),
         ],
         if (reply.body.isNotEmpty) ...[
           if (_expanded) ...[
