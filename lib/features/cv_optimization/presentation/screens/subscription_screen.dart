@@ -178,7 +178,8 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
       title: context.l10n.subscribeTo(plan.name),
       subtitle: context.l10n.billedMonthly,
       amount: plan.effectivePrice,
-      allowBalance: false,
+      // Plans can be paid from the Ajiriwa balance too (this sheet is the direct build's; the Play
+      // build sells plans through Google Play instead).
       start: (method, phone) => api.payPlan(plan.id, method, phone: phone),
     );
     if (!paid || !mounted) return;
