@@ -5,6 +5,7 @@ import 'l10n/app_localizations.dart';
 import 'core/widgets/language_choice.dart';
 import 'core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
+import 'core/widgets/splash_overlay.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -154,12 +155,18 @@ class AjiriwaApp extends StatelessWidget {
                   systemNavigationBarIconBrightness:
                       dark ? Brightness.light : Brightness.dark,
                 ),
-                // Until a language is picked, ask for one before anything else.
-                child: ValueListenableBuilder<bool>(
-                  valueListenable: di.sl<LocaleController>().hasChosen,
-                  builder: (context, chosen, _) => chosen
-                      ? (child ?? const SizedBox.shrink())
-                      : LanguageChoiceScreen(controller: di.sl<LocaleController>()),
+                // The opening animation plays over the app while it loads (see SplashOverlay).
+                child: Stack(
+                  children: [
+                    // Until a language is picked, ask for one before anything else.
+                    ValueListenableBuilder<bool>(
+                      valueListenable: di.sl<LocaleController>().hasChosen,
+                      builder: (context, chosen, _) => chosen
+                          ? (child ?? const SizedBox.shrink())
+                          : LanguageChoiceScreen(controller: di.sl<LocaleController>()),
+                    ),
+                    const Positioned.fill(child: SplashOverlay()),
+                  ],
                 ),
               );
             },

@@ -1,6 +1,8 @@
 package net.ajiriwa.app
 
 import android.content.Intent
+import android.os.Build
+import android.os.Bundle
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -9,6 +11,15 @@ import io.flutter.plugins.webviewflutter.WebViewFlutterPlugin
 
 class MainActivity : FlutterActivity() {
     private var pushTapChannel: MethodChannel? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Android 12+: drop the system splash at once instead of fading it. The app's first frame is
+        // the same mark (SplashOverlay), so a fade only dimmed the logo for a moment.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            splashScreen.setOnExitAnimationListener { view -> view.remove() }
+        }
+    }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         // Explicitly register the webview_flutter plugin to fix the "unregistered type" error.

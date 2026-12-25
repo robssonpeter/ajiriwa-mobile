@@ -3,4 +3,5 @@
     <color name="ic_launcher_background">#FFFFFF</color>
     <!-- Notification accent (Emerald, the brand colour) -->
     <color name="notification_color">#10B981</color>
+    <color name="splash_background">#FFF7F8FA</color>
 </resources>
