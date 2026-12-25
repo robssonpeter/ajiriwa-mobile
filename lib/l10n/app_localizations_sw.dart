@@ -3809,13 +3809,13 @@ class AppLocalizationsSw extends AppLocalizations {
   String get jobTypePartTime => 'Muda mfupi';
 
   @override
-  String get jobTypeContract => 'Mkataba';
+  String get jobTypeContract => 'Ya Mkataba';
 
   @override
   String get jobTypeInternship => 'Mafunzo kazini';
 
   @override
-  String get jobTypeFreelance => 'Kujitegemea';
+  String get jobTypeFreelance => 'Ya kujitegemea';
 
   @override
   String get jobTypeTemporary => 'Ya muda';
