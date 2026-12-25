@@ -165,6 +165,10 @@ class AppRouter {
   /// handles system Back with it: see MainScreen._onBack.
   static final GlobalKey<NavigatorState> shellNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'shell');
 
+  /// How many sheets/dialogs are open inside the tab shell; MainScreen hides the assistant button
+  /// while any is (it was drawn on top of them).
+  static final ShellPopupObserver shellPopups = ShellPopupObserver();
+
   /// Create the GoRouter configuration
   static GoRouter _buildRouter() => GoRouter(
         initialLocation: dashboardPath,
@@ -172,6 +176,7 @@ class AppRouter {
           // Main scaffold with bottom navigation
           ShellRoute(
             navigatorKey: shellNavigatorKey,
+            observers: [shellPopups],
             builder: (context, state, child) => MainScreen(
               location: state.uri.toString(),
               child: child,
@@ -607,5 +612,29 @@ class AppRouter {
     // Resume view and edit screens belong to the Profile tab
     if (path.startsWith('/resume')) return profileTabIndex;
     return dashboardTabIndex; // Default to dashboard
+  }
+}
+
+/// Counts the popup routes (bottom sheets, dialogs, menus) open in the navigator it observes.
+class ShellPopupObserver extends NavigatorObserver {
+  final ValueNotifier<int> open = ValueNotifier<int>(0);
+
+  void _change(Route<dynamic>? route, int by) {
+    if (route is PopupRoute) open.value = (open.value + by).clamp(0, 99);
+  }
+
+  @override
+  void didPush(Route<dynamic> route, Route<dynamic>? previousRoute) => _change(route, 1);
+
+  @override
+  void didPop(Route<dynamic> route, Route<dynamic>? previousRoute) => _change(route, -1);
+
+  @override
+  void didRemove(Route<dynamic> route, Route<dynamic>? previousRoute) => _change(route, -1);
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
+    _change(oldRoute, -1);
+    _change(newRoute, 1);
   }
 }

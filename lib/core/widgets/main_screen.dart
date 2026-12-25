@@ -92,9 +92,21 @@ class _MainScreenState extends State<MainScreen> {
       body: NotificationListener<UserScrollNotification>(onNotification: _onScroll, child: widget.child),
       // The Ajiriwa assistant, from every tab; it is told which screen it was opened from.
       floatingActionButton: signedIn
-          ? ValueListenableBuilder<bool>(
-              valueListenable: _assistantVisible,
-              builder: (context, visible, fab) => AnimatedSlide(
+          ? ListenableBuilder(
+              // Hidden while scrolling down, while a sheet or dialog is open in the tabs, and while the
+              // keyboard is up: it was drawn on top of all three.
+              listenable: Listenable.merge([_assistantVisible, AppRouter.shellPopups.open]),
+              child: FloatingActionButton(
+                heroTag: 'assistant',
+                tooltip: context.l10n.assistantOpenTooltip,
+                onPressed: () => AssistantScreen.open(context, location: location),
+                child: const Icon(Icons.auto_awesome),
+              ),
+              builder: (context, fab) {
+                final visible = _assistantVisible.value &&
+                    AppRouter.shellPopups.open.value == 0 &&
+                    MediaQuery.viewInsetsOf(context).bottom == 0;
+                return AnimatedSlide(
                 offset: visible ? Offset.zero : const Offset(0, 2),
                 duration: const Duration(milliseconds: 200),
                 child: AnimatedOpacity(
@@ -102,13 +114,8 @@ class _MainScreenState extends State<MainScreen> {
                   duration: const Duration(milliseconds: 200),
                   child: IgnorePointer(ignoring: !visible, child: fab),
                 ),
-              ),
-              child: FloatingActionButton(
-                heroTag: 'assistant',
-                tooltip: context.l10n.assistantOpenTooltip,
-                onPressed: () => AssistantScreen.open(context, location: location),
-                child: const Icon(Icons.auto_awesome),
-              ),
+              );
+              },
             )
           : null,
       bottomNavigationBar: !signedIn
