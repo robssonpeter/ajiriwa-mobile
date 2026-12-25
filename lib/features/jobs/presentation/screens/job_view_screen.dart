@@ -26,6 +26,7 @@ import 'apply_screen.dart';
 import 'web_view_screen.dart';
 import '../../../../core/utils/app_logger.dart';
 import '../../../../core/widgets/app_loader.dart';
+import '../../../../core/l10n/job_type.dart';
 
 /// Job view screen - displays job details
 class JobViewScreen extends StatelessWidget {
@@ -524,7 +525,7 @@ class JobViewScreen extends StatelessWidget {
                       _buildFactChip(context, Icons.location_on_outlined,
                           jobDetails.location),
                       _buildFactChip(
-                          context, Icons.work_outline, jobDetails.type.name),
+                          context, Icons.work_outline, localizedJobType(context.l10n, jobDetails.type.name)),
                       if (jobDetails.deadline.isNotEmpty)
                         _buildFactChip(context, Icons.event_outlined,
                             context.l10n.closesOnDay(_prettyDate(context, jobDetails.deadline))),

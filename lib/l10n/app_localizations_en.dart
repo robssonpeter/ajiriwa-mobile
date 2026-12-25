@@ -3793,4 +3793,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get currentStatus => 'Current status';
+
+  @override
+  String get sponsored => 'Sponsored';
+
+  @override
+  String get jobTypeFullTime => 'Full-time';
+
+  @override
+  String get jobTypePartTime => 'Part-time';
+
+  @override
+  String get jobTypeContract => 'Contract';
+
+  @override
+  String get jobTypeInternship => 'Internship';
+
+  @override
+  String get jobTypeFreelance => 'Freelance';
+
+  @override
+  String get jobTypeTemporary => 'Temporary';
 }

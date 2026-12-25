@@ -18,6 +18,7 @@ import '../bloc/bloc.dart';
 import '../../../../core/widgets/app_loader.dart';
 import '../../../../core/network/api_client.dart';
 import '../../../../core/di/injection_container.dart';
+import '../../../../core/l10n/job_type.dart';
 
 /// Jobs screen - allows users to browse and search for jobs
 class JobsScreen extends StatefulWidget {
@@ -492,7 +493,7 @@ class _JobsScreenState extends State<JobsScreen> {
                       Icon(Icons.star_rounded, size: 16, color: primary),
                       const SizedBox(width: 4),
                       Text(
-                        'Sponsored',
+                        context.l10n.sponsored,
                         style: TextStyle(color: Theme.of(context).colorScheme.secondary, fontWeight: FontWeight.w700, fontSize: 12),
                       ),
                     ],
@@ -571,7 +572,7 @@ class _JobsScreenState extends State<JobsScreen> {
                 runSpacing: 6,
                 children: [
                   if (job.location.isNotEmpty) _buildJobDetail(Icons.location_on_outlined, job.location),
-                  if (job.jobType.isNotEmpty) _buildJobDetail(Icons.work_outline, job.jobType),
+                  if (job.jobType.isNotEmpty) _buildJobDetail(Icons.work_outline, localizedJobType(context.l10n, job.jobType)),
                   if (job.postedTimeago.isNotEmpty) _buildJobDetail(Icons.schedule, localizeTimeAgo(context.l10n, job.postedTimeago)),
                   if (closingInfo(job.deadline) case final closing?)
                     _buildJobDetail(
@@ -580,7 +581,7 @@ class _JobsScreenState extends State<JobsScreen> {
                       color: closing.urgent ? AppTheme.dangerText : null,
                     ),
                   if (job.isApplied)
-                    _buildJobDetail(Icons.check_circle_outline, 'Applied', color: Colors.green.shade700),
+                    _buildJobDetail(Icons.check_circle_outline, context.l10n.statusApplied, color: Colors.green.shade700),
                 ],
               ),
             ],
@@ -820,7 +821,7 @@ class _JobsScreenState extends State<JobsScreen> {
             itemBuilder: (context, index) {
               final type = jobTypes[index];
               return RadioListTile<String>(
-                title: Text(type),
+                title: Text(localizedJobType(context.l10n, type)),
                 value: type,
                 groupValue: _jobType,
                 onChanged: (value) {

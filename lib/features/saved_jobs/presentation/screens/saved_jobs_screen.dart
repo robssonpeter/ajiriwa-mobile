@@ -15,6 +15,7 @@ import '../../../../core/widgets/app_loader.dart';
 import '../../../../core/widgets/company_logo.dart';
 import '../../../../core/utils/deadline.dart';
 import '../../../../core/l10n/closing_text.dart';
+import '../../../../core/l10n/job_type.dart';
 
 /// Saved Jobs screen - shows the jobs that the user has saved for later
 class SavedJobsScreen extends StatelessWidget {
@@ -193,7 +194,7 @@ class SavedJobsScreen extends StatelessWidget {
                             children: [
                               _buildJobDetail(context, Icons.location_on, job.location),
                               const SizedBox(width: 16),
-                              _buildJobDetail(context, Icons.work, job.type.name),
+                              _buildJobDetail(context, Icons.work, localizedJobType(context.l10n, job.type.name)),
                             ],
                           ),
                           const SizedBox(height: 8),
