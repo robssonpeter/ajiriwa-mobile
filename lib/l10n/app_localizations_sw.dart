@@ -3819,4 +3819,8 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get jobTypeTemporary => 'Ya muda';
+
+  @override
+  String get cvTooIncompleteToApply =>
+      'Bado haijakamilika kiasi cha kuombea kazi';
 }

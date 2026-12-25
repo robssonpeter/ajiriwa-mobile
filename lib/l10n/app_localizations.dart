@@ -6853,6 +6853,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Temporary'**
   String get jobTypeTemporary;
+
+  /// No description provided for @cvTooIncompleteToApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete enough to apply with yet'**
+  String get cvTooIncompleteToApply;
 }
 
 class _AppLocalizationsDelegate

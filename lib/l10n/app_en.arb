@@ -1889,5 +1889,6 @@
   "jobTypeContract": "Contract",
   "jobTypeInternship": "Internship",
   "jobTypeFreelance": "Freelance",
-  "jobTypeTemporary": "Temporary"
+  "jobTypeTemporary": "Temporary",
+  "cvTooIncompleteToApply": "Not complete enough to apply with yet"
 }

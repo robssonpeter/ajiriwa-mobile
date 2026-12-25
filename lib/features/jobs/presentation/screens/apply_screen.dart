@@ -430,8 +430,10 @@ class _ApplyScreenState extends State<ApplyScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Job details card
-          Card(
+          // Job details card, full width like the cards under it (it hugged the title).
+          SizedBox(
+            width: double.infinity,
+            child: Card(
             child: Padding(
               padding: const EdgeInsets.all(16.0),
               child: Column(
@@ -455,6 +457,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
                 ],
               ),
             ),
+          ),
           ),
           const SizedBox(height: 12),
           _buildCvCard(context),

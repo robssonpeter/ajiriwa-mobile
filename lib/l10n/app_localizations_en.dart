@@ -3814,4 +3814,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get jobTypeTemporary => 'Temporary';
+
+  @override
+  String get cvTooIncompleteToApply => 'Not complete enough to apply with yet';
 }
