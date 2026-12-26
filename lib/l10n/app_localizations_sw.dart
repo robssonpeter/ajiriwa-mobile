@@ -4106,4 +4106,38 @@ class AppLocalizationsSw extends AppLocalizations {
   String docAdded(String name) {
     return '“$name” imeongezwa na kuambatishwa';
   }
+
+  @override
+  String get deleteAccount => 'Futa akaunti';
+
+  @override
+  String get deleteAccountTitle => 'Ufute akaunti yako ya Ajiriwa?';
+
+  @override
+  String get deleteAccountWhat =>
+      'Akaunti yako na wasifu (CV) zako zote zinafutwa, pamoja na maombi, nyaraka na mipangilio iliyomo.';
+
+  @override
+  String get deleteAccountNoUndo =>
+      'Hili haliwezi kurudishwa. Waajiri hawataona tena CV yako.';
+
+  @override
+  String get deleteAccountSubscription =>
+      'Usajili ulionunuliwa kupitia Google Play haughairiwi kwa hili: ughairi kwanza kwenye Google Play.';
+
+  @override
+  String get deleteAccountPassword => 'Nenosiri';
+
+  @override
+  String get deleteAccountPasswordHelp =>
+      'Iache wazi kama unaingia kwa Google, Apple au LinkedIn.';
+
+  @override
+  String get deleteAccountTypeDelete => 'Andika DELETE kuthibitisha';
+
+  @override
+  String get deleteAccountButton => 'Futa akaunti yangu';
+
+  @override
+  String get deleteAccountDone => 'Akaunti yako imefutwa.';
 }

@@ -1,3 +1,4 @@
+import 'delete_account_screen.dart';
 import '../../../cv_assistant/presentation/start_cv_assistant.dart';
 import '../../../../core/widgets/language_choice.dart';
 import '../../../../core/l10n/locale_controller.dart';
@@ -70,6 +71,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       icon: const Icon(Icons.logout),
                       label: Text(context.l10n.logOut),
                       onPressed: () => _showLogoutConfirmationDialog(context),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  // Google Play requires deleting the account from inside the app.
+                  Center(
+                    child: TextButton(
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const DeleteAccountScreen()),
+                      ),
+                      style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
+                      child: Text(context.l10n.deleteAccount),
                     ),
                   ),
                   const SizedBox(height: 32),

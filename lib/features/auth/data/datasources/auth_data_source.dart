@@ -37,6 +37,9 @@ abstract class AuthDataSource {
   /// Switch to a different candidate profile
   Future<UserModel> switchProfile(int candidateId);
 
+  /// Deletes the account on the server, then everything this phone kept for it.
+  Future<void> deleteAccount({String? password});
+
   /// Request password reset for the given email
   Future<void> forgotPassword({
     required String email,

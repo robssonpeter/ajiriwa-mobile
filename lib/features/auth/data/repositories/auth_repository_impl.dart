@@ -145,6 +145,19 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<Either<Failure, void>> deleteAccount({String? password}) async {
+    if (!await networkInfo.isConnected) return const Left(NetworkFailure('No internet connection'));
+    try {
+      await remoteDataSource.deleteAccount(password: password);
+      return const Right(null);
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message));
+    } catch (_) {
+      return const Left(ServerFailure('An unexpected error occurred'));
+    }
+  }
+
+  @override
   Future<Either<Failure, User?>> checkAuth() async {
     try {
       final user = await remoteDataSource.checkAuth();

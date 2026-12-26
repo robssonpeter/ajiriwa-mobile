@@ -27,6 +27,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<LoginWithAppleEvent>(_onLoginWithApple);
     on<LoginWithLinkedInEvent>(_onLoginWithLinkedIn);
     on<LogoutEvent>(_onLogout);
+    on<AccountDeletedEvent>((event, emit) => emit(Unauthenticated()));
     on<ForgotPasswordEvent>(_onForgotPassword);
     on<SwitchCandidateEvent>(_onSwitchCandidate);
     on<ChangePasswordEvent>(_onChangePassword);

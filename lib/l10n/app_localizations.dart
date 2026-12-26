@@ -7327,6 +7327,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'“{name}” added and attached'**
   String docAdded(String name);
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your Ajiriwa account?'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and all your CV profiles are deleted, with the applications, documents and settings in them.'**
+  String get deleteAccountWhat;
+
+  /// No description provided for @deleteAccountNoUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone. Employers will no longer see your CV.'**
+  String get deleteAccountNoUndo;
+
+  /// No description provided for @deleteAccountSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'A subscription bought through Google Play is not cancelled by this: cancel it in Google Play first.'**
+  String get deleteAccountSubscription;
+
+  /// No description provided for @deleteAccountPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get deleteAccountPassword;
+
+  /// No description provided for @deleteAccountPasswordHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it empty if you sign in with Google, Apple or LinkedIn.'**
+  String get deleteAccountPasswordHelp;
+
+  /// No description provided for @deleteAccountTypeDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Type DELETE to confirm'**
+  String get deleteAccountTypeDelete;
+
+  /// No description provided for @deleteAccountButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccountButton;
+
+  /// No description provided for @deleteAccountDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account has been deleted.'**
+  String get deleteAccountDone;
 }
 
 class _AppLocalizationsDelegate

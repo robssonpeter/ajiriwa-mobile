@@ -31,6 +31,9 @@ abstract class AuthRepository {
   /// Logout the current user
   Future<Either<Failure, void>> logout();
 
+  /// Deletes the account (password for email accounts; social accounts confirm by typing DELETE).
+  Future<Either<Failure, void>> deleteAccount({String? password});
+
   /// Check if the user is authenticated
   Future<Either<Failure, User?>> checkAuth();
 
