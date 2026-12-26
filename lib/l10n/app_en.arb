@@ -1685,10 +1685,10 @@
       }
     }
   },
-  "assistantTitle": "Ajiriwa assistant",
-  "assistantOpenTooltip": "Ask the Ajiriwa assistant",
-  "assistantAskAboutJob": "Ask the assistant about this job",
-  "assistantGreeting": "Hi {name}, how can I help?",
+  "assistantTitle": "Ari",
+  "assistantOpenTooltip": "Ask Ari",
+  "assistantAskAboutJob": "Ask Ari about this job",
+  "assistantGreeting": "Hi {name}, I'm Ari. How can I help?",
   "@assistantGreeting": {
     "placeholders": {
       "name": {
@@ -1729,7 +1729,7 @@
   "assistantToolCvWrite": "Updating your CV…",
   "assistantToolGeneric": "Working on it…",
   "assistantErrorBusy": "You've sent many messages in a short time. Wait a minute and try again.",
-  "assistantErrorFailed": "The assistant couldn't answer. Please try again.",
+  "assistantErrorFailed": "Ari couldn't answer. Please try again.",
   "assistantOpen": "Open",
   "assistantOpenScreen": "Open {screen}",
   "@assistantOpenScreen": {
@@ -1775,7 +1775,7 @@
   },
   "assistantAppliedNoJob": "Application sent",
   "assistantUpgradeTitle": "This needs a plan",
-  "assistantUpgradeBody": "Editing your CV, writing cover letters and optimizing your CV through the assistant come with a plan that includes the CV assistant.",
+  "assistantUpgradeBody": "Editing your CV, writing cover letters and optimizing your CV through Ari come with a plan that includes the CV assistant.",
   "assistantToolPlan": "Checking your plan…",
   "assistantOutcomePending": "Awaiting response",
   "assistantOutcomeNoResponse": "No response",
@@ -1825,7 +1825,7 @@
   "fixesIntro": "Each fix is written from your CV. Edit it if you like, then tap Use this.",
   "fixUseThis": "Use this",
   "fixApplied": "Added",
-  "fixAskAssistant": "Ask Mhudumu",
+  "fixAskAssistant": "Ask Ari",
   "fixFillBlanks": "Fill in the parts in [brackets] first.",
   "fixBlanksHint": "Replace the parts in [brackets] with your own details.",
   "fixAddedToCv": "Added to the CV for this job. Your main profile is unchanged.",
@@ -1854,7 +1854,7 @@
   "keywordSheetWhy": "The job advert asks for this, and your CV doesn't show it yet. Only add it if it's true.",
   "keywordAddSkill": "Add \"{keyword}\" to my skills",
   "@keywordAddSkill": {"placeholders": {"keyword": {"type": "String"}}},
-  "keywordMentionInLetter": "Mention it in my cover letter (with Mhudumu)",
+  "keywordMentionInLetter": "Mention it in my cover letter (with Ari)",
   "keywordDontHave": "I don't have this",
   "keywordAdded": "Added to your skills.",
   "keywordTapHint": "Tap a keyword you really have to add it to your application.",

@@ -3348,17 +3348,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get assistantTitle => 'Ajiriwa assistant';
+  String get assistantTitle => 'Ari';
 
   @override
-  String get assistantOpenTooltip => 'Ask the Ajiriwa assistant';
+  String get assistantOpenTooltip => 'Ask Ari';
 
   @override
-  String get assistantAskAboutJob => 'Ask the assistant about this job';
+  String get assistantAskAboutJob => 'Ask Ari about this job';
 
   @override
   String assistantGreeting(String name) {
-    return 'Hi $name, how can I help?';
+    return 'Hi $name, I\'m Ari. How can I help?';
   }
 
   @override
@@ -3445,8 +3445,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'You\'ve sent many messages in a short time. Wait a minute and try again.';
 
   @override
-  String get assistantErrorFailed =>
-      'The assistant couldn\'t answer. Please try again.';
+  String get assistantErrorFailed => 'Ari couldn\'t answer. Please try again.';
 
   @override
   String get assistantOpen => 'Open';
@@ -3509,7 +3508,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assistantUpgradeBody =>
-      'Editing your CV, writing cover letters and optimizing your CV through the assistant come with a plan that includes the CV assistant.';
+      'Editing your CV, writing cover letters and optimizing your CV through Ari come with a plan that includes the CV assistant.';
 
   @override
   String get assistantToolPlan => 'Checking your plan…';
@@ -3625,7 +3624,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fixApplied => 'Added';
 
   @override
-  String get fixAskAssistant => 'Ask Mhudumu';
+  String get fixAskAssistant => 'Ask Ari';
 
   @override
   String get fixFillBlanks => 'Fill in the parts in [brackets] first.';
@@ -3709,7 +3708,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keywordMentionInLetter =>
-      'Mention it in my cover letter (with Mhudumu)';
+      'Mention it in my cover letter (with Ari)';
 
   @override
   String get keywordDontHave => 'I don\'t have this';

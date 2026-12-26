@@ -289,7 +289,7 @@ void main() {
 
     testWidgets('greets by first name and offers questions about the job it was opened from', (tester) async {
       await open(tester, jobTitle: 'Accountant');
-      expect(find.text('Hi Asha, how can I help?'), findsOneWidget);
+      expect(find.text("Hi Asha, I'm Ari. How can I help?"), findsOneWidget);
       expect(find.text('Am I a good fit for this job?'), findsOneWidget);
     });
 

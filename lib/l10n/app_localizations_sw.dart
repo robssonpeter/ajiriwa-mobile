@@ -3346,17 +3346,17 @@ class AppLocalizationsSw extends AppLocalizations {
   }
 
   @override
-  String get assistantTitle => 'Mhudumu wa Ajiriwa';
+  String get assistantTitle => 'Ari';
 
   @override
-  String get assistantOpenTooltip => 'Muulize mhudumu wa Ajiriwa';
+  String get assistantOpenTooltip => 'Muulize Ari';
 
   @override
-  String get assistantAskAboutJob => 'Muulize mhudumu kuhusu kazi hii';
+  String get assistantAskAboutJob => 'Muulize Ari kuhusu kazi hii';
 
   @override
   String assistantGreeting(String name) {
-    return 'Habari $name, nikusaidie nini?';
+    return 'Habari $name, mimi ni Ari. Nikusaidie nini?';
   }
 
   @override
@@ -3446,7 +3446,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get assistantErrorFailed =>
-      'Mhudumu hakuweza kujibu. Tafadhali jaribu tena.';
+      'Ari hakuweza kujibu. Tafadhali jaribu tena.';
 
   @override
   String get assistantOpen => 'Fungua';
@@ -3510,7 +3510,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get assistantUpgradeBody =>
-      'Kuhariri CV, kuandika barua za maombi na kuboresha CV kupitia msaidizi kunapatikana kwenye kifurushi chenye msaidizi wa CV.';
+      'Kuhariri CV, kuandika barua za maombi na kuboresha CV kupitia Ari kunapatikana kwenye kifurushi chenye msaidizi wa CV.';
 
   @override
   String get assistantToolPlan => 'Inaangalia kifurushi chako…';
@@ -3626,7 +3626,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get fixApplied => 'Imeongezwa';
 
   @override
-  String get fixAskAssistant => 'Muulize Mhudumu';
+  String get fixAskAssistant => 'Muulize Ari';
 
   @override
   String get fixFillBlanks => 'Jaza sehemu zilizo kwenye [mabano] kwanza.';
@@ -3711,7 +3711,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get keywordMentionInLetter =>
-      'Litaje kwenye barua yangu ya maombi (kwa msaada wa Mhudumu)';
+      'Litaje kwenye barua yangu ya maombi (kwa msaada wa Ari)';
 
   @override
   String get keywordDontHave => 'Sina hili';
