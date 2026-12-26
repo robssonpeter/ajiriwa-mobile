@@ -4051,4 +4051,9 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get aaRecommended => 'Inayopendekezwa';
+
+  @override
+  String applyNeedsPercent(int percent, int required) {
+    return 'Wasifu wako umekamilika kwa $percent%. Kuomba kazi kunahitaji $required%.';
+  }
 }

@@ -4042,4 +4042,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aaRecommended => 'Recommended';
+
+  @override
+  String applyNeedsPercent(int percent, int required) {
+    return 'Your profile is $percent% complete. Applying needs $required%.';
+  }
 }

@@ -1959,5 +1959,7 @@
   "aaAskMatchStyle": "What is the difference between Precise, Balanced and Broad in Auto-Apply?",
   "aaAskPreferences": "How do job titles, locations and industries change what Auto-Apply applies to?",
   "aaAskApplications": "What do the daily limit, tailored CV, cover letter note and follow-up do in Auto-Apply?",
-  "aaRecommended": "Recommended"
+  "aaRecommended": "Recommended",
+  "applyNeedsPercent": "Your profile is {percent}% complete. Applying needs {required}%.",
+  "@applyNeedsPercent": {"placeholders": {"percent": {"type": "int"}, "required": {"type": "int"}}}
 }

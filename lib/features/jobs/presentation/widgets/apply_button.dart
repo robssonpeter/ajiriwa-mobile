@@ -184,7 +184,11 @@ class ApplyButton extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            context.l10n.profilePercentComplete(percentage),
+            // Say what is needed: "85% complete" alone read as no reason at all. Already past the
+            // threshold (the server refused for something else): its own reason.
+            percentage < 80
+                ? context.l10n.applyNeedsPercent(percentage, 80)
+                : (state.details.reason ?? context.l10n.profilePercentComplete(percentage)),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: Theme.of(context).colorScheme.onSurfaceVariant,
