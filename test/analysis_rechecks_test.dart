@@ -55,7 +55,7 @@ class _LockedServer implements ApiClient {
   Future<dynamic> get(String path, {Map<String, dynamic>? queryParameters}) async => _stored;
 
   @override
-  Future<dynamic> post(String path, {dynamic data, Map<String, dynamic>? headers, Duration? receiveTimeout}) async =>
+  Future<dynamic> post(String path, {dynamic data, Map<String, dynamic>? headers, Duration? receiveTimeout, void Function(int sent, int total)? onSendProgress}) async =>
       throw FeatureLockedException('Subscription required');
 
   @override

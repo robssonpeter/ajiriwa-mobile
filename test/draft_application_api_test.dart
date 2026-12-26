@@ -17,7 +17,7 @@ class _Api implements ApiClient {
   }
 
   @override
-  Future<dynamic> post(String path, {dynamic data, Map<String, dynamic>? headers, Duration? receiveTimeout}) async {
+  Future<dynamic> post(String path, {dynamic data, Map<String, dynamic>? headers, Duration? receiveTimeout, void Function(int sent, int total)? onSendProgress}) async {
     if (postError != null) throw postError!;
     posts.add({'path': path, ...(data as Map<String, dynamic>)});
     return {'saved': true};

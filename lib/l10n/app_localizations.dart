@@ -7243,6 +7243,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your profile is {percent}% complete. Applying needs {required}%.'**
   String applyNeedsPercent(int percent, int required);
+
+  /// No description provided for @docNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no documents yet. Add your CV or a certificate to send with this application.'**
+  String get docNoneYet;
+
+  /// No description provided for @docAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a CV or certificate'**
+  String get docAdd;
+
+  /// No description provided for @docAddAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another document'**
+  String get docAddAnother;
+
+  /// No description provided for @docAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a document'**
+  String get docAddTitle;
+
+  /// No description provided for @docAddIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A CV, a certificate or any other document. It is saved to your CV, so it is there for your next applications too.'**
+  String get docAddIntro;
+
+  /// No description provided for @docChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file'**
+  String get docChoose;
+
+  /// No description provided for @docTypes.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF, Word or a photo, up to 10 MB. Big files are made smaller for you.'**
+  String get docTypes;
+
+  /// No description provided for @docName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get docName;
+
+  /// No description provided for @docNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. My CV, Degree certificate'**
+  String get docNameHint;
+
+  /// No description provided for @docUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload and attach'**
+  String get docUpload;
+
+  /// No description provided for @docUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading… {percent}%'**
+  String docUploading(int percent);
+
+  /// No description provided for @docUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The upload did not go through. Check your connection and try again.'**
+  String get docUploadFailed;
+
+  /// No description provided for @docTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is over 10 MB. Choose a smaller one.'**
+  String get docTooBig;
+
+  /// No description provided for @docAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” added and attached'**
+  String docAdded(String name);
 }
 
 class _AppLocalizationsDelegate

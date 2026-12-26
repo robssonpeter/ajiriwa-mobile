@@ -4056,4 +4056,54 @@ class AppLocalizationsSw extends AppLocalizations {
   String applyNeedsPercent(int percent, int required) {
     return 'Wasifu wako umekamilika kwa $percent%. Kuomba kazi kunahitaji $required%.';
   }
+
+  @override
+  String get docNoneYet =>
+      'Bado huna nyaraka. Ongeza CV yako au cheti ili kutuma pamoja na ombi hili.';
+
+  @override
+  String get docAdd => 'Ongeza CV au cheti';
+
+  @override
+  String get docAddAnother => 'Ongeza nyaraka nyingine';
+
+  @override
+  String get docAddTitle => 'Ongeza nyaraka';
+
+  @override
+  String get docAddIntro =>
+      'CV, cheti au nyaraka nyingine yoyote. Inahifadhiwa kwenye CV yako, hivyo itakuwepo kwa maombi yako yajayo pia.';
+
+  @override
+  String get docChoose => 'Chagua faili';
+
+  @override
+  String get docTypes =>
+      'PDF, Word au picha, hadi MB 10. Faili kubwa zinapunguzwa ukubwa kwa ajili yako.';
+
+  @override
+  String get docName => 'Jina';
+
+  @override
+  String get docNameHint => 'mf. CV yangu, Cheti cha shahada';
+
+  @override
+  String get docUpload => 'Pakia na uambatishe';
+
+  @override
+  String docUploading(int percent) {
+    return 'Inapakia… $percent%';
+  }
+
+  @override
+  String get docUploadFailed =>
+      'Upakiaji haukufanikiwa. Angalia mtandao wako kisha ujaribu tena.';
+
+  @override
+  String get docTooBig => 'Faili hiyo ni zaidi ya MB 10. Chagua ndogo zaidi.';
+
+  @override
+  String docAdded(String name) {
+    return '“$name” imeongezwa na kuambatishwa';
+  }
 }

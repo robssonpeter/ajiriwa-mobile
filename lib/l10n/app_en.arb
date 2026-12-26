@@ -1961,5 +1961,21 @@
   "aaAskApplications": "What do the daily limit, tailored CV, cover letter note and follow-up do in Auto-Apply?",
   "aaRecommended": "Recommended",
   "applyNeedsPercent": "Your profile is {percent}% complete. Applying needs {required}%.",
-  "@applyNeedsPercent": {"placeholders": {"percent": {"type": "int"}, "required": {"type": "int"}}}
+  "@applyNeedsPercent": {"placeholders": {"percent": {"type": "int"}, "required": {"type": "int"}}},
+  "docNoneYet": "You have no documents yet. Add your CV or a certificate to send with this application.",
+  "docAdd": "Add a CV or certificate",
+  "docAddAnother": "Add another document",
+  "docAddTitle": "Add a document",
+  "docAddIntro": "A CV, a certificate or any other document. It is saved to your CV, so it is there for your next applications too.",
+  "docChoose": "Choose a file",
+  "docTypes": "PDF, Word or a photo, up to 10 MB. Big files are made smaller for you.",
+  "docName": "Name",
+  "docNameHint": "e.g. My CV, Degree certificate",
+  "docUpload": "Upload and attach",
+  "docUploading": "Uploading… {percent}%",
+  "@docUploading": {"placeholders": {"percent": {"type": "int"}}},
+  "docUploadFailed": "The upload did not go through. Check your connection and try again.",
+  "docTooBig": "That file is over 10 MB. Choose a smaller one.",
+  "docAdded": "“{name}” added and attached",
+  "@docAdded": {"placeholders": {"name": {"type": "String"}}}
 }
