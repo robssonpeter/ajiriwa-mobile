@@ -4111,7 +4111,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get deleteAccount => 'Futa akaunti';
 
   @override
-  String get deleteAccountTitle => 'Ufute akaunti yako ya Ajiriwa?';
+  String get deleteAccountTitle => 'Unataka kufuta akaunti yako ya Ajiriwa?';
 
   @override
   String get deleteAccountWhat =>
