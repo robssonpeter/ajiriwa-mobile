@@ -52,7 +52,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   ) async {
     final currentState = state;
     if (currentState is Authenticated) {
-      emit(AuthLoading());
+      // Not AuthLoading: anything but Authenticated reads as a guest, so the tab bar turned into
+      // "Create account / Sign in" for the moment of the switch.
+      emit(Authenticated(currentState.user, switching: true));
       final result = await authRepository.switchProfile(event.candidateId);
       result.fold(
         (failure) => emit(Authenticated(currentState.user)),

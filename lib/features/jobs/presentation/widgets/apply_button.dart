@@ -234,7 +234,7 @@ class ApplyButton extends StatelessWidget {
     // Requests name the profile the switch stores, so wait for it before checking again.
     try {
       await authBloc.stream
-          .firstWhere((s) => s is Authenticated || s is Unauthenticated)
+          .firstWhere((s) => (s is Authenticated && !s.switching) || s is Unauthenticated)
           .timeout(const Duration(seconds: 20));
     } catch (_) {
       return;

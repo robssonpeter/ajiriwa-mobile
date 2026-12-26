@@ -53,12 +53,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
       // Only re-trigger when auth state actually transitions to Authenticated
       // (e.g. after a login). initState handles the already-authenticated case.
       listener: (context, authState) {
-        if (authState is Authenticated) {
+        // Once a profile switch has finished (loading during it would fetch the old profile).
+        if (authState is Authenticated && !authState.switching) {
           context.read<DashboardBloc>().add(LoadDashboardEvent());
         }
       },
       child: BlocBuilder<AuthBloc, AuthState>(
         builder: (context, authState) {
+          if (authState is Authenticated && authState.switching) {
+            return Scaffold(body: SafeArea(child: _buildSkeleton()));
+          }
           if (authState is Authenticated) {
             return Scaffold(
               backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -383,9 +387,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   Widget _buildCompletionNudge(BuildContext context, ProfileCompletion pc) {
+    // 'resume_edit' isn't a route (it is 'resume-edit'), so the tap did nothing. Opaque, so the
+    // whole line answers, not only the bar and the words.
     return GestureDetector(
-      onTap: () => context.pushNamed('resume_edit'),
-      child: Row(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => context.pushNamed(AppRouter.resumeEdit),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(4),
@@ -408,6 +417,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
           ),
         ],
+      ),
       ),
     );
   }

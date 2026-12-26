@@ -127,7 +127,7 @@ class AjiriwaApp extends StatelessWidget {
         ),
       ],
       child: BlocListener<AuthBloc, AuthState>(
-        listenWhen: (previous, current) => current is Authenticated,
+        listenWhen: (previous, current) => current is Authenticated && !current.switching,
         listener: (context, state) {
           final push = di.sl<PushService>();
           // A tap that opened the app waits in AppRouter.deferredLocation; the router opens it.

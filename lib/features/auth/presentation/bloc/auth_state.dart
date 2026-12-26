@@ -22,11 +22,15 @@ class Authenticated extends AuthState {
   /// User
   final User user;
 
+  /// Switching to another profile: still signed in (tabs stay, no guest bar), the new profile's
+  /// data is on its way.
+  final bool switching;
+
   /// Constructor
-  const Authenticated(this.user);
+  const Authenticated(this.user, {this.switching = false});
 
   @override
-  List<Object?> get props => [user];
+  List<Object?> get props => [user, switching];
 }
 
 /// Unauthenticated state

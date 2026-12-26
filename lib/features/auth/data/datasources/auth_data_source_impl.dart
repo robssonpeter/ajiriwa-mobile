@@ -360,10 +360,13 @@ class AuthDataSourceImpl implements AuthDataSource {
   @override
   Future<UserModel?> getCurrentUser({int? candidateId}) async {
     try {
-      final path = candidateId != null
-          ? '/profile?candidate_id=$candidateId'
-          : '/profile';
-      final response = await apiClient.get(path);
+      // As a query parameter, not in the path: the client adds the stored candidate_id when the
+      // parameters lack one, so '/profile?candidate_id=NEW' went out with the old id appended too
+      // and the server answered with the old profile (the switch "didn't take").
+      final response = await apiClient.get(
+        '/profile',
+        queryParameters: candidateId != null ? {'candidate_id': candidateId} : null,
+      );
 
       // Save user data for offline access
       await apiClient.secureStorage.write(
