@@ -6041,25 +6041,25 @@ abstract class AppLocalizations {
   /// No description provided for @assistantTitle.
   ///
   /// In en, this message translates to:
-  /// **'Ajiriwa assistant'**
+  /// **'Ari'**
   String get assistantTitle;
 
   /// No description provided for @assistantOpenTooltip.
   ///
   /// In en, this message translates to:
-  /// **'Ask the Ajiriwa assistant'**
+  /// **'Ask Ari'**
   String get assistantOpenTooltip;
 
   /// No description provided for @assistantAskAboutJob.
   ///
   /// In en, this message translates to:
-  /// **'Ask the assistant about this job'**
+  /// **'Ask Ari about this job'**
   String get assistantAskAboutJob;
 
   /// No description provided for @assistantGreeting.
   ///
   /// In en, this message translates to:
-  /// **'Hi {name}, how can I help?'**
+  /// **'Hi {name}, I\'m Ari. How can I help?'**
   String assistantGreeting(String name);
 
   /// No description provided for @assistantGreetingNoName.
@@ -6221,7 +6221,7 @@ abstract class AppLocalizations {
   /// No description provided for @assistantErrorFailed.
   ///
   /// In en, this message translates to:
-  /// **'The assistant couldn\'t answer. Please try again.'**
+  /// **'Ari couldn\'t answer. Please try again.'**
   String get assistantErrorFailed;
 
   /// No description provided for @assistantOpen.
@@ -6329,7 +6329,7 @@ abstract class AppLocalizations {
   /// No description provided for @assistantUpgradeBody.
   ///
   /// In en, this message translates to:
-  /// **'Editing your CV, writing cover letters and optimizing your CV through the assistant come with a plan that includes the CV assistant.'**
+  /// **'Editing your CV, writing cover letters and optimizing your CV through Ari come with a plan that includes the CV assistant.'**
   String get assistantUpgradeBody;
 
   /// No description provided for @assistantToolPlan.
@@ -6539,7 +6539,7 @@ abstract class AppLocalizations {
   /// No description provided for @fixAskAssistant.
   ///
   /// In en, this message translates to:
-  /// **'Ask Mhudumu'**
+  /// **'Ask Ari'**
   String get fixAskAssistant;
 
   /// No description provided for @fixFillBlanks.
@@ -6677,7 +6677,7 @@ abstract class AppLocalizations {
   /// No description provided for @keywordMentionInLetter.
   ///
   /// In en, this message translates to:
-  /// **'Mention it in my cover letter (with Mhudumu)'**
+  /// **'Mention it in my cover letter (with Ari)'**
   String get keywordMentionInLetter;
 
   /// No description provided for @keywordDontHave.
