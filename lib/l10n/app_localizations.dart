@@ -7247,13 +7247,13 @@ abstract class AppLocalizations {
   /// No description provided for @docNoneYet.
   ///
   /// In en, this message translates to:
-  /// **'You have no documents yet. Add your CV or a certificate to send with this application.'**
+  /// **'You have no documents yet. Add a certificate or another document to send with this application.'**
   String get docNoneYet;
 
   /// No description provided for @docAdd.
   ///
   /// In en, this message translates to:
-  /// **'Add a CV or certificate'**
+  /// **'Add a certificate or document'**
   String get docAdd;
 
   /// No description provided for @docAddAnother.
@@ -7271,7 +7271,7 @@ abstract class AppLocalizations {
   /// No description provided for @docAddIntro.
   ///
   /// In en, this message translates to:
-  /// **'A CV, a certificate or any other document. It is saved to your CV, so it is there for your next applications too.'**
+  /// **'A certificate, a licence or any other document. It is saved to your profile, so it is there for your next applications too.'**
   String get docAddIntro;
 
   /// No description provided for @docChoose.
@@ -7295,7 +7295,7 @@ abstract class AppLocalizations {
   /// No description provided for @docNameHint.
   ///
   /// In en, this message translates to:
-  /// **'e.g. My CV, Degree certificate'**
+  /// **'e.g. Degree certificate, Driving licence'**
   String get docNameHint;
 
   /// No description provided for @docUpload.

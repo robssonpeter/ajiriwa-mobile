@@ -7,7 +7,7 @@ import '../../../../core/di/injection_container.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import '../../../resume/data/documents_api.dart';
 
-/// Adds a document (a CV, a certificate...) without leaving the application: pick the file, name
+/// Adds a document (a certificate, a licence...) without leaving the application: pick the file, name
 /// it, upload. It is saved to the CV like the ones added in Certifications, so it is there for
 /// the next application too. Returns the new document, or null if they backed out.
 Future<UploadedDocument?> showAddDocumentSheet(BuildContext context) {
@@ -52,7 +52,7 @@ class _AddDocumentSheetState extends State<_AddDocumentSheet> {
     setState(() {
       _file = file;
       _error = null;
-      // "Amina_CV_2026.pdf" → "Amina CV 2026", ready to keep or change
+      // "Degree_certificate-2024.pdf" → "Degree certificate 2024", ready to keep or change
       if (_name.text.trim().isEmpty) {
         final dot = file.name.lastIndexOf('.');
         _name.text = (dot > 0 ? file.name.substring(0, dot) : file.name).replaceAll(RegExp(r'[_\-]+'), ' ').trim();

@@ -4059,10 +4059,10 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get docNoneYet =>
-      'Bado huna nyaraka. Ongeza CV yako au cheti ili kutuma pamoja na ombi hili.';
+      'Bado huna nyaraka. Ongeza nyaraka mf. cheti ili kutuma pamoja na ombi hili.';
 
   @override
-  String get docAdd => 'Ongeza CV au cheti';
+  String get docAdd => 'Ongeza nyaraka';
 
   @override
   String get docAddAnother => 'Ongeza nyaraka nyingine';
@@ -4072,7 +4072,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get docAddIntro =>
-      'CV, cheti au nyaraka nyingine yoyote. Inahifadhiwa kwenye CV yako, hivyo itakuwepo kwa maombi yako yajayo pia.';
+      'Cheti, leseni au nyaraka nyingine yoyote. Inahifadhiwa kwenye wasifu wako, hivyo itakuwepo kwa maombi yako yajayo pia.';
 
   @override
   String get docChoose => 'Chagua faili';
@@ -4085,7 +4085,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get docName => 'Jina';
 
   @override
-  String get docNameHint => 'mf. CV yangu, Cheti cha shahada';
+  String get docNameHint => 'mf. Cheti cha shahada, Leseni ya udereva';
 
   @override
   String get docUpload => 'Pakia na uambatishe';

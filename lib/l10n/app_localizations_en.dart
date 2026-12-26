@@ -4050,10 +4050,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get docNoneYet =>
-      'You have no documents yet. Add your CV or a certificate to send with this application.';
+      'You have no documents yet. Add a certificate or another document to send with this application.';
 
   @override
-  String get docAdd => 'Add a CV or certificate';
+  String get docAdd => 'Add a certificate or document';
 
   @override
   String get docAddAnother => 'Add another document';
@@ -4063,7 +4063,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get docAddIntro =>
-      'A CV, a certificate or any other document. It is saved to your CV, so it is there for your next applications too.';
+      'A certificate, a licence or any other document. It is saved to your profile, so it is there for your next applications too.';
 
   @override
   String get docChoose => 'Choose a file';
@@ -4076,7 +4076,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get docName => 'Name';
 
   @override
-  String get docNameHint => 'e.g. My CV, Degree certificate';
+  String get docNameHint => 'e.g. Degree certificate, Driving licence';
 
   @override
   String get docUpload => 'Upload and attach';

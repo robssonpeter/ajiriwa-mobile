@@ -582,7 +582,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
             );
           }).toList(),
           const SizedBox(height: 8),
-          // Add a CV or certificate right here (saved to the CV for next time too), ticked at once.
+          // Add a certificate or other document right here (saved to the CV for next time too), ticked at once.
           OutlinedButton.icon(
             onPressed: state is ApplySubmitting ? null : _addDocument,
             icon: const Icon(Icons.add_rounded),
