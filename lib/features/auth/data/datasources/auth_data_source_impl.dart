@@ -45,29 +45,7 @@ class AuthDataSourceImpl implements AuthDataSource {
         },
       );
 
-      // Extract user data from response
-      final userData = response['user'] as Map<String, dynamic>;
-
-      // Create a new map with all the necessary data
-      final userMap = {
-        ...userData,
-        'token': response['token'],
-        'message': response['message'],
-      };
-
-      // Create user model from the combined data
-      final user = UserModel.fromJson(userMap);
-
-      // Save token for future requests
-      await apiClient.saveToken(response['token']);
-
-      // Save user data for offline access
-      await apiClient.secureStorage.write(
-        key: userDataKey,
-        value: json.encode(userMap),
-      );
-
-      return user;
+      return await _finishSignIn(response);
     } catch (e) {
       if (e is AuthException || e is ServerException) {
         throw e;
@@ -99,29 +77,7 @@ class AuthDataSourceImpl implements AuthDataSource {
         },
       );
 
-      // Extract user data from response
-      final userData = response['user'] as Map<String, dynamic>;
-
-      // Create a new map with all the necessary data
-      final userMap = {
-        ...userData,
-        'token': response['token'],
-        'message': response['message'],
-      };
-
-      // Create user model from the combined data
-      final user = UserModel.fromJson(userMap);
-
-      // Save token for future requests
-      await apiClient.saveToken(response['token']);
-
-      // Save user data for offline access
-      await apiClient.secureStorage.write(
-        key: userDataKey,
-        value: json.encode(userMap),
-      );
-
-      return user;
+      return await _finishSignIn(response);
     } catch (e) {
       if (e is AuthException || e is ServerException) {
         throw e;
@@ -276,6 +232,11 @@ class AuthDataSourceImpl implements AuthDataSource {
   }
 
   /// The login response of the server (user + token) saved as the signed-in user.
+  ///
+  /// A new session: the profile chosen in the previous one is forgotten (it was sent with the next
+  /// account's requests, whose dashboard then failed with "profile not found"), and the full
+  /// account is loaded from /profile: the login reply has no profiles or profile names, so the
+  /// switcher disappeared and the greeting showed the account name.
   Future<UserModel> _finishSignIn(dynamic response) async {
     final userData = response['user'] as Map<String, dynamic>;
     final userMap = {
@@ -284,14 +245,15 @@ class AuthDataSourceImpl implements AuthDataSource {
       'message': response['message'],
     };
 
-    final user = UserModel.fromJson(userMap);
+    await apiClient.secureStorage.delete(key: ApiClient.candidateIdKey);
     await apiClient.saveToken(response['token']);
     await apiClient.secureStorage.write(
       key: userDataKey,
       value: json.encode(userMap),
     );
 
-    return user;
+    // A brand-new account may have no profile yet (404): then the login reply is all there is.
+    return await getCurrentUser() ?? UserModel.fromJson(userMap);
   }
 
   @override
@@ -300,8 +262,9 @@ class AuthDataSourceImpl implements AuthDataSource {
       await apiClient.post('/auth/logout');
       await apiClient.deleteToken();
 
-      // Delete stored user data
+      // Delete stored user data, and the chosen profile (it belongs to this account only)
       await apiClient.secureStorage.delete(key: userDataKey);
+      await apiClient.secureStorage.delete(key: ApiClient.candidateIdKey);
       await JobsCache.clear();
     } catch (e) {
       throw ServerException('Logout failed');
@@ -325,7 +288,17 @@ class AuthDataSourceImpl implements AuthDataSource {
 
       try {
         // Try to get current user from server
-        return await getCurrentUser(candidateId: storedCandidateId);
+        final user = await getCurrentUser(candidateId: storedCandidateId);
+        if (user != null || storedCandidateId == null) return user;
+        // The stored profile isn't this account's (left by another account before sign-out was
+        // fixed): forget it and take the account's default profile.
+        await apiClient.secureStorage.delete(key: ApiClient.candidateIdKey);
+        final fallback = await getCurrentUser();
+        if (fallback == null) {
+          // Both failed: offline or the server is down, not a foreign profile. Keep the choice.
+          await apiClient.secureStorage.write(key: ApiClient.candidateIdKey, value: storedCandidateIdStr);
+        }
+        return fallback;
       } catch (e) {
         // If server request fails, try to get user from local storage
         final userDataString =
@@ -374,14 +347,18 @@ class AuthDataSourceImpl implements AuthDataSource {
         value: json.encode(response),
       );
 
-      if (candidateId != null) {
+      final user = UserModel.fromJson(response);
+      // Remember the profile the server answered with (asked for, or its default after sign-in),
+      // so every later request names the same one.
+      final selected = candidateId ?? user.selectedCandidateId;
+      if (selected != null) {
         await apiClient.secureStorage.write(
           key: ApiClient.candidateIdKey,
-          value: candidateId.toString(),
+          value: selected.toString(),
         );
       }
 
-      return UserModel.fromJson(response);
+      return user;
     } catch (e) {
       return null;
     }
