@@ -272,6 +272,20 @@ class AuthDataSourceImpl implements AuthDataSource {
   }
 
   @override
+  Future<void> deleteAccount({String? password}) async {
+    // The server checks the password (email accounts) or the typed DELETE (Google, Apple, LinkedIn).
+    await apiClient.post('/auth/delete-account', data: {
+      'confirm': 'DELETE',
+      if (password != null && password.isNotEmpty) 'password': password,
+    });
+    // The token is gone with the account: clear the phone without calling logout (it would fail).
+    await apiClient.deleteToken();
+    await apiClient.secureStorage.delete(key: userDataKey);
+    await apiClient.secureStorage.delete(key: ApiClient.candidateIdKey);
+    await JobsCache.clear();
+  }
+
+  @override
   Future<UserModel?> checkAuth() async {
     try {
       final token = await apiClient.getToken();

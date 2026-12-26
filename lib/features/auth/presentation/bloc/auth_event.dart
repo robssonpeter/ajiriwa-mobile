@@ -68,6 +68,9 @@ class LoginWithLinkedInEvent extends AuthEvent {}
 /// Logout event
 class LogoutEvent extends AuthEvent {}
 
+/// The account was deleted (the phone is already cleared): signed out, no server call.
+class AccountDeletedEvent extends AuthEvent {}
+
 /// Switch candidate profile event
 class SwitchCandidateEvent extends AuthEvent {
   /// Candidate ID

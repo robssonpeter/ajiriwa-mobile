@@ -4097,4 +4097,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String docAdded(String name) {
     return '“$name” added and attached';
   }
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteAccountTitle => 'Delete your Ajiriwa account?';
+
+  @override
+  String get deleteAccountWhat =>
+      'Your account and all your CV profiles are deleted, with the applications, documents and settings in them.';
+
+  @override
+  String get deleteAccountNoUndo =>
+      'This cannot be undone. Employers will no longer see your CV.';
+
+  @override
+  String get deleteAccountSubscription =>
+      'A subscription bought through Google Play is not cancelled by this: cancel it in Google Play first.';
+
+  @override
+  String get deleteAccountPassword => 'Password';
+
+  @override
+  String get deleteAccountPasswordHelp =>
+      'Leave it empty if you sign in with Google, Apple or LinkedIn.';
+
+  @override
+  String get deleteAccountTypeDelete => 'Type DELETE to confirm';
+
+  @override
+  String get deleteAccountButton => 'Delete my account';
+
+  @override
+  String get deleteAccountDone => 'Your account has been deleted.';
 }

@@ -1977,5 +1977,15 @@
   "docUploadFailed": "The upload did not go through. Check your connection and try again.",
   "docTooBig": "That file is over 10 MB. Choose a smaller one.",
   "docAdded": "“{name}” added and attached",
-  "@docAdded": {"placeholders": {"name": {"type": "String"}}}
+  "@docAdded": {"placeholders": {"name": {"type": "String"}}},
+  "deleteAccount": "Delete account",
+  "deleteAccountTitle": "Delete your Ajiriwa account?",
+  "deleteAccountWhat": "Your account and all your CV profiles are deleted, with the applications, documents and settings in them.",
+  "deleteAccountNoUndo": "This cannot be undone. Employers will no longer see your CV.",
+  "deleteAccountSubscription": "A subscription bought through Google Play is not cancelled by this: cancel it in Google Play first.",
+  "deleteAccountPassword": "Password",
+  "deleteAccountPasswordHelp": "Leave it empty if you sign in with Google, Apple or LinkedIn.",
+  "deleteAccountTypeDelete": "Type DELETE to confirm",
+  "deleteAccountButton": "Delete my account",
+  "deleteAccountDone": "Your account has been deleted."
 }

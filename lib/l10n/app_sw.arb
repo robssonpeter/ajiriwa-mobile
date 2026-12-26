@@ -1333,5 +1333,15 @@
   "docUploading": "Inapakia… {percent}%",
   "docUploadFailed": "Upakiaji haukufanikiwa. Angalia mtandao wako kisha ujaribu tena.",
   "docTooBig": "Faili hiyo ni zaidi ya MB 10. Chagua ndogo zaidi.",
-  "docAdded": "“{name}” imeongezwa na kuambatishwa"
+  "docAdded": "“{name}” imeongezwa na kuambatishwa",
+  "deleteAccount": "Futa akaunti",
+  "deleteAccountTitle": "Ufute akaunti yako ya Ajiriwa?",
+  "deleteAccountWhat": "Akaunti yako na wasifu (CV) zako zote zinafutwa, pamoja na maombi, nyaraka na mipangilio iliyomo.",
+  "deleteAccountNoUndo": "Hili haliwezi kurudishwa. Waajiri hawataona tena CV yako.",
+  "deleteAccountSubscription": "Usajili ulionunuliwa kupitia Google Play haughairiwi kwa hili: ughairi kwanza kwenye Google Play.",
+  "deleteAccountPassword": "Nenosiri",
+  "deleteAccountPasswordHelp": "Iache wazi kama unaingia kwa Google, Apple au LinkedIn.",
+  "deleteAccountTypeDelete": "Andika DELETE kuthibitisha",
+  "deleteAccountButton": "Futa akaunti yangu",
+  "deleteAccountDone": "Akaunti yako imefutwa."
 }

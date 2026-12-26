@@ -1,3 +1,5 @@
+import 'dart:ui' show PlatformDispatcher;
+import 'core/crash/crash_reporting.dart';
 import 'core/network/api_client.dart';
 import 'core/analytics/screen_tracking.dart';
 import 'core/analytics/activity_tracker.dart';
@@ -51,11 +53,20 @@ void main() {
     // Ensure Flutter is initialized - MUST be in the same zone as runApp
     WidgetsFlutterBinding.ensureInitialized();
 
+    // Crash reports (Crashlytics, release builds), before anything else can fail
+    await CrashReporting.init();
+
     // Catch any errors that occur during initialization
     FlutterError.onError = (FlutterErrorDetails details) {
       FlutterError.presentError(details);
       appLogger.e('Flutter error',
           error: details.exception, stackTrace: details.stack);
+      CrashReporting.flutterError(details);
+    };
+    // Errors outside Flutter's frames (platform channels, async gaps)
+    PlatformDispatcher.instance.onError = (error, stack) {
+      CrashReporting.error(error, stack, fatal: true);
+      return true;
     };
 
     // Set preferred orientations
@@ -101,6 +112,7 @@ void main() {
     runApp(const AjiriwaApp());
   }, (error, stackTrace) {
     appLogger.e('Unhandled zone error', error: error, stackTrace: stackTrace);
+    CrashReporting.error(error, stackTrace);
   });
 }
 
@@ -129,6 +141,7 @@ class AjiriwaApp extends StatelessWidget {
       child: BlocListener<AuthBloc, AuthState>(
         listenWhen: (previous, current) => current is Authenticated && !current.switching,
         listener: (context, state) {
+          if (state is Authenticated) CrashReporting.setUser(state.user.id);
           final push = di.sl<PushService>();
           // A tap that opened the app waits in AppRouter.deferredLocation; the router opens it.
           push.registerDevice();
