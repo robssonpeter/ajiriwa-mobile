@@ -4047,4 +4047,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String applyNeedsPercent(int percent, int required) {
     return 'Your profile is $percent% complete. Applying needs $required%.';
   }
+
+  @override
+  String get docNoneYet =>
+      'You have no documents yet. Add a certificate or another document to send with this application.';
+
+  @override
+  String get docAdd => 'Add a certificate or document';
+
+  @override
+  String get docAddAnother => 'Add another document';
+
+  @override
+  String get docAddTitle => 'Add a document';
+
+  @override
+  String get docAddIntro =>
+      'A certificate, a licence or any other document. It is saved to your profile, so it is there for your next applications too.';
+
+  @override
+  String get docChoose => 'Choose a file';
+
+  @override
+  String get docTypes =>
+      'PDF, Word or a photo, up to 10 MB. Big files are made smaller for you.';
+
+  @override
+  String get docName => 'Name';
+
+  @override
+  String get docNameHint => 'e.g. Degree certificate, Driving licence';
+
+  @override
+  String get docUpload => 'Upload and attach';
+
+  @override
+  String docUploading(int percent) {
+    return 'Uploading… $percent%';
+  }
+
+  @override
+  String get docUploadFailed =>
+      'The upload did not go through. Check your connection and try again.';
+
+  @override
+  String get docTooBig => 'That file is over 10 MB. Choose a smaller one.';
+
+  @override
+  String docAdded(String name) {
+    return '“$name” added and attached';
+  }
 }

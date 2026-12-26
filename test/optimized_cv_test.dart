@@ -28,7 +28,7 @@ class _FakeApi implements ApiClient {
   }
 
   @override
-  Future<dynamic> post(String path, {dynamic data, Map<String, dynamic>? headers, Duration? receiveTimeout}) async {
+  Future<dynamic> post(String path, {dynamic data, Map<String, dynamic>? headers, Duration? receiveTimeout, void Function(int sent, int total)? onSendProgress}) async {
     calls.add('POST $path');
     generated = true;
     return {'success': true};

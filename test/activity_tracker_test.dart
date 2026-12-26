@@ -8,7 +8,7 @@ class _Api implements ApiClient {
   bool fail = false;
 
   @override
-  Future<dynamic> post(String path, {dynamic data, Map<String, dynamic>? headers, Duration? receiveTimeout}) async {
+  Future<dynamic> post(String path, {dynamic data, Map<String, dynamic>? headers, Duration? receiveTimeout, void Function(int sent, int total)? onSendProgress}) async {
     if (fail) throw Exception('offline');
     sent.add(Map<String, dynamic>.from(data as Map));
     return {'accepted': 1};

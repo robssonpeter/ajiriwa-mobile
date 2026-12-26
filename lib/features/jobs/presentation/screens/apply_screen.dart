@@ -1,3 +1,4 @@
+import '../widgets/add_document_sheet.dart';
 import '../../../cv_optimization/presentation/bloc/cv_optimization_bloc.dart';
 import '../../../cv_optimization/presentation/screens/cv_optimization_screen.dart';
 import '../../../cv_optimization/data/optimized_cv_pdf.dart';
@@ -221,7 +222,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
             _certificates = state.applyContext.certificates.map((cert) => {
               'id': cert.code,
               'name': cert.label,
-              'type': cert.label.toLowerCase().contains('resume') ? 'resume' : 'document',
+              'type': _documentType(cert.label),
             }).toList();
           });
           // Whatever the application method: the editor is shown for all of them, and the server
@@ -554,7 +555,8 @@ class _ApplyScreenState extends State<ApplyScreen> {
           ),
           const SizedBox(height: 8),
           Text(
-            context.l10n.certificatesHint,
+            // With none, "tick the ones to attach" pointed at nothing: say how to add one.
+            _certificates.isEmpty ? context.l10n.docNoneYet : context.l10n.certificatesHint,
             style: TextStyle(
               fontSize: 14,
               color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -579,6 +581,14 @@ class _ApplyScreenState extends State<ApplyScreen> {
               },
             );
           }).toList(),
+          const SizedBox(height: 8),
+          // Add a certificate or other document right here (saved to the CV for next time too), ticked at once.
+          OutlinedButton.icon(
+            onPressed: state is ApplySubmitting ? null : _addDocument,
+            icon: const Icon(Icons.add_rounded),
+            label: Text(_certificates.isEmpty ? context.l10n.docAdd : context.l10n.docAddAnother),
+            style: OutlinedButton.styleFrom(minimumSize: const Size(double.infinity, 46)),
+          ),
         ],
       ),
     );
@@ -1357,6 +1367,23 @@ class _ApplyScreenState extends State<ApplyScreen> {
     authBloc.add(SwitchCandidateEvent(chosen));
     navigator.pop();
     messenger.showSnackBar(SnackBar(content: Text(switched)));
+  }
+
+  Future<void> _addDocument() async {
+    final doc = await showAddDocumentSheet(context);
+    if (doc == null || !mounted) return;
+    final entry = {'id': doc.id, 'name': doc.name, 'type': _documentType(doc.name)};
+    setState(() {
+      _certificates.add(entry);
+      _selectedCertificates.add(entry);
+    });
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.docAdded(doc.name))));
+  }
+
+  /// A CV ("resume" or "CV" in its name) goes as the application's resume; anything else as a document.
+  static String _documentType(String name) {
+    final lower = name.toLowerCase();
+    return lower.contains('resume') || RegExp(r'\bcv\b').hasMatch(lower) ? 'resume' : 'document';
   }
 
   void _showValidationError(BuildContext context, String message) {

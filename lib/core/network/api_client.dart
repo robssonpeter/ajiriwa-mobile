@@ -101,6 +101,8 @@ class ApiClient {
     dynamic data,
     Map<String, dynamic>? headers,
     Duration? receiveTimeout,
+    /// Upload progress (bytes sent, total) for file uploads.
+    void Function(int sent, int total)? onSendProgress,
   }) async {
     try {
       final response = await dio.post(
@@ -109,6 +111,7 @@ class ApiClient {
         options: (headers != null || receiveTimeout != null)
             ? Options(headers: headers, receiveTimeout: receiveTimeout)
             : null,
+        onSendProgress: onSendProgress,
       );
       return _handleResponse(response);
     } on DioException catch (e) {

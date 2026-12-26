@@ -1319,5 +1319,19 @@
   "aaAskPreferences": "Majina ya kazi, maeneo na sekta vinabadilishaje kazi ambazo Auto-Apply inaomba?",
   "aaAskApplications": "Kikomo cha siku, CV iliyoboreshwa, maelekezo ya barua ya maombi na ufuatiliaji vinafanya nini kwenye Auto-Apply?",
   "aaRecommended": "Inayopendekezwa",
-  "applyNeedsPercent": "Wasifu wako umekamilika kwa {percent}%. Kuomba kazi kunahitaji {required}%."
+  "applyNeedsPercent": "Wasifu wako umekamilika kwa {percent}%. Kuomba kazi kunahitaji {required}%.",
+  "docNoneYet": "Bado huna nyaraka. Ongeza nyaraka mf. cheti ili kutuma pamoja na ombi hili.",
+  "docAdd": "Ongeza nyaraka",
+  "docAddAnother": "Ongeza nyaraka nyingine",
+  "docAddTitle": "Ongeza nyaraka",
+  "docAddIntro": "Cheti, leseni au nyaraka nyingine yoyote. Inahifadhiwa kwenye wasifu wako, hivyo itakuwepo kwa maombi yako yajayo pia.",
+  "docChoose": "Chagua faili",
+  "docTypes": "PDF, Word au picha, hadi MB 10. Faili kubwa zinapunguzwa ukubwa kwa ajili yako.",
+  "docName": "Jina",
+  "docNameHint": "mf. Cheti cha shahada, Leseni ya udereva",
+  "docUpload": "Pakia na uambatishe",
+  "docUploading": "Inapakia… {percent}%",
+  "docUploadFailed": "Upakiaji haukufanikiwa. Angalia mtandao wako kisha ujaribu tena.",
+  "docTooBig": "Faili hiyo ni zaidi ya MB 10. Chagua ndogo zaidi.",
+  "docAdded": "“{name}” imeongezwa na kuambatishwa"
 }

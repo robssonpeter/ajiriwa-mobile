@@ -1,3 +1,4 @@
+import '../../features/resume/data/documents_api.dart';
 import '../../features/jobs/data/analysis_fixes_api.dart';
 import '../../features/assistant/data/assistant_api.dart';
 import '../../features/assistant/presentation/assistant_cubit.dart';
@@ -302,6 +303,7 @@ Future<void> init() async {
   sl.registerLazySingleton(() => LocaleController());
   sl.registerLazySingleton(() => AppConfig(apiClient: sl()));
   sl.registerLazySingleton(() => PaymentsApi(apiClient: sl()));
+  sl.registerLazySingleton(() => DocumentsApi(apiClient: sl()));
   // Google Play Billing for the "store" payment mode (one-off purchases)
   sl.registerLazySingleton(() => StoreBilling(api: sl()));
   sl.registerLazySingleton(() => NotificationPreferencesApi(apiClient: sl()));
