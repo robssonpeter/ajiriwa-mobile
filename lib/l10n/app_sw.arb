@@ -1318,5 +1318,6 @@
   "aaAskMatchStyle": "Kuna tofauti gani kati ya Sahihi, Wastani na Pana kwenye Auto-Apply?",
   "aaAskPreferences": "Majina ya kazi, maeneo na sekta vinabadilishaje kazi ambazo Auto-Apply inaomba?",
   "aaAskApplications": "Kikomo cha siku, CV iliyoboreshwa, maelekezo ya barua ya maombi na ufuatiliaji vinafanya nini kwenye Auto-Apply?",
-  "aaRecommended": "Inayopendekezwa"
+  "aaRecommended": "Inayopendekezwa",
+  "applyNeedsPercent": "Wasifu wako umekamilika kwa {percent}%. Kuomba kazi kunahitaji {required}%."
 }

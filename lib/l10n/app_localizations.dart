@@ -7237,6 +7237,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recommended'**
   String get aaRecommended;
+
+  /// No description provided for @applyNeedsPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile is {percent}% complete. Applying needs {required}%.'**
+  String applyNeedsPercent(int percent, int required);
 }
 
 class _AppLocalizationsDelegate
