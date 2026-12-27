@@ -1,3 +1,4 @@
+import '../../../assistant/presentation/ari_animation.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -83,9 +84,10 @@ class _ApplicationSentViewState extends State<ApplicationSentView> with SingleTi
           mainAxisSize: MainAxisSize.min,
           children: [
             SizedBox(
-              width: 200,
+              width: 260,
               height: 200,
-              child: AnimatedBuilder(
+              child: Stack(clipBehavior: Clip.none, children: [
+                Positioned.fill(child: AnimatedBuilder(
                 animation: _c,
                 builder: (_, __) => CustomPaint(
                   painter: _SentPainter(
@@ -96,7 +98,10 @@ class _ApplicationSentViewState extends State<ApplicationSentView> with SingleTi
                     burst: _burst.value,
                   ),
                 ),
-              ),
+              )),
+                // Ari celebrates the sent application, then idles
+                const Positioned(right: -24, bottom: -8, child: AriAnimation(mood: AriMood.celebrate, size: 110)),
+              ]),
             ),
             const SizedBox(height: 16),
             _rise(

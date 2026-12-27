@@ -1,3 +1,4 @@
+import '../../features/assistant/presentation/ari_animation.dart';
 import 'package:flutter/rendering.dart';
 import '../../features/assistant/presentation/assistant_screen.dart';
 import 'sign_in_required.dart';
@@ -100,7 +101,8 @@ class _MainScreenState extends State<MainScreen> {
                 heroTag: 'assistant',
                 tooltip: context.l10n.assistantOpenTooltip,
                 onPressed: () => AssistantScreen.open(context, location: location),
-                child: const Icon(Icons.auto_awesome),
+                // Ari's face on the assistant button
+                child: const AriAvatar(size: 44),
               ),
               builder: (context, fab) {
                 final visible = _assistantVisible.value &&
