@@ -79,6 +79,37 @@ class _AriAnimationState extends State<AriAnimation> {
   }
 }
 
+/// The assistant button: a white disc with a green ring and Ari waving (then idling) in a loop.
+class AriButton extends StatelessWidget {
+  final VoidCallback onPressed;
+  final String tooltip;
+
+  const AriButton({super.key, required this.onPressed, required this.tooltip});
+
+  @override
+  Widget build(BuildContext context) {
+    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    return FloatingActionButton(
+      heroTag: 'assistant',
+      tooltip: tooltip,
+      onPressed: onPressed,
+      backgroundColor: Colors.white,
+      foregroundColor: Theme.of(context).colorScheme.primary,
+      shape: CircleBorder(side: BorderSide(color: Theme.of(context).colorScheme.primary, width: 2.5)),
+      child: ClipOval(
+        child: Image.asset(
+          still ? 'assets/ari/ari_avatar.png' : 'assets/ari/ari_wave_loop.webp',
+          width: 50,
+          height: 50,
+          fit: BoxFit.cover,
+          gaplessPlayback: true,
+          filterQuality: FilterQuality.medium,
+        ),
+      ),
+    );
+  }
+}
+
 /// Ari's face as a small round avatar (assistant button, chat).
 class AriAvatar extends StatelessWidget {
   final double size;

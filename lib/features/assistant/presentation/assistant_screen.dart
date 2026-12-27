@@ -416,11 +416,11 @@ class _Status extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+      padding: const EdgeInsets.fromLTRB(8, 4, 16, 4),
       child: Row(children: [
-        // Ari thinking while the answer is being worked out
-        const AriAnimation(mood: AriMood.thinking, size: 48),
-        const SizedBox(width: 8),
+        // Ari thinking while the answer is being worked out, big enough to see what he's doing
+        const AriAnimation(mood: AriMood.thinking, size: 104),
+        const SizedBox(width: 4),
         Expanded(
             child: Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant))),
       ]),

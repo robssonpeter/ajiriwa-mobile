@@ -97,12 +97,11 @@ class _MainScreenState extends State<MainScreen> {
               // Hidden while scrolling down, while a sheet or dialog is open in the tabs, and while the
               // keyboard is up: it was drawn on top of all three.
               listenable: Listenable.merge([_assistantVisible, AppRouter.shellPopups.open]),
-              child: FloatingActionButton(
-                heroTag: 'assistant',
+              // Ari waving on a white button with a green ring (a green button around a white
+              // picture looked pasted on)
+              child: AriButton(
                 tooltip: context.l10n.assistantOpenTooltip,
                 onPressed: () => AssistantScreen.open(context, location: location),
-                // Ari's face on the assistant button
-                child: const AriAvatar(size: 44),
               ),
               builder: (context, fab) {
                 final visible = _assistantVisible.value &&
