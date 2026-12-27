@@ -79,7 +79,8 @@ class _AriAnimationState extends State<AriAnimation> {
   }
 }
 
-/// The assistant button: a white disc with a green ring and Ari waving (then idling) in a loop.
+/// The assistant button: white with a green outline, Ari waving, blinking and looking about in an
+/// ~8 s loop (wave, idle, idle, head-tilt, idle) so it doesn't repeat every second.
 class AriButton extends StatelessWidget {
   final VoidCallback onPressed;
   final String tooltip;
@@ -95,8 +96,13 @@ class AriButton extends StatelessWidget {
       onPressed: onPressed,
       backgroundColor: Colors.white,
       foregroundColor: Theme.of(context).colorScheme.primary,
-      shape: CircleBorder(side: BorderSide(color: Theme.of(context).colorScheme.primary, width: 2.5)),
-      child: ClipOval(
+      // The usual rounded-square button shape, white with a green outline
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: Theme.of(context).colorScheme.primary, width: 2.5),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
         child: Image.asset(
           still ? 'assets/ari/ari_avatar.png' : 'assets/ari/ari_wave_loop.webp',
           width: 50,
