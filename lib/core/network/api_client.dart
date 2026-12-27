@@ -1,3 +1,4 @@
+import 'screenshot_demo.dart';
 import '../l10n/failure_text.dart';
 import 'dart:async';
 
@@ -45,6 +46,14 @@ class ApiClient {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
     };
+
+    // Store screenshots only: neutral demo employers instead of real brands (see screenshot_demo.dart)
+    if (screenshotDemo) {
+      dio.interceptors.add(InterceptorsWrapper(onResponse: (response, handler) {
+        response.data = demoize(response.data);
+        handler.next(response);
+      }));
+    }
 
     // Add interceptor for authentication and multi-profile support
     dio.interceptors.add(

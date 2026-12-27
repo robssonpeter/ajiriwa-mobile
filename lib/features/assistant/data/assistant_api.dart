@@ -1,3 +1,4 @@
+import '../../../core/network/screenshot_demo.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -97,7 +98,9 @@ Stream<AssistantFrame> framesFrom(Stream<List<int>> bytes) async* {
     final trimmed = line.trim();
     if (trimmed.isEmpty || !trimmed.startsWith('{')) continue;
     try {
-      final json = jsonDecode(trimmed);
+      var json = jsonDecode(trimmed);
+      // Store screenshots only: the stream skips Dio's response interceptor, so demo names here too.
+      if (screenshotDemo) json = demoize(json);
       if (json is Map<String, dynamic>) {
         final frame = AssistantFrame.fromJson(json);
         if (frame != null) yield frame;
