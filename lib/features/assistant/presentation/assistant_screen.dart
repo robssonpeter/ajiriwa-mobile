@@ -1,3 +1,4 @@
+import 'ari_animation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -269,12 +270,9 @@ class _Welcome extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 32, 24, 16),
       children: [
-        CircleAvatar(
-          radius: 32,
-          backgroundColor: theme.colorScheme.primaryContainer,
-          child: Icon(Icons.auto_awesome, size: 32, color: theme.colorScheme.primary),
-        ),
-        const SizedBox(height: 16),
+        // Ari walks in, turns to you and waves, then waits.
+        const Center(child: AriAnimation(mood: AriMood.walkIn, size: 170)),
+        const SizedBox(height: 8),
         Text(
           name.isEmpty ? l10n.assistantGreetingNoName : l10n.assistantGreeting(name),
           textAlign: TextAlign.center,
@@ -418,10 +416,11 @@ class _Status extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+      padding: const EdgeInsets.fromLTRB(8, 4, 16, 4),
       child: Row(children: [
-        AppLoader.inline(color: Theme.of(context).colorScheme.primary),
-        const SizedBox(width: 10),
+        // Ari thinking while the answer is being worked out, big enough to see what he's doing
+        const AriAnimation(mood: AriMood.thinking, size: 104),
+        const SizedBox(width: 4),
         Expanded(
             child: Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant))),
       ]),

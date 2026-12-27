@@ -1,3 +1,4 @@
+import '../../features/assistant/presentation/ari_animation.dart';
 import 'package:flutter/rendering.dart';
 import '../../features/assistant/presentation/assistant_screen.dart';
 import 'sign_in_required.dart';
@@ -96,11 +97,11 @@ class _MainScreenState extends State<MainScreen> {
               // Hidden while scrolling down, while a sheet or dialog is open in the tabs, and while the
               // keyboard is up: it was drawn on top of all three.
               listenable: Listenable.merge([_assistantVisible, AppRouter.shellPopups.open]),
-              child: FloatingActionButton(
-                heroTag: 'assistant',
+              // Ari waving on a white button with a green ring (a green button around a white
+              // picture looked pasted on)
+              child: AriButton(
                 tooltip: context.l10n.assistantOpenTooltip,
                 onPressed: () => AssistantScreen.open(context, location: location),
-                child: const Icon(Icons.auto_awesome),
               ),
               builder: (context, fab) {
                 final visible = _assistantVisible.value &&
