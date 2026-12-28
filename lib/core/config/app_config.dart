@@ -48,7 +48,7 @@ bool get isStoreBuild => _distribution != 'direct';
 /// switched on after review would be worse than none.
 ///
 /// The store's own billing is the one way a store build may sell, and it needs the store: a
-/// direct install never uses it. [storeBillingSupported] is false where it is not built (iOS).
+/// direct install never uses it. [storeBillingSupported]: Google Play on Android, the App Store on iOS.
 PaymentMode effectivePaymentMode(
   PaymentMode requested, {
   required bool storeBuild,
@@ -77,7 +77,7 @@ class AppConfig extends ChangeNotifier {
 
   AppConfig({required this.apiClient, bool? storeBuild, bool? storeBillingSupported})
       : storeBuild = storeBuild ?? isStoreBuild,
-        storeBillingSupported = storeBillingSupported ?? (!kIsWeb && Platform.isAndroid);
+        storeBillingSupported = storeBillingSupported ?? (!kIsWeb && (Platform.isAndroid || Platform.isIOS));
 
   /// What the admin asked for.
   PaymentMode get requestedPaymentMode => _requested;

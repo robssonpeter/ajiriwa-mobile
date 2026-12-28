@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:dio/dio.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
@@ -92,8 +93,24 @@ class StoreBilling {
   final BillingPlatform store;
   final Duration timeout;
 
-  StoreBilling({required this.api, BillingPlatform? store, this.timeout = const Duration(minutes: 10)})
-      : store = store ?? PluginBillingPlatform();
+  /// 'android' (Google Play) or 'ios' (App Store, StoreKit 2).
+  final String platform;
+
+  StoreBilling({
+    required this.api,
+    BillingPlatform? store,
+    this.timeout = const Duration(minutes: 10),
+    String? platform,
+  })  : store = store ?? PluginBillingPlatform(),
+        platform = platform ?? (Platform.isIOS ? 'ios' : 'android');
+
+  bool get _ios => platform == 'ios';
+
+  /// The store's purchase options with our reference attached: Google's obfuscated account id,
+  /// or Apple's appAccountToken (the server gives a UUID for iOS).
+  PurchaseParam _param(ProductDetails details, String reference) => _ios
+      ? PurchaseParam(productDetails: details, applicationUserName: reference)
+      : GooglePlayPurchaseParam(productDetails: details, applicationUserName: reference);
 
   StreamSubscription<List<PurchaseDetails>>? _subscription;
   final Map<String, Completer<StoreOutcome>> _waiting = {};
@@ -137,6 +154,8 @@ class StoreBilling {
   /// The plans sold in the store, by plan id, each with its billing periods at Google's prices.
   /// Null when Google Play or the server cannot be reached.
   Future<Map<int, List<StorePlanOffer>>?> planOffers() async {
+    // Plans are Google Play subscriptions only for now; App Store subscriptions come later.
+    if (_ios) return {};
     final Map<String, dynamic> body;
     try {
       final response = await api.dio.get<dynamic>('/store/plans');
@@ -227,7 +246,7 @@ class StoreBilling {
     final Map<String, dynamic> intent;
     try {
       final response = await api.dio.post<dynamic>('/store/intents', data: {
-        'platform': 'android',
+        'platform': platform,
         'feature_key': featureKey,
         if (jobId != null) 'job_id': jobId,
       });
@@ -248,9 +267,10 @@ class StoreBilling {
     try {
       started = await store.buyConsumable(
         // The reference ties the Google purchase to the purchase the server just started.
-        purchaseParam: GooglePlayPurchaseParam(productDetails: details, applicationUserName: reference),
-        // The server consumes it once it has unlocked the feature.
-        autoConsume: false,
+        purchaseParam: _param(details, reference),
+        // Google: the server consumes it once it has unlocked the feature. Apple has no server-side
+        // consume (StoreKit requires autoConsume); the transaction is finished once granted.
+        autoConsume: _ios,
       );
     } catch (e) {
       _waiting.remove(details.id);
@@ -295,11 +315,18 @@ class StoreBilling {
     try {
       response = await api.dio.post<dynamic>(
         subscription ? '/store/subscriptions' : '/store/purchases',
-        data: {
-          'platform': 'android',
-          if (!subscription) 'product_id': purchase.productID,
-          'purchase_token': purchase.verificationData.serverVerificationData,
-        },
+        data: _ios
+            ? {
+                // StoreKit 2: the signed transaction (JWS), verified on the server against Apple's root.
+                'platform': 'ios',
+                'product_id': purchase.productID,
+                'signed_transaction': purchase.verificationData.serverVerificationData,
+              }
+            : {
+                'platform': 'android',
+                if (!subscription) 'product_id': purchase.productID,
+                'purchase_token': purchase.verificationData.serverVerificationData,
+              },
         options: Options(validateStatus: (status) => status != null && status < 600),
       );
     } catch (e) {

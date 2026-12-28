@@ -125,11 +125,16 @@ PurchaseDetails _purchase(String productId, PurchaseStatus status) => PurchaseDe
 
 const _intent = {'already_owned': false, 'product_id': 'cover_letter_one_job', 'reference': 'fp42.abc'};
 
-({StoreBilling billing, _Play play, _Server server}) _setup(Map<String, ({int status, Object body})> routes) {
+({StoreBilling billing, _Play play, _Server server}) _setup(Map<String, ({int status, Object body})> routes,
+    {String platform = 'android'}) {
   final server = _Server(routes);
   final play = _Play();
   final api = ApiClient(dio: Dio()..httpClientAdapter = server, secureStorage: _Storage());
-  return (billing: StoreBilling(api: api, store: play, timeout: const Duration(seconds: 2)), play: play, server: server);
+  return (
+    billing: StoreBilling(api: api, store: play, timeout: const Duration(seconds: 2), platform: platform),
+    play: play,
+    server: server
+  );
 }
 
 void main() {
@@ -159,6 +164,33 @@ void main() {
     expect((t.play.lastParam as GooglePlayPurchaseParam).applicationUserName, 'fp42.abc');
     expect(t.play.lastAutoConsume, isFalse);
     expect((t.server.requests.first.data as Map)['job_id'], 7);
+  });
+
+  test('App Store: the UUID reference goes to Apple, the signed transaction to the server', () async {
+    const uuid = '0000002a-d477-b38f-dabe-0c38477b25d1';
+    final t = _setup({
+      'POST /store/intents': (status: 200, body: {..._intent, 'reference': uuid}),
+      'POST /store/purchases': (status: 200, body: {'granted': true}),
+    }, platform: 'ios');
+
+    final outcome = await t.billing.buy(featureKey: 'cover_letter_assistance', jobId: 7);
+
+    expect(outcome, StoreOutcome.granted);
+    expect(t.play.lastParam, isNot(isA<GooglePlayPurchaseParam>()));
+    expect(t.play.lastParam!.applicationUserName, uuid);
+    expect(t.play.lastAutoConsume, isTrue); // StoreKit requires it; finished after the grant
+    expect((t.server.requests.first.data as Map)['platform'], 'ios');
+    final sent = t.server.requests.last.data as Map;
+    expect(sent['platform'], 'ios');
+    expect(sent['signed_transaction'], 'token-123');
+    expect(sent.containsKey('purchase_token'), isFalse);
+    expect(t.play.completed, hasLength(1));
+  });
+
+  test('App Store: no subscription plans yet (Google Play only)', () async {
+    final t = _setup({}, platform: 'ios');
+    expect(await t.billing.planOffers(), isEmpty);
+    expect(t.server.requests, isEmpty);
   });
 
   test('already owned: nothing is bought', () async {
