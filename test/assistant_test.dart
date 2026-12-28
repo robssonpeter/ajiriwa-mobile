@@ -377,7 +377,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('This needs a plan'), findsOneWidget);
-      expect(find.widgetWithText(FilledButton, 'View Plans'), findsOneWidget);
+      expect(find.widgetWithText(FilledButton, 'View plans'), findsOneWidget);
     });
   });
 

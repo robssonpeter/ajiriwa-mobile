@@ -7,9 +7,9 @@ Widget _view({bool reduceMotion = false}) => MaterialApp(
         data: MediaQueryData(disableAnimations: reduceMotion),
         child: Scaffold(
           body: ApplicationSentView(
-            title: 'Application Sent Successfully!',
+            title: 'Application sent successfully!',
             message: 'Your application for Accountant has been submitted.',
-            actions: [ElevatedButton(onPressed: () {}, child: const Text('Browse More Jobs'))],
+            actions: [ElevatedButton(onPressed: () {}, child: const Text('Browse more jobs'))],
           ),
         ),
       ),
@@ -22,17 +22,17 @@ void main() {
   testWidgets('the tick comes first, then the text and buttons rise in', (tester) async {
     await tester.pumpWidget(_view());
     await tester.pump(const Duration(milliseconds: 300));
-    expect(_opacityOf(tester, 'Application Sent Successfully!'), 0, reason: 'the text waits for the tick');
+    expect(_opacityOf(tester, 'Application sent successfully!'), 0, reason: 'the text waits for the tick');
 
     await tester.pumpAndSettle();
-    expect(_opacityOf(tester, 'Application Sent Successfully!'), 1);
-    expect(_opacityOf(tester, 'Browse More Jobs'), 1);
+    expect(_opacityOf(tester, 'Application sent successfully!'), 1);
+    expect(_opacityOf(tester, 'Browse more jobs'), 1);
   });
 
   testWidgets('with animations switched off everything shows at once', (tester) async {
     await tester.pumpWidget(_view(reduceMotion: true));
     await tester.pump();
-    expect(_opacityOf(tester, 'Application Sent Successfully!'), 1);
-    expect(_opacityOf(tester, 'Browse More Jobs'), 1);
+    expect(_opacityOf(tester, 'Application sent successfully!'), 1);
+    expect(_opacityOf(tester, 'Browse more jobs'), 1);
   });
 }

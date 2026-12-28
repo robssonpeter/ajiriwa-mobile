@@ -39,10 +39,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continueLabel => 'Continue';
 
   @override
-  String get myProfile => 'My Profile';
+  String get myProfile => 'My profile';
 
   @override
-  String get editProfile => 'Edit Profile';
+  String get editProfile => 'Edit profile';
 
   @override
   String get logOut => 'Log out';
@@ -54,13 +54,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancel => 'Cancel';
 
   @override
-  String get switchProfile => 'Switch Profile';
+  String get switchProfile => 'Switch profile';
 
   @override
-  String get myResume => 'My Resume';
+  String get myResume => 'My resume';
 
   @override
-  String get jobSearch => 'Job Search';
+  String get jobSearch => 'Job search';
 
   @override
   String get account => 'Account';
@@ -69,13 +69,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get support => 'Support';
 
   @override
-  String get viewResume => 'View Resume';
+  String get viewResume => 'View resume';
 
   @override
-  String get editResume => 'Edit Resume';
+  String get editResume => 'Edit resume';
 
   @override
-  String get uploadDocuments => 'Upload Documents';
+  String get uploadDocuments => 'Upload documents';
 
   @override
   String get autoApply => 'Auto-Apply';
@@ -84,19 +84,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get autoApplySubtitle => 'Apply to matching jobs automatically';
 
   @override
-  String get jobAlerts => 'Job Alerts';
+  String get jobAlerts => 'Job alerts';
 
   @override
   String get jobAlertsSubtitle => 'Get notified about matching jobs';
 
   @override
-  String get personalInformation => 'Personal Information';
+  String get personalInformation => 'Personal information';
 
   @override
-  String get changePassword => 'Change Password';
+  String get changePassword => 'Change password';
 
   @override
-  String get notificationSettings => 'Notification Settings';
+  String get notificationSettings => 'Notification settings';
 
   @override
   String get appearance => 'Appearance';
@@ -111,10 +111,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceSystem => 'Match my phone';
 
   @override
-  String get helpCenter => 'Help Center';
+  String get helpCenter => 'Help center';
 
   @override
-  String get contactSupport => 'Contact Support';
+  String get contactSupport => 'Contact support';
 
   @override
   String get aboutAjiriwa => 'About Ajiriwa';
@@ -123,7 +123,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get visitUs => 'Visit us at ajiriwa.net';
 
   @override
-  String get myApplications => 'My Applications';
+  String get myApplications => 'My applications';
 
   @override
   String get tabAll => 'All';
@@ -155,7 +155,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get autoTag => 'Auto';
 
   @override
-  String get browseJobs => 'Browse Jobs';
+  String get browseJobs => 'Browse jobs';
 
   @override
   String get emptySubmittedTitle => 'No submitted applications';
@@ -292,22 +292,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get greetingMorning => 'Good Morning';
+  String get greetingMorning => 'Good morning';
 
   @override
-  String get greetingAfternoon => 'Good Afternoon';
+  String get greetingAfternoon => 'Good afternoon';
 
   @override
-  String get greetingEvening => 'Good Evening';
+  String get greetingEvening => 'Good evening';
 
   @override
-  String get recommendedForYou => 'Recommended for You';
+  String get recommendedForYou => 'Recommended for you';
 
   @override
-  String get seeAll => 'See All';
+  String get seeAll => 'See all';
 
   @override
-  String get viewAll => 'View All';
+  String get viewAll => 'View all';
 
   @override
   String get notifications => 'Notifications';
@@ -385,7 +385,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'You\'re offline. Showing the jobs from your last visit.';
 
   @override
-  String get jobDetailsTitle => 'Job Details';
+  String get jobDetailsTitle => 'Job details';
 
   @override
   String get aboutThisJob => 'About this job';
@@ -403,25 +403,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get optimizeCvForJob => 'Optimize CV for this Job';
 
   @override
-  String get applyNow => 'Apply Now';
+  String get applyNow => 'Apply now';
 
   @override
-  String get viewApplication => 'View Application';
+  String get viewApplication => 'View application';
 
   @override
   String get closedLabel => 'Closed';
 
   @override
-  String get checkingEligibility => 'Checking Eligibility';
+  String get checkingEligibility => 'Checking eligibility';
 
   @override
-  String get completeProfileToApply => 'Complete Profile to Apply';
+  String get completeProfileToApply => 'Complete profile to apply';
 
   @override
-  String get submittingApplication => 'Submitting Application';
+  String get submittingApplication => 'Submitting application';
 
   @override
-  String get loginRequiredTitle => 'Login Required';
+  String get loginRequiredTitle => 'Login required';
 
   @override
   String get loginRequiredMessage =>
@@ -431,7 +431,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginLabel => 'Login';
 
   @override
-  String get browseJobsTitle => 'Browse Jobs';
+  String get browseJobsTitle => 'Browse jobs';
 
   @override
   String get jobAlertsTooltip => 'Job alerts';
@@ -449,10 +449,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get apply => 'Apply';
 
   @override
-  String get clearAll => 'Clear All';
+  String get clearAll => 'Clear all';
 
   @override
-  String get viewSaved => 'View Saved';
+  String get viewSaved => 'View saved';
 
   @override
   String get undo => 'Undo';
@@ -470,22 +470,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get jobDetailsUnavailable => 'Job details not available';
 
   @override
-  String get filterByLocation => 'Filter by Location';
+  String get filterByLocation => 'Filter by location';
 
   @override
   String get enterLocation => 'Enter location';
 
   @override
-  String get filterByJobType => 'Filter by Job Type';
+  String get filterByJobType => 'Filter by job type';
 
   @override
-  String get filterBySalary => 'Filter by Salary';
+  String get filterBySalary => 'Filter by salary';
 
   @override
-  String get minimumSalary => 'Minimum Salary';
+  String get minimumSalary => 'Minimum salary';
 
   @override
-  String get maximumSalary => 'Maximum Salary';
+  String get maximumSalary => 'Maximum salary';
 
   @override
   String get enterMinimumSalary => 'Enter minimum salary';
@@ -610,7 +610,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get close => 'Close';
 
   @override
-  String get applyForJob => 'Apply for Job';
+  String get applyForJob => 'Apply for job';
 
   @override
   String get jobPastDeadline =>
@@ -621,7 +621,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This job is no longer active and not accepting applications.';
 
   @override
-  String get screeningQuestions => 'Screening Questions';
+  String get screeningQuestions => 'Screening questions';
 
   @override
   String get coverLetterRequired => 'Cover Letter (required)';
@@ -640,25 +640,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tick any you want to attach to your application:';
 
   @override
-  String get submittingEllipsis => 'Submitting Application...';
+  String get submittingEllipsis => 'Submitting application...';
 
   @override
-  String get applicationSentTitle => 'Application Sent Successfully!';
+  String get applicationSentTitle => 'Application sent successfully!';
 
   @override
-  String get browseMoreJobs => 'Browse More Jobs';
+  String get browseMoreJobs => 'Browse more jobs';
 
   @override
-  String get navigatingToStatus => 'Navigating to Application Status...';
+  String get navigatingToStatus => 'Navigating to application status...';
 
   @override
-  String get viewApplicationStatus => 'View Application Status';
+  String get viewApplicationStatus => 'View application status';
 
   @override
-  String get alreadyAppliedTitle => 'You Have Already Applied';
+  String get alreadyAppliedTitle => 'You have already applied';
 
   @override
-  String get jobNotAvailable => 'Job Not Available';
+  String get jobNotAvailable => 'Job not available';
 
   @override
   String get enterNumber => 'Enter a number';
@@ -670,19 +670,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noOptions => 'No options available';
 
   @override
-  String get pickDate => 'Pick a Date';
+  String get pickDate => 'Pick a date';
 
   @override
   String get fileUploadSoon => 'File upload will be implemented in the future';
 
   @override
-  String get uploadFile => 'Upload File';
+  String get uploadFile => 'Upload file';
 
   @override
-  String get analyzeMyApplication => 'Analyze My Application';
+  String get analyzeMyApplication => 'Analyze my application';
 
   @override
-  String get submitApplication => 'Submit Application';
+  String get submitApplication => 'Submit application';
 
   @override
   String get pleaseWriteCoverLetter =>
@@ -725,7 +725,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get change => 'Change';
 
   @override
-  String get applicationAnalysis => 'Application Analysis';
+  String get applicationAnalysis => 'Application analysis';
 
   @override
   String get noAnalysisTitle => 'No analysis yet for this job';
@@ -735,20 +735,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'Go to the apply form, fill in your cover letter and screening answers, then tap \"Analyze My Application\" to get AI-powered feedback.';
 
   @override
-  String get backToJob => 'Back to Job';
+  String get backToJob => 'Back to job';
 
   @override
-  String get analysisNotOn => 'Subscription Required';
+  String get analysisNotOn => 'Subscription required';
 
   @override
-  String get analysisFailed => 'Analysis Failed';
+  String get analysisFailed => 'Analysis failed';
 
   @override
   String get analysisNotSwitchedOn =>
       'Pre-application analysis isn\'t switched on for your account.';
 
   @override
-  String get viewPlans => 'View Plans';
+  String get viewPlans => 'View plans';
 
   @override
   String get strengths => 'Strengths';
@@ -757,10 +757,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get toImprove => 'To improve';
 
   @override
-  String get matchedKeywords => 'Matched Keywords';
+  String get matchedKeywords => 'Matched keywords';
 
   @override
-  String get missingKeywords => 'Missing Keywords';
+  String get missingKeywords => 'Missing keywords';
 
   @override
   String get onlyAddSkills => 'Only add skills you really have.';
@@ -1035,7 +1035,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newAlertTooltip => 'New alert';
 
   @override
-  String get newAlert => 'New Alert';
+  String get newAlert => 'New alert';
 
   @override
   String get noAlertsTitle => 'No job alerts yet';
@@ -1045,7 +1045,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Create an alert and we\'ll notify you when matching jobs are posted.';
 
   @override
-  String get createAlert => 'Create Alert';
+  String get createAlert => 'Create alert';
 
   @override
   String get remote => 'Remote';
@@ -1057,16 +1057,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
-  String get deleteAlert => 'Delete Alert';
+  String get deleteAlert => 'Delete alert';
 
   @override
-  String get editJobAlert => 'Edit Job Alert';
+  String get editJobAlert => 'Edit job alert';
 
   @override
-  String get createJobAlert => 'Create Job Alert';
+  String get createJobAlert => 'Create job alert';
 
   @override
-  String get alertName => 'Alert Name *';
+  String get alertName => 'Alert name *';
 
   @override
   String get alertNameHint => 'e.g. Software Jobs in Dar';
@@ -1087,7 +1087,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get remoteOnly => 'Remote only';
 
   @override
-  String get updateAlert => 'Update Alert';
+  String get updateAlert => 'Update alert';
 
   @override
   String get couldntLoadSettings => 'We couldn\'t load your settings.';
@@ -1106,7 +1106,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nsJobAlertsSub => 'New jobs that match your profile';
 
   @override
-  String get applicationUpdates => 'Application Updates';
+  String get applicationUpdates => 'Application updates';
 
   @override
   String get nsApplicationUpdatesSub => 'Changes to your job applications';
@@ -1124,13 +1124,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updateYourPassword => 'Update your password';
 
   @override
-  String get currentPassword => 'Current Password';
+  String get currentPassword => 'Current password';
 
   @override
   String get enterCurrentPassword => 'Please enter your current password';
 
   @override
-  String get newPassword => 'New Password';
+  String get newPassword => 'New password';
 
   @override
   String get enterNewPassword => 'Please enter a new password';
@@ -1139,7 +1139,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordMin8 => 'Password must be at least 8 characters';
 
   @override
-  String get confirmNewPassword => 'Confirm New Password';
+  String get confirmNewPassword => 'Confirm new password';
 
   @override
   String get confirmYourPassword => 'Please confirm your new password';
@@ -1148,7 +1148,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordsDontMatch => 'Passwords do not match';
 
   @override
-  String get updatePassword => 'Update Password';
+  String get updatePassword => 'Update password';
 
   @override
   String get noFurtherDetails => 'No further details.';
@@ -1167,13 +1167,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Updates about your applications, interviews and job alerts will show up here.';
 
   @override
-  String get savedJobs => 'Saved Jobs';
+  String get savedJobs => 'Saved jobs';
 
   @override
   String get salaryNotSpecified => 'Salary not specified';
 
   @override
-  String get viewDetails => 'View Details';
+  String get viewDetails => 'View details';
 
   @override
   String get noSavedTitle => 'No saved jobs yet';
@@ -1206,10 +1206,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get sectionPersonalInfo => 'Personal Info';
+  String get sectionPersonalInfo => 'Personal info';
 
   @override
-  String get sectionCareerObjective => 'Career Objective';
+  String get sectionCareerObjective => 'Career objective';
 
   @override
   String get sectionExperience => 'Experience';
@@ -1233,7 +1233,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sections => 'Sections';
 
   @override
-  String get profileBuilder => 'Profile Builder';
+  String get profileBuilder => 'Profile builder';
 
   @override
   String get previous => 'Previous';
@@ -1260,19 +1260,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get personalSub => 'Your basic contact and identity details';
 
   @override
-  String get firstNameLabel => 'First Name *';
+  String get firstNameLabel => 'First name *';
 
   @override
-  String get lastNameLabel => 'Last Name *';
+  String get lastNameLabel => 'Last name *';
 
   @override
-  String get headline => 'Professional Title / Headline';
+  String get headline => 'Professional title / headline';
 
   @override
   String get headlineHint => 'e.g. Senior Software Engineer';
 
   @override
-  String get phoneNumber => 'Phone Number';
+  String get phoneNumber => 'Phone number';
 
   @override
   String get whereBased => 'Where are you based?';
@@ -1281,7 +1281,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get address => 'Address';
 
   @override
-  String get personalDetails => 'Personal Details';
+  String get personalDetails => 'Personal details';
 
   @override
   String get optionalDemographic => 'Optional demographic information';
@@ -1296,10 +1296,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get female => 'Female';
 
   @override
-  String get dateOfBirth => 'Date of Birth';
+  String get dateOfBirth => 'Date of birth';
 
   @override
-  String get professionalSuggestions => 'Professional Suggestions';
+  String get professionalSuggestions => 'Professional suggestions';
 
   @override
   String get tapOptionYouLike =>
@@ -1312,7 +1312,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get useThis => 'Use this';
 
   @override
-  String get refineSuggestion => 'Refine Suggestion';
+  String get refineSuggestion => 'Refine suggestion';
 
   @override
   String get provideDetails =>
@@ -1332,35 +1332,35 @@ class AppLocalizationsEn extends AppLocalizations {
       'Write a compelling summary that highlights your skills, experience, and career goals.';
 
   @override
-  String get getSuggestions => 'Get Suggestions';
+  String get getSuggestions => 'Get suggestions';
 
   @override
   String get careerPlaceholder =>
       'Write your career objective or personal summary here...';
 
   @override
-  String get aiExperienceSuggestions => 'AI Experience Suggestions';
+  String get aiExperienceSuggestions => 'AI experience suggestions';
 
   @override
   String get chooseRefinedRole => 'Choose a refined description for your role.';
 
   @override
-  String get addWorkExperience => 'Add Work Experience';
+  String get addWorkExperience => 'Add work experience';
 
   @override
-  String get editWorkExperience => 'Edit Work Experience';
+  String get editWorkExperience => 'Edit work experience';
 
   @override
-  String get jobTitleLabel => 'Job Title *';
+  String get jobTitleLabel => 'Job title *';
 
   @override
   String get companyLabel => 'Company *';
 
   @override
-  String get startDateLabel => 'Start Date *';
+  String get startDateLabel => 'Start date *';
 
   @override
-  String get endDateLabel => 'End Date *';
+  String get endDateLabel => 'End date *';
 
   @override
   String get currentlyWorkHere => 'I currently work here';
@@ -1369,10 +1369,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get description => 'Description';
 
   @override
-  String get saveExperience => 'Save Experience';
+  String get saveExperience => 'Save experience';
 
   @override
-  String get deleteExperience => 'Delete Experience';
+  String get deleteExperience => 'Delete experience';
 
   @override
   String get experienceAdded => 'Experience added!';
@@ -1384,7 +1384,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get experienceRemoved => 'Experience removed!';
 
   @override
-  String get workExperience => 'Work Experience';
+  String get workExperience => 'Work experience';
 
   @override
   String get workExperienceSub => 'Add your professional work history';
@@ -1397,38 +1397,38 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tap the button below to add your first experience';
 
   @override
-  String get addExperience => 'Add Experience';
+  String get addExperience => 'Add experience';
 
   @override
-  String get aiEducationSuggestions => 'AI Education Suggestions';
+  String get aiEducationSuggestions => 'AI education suggestions';
 
   @override
   String get chooseRefinedEducation =>
       'Choose a refined description for your education.';
 
   @override
-  String get addEducation => 'Add Education';
+  String get addEducation => 'Add education';
 
   @override
-  String get editEducation => 'Edit Education';
+  String get editEducation => 'Edit education';
 
   @override
-  String get institutionLabel => 'Institution / School *';
+  String get institutionLabel => 'Institution / school *';
 
   @override
-  String get degreeLabel => 'Degree / Qualification *';
+  String get degreeLabel => 'Degree / qualification *';
 
   @override
-  String get fieldOfStudy => 'Field of Study';
+  String get fieldOfStudy => 'Field of study';
 
   @override
-  String get educationLevel => 'Education Level';
+  String get educationLevel => 'Education level';
 
   @override
-  String get startYearLabel => 'Start Year *';
+  String get startYearLabel => 'Start year *';
 
   @override
-  String get endYearLabel => 'End Year *';
+  String get endYearLabel => 'End year *';
 
   @override
   String get enterValidYear => 'Enter a valid year';
@@ -1440,10 +1440,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mustBeAfterStart => 'Must be after start year';
 
   @override
-  String get saveEducation => 'Save Education';
+  String get saveEducation => 'Save education';
 
   @override
-  String get deleteEducation => 'Delete Education';
+  String get deleteEducation => 'Delete education';
 
   @override
   String get educationAdded => 'Education added!';
@@ -1465,28 +1465,28 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tap the button below to add your qualifications';
 
   @override
-  String get addSkill => 'Add Skill';
+  String get addSkill => 'Add skill';
 
   @override
-  String get editSkill => 'Edit Skill';
+  String get editSkill => 'Edit skill';
 
   @override
-  String get skillNameLabel => 'Skill Name *';
+  String get skillNameLabel => 'Skill name *';
 
   @override
   String get skillNameHint => 'e.g. Flutter, Python, Project Management';
 
   @override
-  String get proficiencyLevel => 'Proficiency Level';
+  String get proficiencyLevel => 'Proficiency level';
 
   @override
-  String get saveSkill => 'Save Skill';
+  String get saveSkill => 'Save skill';
 
   @override
   String get removeSkill => 'Remove skill';
 
   @override
-  String get deleteSkill => 'Delete Skill';
+  String get deleteSkill => 'Delete skill';
 
   @override
   String get skillAdded => 'Skill added!';
@@ -1507,19 +1507,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get skillsTapHint => 'Tap a skill to change it or remove it';
 
   @override
-  String get addLanguage => 'Add Language';
+  String get addLanguage => 'Add language';
 
   @override
-  String get editLanguage => 'Edit Language';
+  String get editLanguage => 'Edit language';
 
   @override
   String get languageNameLabel => 'Language *';
 
   @override
-  String get overallLevel => 'Overall Level';
+  String get overallLevel => 'Overall level';
 
   @override
-  String get proficiencyBreakdown => 'Proficiency Breakdown';
+  String get proficiencyBreakdown => 'Proficiency breakdown';
 
   @override
   String get listening => 'Listening';
@@ -1534,10 +1534,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get writing => 'Writing';
 
   @override
-  String get saveLanguage => 'Save Language';
+  String get saveLanguage => 'Save language';
 
   @override
-  String get deleteLanguage => 'Delete Language';
+  String get deleteLanguage => 'Delete language';
 
   @override
   String get languageAdded => 'Language added!';
@@ -1555,34 +1555,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noLanguagesTitle => 'No languages added yet';
 
   @override
-  String get addCertificationAward => 'Add Certification / Award';
+  String get addCertificationAward => 'Add certification / award';
 
   @override
-  String get editCertificationAward => 'Edit Certification / Award';
+  String get editCertificationAward => 'Edit certification / award';
 
   @override
-  String get awardNameLabel => 'Award / Certification Name *';
+  String get awardNameLabel => 'Award / certification name *';
 
   @override
-  String get issuerLabel => 'Issuing Organisation *';
+  String get issuerLabel => 'Issuing organisation *';
 
   @override
-  String get dateIssued => 'Date Issued';
+  String get dateIssued => 'Date issued';
 
   @override
   String get industry => 'Industry';
 
   @override
-  String get currentAttachment => 'Current Attachment';
+  String get currentAttachment => 'Current attachment';
 
   @override
-  String get chooseFile => 'Choose File';
+  String get chooseFile => 'Choose file';
 
   @override
-  String get changeFile => 'Change File';
+  String get changeFile => 'Change file';
 
   @override
-  String get deleteAward => 'Delete Award';
+  String get deleteAward => 'Delete award';
 
   @override
   String get certificationAdded => 'Certification added!';
@@ -1605,22 +1605,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Add your professional certifications and awards';
 
   @override
-  String get addCertification => 'Add Certification';
+  String get addCertification => 'Add certification';
 
   @override
-  String get addReferee => 'Add Referee';
+  String get addReferee => 'Add referee';
 
   @override
-  String get editReferee => 'Edit Referee';
+  String get editReferee => 'Edit referee';
 
   @override
-  String get fullNameLabel => 'Full Name *';
+  String get fullNameLabel => 'Full name *';
 
   @override
-  String get positionLabel => 'Position / Title *';
+  String get positionLabel => 'Position / title *';
 
   @override
-  String get refCompanyLabel => 'Company / Organisation *';
+  String get refCompanyLabel => 'Company / organisation *';
 
   @override
   String get email => 'Email';
@@ -1635,10 +1635,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get relationshipHint => 'e.g. Former Manager, Colleague';
 
   @override
-  String get saveReferee => 'Save Referee';
+  String get saveReferee => 'Save referee';
 
   @override
-  String get deleteReferee => 'Delete Referee';
+  String get deleteReferee => 'Delete referee';
 
   @override
   String get refereeAdded => 'Referee added!';
@@ -1660,7 +1660,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Add professional references who can vouch for your work';
 
   @override
-  String get doneViewProfile => 'Done – View Profile';
+  String get doneViewProfile => 'Done – view profile';
 
   @override
   String get refresh => 'Refresh';
@@ -1672,10 +1672,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get download => 'Download';
 
   @override
-  String get changeTheme => 'Change Theme';
+  String get changeTheme => 'Change theme';
 
   @override
-  String get chooseCvTheme => 'Choose CV Theme';
+  String get chooseCvTheme => 'Choose CV theme';
 
   @override
   String get noInternetCheck =>
@@ -1764,22 +1764,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get descriptionOptional => 'Description (optional)';
 
   @override
-  String get attachmentOptional => 'Attachment (Optional)';
+  String get attachmentOptional => 'Attachment (optional)';
 
   @override
-  String get certificationsAndAwards => 'Certifications & Awards';
+  String get certificationsAndAwards => 'Certifications & awards';
 
   @override
   String get saving => 'Saving...';
 
   @override
-  String get saveAndContinue => 'Save & Continue';
+  String get saveAndContinue => 'Save & continue';
 
   @override
-  String get aiSuggestions => 'AI Suggestions';
+  String get aiSuggestions => 'AI suggestions';
 
   @override
-  String get achievementsDescription => 'Achievements / Description';
+  String get achievementsDescription => 'Achievements / description';
 
   @override
   String get languageNameHint => 'e.g. English, French, Swahili';
@@ -1832,7 +1832,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rememberMe => 'Remember me';
 
   @override
-  String get forgotPasswordQ => 'Forgot Password?';
+  String get forgotPasswordQ => 'Forgot password?';
 
   @override
   String get dontHaveAccount => 'Don\'t have an account?';
@@ -1850,14 +1850,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get continueWithApple => 'Continue with Apple';
 
   @override
-  String get forgotPassword => 'Forgot Password';
+  String get forgotPassword => 'Forgot password';
 
   @override
   String get forgotInstructions =>
       'Enter your email to receive password reset instructions';
 
   @override
-  String get resetPassword => 'Reset Password';
+  String get resetPassword => 'Reset password';
 
   @override
   String get rememberPasswordQ => 'Remember your password?';
@@ -1931,7 +1931,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get termsAnd => ' and ';
 
   @override
-  String get privacyPolicy => 'Privacy Policy';
+  String get privacyPolicy => 'Privacy policy';
 
   @override
   String get welcomeToAjiriwa => 'Welcome to Ajiriwa';
@@ -1976,10 +1976,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Add more details in your profile to increase your chances of being found by employers.';
 
   @override
-  String get reviewEditProfile => 'Review & Edit Profile';
+  String get reviewEditProfile => 'Review & edit profile';
 
   @override
-  String get uploadYourCv => 'Upload Your CV';
+  String get uploadYourCv => 'Upload your CV';
 
   @override
   String get readItFills =>
@@ -2104,20 +2104,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureAnalysis => 'application analysis';
 
   @override
-  String get subscriptionPlans => 'Subscription Plans';
+  String get subscriptionPlans => 'Subscription plans';
 
   @override
   String get billedMonthly => 'Billed monthly';
 
   @override
-  String get unlockPremium => 'Unlock Premium Features';
+  String get unlockPremium => 'Unlock premium features';
 
   @override
   String get premiumHint =>
       'Get unlimited CV optimizations, AI cover letters, and more with a premium plan.';
 
   @override
-  String get paymentSuccessful => 'Payment Successful!';
+  String get paymentSuccessful => 'Payment successful!';
 
   @override
   String get subscriptionActivated => 'Your subscription has been activated.';
@@ -2126,13 +2126,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get done => 'Done';
 
   @override
-  String get paymentPending => 'Payment Pending';
+  String get paymentPending => 'Payment pending';
 
   @override
   String get loadingSecurePayment => 'Loading secure payment...';
 
   @override
-  String get exitPayment => 'Exit Payment?';
+  String get exitPayment => 'Exit payment?';
 
   @override
   String get exitPaymentMessage =>
@@ -2167,7 +2167,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusFailed => 'Failed';
 
   @override
-  String get deleteOptimization => 'Delete Optimization';
+  String get deleteOptimization => 'Delete optimization';
 
   @override
   String get deleteOptimizationConfirm =>
@@ -2197,7 +2197,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get applicationWithdrawn => 'Application withdrawn successfully';
 
   @override
-  String get applicationDetails => 'Application Details';
+  String get applicationDetails => 'Application details';
 
   @override
   String get couldntLoadApplication => 'Couldn\'t load this application';
@@ -2206,7 +2206,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get somethingWentWrong => 'Something went wrong';
 
   @override
-  String get applicationStatusTitle => 'Application Status';
+  String get applicationStatusTitle => 'Application status';
 
   @override
   String get draftSavedLabel => 'Draft saved';
@@ -2215,22 +2215,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appliedOnShort => 'Applied on';
 
   @override
-  String get coverLetter => 'Cover Letter';
+  String get coverLetter => 'Cover letter';
 
   @override
-  String get attachedDocuments => 'Attached Documents';
+  String get attachedDocuments => 'Attached documents';
 
   @override
-  String get statusHistory => 'Status History';
+  String get statusHistory => 'Status history';
 
   @override
   String get processingDots => 'Processing...';
 
   @override
-  String get withdrawApplication => 'Withdraw Application';
+  String get withdrawApplication => 'Withdraw application';
 
   @override
-  String get interviewFaceToFace => 'Face to Face';
+  String get interviewFaceToFace => 'Face to face';
 
   @override
   String get interviewTelephone => 'Telephone';
@@ -2242,22 +2242,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get interview => 'Interview';
 
   @override
-  String get interviewScheduled => 'Interview Scheduled';
+  String get interviewScheduled => 'Interview scheduled';
 
   @override
   String get virtualMeetingLink => 'Virtual meeting link available';
 
   @override
-  String get preparationTips => 'Preparation Tips';
+  String get preparationTips => 'Preparation tips';
 
   @override
-  String get likelyQuestions => 'Likely Questions';
+  String get likelyQuestions => 'Likely questions';
 
   @override
-  String get questionsToAsk => 'Questions to Ask';
+  String get questionsToAsk => 'Questions to ask';
 
   @override
-  String get refreshTips => 'Refresh Tips';
+  String get refreshTips => 'Refresh tips';
 
   @override
   String get generatingTips => 'Generating personalised tips...';
@@ -2267,7 +2267,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Get AI-powered tips, likely interview questions, and smart questions to ask the interviewer.';
 
   @override
-  String get generatePrepTips => 'Generate Prep Tips';
+  String get generatePrepTips => 'Generate prep tips';
 
   @override
   String get withdrawConfirm =>
@@ -2299,10 +2299,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get applicationUrlMissing => 'Error: Application URL not available';
 
   @override
-  String get jobApplicationTitle => 'Job Application';
+  String get jobApplicationTitle => 'Job application';
 
   @override
-  String get applicationInstructions => 'Application Instructions';
+  String get applicationInstructions => 'Application instructions';
 
   @override
   String get followedInstructions => 'I followed the instructions';
@@ -2311,14 +2311,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appliedViaInstructions => 'Applied via instructions';
 
   @override
-  String get invalidJobId => 'Error: Invalid Job ID';
+  String get invalidJobId => 'Error: invalid job ID';
 
   @override
   String get applicationEmailMissing =>
       'Error: Application email not available';
 
   @override
-  String get applicationSubmitted => 'Application Submitted';
+  String get applicationSubmitted => 'Application submitted';
 
   @override
   String get applicationSubmittedSuccess =>
@@ -2482,7 +2482,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errUnexpected => 'An unexpected error occurred';
 
   @override
-  String get myInterviews => 'My Interviews';
+  String get myInterviews => 'My interviews';
 
   @override
   String get interviewsUpcoming => 'Upcoming';
@@ -2781,7 +2781,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get makeCvBadge => 'We write it for you';
 
   @override
-  String get myAssessments => 'My Assessments';
+  String get myAssessments => 'My assessments';
 
   @override
   String get assessmentsToDo => 'To do';

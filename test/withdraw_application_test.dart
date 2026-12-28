@@ -127,7 +127,7 @@ void main() {
       await tester.tap(find.text('open'));
       await tester.pumpAndSettle();
 
-      final button = find.widgetWithText(OutlinedButton, 'Withdraw Application');
+      final button = find.widgetWithText(OutlinedButton, 'Withdraw application');
       await tester.scrollUntilVisible(button, 200);
       await tester.tap(button);
       await tester.pumpAndSettle();

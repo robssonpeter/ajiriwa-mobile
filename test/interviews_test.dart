@@ -72,7 +72,7 @@ InterviewInvite invite({String token = 'tok1', List<Map<String, dynamic>>? slots
       'expires_at': '2099-12-30 17:00:00',
       'slots': slots ??
           [
-            {'index': 0, 'date': '2099-12-28', 'time': '14:00', 'interview_type': 1, 'type_label': 'Face to Face', 'venue': 'Masaki office', 'meeting_link': null},
+            {'index': 0, 'date': '2099-12-28', 'time': '14:00', 'interview_type': 1, 'type_label': 'Face to face', 'venue': 'Masaki office', 'meeting_link': null},
             {'index': 1, 'date': '2099-12-28', 'time': '9:30 AM', 'interview_type': 3, 'type_label': 'Virtual', 'venue': null, 'meeting_link': 'https://meet.example.com/x'},
           ],
     });
