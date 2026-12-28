@@ -4,6 +4,15 @@
 <dict>
 	<!-- Website pages the app has a screen for open in the app (Universal Links), e.g. a shared job
 	     link; verified against https://www.ajiriwa.net/.well-known/apple-app-site-association. -->
+	<!-- Sign in with Apple (the login screen offers it); without this the button fails on iPhone. -->
+	<key>com.apple.developer.applesignin</key>
+	<array>
+		<string>Default</string>
+	</array>
+	<!-- Push notifications (Firebase Messaging over APNs). Automatic signing sets production on
+	     App Store builds. -->
+	<key>aps-environment</key>
+	<string>development</string>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
 		<string>applinks:www.ajiriwa.net</string>

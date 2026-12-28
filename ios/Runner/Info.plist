@@ -53,5 +53,11 @@
 	<!-- Universal Links: the link's path goes to the router (GoRouter), which maps it to a screen -->
 	<key>FlutterDeepLinkingEnabled</key>
 	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>
