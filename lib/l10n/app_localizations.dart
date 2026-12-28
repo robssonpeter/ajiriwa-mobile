@@ -161,13 +161,13 @@ abstract class AppLocalizations {
   /// No description provided for @myProfile.
   ///
   /// In en, this message translates to:
-  /// **'My Profile'**
+  /// **'My profile'**
   String get myProfile;
 
   /// No description provided for @editProfile.
   ///
   /// In en, this message translates to:
-  /// **'Edit Profile'**
+  /// **'Edit profile'**
   String get editProfile;
 
   /// No description provided for @logOut.
@@ -191,19 +191,19 @@ abstract class AppLocalizations {
   /// No description provided for @switchProfile.
   ///
   /// In en, this message translates to:
-  /// **'Switch Profile'**
+  /// **'Switch profile'**
   String get switchProfile;
 
   /// No description provided for @myResume.
   ///
   /// In en, this message translates to:
-  /// **'My Resume'**
+  /// **'My resume'**
   String get myResume;
 
   /// No description provided for @jobSearch.
   ///
   /// In en, this message translates to:
-  /// **'Job Search'**
+  /// **'Job search'**
   String get jobSearch;
 
   /// No description provided for @account.
@@ -221,19 +221,19 @@ abstract class AppLocalizations {
   /// No description provided for @viewResume.
   ///
   /// In en, this message translates to:
-  /// **'View Resume'**
+  /// **'View resume'**
   String get viewResume;
 
   /// No description provided for @editResume.
   ///
   /// In en, this message translates to:
-  /// **'Edit Resume'**
+  /// **'Edit resume'**
   String get editResume;
 
   /// No description provided for @uploadDocuments.
   ///
   /// In en, this message translates to:
-  /// **'Upload Documents'**
+  /// **'Upload documents'**
   String get uploadDocuments;
 
   /// No description provided for @autoApply.
@@ -251,7 +251,7 @@ abstract class AppLocalizations {
   /// No description provided for @jobAlerts.
   ///
   /// In en, this message translates to:
-  /// **'Job Alerts'**
+  /// **'Job alerts'**
   String get jobAlerts;
 
   /// No description provided for @jobAlertsSubtitle.
@@ -263,19 +263,19 @@ abstract class AppLocalizations {
   /// No description provided for @personalInformation.
   ///
   /// In en, this message translates to:
-  /// **'Personal Information'**
+  /// **'Personal information'**
   String get personalInformation;
 
   /// No description provided for @changePassword.
   ///
   /// In en, this message translates to:
-  /// **'Change Password'**
+  /// **'Change password'**
   String get changePassword;
 
   /// No description provided for @notificationSettings.
   ///
   /// In en, this message translates to:
-  /// **'Notification Settings'**
+  /// **'Notification settings'**
   String get notificationSettings;
 
   /// No description provided for @appearance.
@@ -305,13 +305,13 @@ abstract class AppLocalizations {
   /// No description provided for @helpCenter.
   ///
   /// In en, this message translates to:
-  /// **'Help Center'**
+  /// **'Help center'**
   String get helpCenter;
 
   /// No description provided for @contactSupport.
   ///
   /// In en, this message translates to:
-  /// **'Contact Support'**
+  /// **'Contact support'**
   String get contactSupport;
 
   /// No description provided for @aboutAjiriwa.
@@ -329,7 +329,7 @@ abstract class AppLocalizations {
   /// No description provided for @myApplications.
   ///
   /// In en, this message translates to:
-  /// **'My Applications'**
+  /// **'My applications'**
   String get myApplications;
 
   /// No description provided for @tabAll.
@@ -389,7 +389,7 @@ abstract class AppLocalizations {
   /// No description provided for @browseJobs.
   ///
   /// In en, this message translates to:
-  /// **'Browse Jobs'**
+  /// **'Browse jobs'**
   String get browseJobs;
 
   /// No description provided for @emptySubmittedTitle.
@@ -545,37 +545,37 @@ abstract class AppLocalizations {
   /// No description provided for @greetingMorning.
   ///
   /// In en, this message translates to:
-  /// **'Good Morning'**
+  /// **'Good morning'**
   String get greetingMorning;
 
   /// No description provided for @greetingAfternoon.
   ///
   /// In en, this message translates to:
-  /// **'Good Afternoon'**
+  /// **'Good afternoon'**
   String get greetingAfternoon;
 
   /// No description provided for @greetingEvening.
   ///
   /// In en, this message translates to:
-  /// **'Good Evening'**
+  /// **'Good evening'**
   String get greetingEvening;
 
   /// No description provided for @recommendedForYou.
   ///
   /// In en, this message translates to:
-  /// **'Recommended for You'**
+  /// **'Recommended for you'**
   String get recommendedForYou;
 
   /// No description provided for @seeAll.
   ///
   /// In en, this message translates to:
-  /// **'See All'**
+  /// **'See all'**
   String get seeAll;
 
   /// No description provided for @viewAll.
   ///
   /// In en, this message translates to:
-  /// **'View All'**
+  /// **'View all'**
   String get viewAll;
 
   /// No description provided for @notifications.
@@ -725,7 +725,7 @@ abstract class AppLocalizations {
   /// No description provided for @jobDetailsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Job Details'**
+  /// **'Job details'**
   String get jobDetailsTitle;
 
   /// No description provided for @aboutThisJob.
@@ -761,13 +761,13 @@ abstract class AppLocalizations {
   /// No description provided for @applyNow.
   ///
   /// In en, this message translates to:
-  /// **'Apply Now'**
+  /// **'Apply now'**
   String get applyNow;
 
   /// No description provided for @viewApplication.
   ///
   /// In en, this message translates to:
-  /// **'View Application'**
+  /// **'View application'**
   String get viewApplication;
 
   /// No description provided for @closedLabel.
@@ -779,25 +779,25 @@ abstract class AppLocalizations {
   /// No description provided for @checkingEligibility.
   ///
   /// In en, this message translates to:
-  /// **'Checking Eligibility'**
+  /// **'Checking eligibility'**
   String get checkingEligibility;
 
   /// No description provided for @completeProfileToApply.
   ///
   /// In en, this message translates to:
-  /// **'Complete Profile to Apply'**
+  /// **'Complete profile to apply'**
   String get completeProfileToApply;
 
   /// No description provided for @submittingApplication.
   ///
   /// In en, this message translates to:
-  /// **'Submitting Application'**
+  /// **'Submitting application'**
   String get submittingApplication;
 
   /// No description provided for @loginRequiredTitle.
   ///
   /// In en, this message translates to:
-  /// **'Login Required'**
+  /// **'Login required'**
   String get loginRequiredTitle;
 
   /// No description provided for @loginRequiredMessage.
@@ -815,7 +815,7 @@ abstract class AppLocalizations {
   /// No description provided for @browseJobsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Browse Jobs'**
+  /// **'Browse jobs'**
   String get browseJobsTitle;
 
   /// No description provided for @jobAlertsTooltip.
@@ -851,13 +851,13 @@ abstract class AppLocalizations {
   /// No description provided for @clearAll.
   ///
   /// In en, this message translates to:
-  /// **'Clear All'**
+  /// **'Clear all'**
   String get clearAll;
 
   /// No description provided for @viewSaved.
   ///
   /// In en, this message translates to:
-  /// **'View Saved'**
+  /// **'View saved'**
   String get viewSaved;
 
   /// No description provided for @undo.
@@ -893,7 +893,7 @@ abstract class AppLocalizations {
   /// No description provided for @filterByLocation.
   ///
   /// In en, this message translates to:
-  /// **'Filter by Location'**
+  /// **'Filter by location'**
   String get filterByLocation;
 
   /// No description provided for @enterLocation.
@@ -905,25 +905,25 @@ abstract class AppLocalizations {
   /// No description provided for @filterByJobType.
   ///
   /// In en, this message translates to:
-  /// **'Filter by Job Type'**
+  /// **'Filter by job type'**
   String get filterByJobType;
 
   /// No description provided for @filterBySalary.
   ///
   /// In en, this message translates to:
-  /// **'Filter by Salary'**
+  /// **'Filter by salary'**
   String get filterBySalary;
 
   /// No description provided for @minimumSalary.
   ///
   /// In en, this message translates to:
-  /// **'Minimum Salary'**
+  /// **'Minimum salary'**
   String get minimumSalary;
 
   /// No description provided for @maximumSalary.
   ///
   /// In en, this message translates to:
-  /// **'Maximum Salary'**
+  /// **'Maximum salary'**
   String get maximumSalary;
 
   /// No description provided for @enterMinimumSalary.
@@ -1073,7 +1073,7 @@ abstract class AppLocalizations {
   /// No description provided for @applyForJob.
   ///
   /// In en, this message translates to:
-  /// **'Apply for Job'**
+  /// **'Apply for job'**
   String get applyForJob;
 
   /// No description provided for @jobPastDeadline.
@@ -1091,7 +1091,7 @@ abstract class AppLocalizations {
   /// No description provided for @screeningQuestions.
   ///
   /// In en, this message translates to:
-  /// **'Screening Questions'**
+  /// **'Screening questions'**
   String get screeningQuestions;
 
   /// No description provided for @coverLetterRequired.
@@ -1127,43 +1127,43 @@ abstract class AppLocalizations {
   /// No description provided for @submittingEllipsis.
   ///
   /// In en, this message translates to:
-  /// **'Submitting Application...'**
+  /// **'Submitting application...'**
   String get submittingEllipsis;
 
   /// No description provided for @applicationSentTitle.
   ///
   /// In en, this message translates to:
-  /// **'Application Sent Successfully!'**
+  /// **'Application sent successfully!'**
   String get applicationSentTitle;
 
   /// No description provided for @browseMoreJobs.
   ///
   /// In en, this message translates to:
-  /// **'Browse More Jobs'**
+  /// **'Browse more jobs'**
   String get browseMoreJobs;
 
   /// No description provided for @navigatingToStatus.
   ///
   /// In en, this message translates to:
-  /// **'Navigating to Application Status...'**
+  /// **'Navigating to application status...'**
   String get navigatingToStatus;
 
   /// No description provided for @viewApplicationStatus.
   ///
   /// In en, this message translates to:
-  /// **'View Application Status'**
+  /// **'View application status'**
   String get viewApplicationStatus;
 
   /// No description provided for @alreadyAppliedTitle.
   ///
   /// In en, this message translates to:
-  /// **'You Have Already Applied'**
+  /// **'You have already applied'**
   String get alreadyAppliedTitle;
 
   /// No description provided for @jobNotAvailable.
   ///
   /// In en, this message translates to:
-  /// **'Job Not Available'**
+  /// **'Job not available'**
   String get jobNotAvailable;
 
   /// No description provided for @enterNumber.
@@ -1187,7 +1187,7 @@ abstract class AppLocalizations {
   /// No description provided for @pickDate.
   ///
   /// In en, this message translates to:
-  /// **'Pick a Date'**
+  /// **'Pick a date'**
   String get pickDate;
 
   /// No description provided for @fileUploadSoon.
@@ -1199,19 +1199,19 @@ abstract class AppLocalizations {
   /// No description provided for @uploadFile.
   ///
   /// In en, this message translates to:
-  /// **'Upload File'**
+  /// **'Upload file'**
   String get uploadFile;
 
   /// No description provided for @analyzeMyApplication.
   ///
   /// In en, this message translates to:
-  /// **'Analyze My Application'**
+  /// **'Analyze my application'**
   String get analyzeMyApplication;
 
   /// No description provided for @submitApplication.
   ///
   /// In en, this message translates to:
-  /// **'Submit Application'**
+  /// **'Submit application'**
   String get submitApplication;
 
   /// No description provided for @pleaseWriteCoverLetter.
@@ -1289,7 +1289,7 @@ abstract class AppLocalizations {
   /// No description provided for @applicationAnalysis.
   ///
   /// In en, this message translates to:
-  /// **'Application Analysis'**
+  /// **'Application analysis'**
   String get applicationAnalysis;
 
   /// No description provided for @noAnalysisTitle.
@@ -1307,19 +1307,19 @@ abstract class AppLocalizations {
   /// No description provided for @backToJob.
   ///
   /// In en, this message translates to:
-  /// **'Back to Job'**
+  /// **'Back to job'**
   String get backToJob;
 
   /// No description provided for @analysisNotOn.
   ///
   /// In en, this message translates to:
-  /// **'Subscription Required'**
+  /// **'Subscription required'**
   String get analysisNotOn;
 
   /// No description provided for @analysisFailed.
   ///
   /// In en, this message translates to:
-  /// **'Analysis Failed'**
+  /// **'Analysis failed'**
   String get analysisFailed;
 
   /// No description provided for @analysisNotSwitchedOn.
@@ -1331,7 +1331,7 @@ abstract class AppLocalizations {
   /// No description provided for @viewPlans.
   ///
   /// In en, this message translates to:
-  /// **'View Plans'**
+  /// **'View plans'**
   String get viewPlans;
 
   /// No description provided for @strengths.
@@ -1349,13 +1349,13 @@ abstract class AppLocalizations {
   /// No description provided for @matchedKeywords.
   ///
   /// In en, this message translates to:
-  /// **'Matched Keywords'**
+  /// **'Matched keywords'**
   String get matchedKeywords;
 
   /// No description provided for @missingKeywords.
   ///
   /// In en, this message translates to:
-  /// **'Missing Keywords'**
+  /// **'Missing keywords'**
   String get missingKeywords;
 
   /// No description provided for @onlyAddSkills.
@@ -1823,7 +1823,7 @@ abstract class AppLocalizations {
   /// No description provided for @newAlert.
   ///
   /// In en, this message translates to:
-  /// **'New Alert'**
+  /// **'New alert'**
   String get newAlert;
 
   /// No description provided for @noAlertsTitle.
@@ -1841,7 +1841,7 @@ abstract class AppLocalizations {
   /// No description provided for @createAlert.
   ///
   /// In en, this message translates to:
-  /// **'Create Alert'**
+  /// **'Create alert'**
   String get createAlert;
 
   /// No description provided for @remote.
@@ -1865,25 +1865,25 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAlert.
   ///
   /// In en, this message translates to:
-  /// **'Delete Alert'**
+  /// **'Delete alert'**
   String get deleteAlert;
 
   /// No description provided for @editJobAlert.
   ///
   /// In en, this message translates to:
-  /// **'Edit Job Alert'**
+  /// **'Edit job alert'**
   String get editJobAlert;
 
   /// No description provided for @createJobAlert.
   ///
   /// In en, this message translates to:
-  /// **'Create Job Alert'**
+  /// **'Create job alert'**
   String get createJobAlert;
 
   /// No description provided for @alertName.
   ///
   /// In en, this message translates to:
-  /// **'Alert Name *'**
+  /// **'Alert name *'**
   String get alertName;
 
   /// No description provided for @alertNameHint.
@@ -1925,7 +1925,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateAlert.
   ///
   /// In en, this message translates to:
-  /// **'Update Alert'**
+  /// **'Update alert'**
   String get updateAlert;
 
   /// No description provided for @couldntLoadSettings.
@@ -1961,7 +1961,7 @@ abstract class AppLocalizations {
   /// No description provided for @applicationUpdates.
   ///
   /// In en, this message translates to:
-  /// **'Application Updates'**
+  /// **'Application updates'**
   String get applicationUpdates;
 
   /// No description provided for @nsApplicationUpdatesSub.
@@ -1997,7 +1997,7 @@ abstract class AppLocalizations {
   /// No description provided for @currentPassword.
   ///
   /// In en, this message translates to:
-  /// **'Current Password'**
+  /// **'Current password'**
   String get currentPassword;
 
   /// No description provided for @enterCurrentPassword.
@@ -2009,7 +2009,7 @@ abstract class AppLocalizations {
   /// No description provided for @newPassword.
   ///
   /// In en, this message translates to:
-  /// **'New Password'**
+  /// **'New password'**
   String get newPassword;
 
   /// No description provided for @enterNewPassword.
@@ -2027,7 +2027,7 @@ abstract class AppLocalizations {
   /// No description provided for @confirmNewPassword.
   ///
   /// In en, this message translates to:
-  /// **'Confirm New Password'**
+  /// **'Confirm new password'**
   String get confirmNewPassword;
 
   /// No description provided for @confirmYourPassword.
@@ -2045,7 +2045,7 @@ abstract class AppLocalizations {
   /// No description provided for @updatePassword.
   ///
   /// In en, this message translates to:
-  /// **'Update Password'**
+  /// **'Update password'**
   String get updatePassword;
 
   /// No description provided for @noFurtherDetails.
@@ -2081,7 +2081,7 @@ abstract class AppLocalizations {
   /// No description provided for @savedJobs.
   ///
   /// In en, this message translates to:
-  /// **'Saved Jobs'**
+  /// **'Saved jobs'**
   String get savedJobs;
 
   /// No description provided for @salaryNotSpecified.
@@ -2093,7 +2093,7 @@ abstract class AppLocalizations {
   /// No description provided for @viewDetails.
   ///
   /// In en, this message translates to:
-  /// **'View Details'**
+  /// **'View details'**
   String get viewDetails;
 
   /// No description provided for @noSavedTitle.
@@ -2147,13 +2147,13 @@ abstract class AppLocalizations {
   /// No description provided for @sectionPersonalInfo.
   ///
   /// In en, this message translates to:
-  /// **'Personal Info'**
+  /// **'Personal info'**
   String get sectionPersonalInfo;
 
   /// No description provided for @sectionCareerObjective.
   ///
   /// In en, this message translates to:
-  /// **'Career Objective'**
+  /// **'Career objective'**
   String get sectionCareerObjective;
 
   /// No description provided for @sectionExperience.
@@ -2201,7 +2201,7 @@ abstract class AppLocalizations {
   /// No description provided for @profileBuilder.
   ///
   /// In en, this message translates to:
-  /// **'Profile Builder'**
+  /// **'Profile builder'**
   String get profileBuilder;
 
   /// No description provided for @previous.
@@ -2255,19 +2255,19 @@ abstract class AppLocalizations {
   /// No description provided for @firstNameLabel.
   ///
   /// In en, this message translates to:
-  /// **'First Name *'**
+  /// **'First name *'**
   String get firstNameLabel;
 
   /// No description provided for @lastNameLabel.
   ///
   /// In en, this message translates to:
-  /// **'Last Name *'**
+  /// **'Last name *'**
   String get lastNameLabel;
 
   /// No description provided for @headline.
   ///
   /// In en, this message translates to:
-  /// **'Professional Title / Headline'**
+  /// **'Professional title / headline'**
   String get headline;
 
   /// No description provided for @headlineHint.
@@ -2279,7 +2279,7 @@ abstract class AppLocalizations {
   /// No description provided for @phoneNumber.
   ///
   /// In en, this message translates to:
-  /// **'Phone Number'**
+  /// **'Phone number'**
   String get phoneNumber;
 
   /// No description provided for @whereBased.
@@ -2297,7 +2297,7 @@ abstract class AppLocalizations {
   /// No description provided for @personalDetails.
   ///
   /// In en, this message translates to:
-  /// **'Personal Details'**
+  /// **'Personal details'**
   String get personalDetails;
 
   /// No description provided for @optionalDemographic.
@@ -2327,13 +2327,13 @@ abstract class AppLocalizations {
   /// No description provided for @dateOfBirth.
   ///
   /// In en, this message translates to:
-  /// **'Date of Birth'**
+  /// **'Date of birth'**
   String get dateOfBirth;
 
   /// No description provided for @professionalSuggestions.
   ///
   /// In en, this message translates to:
-  /// **'Professional Suggestions'**
+  /// **'Professional suggestions'**
   String get professionalSuggestions;
 
   /// No description provided for @tapOptionYouLike.
@@ -2357,7 +2357,7 @@ abstract class AppLocalizations {
   /// No description provided for @refineSuggestion.
   ///
   /// In en, this message translates to:
-  /// **'Refine Suggestion'**
+  /// **'Refine suggestion'**
   String get refineSuggestion;
 
   /// No description provided for @provideDetails.
@@ -2393,7 +2393,7 @@ abstract class AppLocalizations {
   /// No description provided for @getSuggestions.
   ///
   /// In en, this message translates to:
-  /// **'Get Suggestions'**
+  /// **'Get suggestions'**
   String get getSuggestions;
 
   /// No description provided for @careerPlaceholder.
@@ -2405,7 +2405,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiExperienceSuggestions.
   ///
   /// In en, this message translates to:
-  /// **'AI Experience Suggestions'**
+  /// **'AI experience suggestions'**
   String get aiExperienceSuggestions;
 
   /// No description provided for @chooseRefinedRole.
@@ -2417,19 +2417,19 @@ abstract class AppLocalizations {
   /// No description provided for @addWorkExperience.
   ///
   /// In en, this message translates to:
-  /// **'Add Work Experience'**
+  /// **'Add work experience'**
   String get addWorkExperience;
 
   /// No description provided for @editWorkExperience.
   ///
   /// In en, this message translates to:
-  /// **'Edit Work Experience'**
+  /// **'Edit work experience'**
   String get editWorkExperience;
 
   /// No description provided for @jobTitleLabel.
   ///
   /// In en, this message translates to:
-  /// **'Job Title *'**
+  /// **'Job title *'**
   String get jobTitleLabel;
 
   /// No description provided for @companyLabel.
@@ -2441,13 +2441,13 @@ abstract class AppLocalizations {
   /// No description provided for @startDateLabel.
   ///
   /// In en, this message translates to:
-  /// **'Start Date *'**
+  /// **'Start date *'**
   String get startDateLabel;
 
   /// No description provided for @endDateLabel.
   ///
   /// In en, this message translates to:
-  /// **'End Date *'**
+  /// **'End date *'**
   String get endDateLabel;
 
   /// No description provided for @currentlyWorkHere.
@@ -2465,13 +2465,13 @@ abstract class AppLocalizations {
   /// No description provided for @saveExperience.
   ///
   /// In en, this message translates to:
-  /// **'Save Experience'**
+  /// **'Save experience'**
   String get saveExperience;
 
   /// No description provided for @deleteExperience.
   ///
   /// In en, this message translates to:
-  /// **'Delete Experience'**
+  /// **'Delete experience'**
   String get deleteExperience;
 
   /// No description provided for @experienceAdded.
@@ -2495,7 +2495,7 @@ abstract class AppLocalizations {
   /// No description provided for @workExperience.
   ///
   /// In en, this message translates to:
-  /// **'Work Experience'**
+  /// **'Work experience'**
   String get workExperience;
 
   /// No description provided for @workExperienceSub.
@@ -2519,13 +2519,13 @@ abstract class AppLocalizations {
   /// No description provided for @addExperience.
   ///
   /// In en, this message translates to:
-  /// **'Add Experience'**
+  /// **'Add experience'**
   String get addExperience;
 
   /// No description provided for @aiEducationSuggestions.
   ///
   /// In en, this message translates to:
-  /// **'AI Education Suggestions'**
+  /// **'AI education suggestions'**
   String get aiEducationSuggestions;
 
   /// No description provided for @chooseRefinedEducation.
@@ -2537,49 +2537,49 @@ abstract class AppLocalizations {
   /// No description provided for @addEducation.
   ///
   /// In en, this message translates to:
-  /// **'Add Education'**
+  /// **'Add education'**
   String get addEducation;
 
   /// No description provided for @editEducation.
   ///
   /// In en, this message translates to:
-  /// **'Edit Education'**
+  /// **'Edit education'**
   String get editEducation;
 
   /// No description provided for @institutionLabel.
   ///
   /// In en, this message translates to:
-  /// **'Institution / School *'**
+  /// **'Institution / school *'**
   String get institutionLabel;
 
   /// No description provided for @degreeLabel.
   ///
   /// In en, this message translates to:
-  /// **'Degree / Qualification *'**
+  /// **'Degree / qualification *'**
   String get degreeLabel;
 
   /// No description provided for @fieldOfStudy.
   ///
   /// In en, this message translates to:
-  /// **'Field of Study'**
+  /// **'Field of study'**
   String get fieldOfStudy;
 
   /// No description provided for @educationLevel.
   ///
   /// In en, this message translates to:
-  /// **'Education Level'**
+  /// **'Education level'**
   String get educationLevel;
 
   /// No description provided for @startYearLabel.
   ///
   /// In en, this message translates to:
-  /// **'Start Year *'**
+  /// **'Start year *'**
   String get startYearLabel;
 
   /// No description provided for @endYearLabel.
   ///
   /// In en, this message translates to:
-  /// **'End Year *'**
+  /// **'End year *'**
   String get endYearLabel;
 
   /// No description provided for @enterValidYear.
@@ -2603,13 +2603,13 @@ abstract class AppLocalizations {
   /// No description provided for @saveEducation.
   ///
   /// In en, this message translates to:
-  /// **'Save Education'**
+  /// **'Save education'**
   String get saveEducation;
 
   /// No description provided for @deleteEducation.
   ///
   /// In en, this message translates to:
-  /// **'Delete Education'**
+  /// **'Delete education'**
   String get deleteEducation;
 
   /// No description provided for @educationAdded.
@@ -2651,19 +2651,19 @@ abstract class AppLocalizations {
   /// No description provided for @addSkill.
   ///
   /// In en, this message translates to:
-  /// **'Add Skill'**
+  /// **'Add skill'**
   String get addSkill;
 
   /// No description provided for @editSkill.
   ///
   /// In en, this message translates to:
-  /// **'Edit Skill'**
+  /// **'Edit skill'**
   String get editSkill;
 
   /// No description provided for @skillNameLabel.
   ///
   /// In en, this message translates to:
-  /// **'Skill Name *'**
+  /// **'Skill name *'**
   String get skillNameLabel;
 
   /// No description provided for @skillNameHint.
@@ -2675,13 +2675,13 @@ abstract class AppLocalizations {
   /// No description provided for @proficiencyLevel.
   ///
   /// In en, this message translates to:
-  /// **'Proficiency Level'**
+  /// **'Proficiency level'**
   String get proficiencyLevel;
 
   /// No description provided for @saveSkill.
   ///
   /// In en, this message translates to:
-  /// **'Save Skill'**
+  /// **'Save skill'**
   String get saveSkill;
 
   /// No description provided for @removeSkill.
@@ -2693,7 +2693,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteSkill.
   ///
   /// In en, this message translates to:
-  /// **'Delete Skill'**
+  /// **'Delete skill'**
   String get deleteSkill;
 
   /// No description provided for @skillAdded.
@@ -2735,13 +2735,13 @@ abstract class AppLocalizations {
   /// No description provided for @addLanguage.
   ///
   /// In en, this message translates to:
-  /// **'Add Language'**
+  /// **'Add language'**
   String get addLanguage;
 
   /// No description provided for @editLanguage.
   ///
   /// In en, this message translates to:
-  /// **'Edit Language'**
+  /// **'Edit language'**
   String get editLanguage;
 
   /// No description provided for @languageNameLabel.
@@ -2753,13 +2753,13 @@ abstract class AppLocalizations {
   /// No description provided for @overallLevel.
   ///
   /// In en, this message translates to:
-  /// **'Overall Level'**
+  /// **'Overall level'**
   String get overallLevel;
 
   /// No description provided for @proficiencyBreakdown.
   ///
   /// In en, this message translates to:
-  /// **'Proficiency Breakdown'**
+  /// **'Proficiency breakdown'**
   String get proficiencyBreakdown;
 
   /// No description provided for @listening.
@@ -2789,13 +2789,13 @@ abstract class AppLocalizations {
   /// No description provided for @saveLanguage.
   ///
   /// In en, this message translates to:
-  /// **'Save Language'**
+  /// **'Save language'**
   String get saveLanguage;
 
   /// No description provided for @deleteLanguage.
   ///
   /// In en, this message translates to:
-  /// **'Delete Language'**
+  /// **'Delete language'**
   String get deleteLanguage;
 
   /// No description provided for @languageAdded.
@@ -2831,31 +2831,31 @@ abstract class AppLocalizations {
   /// No description provided for @addCertificationAward.
   ///
   /// In en, this message translates to:
-  /// **'Add Certification / Award'**
+  /// **'Add certification / award'**
   String get addCertificationAward;
 
   /// No description provided for @editCertificationAward.
   ///
   /// In en, this message translates to:
-  /// **'Edit Certification / Award'**
+  /// **'Edit certification / award'**
   String get editCertificationAward;
 
   /// No description provided for @awardNameLabel.
   ///
   /// In en, this message translates to:
-  /// **'Award / Certification Name *'**
+  /// **'Award / certification name *'**
   String get awardNameLabel;
 
   /// No description provided for @issuerLabel.
   ///
   /// In en, this message translates to:
-  /// **'Issuing Organisation *'**
+  /// **'Issuing organisation *'**
   String get issuerLabel;
 
   /// No description provided for @dateIssued.
   ///
   /// In en, this message translates to:
-  /// **'Date Issued'**
+  /// **'Date issued'**
   String get dateIssued;
 
   /// No description provided for @industry.
@@ -2867,25 +2867,25 @@ abstract class AppLocalizations {
   /// No description provided for @currentAttachment.
   ///
   /// In en, this message translates to:
-  /// **'Current Attachment'**
+  /// **'Current attachment'**
   String get currentAttachment;
 
   /// No description provided for @chooseFile.
   ///
   /// In en, this message translates to:
-  /// **'Choose File'**
+  /// **'Choose file'**
   String get chooseFile;
 
   /// No description provided for @changeFile.
   ///
   /// In en, this message translates to:
-  /// **'Change File'**
+  /// **'Change file'**
   String get changeFile;
 
   /// No description provided for @deleteAward.
   ///
   /// In en, this message translates to:
-  /// **'Delete Award'**
+  /// **'Delete award'**
   String get deleteAward;
 
   /// No description provided for @certificationAdded.
@@ -2927,37 +2927,37 @@ abstract class AppLocalizations {
   /// No description provided for @addCertification.
   ///
   /// In en, this message translates to:
-  /// **'Add Certification'**
+  /// **'Add certification'**
   String get addCertification;
 
   /// No description provided for @addReferee.
   ///
   /// In en, this message translates to:
-  /// **'Add Referee'**
+  /// **'Add referee'**
   String get addReferee;
 
   /// No description provided for @editReferee.
   ///
   /// In en, this message translates to:
-  /// **'Edit Referee'**
+  /// **'Edit referee'**
   String get editReferee;
 
   /// No description provided for @fullNameLabel.
   ///
   /// In en, this message translates to:
-  /// **'Full Name *'**
+  /// **'Full name *'**
   String get fullNameLabel;
 
   /// No description provided for @positionLabel.
   ///
   /// In en, this message translates to:
-  /// **'Position / Title *'**
+  /// **'Position / title *'**
   String get positionLabel;
 
   /// No description provided for @refCompanyLabel.
   ///
   /// In en, this message translates to:
-  /// **'Company / Organisation *'**
+  /// **'Company / organisation *'**
   String get refCompanyLabel;
 
   /// No description provided for @email.
@@ -2987,13 +2987,13 @@ abstract class AppLocalizations {
   /// No description provided for @saveReferee.
   ///
   /// In en, this message translates to:
-  /// **'Save Referee'**
+  /// **'Save referee'**
   String get saveReferee;
 
   /// No description provided for @deleteReferee.
   ///
   /// In en, this message translates to:
-  /// **'Delete Referee'**
+  /// **'Delete referee'**
   String get deleteReferee;
 
   /// No description provided for @refereeAdded.
@@ -3035,7 +3035,7 @@ abstract class AppLocalizations {
   /// No description provided for @doneViewProfile.
   ///
   /// In en, this message translates to:
-  /// **'Done – View Profile'**
+  /// **'Done – view profile'**
   String get doneViewProfile;
 
   /// No description provided for @refresh.
@@ -3059,13 +3059,13 @@ abstract class AppLocalizations {
   /// No description provided for @changeTheme.
   ///
   /// In en, this message translates to:
-  /// **'Change Theme'**
+  /// **'Change theme'**
   String get changeTheme;
 
   /// No description provided for @chooseCvTheme.
   ///
   /// In en, this message translates to:
-  /// **'Choose CV Theme'**
+  /// **'Choose CV theme'**
   String get chooseCvTheme;
 
   /// No description provided for @noInternetCheck.
@@ -3197,13 +3197,13 @@ abstract class AppLocalizations {
   /// No description provided for @attachmentOptional.
   ///
   /// In en, this message translates to:
-  /// **'Attachment (Optional)'**
+  /// **'Attachment (optional)'**
   String get attachmentOptional;
 
   /// No description provided for @certificationsAndAwards.
   ///
   /// In en, this message translates to:
-  /// **'Certifications & Awards'**
+  /// **'Certifications & awards'**
   String get certificationsAndAwards;
 
   /// No description provided for @saving.
@@ -3215,19 +3215,19 @@ abstract class AppLocalizations {
   /// No description provided for @saveAndContinue.
   ///
   /// In en, this message translates to:
-  /// **'Save & Continue'**
+  /// **'Save & continue'**
   String get saveAndContinue;
 
   /// No description provided for @aiSuggestions.
   ///
   /// In en, this message translates to:
-  /// **'AI Suggestions'**
+  /// **'AI suggestions'**
   String get aiSuggestions;
 
   /// No description provided for @achievementsDescription.
   ///
   /// In en, this message translates to:
-  /// **'Achievements / Description'**
+  /// **'Achievements / description'**
   String get achievementsDescription;
 
   /// No description provided for @languageNameHint.
@@ -3317,7 +3317,7 @@ abstract class AppLocalizations {
   /// No description provided for @forgotPasswordQ.
   ///
   /// In en, this message translates to:
-  /// **'Forgot Password?'**
+  /// **'Forgot password?'**
   String get forgotPasswordQ;
 
   /// No description provided for @dontHaveAccount.
@@ -3353,7 +3353,7 @@ abstract class AppLocalizations {
   /// No description provided for @forgotPassword.
   ///
   /// In en, this message translates to:
-  /// **'Forgot Password'**
+  /// **'Forgot password'**
   String get forgotPassword;
 
   /// No description provided for @forgotInstructions.
@@ -3365,7 +3365,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetPassword.
   ///
   /// In en, this message translates to:
-  /// **'Reset Password'**
+  /// **'Reset password'**
   String get resetPassword;
 
   /// No description provided for @rememberPasswordQ.
@@ -3509,7 +3509,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyPolicy.
   ///
   /// In en, this message translates to:
-  /// **'Privacy Policy'**
+  /// **'Privacy policy'**
   String get privacyPolicy;
 
   /// No description provided for @welcomeToAjiriwa.
@@ -3587,13 +3587,13 @@ abstract class AppLocalizations {
   /// No description provided for @reviewEditProfile.
   ///
   /// In en, this message translates to:
-  /// **'Review & Edit Profile'**
+  /// **'Review & edit profile'**
   String get reviewEditProfile;
 
   /// No description provided for @uploadYourCv.
   ///
   /// In en, this message translates to:
-  /// **'Upload Your CV'**
+  /// **'Upload your CV'**
   String get uploadYourCv;
 
   /// No description provided for @readItFills.
@@ -3827,7 +3827,7 @@ abstract class AppLocalizations {
   /// No description provided for @subscriptionPlans.
   ///
   /// In en, this message translates to:
-  /// **'Subscription Plans'**
+  /// **'Subscription plans'**
   String get subscriptionPlans;
 
   /// No description provided for @billedMonthly.
@@ -3839,7 +3839,7 @@ abstract class AppLocalizations {
   /// No description provided for @unlockPremium.
   ///
   /// In en, this message translates to:
-  /// **'Unlock Premium Features'**
+  /// **'Unlock premium features'**
   String get unlockPremium;
 
   /// No description provided for @premiumHint.
@@ -3851,7 +3851,7 @@ abstract class AppLocalizations {
   /// No description provided for @paymentSuccessful.
   ///
   /// In en, this message translates to:
-  /// **'Payment Successful!'**
+  /// **'Payment successful!'**
   String get paymentSuccessful;
 
   /// No description provided for @subscriptionActivated.
@@ -3869,7 +3869,7 @@ abstract class AppLocalizations {
   /// No description provided for @paymentPending.
   ///
   /// In en, this message translates to:
-  /// **'Payment Pending'**
+  /// **'Payment pending'**
   String get paymentPending;
 
   /// No description provided for @loadingSecurePayment.
@@ -3881,7 +3881,7 @@ abstract class AppLocalizations {
   /// No description provided for @exitPayment.
   ///
   /// In en, this message translates to:
-  /// **'Exit Payment?'**
+  /// **'Exit payment?'**
   String get exitPayment;
 
   /// No description provided for @exitPaymentMessage.
@@ -3947,7 +3947,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteOptimization.
   ///
   /// In en, this message translates to:
-  /// **'Delete Optimization'**
+  /// **'Delete optimization'**
   String get deleteOptimization;
 
   /// No description provided for @deleteOptimizationConfirm.
@@ -4001,7 +4001,7 @@ abstract class AppLocalizations {
   /// No description provided for @applicationDetails.
   ///
   /// In en, this message translates to:
-  /// **'Application Details'**
+  /// **'Application details'**
   String get applicationDetails;
 
   /// No description provided for @couldntLoadApplication.
@@ -4019,7 +4019,7 @@ abstract class AppLocalizations {
   /// No description provided for @applicationStatusTitle.
   ///
   /// In en, this message translates to:
-  /// **'Application Status'**
+  /// **'Application status'**
   String get applicationStatusTitle;
 
   /// No description provided for @draftSavedLabel.
@@ -4037,19 +4037,19 @@ abstract class AppLocalizations {
   /// No description provided for @coverLetter.
   ///
   /// In en, this message translates to:
-  /// **'Cover Letter'**
+  /// **'Cover letter'**
   String get coverLetter;
 
   /// No description provided for @attachedDocuments.
   ///
   /// In en, this message translates to:
-  /// **'Attached Documents'**
+  /// **'Attached documents'**
   String get attachedDocuments;
 
   /// No description provided for @statusHistory.
   ///
   /// In en, this message translates to:
-  /// **'Status History'**
+  /// **'Status history'**
   String get statusHistory;
 
   /// No description provided for @processingDots.
@@ -4061,13 +4061,13 @@ abstract class AppLocalizations {
   /// No description provided for @withdrawApplication.
   ///
   /// In en, this message translates to:
-  /// **'Withdraw Application'**
+  /// **'Withdraw application'**
   String get withdrawApplication;
 
   /// No description provided for @interviewFaceToFace.
   ///
   /// In en, this message translates to:
-  /// **'Face to Face'**
+  /// **'Face to face'**
   String get interviewFaceToFace;
 
   /// No description provided for @interviewTelephone.
@@ -4091,7 +4091,7 @@ abstract class AppLocalizations {
   /// No description provided for @interviewScheduled.
   ///
   /// In en, this message translates to:
-  /// **'Interview Scheduled'**
+  /// **'Interview scheduled'**
   String get interviewScheduled;
 
   /// No description provided for @virtualMeetingLink.
@@ -4103,25 +4103,25 @@ abstract class AppLocalizations {
   /// No description provided for @preparationTips.
   ///
   /// In en, this message translates to:
-  /// **'Preparation Tips'**
+  /// **'Preparation tips'**
   String get preparationTips;
 
   /// No description provided for @likelyQuestions.
   ///
   /// In en, this message translates to:
-  /// **'Likely Questions'**
+  /// **'Likely questions'**
   String get likelyQuestions;
 
   /// No description provided for @questionsToAsk.
   ///
   /// In en, this message translates to:
-  /// **'Questions to Ask'**
+  /// **'Questions to ask'**
   String get questionsToAsk;
 
   /// No description provided for @refreshTips.
   ///
   /// In en, this message translates to:
-  /// **'Refresh Tips'**
+  /// **'Refresh tips'**
   String get refreshTips;
 
   /// No description provided for @generatingTips.
@@ -4139,7 +4139,7 @@ abstract class AppLocalizations {
   /// No description provided for @generatePrepTips.
   ///
   /// In en, this message translates to:
-  /// **'Generate Prep Tips'**
+  /// **'Generate prep tips'**
   String get generatePrepTips;
 
   /// No description provided for @withdrawConfirm.
@@ -4199,13 +4199,13 @@ abstract class AppLocalizations {
   /// No description provided for @jobApplicationTitle.
   ///
   /// In en, this message translates to:
-  /// **'Job Application'**
+  /// **'Job application'**
   String get jobApplicationTitle;
 
   /// No description provided for @applicationInstructions.
   ///
   /// In en, this message translates to:
-  /// **'Application Instructions'**
+  /// **'Application instructions'**
   String get applicationInstructions;
 
   /// No description provided for @followedInstructions.
@@ -4223,7 +4223,7 @@ abstract class AppLocalizations {
   /// No description provided for @invalidJobId.
   ///
   /// In en, this message translates to:
-  /// **'Error: Invalid Job ID'**
+  /// **'Error: invalid job ID'**
   String get invalidJobId;
 
   /// No description provided for @applicationEmailMissing.
@@ -4235,7 +4235,7 @@ abstract class AppLocalizations {
   /// No description provided for @applicationSubmitted.
   ///
   /// In en, this message translates to:
-  /// **'Application Submitted'**
+  /// **'Application submitted'**
   String get applicationSubmitted;
 
   /// No description provided for @applicationSubmittedSuccess.
@@ -4481,7 +4481,7 @@ abstract class AppLocalizations {
   /// No description provided for @myInterviews.
   ///
   /// In en, this message translates to:
-  /// **'My Interviews'**
+  /// **'My interviews'**
   String get myInterviews;
 
   /// No description provided for @interviewsUpcoming.
@@ -5051,7 +5051,7 @@ abstract class AppLocalizations {
   /// No description provided for @myAssessments.
   ///
   /// In en, this message translates to:
-  /// **'My Assessments'**
+  /// **'My assessments'**
   String get myAssessments;
 
   /// No description provided for @assessmentsToDo.

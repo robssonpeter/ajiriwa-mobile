@@ -18,7 +18,7 @@ AppConfig _config(String mode, {required bool store}) {
 
 Future<void> _pump(WidgetTester tester, AppConfig config) {
   return tester.pumpWidget(localizedApp(
-    Scaffold(body: UpgradeButton(inAppLabel: 'View Plans', onInApp: () {}, config: config)),
+    Scaffold(body: UpgradeButton(inAppLabel: 'View plans', onInApp: () {}, config: config)),
   ));
 }
 
@@ -73,13 +73,13 @@ void main() {
 
     testWidgets('shows the in-app label in in-app mode', (tester) async {
       await _pump(tester, _config('in_app', store: false));
-      expect(find.text('View Plans'), findsOneWidget);
+      expect(find.text('View plans'), findsOneWidget);
     });
 
     testWidgets('points to the website in web mode', (tester) async {
       await _pump(tester, _config('web', store: false));
       expect(find.text('Upgrade on the website'), findsOneWidget);
-      expect(find.text('View Plans'), findsNothing);
+      expect(find.text('View plans'), findsNothing);
     });
   });
 }

@@ -84,9 +84,9 @@ void main() {
       child: Scaffold(body: ApplyButton(jobDetails: _details(_job(isApplied: true, applicationId: 9952)))),
     )));
 
-    expect(find.text('You Have Already Applied'), findsOneWidget);
-    expect(find.text('View Application'), findsOneWidget);
-    expect(find.text('Apply Now'), findsNothing);
+    expect(find.text('You have already applied'), findsOneWidget);
+    expect(find.text('View application'), findsOneWidget);
+    expect(find.text('Apply now'), findsNothing);
   });
 
   group('a draft for this job', () {
@@ -106,13 +106,13 @@ void main() {
 
       expect(find.text('Continue application'), findsOneWidget);
       expect(find.text('Draft saved'), findsOneWidget);
-      expect(find.text('Apply Now'), findsNothing);
+      expect(find.text('Apply now'), findsNothing);
     });
 
     testWidgets('no application at all is a plain Apply Now', (tester) async {
       await pump(tester, _details(_job()));
 
-      expect(find.text('Apply Now'), findsOneWidget);
+      expect(find.text('Apply now'), findsOneWidget);
       expect(find.text('Continue application'), findsNothing);
     });
 
@@ -120,7 +120,7 @@ void main() {
       await pump(tester, _details(_job(isApplied: true, applicationId: 9952)));
 
       expect(find.text('Continue application'), findsNothing);
-      expect(find.text('You Have Already Applied'), findsOneWidget);
+      expect(find.text('You have already applied'), findsOneWidget);
     });
   });
 
@@ -153,7 +153,7 @@ void main() {
       create: (_) => _FakeApplyBloc(),
       child: Scaffold(body: ApplyButton(jobDetails: _details(_job(isApplied: true, applicationId: 9952)))),
     )));
-    await tester.tap(find.text('View Application'));
+    await tester.tap(find.text('View application'));
     await tester.pumpAndSettle();
 
     expect(find.byType(ApplicationDetailsScreen), findsOneWidget);

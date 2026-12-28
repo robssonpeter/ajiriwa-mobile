@@ -128,14 +128,14 @@ void main() {
     testWidgets('offers another CV when the person has more than one', (tester) async {
       await pump(tester, _profiles);
 
-      expect(find.text('Complete Profile to Apply'), findsOneWidget);
+      expect(find.text('Complete profile to apply'), findsOneWidget);
       expect(find.text('Use another CV'), findsOneWidget);
     });
 
     testWidgets('says nothing about other CVs when there is only one', (tester) async {
       await pump(tester, _profiles.take(1).toList());
 
-      expect(find.text('Complete Profile to Apply'), findsOneWidget);
+      expect(find.text('Complete profile to apply'), findsOneWidget);
       expect(find.text('Use another CV'), findsNothing);
     });
   });
