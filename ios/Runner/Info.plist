@@ -59,5 +59,11 @@
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Ajiriwa lets you choose a photo or document from your library to add to your CV or attach to an application.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Ajiriwa lets you take a photo for your CV profile picture or of a document to attach to an application.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Ajiriwa only uses the microphone if you choose to record a voice or video answer for an employer.</string>
 </dict>
 </plist>
