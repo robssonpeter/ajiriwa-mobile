@@ -3086,7 +3086,7 @@ class AppLocalizationsSw extends AppLocalizations {
       'Gusa muundo uone CV yako kwenye mwonekano huo.';
 
   @override
-  String get cvaPreviewTitle => 'Hakikisho la CV yako';
+  String get cvaPreviewTitle => 'Onyesho la CV yako';
 
   @override
   String get cvaPreviewLine => 'Ifungue ili kupakua PDF.';

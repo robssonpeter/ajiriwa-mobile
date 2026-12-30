@@ -54,6 +54,10 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
 
   WebViewController get _webViewController => _controllers[_loading];
 
+  /// Each web view's opacity: the new CV fades in over the old one instead of popping in.
+  final List<double> _opacity = [1, 1];
+  Duration _fadeDuration = Duration.zero;
+
   bool _isLoading = true;
   bool _hasError = false;
   String _errorMessage = '';
@@ -88,11 +92,26 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
   /// The page has finished laying itself out (fonts, images, A4 sheets): safe to show.
   void _revealCv() {
     _revealTimer?.cancel();
-    if (mounted && _isLoading) {
-      setState(() {
-        _isLoading = false;
-        _front = _loading;
-        _hasShownPage = true;
+    if (!mounted || !_isLoading) return;
+    final swapping = _hasShownPage && _loading != _front;
+    setState(() {
+      _isLoading = false;
+      _front = _loading;
+      _hasShownPage = true;
+      if (swapping) {
+        // On top, but transparent for one frame...
+        _fadeDuration = Duration.zero;
+        _opacity[_front] = 0;
+      }
+    });
+    if (swapping) {
+      // ...then it fades in over the old CV, still there underneath
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        setState(() {
+          _fadeDuration = const Duration(milliseconds: 320);
+          _opacity[_front] = 1;
+        });
       });
     }
   }
@@ -526,7 +545,15 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         // change places)
         // Both are always laid out at full size, so the hidden one draws the page at the real width
         for (final i in [1 - _front, _front])
-          WebViewWidget(key: ValueKey('cv-webview-$i'), controller: _controllers[i]),
+          KeyedSubtree(
+            key: ValueKey('cv-webview-$i'),
+            child: AnimatedOpacity(
+              opacity: _opacity[i],
+              duration: _fadeDuration,
+              curve: Curves.easeOut,
+              child: WebViewWidget(controller: _controllers[i]),
+            ),
+          ),
 
         // The skeleton over it fades away once the CV has drawn.
         // Another template on its way: the old CV fades behind a plain cover, and the new one is only
