@@ -5582,11 +5582,53 @@ abstract class AppLocalizations {
   /// **'Pick a design and a colour for your CV. You can change them later.'**
   String get cvaDesignHint;
 
-  /// No description provided for @cvaDesignStripHint.
+  /// No description provided for @cvaDesignTapHint.
   ///
   /// In en, this message translates to:
-  /// **'Swipe through the designs and tap one to see your CV in it. You can change it later.'**
-  String get cvaDesignStripHint;
+  /// **'Tap a design to see your CV in it.'**
+  String get cvaDesignTapHint;
+
+  /// No description provided for @cvaPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview of your CV'**
+  String get cvaPreviewTitle;
+
+  /// No description provided for @cvaPreviewLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock it to download the PDF.'**
+  String get cvaPreviewLine;
+
+  /// No description provided for @cvaUnlock.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get cvaUnlock;
+
+  /// No description provided for @cvaPremiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is a Premium design'**
+  String cvaPremiumTitle(String name);
+
+  /// No description provided for @cvaPremiumLine.
+  ///
+  /// In en, this message translates to:
+  /// **'You can preview it only. Unlock it to use it.'**
+  String get cvaPremiumLine;
+
+  /// No description provided for @cvaUseThisDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this design'**
+  String get cvaUseThisDesign;
+
+  /// No description provided for @cvaUnlockThisDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock this design'**
+  String get cvaUnlockThisDesign;
 
   /// No description provided for @cvaDesignDone.
   ///

@@ -2,6 +2,8 @@ import '../../../../core/error/exceptions.dart';
 import '../../domain/utils/cv_colors.dart';
 import '../../../../core/platform/screen_security.dart';
 import '../../../cv_assistant/presentation/cv_locked_dialog.dart';
+import '../../../payments/presentation/upgrade_access.dart';
+import '../../../../core/config/app_config.dart';
 import '../../../../core/l10n/locale_controller.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -11,6 +13,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../domain/utils/template_thumbnail.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../core/navigation/app_router.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'cv_pdf_preview_screen.dart';
@@ -59,6 +63,12 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
   // Polling for download
   /// Download in progress: the button shows a spinner.
   bool _downloading = false;
+
+  /// The CV is a locked assistant draft (null until the server has said). Drives the preview bar.
+  bool? _cvLocked;
+
+  /// The CV is being redrawn in another template: dim it instead of the full skeleton.
+  bool _switchingTemplate = false;
 
   @override
   void initState() {
@@ -141,15 +151,19 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
     }
   }
 
-  Future<void> _loadResumeUrl({String? templateKey, int retryCount = 0}) async {
+  Future<void> _loadResumeUrl({String? templateKey, int retryCount = 0, bool checkConnectivity = true}) async {
     setState(() {
+      // The tick moves to the tapped template straight away, before anything is fetched
+      if (templateKey != null) _currentTemplateKey = templateKey;
+      _switchingTemplate = !checkConnectivity;
       _isLoading = true;
       _hasError = false;
     });
 
     try {
       // Check internet connectivity first
-      final hasConnectivity = await _checkConnectivity();
+      // Not when switching template: the CV just loaded, and the lookup slowed every switch down.
+      final hasConnectivity = !checkConnectivity || await _checkConnectivity();
       if (!hasConnectivity) {
         setState(() {
           _hasError = true;
@@ -382,9 +396,15 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
           actions: [
             // The CV as pages of the PDF an employer receives, in the template shown here
             IconButton(
-              icon: const Icon(Icons.picture_as_pdf_outlined),
+              icon: Badge(
+                isLabelVisible: _cvLocked == true,
+                backgroundColor: Theme.of(context).colorScheme.inverseSurface,
+                label: Icon(Icons.lock, size: 10, color: Theme.of(context).colorScheme.onInverseSurface),
+                child: const Icon(Icons.picture_as_pdf_outlined),
+              ),
               tooltip: context.l10n.preview,
-              onPressed: () => Navigator.of(context).push(
+              // A locked CV: the PDF is what unlocking gives, so say so instead
+              onPressed: _cvLocked == true ? () => showCvLockedDialog(context) : () => Navigator.of(context).push(
                 MaterialPageRoute(
                   // Until the profile has loaded, the key is only the 'material' default: let the
                   // server use the template saved on the profile
@@ -404,7 +424,16 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         body: Column(
           children: [
             if (widget.designMode) _buildTemplateStrip(),
-            Expanded(child: _buildBody()),
+            if (widget.designMode) _buildPreviewBar(),
+            Expanded(
+              child: widget.designMode
+                  // The CV as a page on the screen's background
+                  ? Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                      child: ClipRRect(borderRadius: BorderRadius.circular(10), child: _buildBody()),
+                    )
+                  : _buildBody(),
+            ),
           ],
         ),
         bottomNavigationBar: _buildBottomActions(),
@@ -457,15 +486,23 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         ),
 
         // The skeleton over it fades away once the CV has drawn.
+        // Another template on its way: the CV dims rather than vanishing behind the skeleton
         IgnorePointer(
-          ignoring: !_isLoading,
           child: AnimatedOpacity(
-            opacity: _isLoading ? 1 : 0,
+            opacity: _isLoading && _switchingTemplate ? 0.4 : 0,
+            duration: const Duration(milliseconds: 200),
+            child: Container(color: Theme.of(context).colorScheme.surface),
+          ),
+        ),
+        IgnorePointer(
+          ignoring: !(_isLoading && !_switchingTemplate),
+          child: AnimatedOpacity(
+            opacity: _isLoading && !_switchingTemplate ? 1 : 0,
             duration: const Duration(milliseconds: 350),
             curve: Curves.easeOut,
             // Stops the shimmer once it is hidden.
             child: TickerMode(
-              enabled: _isLoading,
+              enabled: _isLoading && !_switchingTemplate,
               child: Container(
                 color: Theme.of(context).colorScheme.surface,
                 child: _buildResumeSkeleton(),
@@ -478,15 +515,8 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
   }
 
   Widget _buildBottomActions() {
-    final colourButton = OutlinedButton.icon(
-      onPressed: _showColorSheet,
-      icon: const Icon(Icons.color_lens),
-      label: Text(context.l10n.cvColour),
-      style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 12)),
-    );
-
     return Container(
-      padding: const EdgeInsets.all(16.0),
+      padding: widget.designMode ? const EdgeInsets.fromLTRB(16, 12, 16, 12) : const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surface,
         boxShadow: [
@@ -500,20 +530,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       ),
       child: SafeArea(
         child: widget.designMode
-            ? Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // Templates are in the strip at the top; the colour is the one thing left to pick here
-                  colourButton,
-                  const SizedBox(height: 10),
-                  FilledButton(
-                    onPressed: () => Navigator.of(context).pop(true),
-                    style: FilledButton.styleFrom(minimumSize: const Size(0, 50)),
-                    child: Text(context.l10n.cvaDesignDone),
-                  ),
-                ],
-              )
+            ? _buildDesignActions()
             : Row(
                 children: [
                   Expanded(
@@ -813,13 +830,12 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
 
   /// Design mode: every template in a row above the CV. Tapping one redraws the person's own CV in
   /// it right away, so they see the finished CV in each design before deciding (a CV the assistant
-  /// wrote stays locked meanwhile: no screenshots on Android, a watermark from the server on iOS).
+  /// wrote stays locked meanwhile: no screenshots on Android, a watermark from the server).
   Widget _buildTemplateStrip() {
     final scheme = Theme.of(context).colorScheme;
-    return Container(
-      width: double.infinity,
-      color: scheme.primaryContainer,
-      padding: const EdgeInsets.only(top: 10, bottom: 10),
+    final templates = _stripTemplates;
+    return Padding(
+      padding: const EdgeInsets.only(top: 4, bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -827,21 +843,22 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
-              context.l10n.cvaDesignStripHint,
-              style: TextStyle(color: scheme.onPrimaryContainer, fontSize: 13),
+              context.l10n.cvaDesignTapHint,
+              maxLines: 2,
+              style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 14),
             ),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
           SizedBox(
-            height: 122,
-            child: _templates.isEmpty
+            height: 128,
+            child: templates.isEmpty
                 ? const Center(child: AppLoader.inline())
                 : ListView.separated(
                     scrollDirection: Axis.horizontal,
                     padding: const EdgeInsets.symmetric(horizontal: 16),
-                    itemCount: _templates.length,
-                    separatorBuilder: (_, __) => const SizedBox(width: 10),
-                    itemBuilder: (context, i) => _templateTile(_templates[i]),
+                    itemCount: templates.length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 12),
+                    itemBuilder: (context, i) => _templateTile(templates[i]),
                   ),
           ),
         ],
@@ -849,73 +866,212 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
     );
   }
 
+  /// Paid templates are bought on the website: a store build (Google Play, App Store) must not send
+  /// people there to buy, so it only offers the ones they can use.
+  List<Map<String, dynamic>> get _stripTemplates {
+    final mode = sl<AppConfig>().paymentMode;
+    final canBuyOnWeb = mode == PaymentMode.inApp || mode == PaymentMode.web;
+    return [
+      for (final t in _templates)
+        if (canBuyOnWeb || (t['owned'] as bool? ?? true) || t['key'] == _currentTemplateKey) t,
+    ];
+  }
+
   Widget _templateTile(Map<String, dynamic> template) {
     final scheme = Theme.of(context).colorScheme;
     final selected = template['key'] == _currentTemplateKey;
     final thumb = template['thumbnail']?.toString() ?? '';
     final owned = template['owned'] as bool? ?? true;
-    return GestureDetector(
-      onTap: selected || _isLoading ? null : () => _chooseTemplate(template),
-      child: SizedBox(
-        width: 72,
-        child: Column(
-          children: [
-            AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              width: 72,
-              height: 96,
-              decoration: BoxDecoration(
-                color: scheme.surface,
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: selected ? scheme.primary : scheme.outlineVariant, width: selected ? 2.5 : 1),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(selected ? 5.5 : 7),
-                child: Stack(fit: StackFit.expand, children: [
-                  thumb.isNotEmpty
-                      ? Image.network(thumb,
-                          fit: BoxFit.cover,
-                          alignment: Alignment.topCenter,
-                          errorBuilder: (_, __, ___) => _buildThumbPlaceholder(scheme.primary))
-                      : _buildThumbPlaceholder(scheme.primary),
-                  if (!owned)
-                    Positioned(
-                      top: 4,
-                      right: 4,
-                      child: Container(
-                        padding: const EdgeInsets.all(3),
-                        decoration: const BoxDecoration(color: Colors.black54, shape: BoxShape.circle),
-                        child: const Icon(Icons.lock_outline, color: Colors.white, size: 12),
+    final loadingThis = selected && _isLoading && _switchingTemplate;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: template['name']?.toString(),
+      child: GestureDetector(
+        onTap: selected ? null : () => _chooseTemplate(template),
+        child: SizedBox(
+          width: 78,
+          child: Column(
+            children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 150),
+                width: 78,
+                height: 100,
+                decoration: BoxDecoration(
+                  color: scheme.surface,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: selected ? scheme.primary : scheme.outlineVariant, width: selected ? 2.5 : 1),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(selected ? 7.5 : 9),
+                  child: Stack(fit: StackFit.expand, children: [
+                    thumb.isNotEmpty
+                        ? Image.network(thumb,
+                            fit: BoxFit.cover,
+                            alignment: Alignment.topCenter,
+                            errorBuilder: (_, __, ___) => _buildThumbPlaceholder(scheme.primary))
+                        : _buildThumbPlaceholder(scheme.primary),
+                    if (!owned)
+                      Positioned(
+                        top: 5,
+                        left: 5,
+                        child: Container(
+                          width: 20,
+                          height: 20,
+                          decoration: const BoxDecoration(color: Color(0xDD111827), shape: BoxShape.circle),
+                          child: const Icon(Icons.lock, color: Colors.white, size: 12),
+                        ),
                       ),
-                    ),
-                  if (selected)
-                    Positioned(
-                      bottom: 4,
-                      right: 4,
-                      child: Container(
-                        padding: const EdgeInsets.all(2),
-                        decoration: BoxDecoration(color: scheme.primary, shape: BoxShape.circle),
-                        child: const Icon(Icons.check, color: Colors.white, size: 12),
+                    if (loadingThis)
+                      Container(
+                        color: scheme.surface.withValues(alpha: 0.6),
+                        child: const Center(
+                          child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5)),
+                        ),
+                      )
+                    else if (selected)
+                      Positioned(
+                        bottom: 5,
+                        right: 5,
+                        child: Container(
+                          width: 22,
+                          height: 22,
+                          decoration: BoxDecoration(color: scheme.primary, shape: BoxShape.circle),
+                          child: Icon(Icons.check, color: scheme.onPrimary, size: 14),
+                        ),
                       ),
-                    ),
-                ]),
+                  ]),
+                ),
               ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              template['name']?.toString() ?? '',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 12,
-                color: scheme.onPrimaryContainer,
-                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+              const SizedBox(height: 6),
+              Text(
+                template['name']?.toString() ?? '',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 13,
+                  color: selected ? scheme.primary : scheme.onSurfaceVariant,
+                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
+  }
+
+  bool get _selectedIsPaid => !(_currentTemplate?['owned'] as bool? ?? true);
+
+  /// Between the designs and the CV: says plainly that this is a preview, and how to get the real
+  /// thing. A paid design says it can only be looked at. No pop-ups, no timers.
+  Widget _buildPreviewBar() {
+    final paid = _selectedIsPaid;
+    if (!paid && _cvLocked != true) return const SizedBox.shrink();
+    final l10n = context.l10n;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final scheme = Theme.of(context).colorScheme;
+    final canUnlock = !paid && cvUnlockRoute() != CvUnlockRoute.none;
+    final title = paid ? l10n.cvaPremiumTitle(_currentTemplate?['name']?.toString() ?? '') : l10n.cvaPreviewTitle;
+    final line = paid ? l10n.cvaPremiumLine : l10n.cvaPreviewLine;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 52),
+        padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
+        decoration: BoxDecoration(
+          color: dark ? const Color(0xFF15241E) : const Color(0xFFECFDF5),
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: dark ? const Color(0xFF24453A) : const Color(0xFFA7F3D0)),
+        ),
+        child: Row(children: [
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(color: scheme.primary.withValues(alpha: 0.15), shape: BoxShape.circle),
+            child: Icon(Icons.lock, size: 16, color: scheme.primary),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+              Text(title,
+                  style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14,
+                      color: dark ? const Color(0xFFF3F4F6) : const Color(0xFF064E3B))),
+              const SizedBox(height: 2),
+              Text(line, style: TextStyle(fontSize: 13, color: dark ? const Color(0xFFA7B0AC) : const Color(0xFF065F46))),
+            ]),
+          ),
+          if (canUnlock)
+            TextButton(
+              onPressed: () => openCvUnlock(context),
+              style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+              child: Text(l10n.cvaUnlock, style: const TextStyle(fontWeight: FontWeight.w800)),
+            )
+          else
+            const SizedBox(width: 8),
+        ]),
+      ),
+    );
+  }
+
+  /// Colour (with the colour in use) and the main button, side by side.
+  Widget _buildDesignActions() {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final current = _colors.isNotEmpty ? colorFromHex(_colors.first) : null;
+    final paid = _selectedIsPaid;
+    // White on the brand green is too faint (2.5:1): dark text on it in dark mode, a deeper green
+    // under white text in light mode.
+    final mainBg = dark ? const Color(0xFF10B981) : const Color(0xFF047857);
+    final mainFg = dark ? const Color(0xFF022C22) : Colors.white;
+    return Row(children: [
+      SizedBox(
+        height: 48,
+        child: OutlinedButton(
+          onPressed: _showColorSheet,
+          // The app's buttons are full width by default; these two share a row
+          style: OutlinedButton.styleFrom(
+            minimumSize: const Size(0, 48),
+            shape: const StadiumBorder(),
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            side: BorderSide(color: scheme.outline),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Container(
+              width: 22,
+              height: 22,
+              decoration: BoxDecoration(
+                color: current ?? scheme.primary,
+                shape: BoxShape.circle,
+                border: Border.all(color: scheme.outline, width: 2),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(l10n.cvColour, style: TextStyle(color: scheme.onSurface, fontWeight: FontWeight.w600)),
+          ]),
+        ),
+      ),
+      const SizedBox(width: 10),
+      Expanded(
+        child: SizedBox(
+          height: 48,
+          child: FilledButton.icon(
+            onPressed: paid ? () => openWebUpgrade(context) : _finishDesign,
+            style: FilledButton.styleFrom(
+                minimumSize: const Size(0, 48),
+                backgroundColor: mainBg,
+                foregroundColor: mainFg,
+                shape: const StadiumBorder()),
+            icon: paid ? const Icon(Icons.lock, size: 18) : const SizedBox.shrink(),
+            label: Text(paid ? l10n.cvaUnlockThisDesign : l10n.cvaUseThisDesign,
+                maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800)),
+          ),
+        ),
+      ),
+    ]);
   }
 
   /// Customize: change the template or the colours.
@@ -948,13 +1104,44 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
 
   /// Picks a template. One the person owns (or that is free) is saved as the CV's template, so the
   /// downloaded PDF matches; a paid one they do not own is only previewed.
+  ///
+  /// The tick moves and the CV starts redrawing at once (it used to wait for the save first); the save
+  /// follows once the person stops tapping, so flicking through templates saves only the last one.
   Future<void> _chooseTemplate(Map<String, dynamic> template) async {
     final key = template['key'] as String;
     final owned = template['owned'] as bool? ?? true;
+    _pendingSave?.cancel();
+    _pendingSave = null;
+    _pendingSaveKey = null;
     if (owned) {
-      await _saveTheme(templateKey: key);
+      _pendingSaveKey = key;
+      _pendingSave = Timer(const Duration(milliseconds: 700), _flushTemplateSave);
     }
-    if (mounted) await _loadResumeUrl(templateKey: key);
+    await _loadResumeUrl(templateKey: key, checkConnectivity: false);
+  }
+
+  Timer? _pendingSave;
+  String? _pendingSaveKey;
+
+  /// Saves the template chosen last, if that save has not gone out yet.
+  Future<void> _flushTemplateSave() async {
+    _pendingSave?.cancel();
+    _pendingSave = null;
+    final key = _pendingSaveKey;
+    _pendingSaveKey = null;
+    if (key != null) await _saveTheme(templateKey: key);
+  }
+
+  /// Done: save what is still waiting, then go back. Opened from a link (nothing underneath to go
+  /// back to) it went to an empty screen; it goes to the CV instead.
+  Future<void> _finishDesign() async {
+    await _flushTemplateSave();
+    if (!mounted) return;
+    if (context.canPop()) {
+      context.pop(true);
+    } else {
+      context.go(AppRouter.resumeViewPath);
+    }
   }
 
   /// Saves the template and/or colours on the profile; the CV is drawn from what is saved.
@@ -1282,6 +1469,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       final response = await sl<ApiClient>().get('/my-resume');
       final pdf = response is Map ? response['resume_pdf'] : null;
       if (pdf is Map && pdf['can_download'] == true) _releaseScreen();
+      if (pdf is Map && mounted) setState(() => _cvLocked = pdf['can_download'] == false);
     } catch (_) {
       // stay protected
     }
@@ -1296,6 +1484,8 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
 
   @override
   void dispose() {
+    // Leaving with a template still waiting to be saved (back button): save it anyway.
+    if (_pendingSave != null) _flushTemplateSave();
     _releaseScreen();
     super.dispose();
   }

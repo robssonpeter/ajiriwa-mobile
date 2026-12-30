@@ -3082,8 +3082,31 @@ class AppLocalizationsSw extends AppLocalizations {
       'Chagua muundo na rangi ya CV yako. Unaweza kubadilisha baadaye.';
 
   @override
-  String get cvaDesignStripHint =>
-      'Telezesha kuona miundo, kisha gusa mmoja kuona CV yako ndani yake. Unaweza kubadilisha baadaye.';
+  String get cvaDesignTapHint =>
+      'Gusa muundo uone CV yako kwenye mwonekano huo.';
+
+  @override
+  String get cvaPreviewTitle => 'Hakikisho la CV yako';
+
+  @override
+  String get cvaPreviewLine => 'Ifungue ili kupakua PDF.';
+
+  @override
+  String get cvaUnlock => 'Fungua';
+
+  @override
+  String cvaPremiumTitle(String name) {
+    return '$name ni muundo wa Premium';
+  }
+
+  @override
+  String get cvaPremiumLine => 'Unaweza kuuona tu. Ufungue ili kuutumia.';
+
+  @override
+  String get cvaUseThisDesign => 'Tumia muundo huu';
+
+  @override
+  String get cvaUnlockThisDesign => 'Fungua muundo huu';
 
   @override
   String get cvaDesignDone => 'Nimemaliza';
