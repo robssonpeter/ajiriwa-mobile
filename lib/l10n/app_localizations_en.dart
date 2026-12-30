@@ -3083,8 +3083,30 @@ class AppLocalizationsEn extends AppLocalizations {
       'Pick a design and a colour for your CV. You can change them later.';
 
   @override
-  String get cvaDesignStripHint =>
-      'Swipe through the designs and tap one to see your CV in it. You can change it later.';
+  String get cvaDesignTapHint => 'Tap a design to see your CV in it.';
+
+  @override
+  String get cvaPreviewTitle => 'Preview of your CV';
+
+  @override
+  String get cvaPreviewLine => 'Unlock it to download the PDF.';
+
+  @override
+  String get cvaUnlock => 'Unlock';
+
+  @override
+  String cvaPremiumTitle(String name) {
+    return '$name is a Premium design';
+  }
+
+  @override
+  String get cvaPremiumLine => 'You can preview it only. Unlock it to use it.';
+
+  @override
+  String get cvaUseThisDesign => 'Use this design';
+
+  @override
+  String get cvaUnlockThisDesign => 'Unlock this design';
 
   @override
   String get cvaDesignDone => 'Done';
