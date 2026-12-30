@@ -11,6 +11,8 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import '../../domain/utils/template_thumbnail.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../core/navigation/app_router.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'cv_pdf_preview_screen.dart';
@@ -141,15 +143,18 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
     }
   }
 
-  Future<void> _loadResumeUrl({String? templateKey, int retryCount = 0}) async {
+  Future<void> _loadResumeUrl({String? templateKey, int retryCount = 0, bool checkConnectivity = true}) async {
     setState(() {
+      // The tick moves to the tapped template straight away, before anything is fetched
+      if (templateKey != null) _currentTemplateKey = templateKey;
       _isLoading = true;
       _hasError = false;
     });
 
     try {
       // Check internet connectivity first
-      final hasConnectivity = await _checkConnectivity();
+      // Not when switching template: the CV just loaded, and the lookup slowed every switch down.
+      final hasConnectivity = !checkConnectivity || await _checkConnectivity();
       if (!hasConnectivity) {
         setState(() {
           _hasError = true;
@@ -508,7 +513,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
                   colourButton,
                   const SizedBox(height: 10),
                   FilledButton(
-                    onPressed: () => Navigator.of(context).pop(true),
+                    onPressed: _finishDesign,
                     style: FilledButton.styleFrom(minimumSize: const Size(0, 50)),
                     child: Text(context.l10n.cvaDesignDone),
                   ),
@@ -855,7 +860,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
     final thumb = template['thumbnail']?.toString() ?? '';
     final owned = template['owned'] as bool? ?? true;
     return GestureDetector(
-      onTap: selected || _isLoading ? null : () => _chooseTemplate(template),
+      onTap: selected ? null : () => _chooseTemplate(template),
       child: SizedBox(
         width: 72,
         child: Column(
@@ -948,13 +953,44 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
 
   /// Picks a template. One the person owns (or that is free) is saved as the CV's template, so the
   /// downloaded PDF matches; a paid one they do not own is only previewed.
+  ///
+  /// The tick moves and the CV starts redrawing at once (it used to wait for the save first); the save
+  /// follows once the person stops tapping, so flicking through templates saves only the last one.
   Future<void> _chooseTemplate(Map<String, dynamic> template) async {
     final key = template['key'] as String;
     final owned = template['owned'] as bool? ?? true;
+    _pendingSave?.cancel();
+    _pendingSave = null;
+    _pendingSaveKey = null;
     if (owned) {
-      await _saveTheme(templateKey: key);
+      _pendingSaveKey = key;
+      _pendingSave = Timer(const Duration(milliseconds: 700), _flushTemplateSave);
     }
-    if (mounted) await _loadResumeUrl(templateKey: key);
+    await _loadResumeUrl(templateKey: key, checkConnectivity: false);
+  }
+
+  Timer? _pendingSave;
+  String? _pendingSaveKey;
+
+  /// Saves the template chosen last, if that save has not gone out yet.
+  Future<void> _flushTemplateSave() async {
+    _pendingSave?.cancel();
+    _pendingSave = null;
+    final key = _pendingSaveKey;
+    _pendingSaveKey = null;
+    if (key != null) await _saveTheme(templateKey: key);
+  }
+
+  /// Done: save what is still waiting, then go back. Opened from a link (nothing underneath to go
+  /// back to) it went to an empty screen; it goes to the CV instead.
+  Future<void> _finishDesign() async {
+    await _flushTemplateSave();
+    if (!mounted) return;
+    if (context.canPop()) {
+      context.pop(true);
+    } else {
+      context.go(AppRouter.resumeViewPath);
+    }
   }
 
   /// Saves the template and/or colours on the profile; the CV is drawn from what is saved.
@@ -1296,6 +1332,8 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
 
   @override
   void dispose() {
+    // Leaving with a template still waiting to be saved (back button): save it anyway.
+    if (_pendingSave != null) _flushTemplateSave();
     _releaseScreen();
     super.dispose();
   }
