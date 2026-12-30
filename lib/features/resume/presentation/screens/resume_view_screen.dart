@@ -39,8 +39,24 @@ class ResumeViewScreen extends StatefulWidget {
 }
 
 class _ResumeViewScreenState extends State<ResumeViewScreen> {
-  // Single WebView controller (no pagination needed)
-  late final WebViewController _webViewController;
+  // Two web views, so a new template is drawn out of sight behind the CV on screen and swapped in
+  // only once its layout is final: the person never sees a half-drawn page or a blank one.
+  late final List<WebViewController> _controllers;
+
+  /// The web view on screen.
+  int _front = 0;
+
+  /// The web view loading (the same as [_front] until a page has been shown).
+  int _loading = 0;
+
+  /// A page has been shown at least once: later loads go to the hidden web view.
+  bool _hasShownPage = false;
+
+  WebViewController get _webViewController => _controllers[_loading];
+
+  /// Each web view's opacity: the new CV fades in over the old one instead of popping in.
+  final List<double> _opacity = [1, 1];
+  Duration _fadeDuration = Duration.zero;
 
   bool _isLoading = true;
   bool _hasError = false;
@@ -70,6 +86,36 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
   /// The CV is being redrawn in another template: dim it instead of the full skeleton.
   bool _switchingTemplate = false;
 
+  /// Safety net: if the page never reports that its layout is final, show it anyway after a while.
+  Timer? _revealTimer;
+
+  /// The page has finished laying itself out (fonts, images, A4 sheets): safe to show.
+  void _revealCv() {
+    _revealTimer?.cancel();
+    if (!mounted || !_isLoading) return;
+    final swapping = _hasShownPage && _loading != _front;
+    setState(() {
+      _isLoading = false;
+      _front = _loading;
+      _hasShownPage = true;
+      if (swapping) {
+        // On top, but transparent for one frame...
+        _fadeDuration = Duration.zero;
+        _opacity[_front] = 0;
+      }
+    });
+    if (swapping) {
+      // ...then it fades in over the old CV, still there underneath
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        setState(() {
+          _fadeDuration = const Duration(milliseconds: 320);
+          _opacity[_front] = 1;
+        });
+      });
+    }
+  }
+
   @override
   void initState() {
     super.initState();
@@ -80,14 +126,30 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
     _screenHeld = true;
     _releaseIfUnlocked();
 
-    // Initialize single WebView controller
-    _webViewController = WebViewController()
+    _controllers = [_createController(0), _createController(1)];
+
+    // Fetch resume data to get templates
+    context.read<ResumeBloc>().add(const GetResumeData());
+
+    // Load the resume URL
+    _loadResumeUrl();
+  }
+
+  /// One of the two web views. Its events only count while it is the one loading.
+  WebViewController _createController(int index) {
+    final controller = WebViewController()
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
       ..setBackgroundColor(Colors.white)
       ..enableZoom(true)
+      // The page tells us when its layout is final; until then the CV stays covered.
+      ..addJavaScriptChannel('AjReady', onMessageReceived: (_) {
+        if (index == _loading) _revealCv();
+      })
       ..setNavigationDelegate(
         NavigationDelegate(
           onPageStarted: (String url) {
+            if (index != _loading) return;
+            _revealTimer?.cancel();
             if (mounted) {
               setState(() {
                 _isLoading = true;
@@ -96,16 +158,18 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
             }
           },
           onPageFinished: (String url) {
-            if (mounted) {
-              setState(() {
-                _isLoading = false;
-              });
-            }
+            if (index != _loading) return;
+            // Not revealed yet: the page is still being laid out as A4 sheets (fonts and images
+            // arrive late), and showing it now flashed the plain layout before the final one.
+            // _markPageBreaks reports back through AjReady; the timer is only a safety net.
+            _revealTimer?.cancel();
+            _revealTimer = Timer(const Duration(milliseconds: 4500), _revealCv);
 
             // CRITICAL: DO NOT inject CSS - backend handles everything
             _markPageBreaks();
           },
           onWebResourceError: (WebResourceError error) {
+            if (index != _loading) return;
             debugPrint('WebView error: ${error.description}');
             if (mounted) {
               setState(() {
@@ -129,16 +193,11 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
     // The CV is a printed page: Android's web view would scale its text by the phone's font-size
     // setting (0.85 on Peter's phone), so lines wrapped differently from the PDF and pages broke
     // in other places. Keep it at the page's own size, as the PDF is.
-    final platform = _webViewController.platform;
+    final platform = controller.platform;
     if (platform is AndroidWebViewController) {
       platform.setTextZoom(100);
     }
-
-    // Fetch resume data to get templates
-    context.read<ResumeBloc>().add(const GetResumeData());
-
-    // Load the resume URL
-    _loadResumeUrl();
+    return controller;
   }
 
   /// Check if the device has internet connectivity
@@ -152,6 +211,8 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
   }
 
   Future<void> _loadResumeUrl({String? templateKey, int retryCount = 0, bool checkConnectivity = true}) async {
+    // The CV on screen stays there; the new one is drawn in the other web view.
+    if (_hasShownPage && !_hasError) _loading = 1 - _front;
     setState(() {
       // The tick moves to the tapped template straight away, before anything is fetched
       if (templateKey != null) _currentTemplateKey = templateKey;
@@ -480,18 +541,34 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
     // Show WebView with scrollable content
     return Stack(
       children: [
-        // WebView takes full screen and scrolls naturally
-        WebViewWidget(
-          controller: _webViewController,
-        ),
+        // The one on screen on top, the other underneath (keys keep each web view alive as they
+        // change places)
+        // Both are always laid out at full size, so the hidden one draws the page at the real width
+        for (final i in [1 - _front, _front])
+          KeyedSubtree(
+            key: ValueKey('cv-webview-$i'),
+            child: AnimatedOpacity(
+              opacity: _opacity[i],
+              duration: _fadeDuration,
+              curve: Curves.easeOut,
+              child: WebViewWidget(controller: _controllers[i]),
+            ),
+          ),
 
         // The skeleton over it fades away once the CV has drawn.
-        // Another template on its way: the CV dims rather than vanishing behind the skeleton
+        // Another template on its way: the old CV fades behind a plain cover, and the new one is only
+        // revealed once its layout is final (a 40% dim let the half-drawn page show through).
         IgnorePointer(
           child: AnimatedOpacity(
-            opacity: _isLoading && _switchingTemplate ? 0.4 : 0,
-            duration: const Duration(milliseconds: 200),
-            child: Container(color: Theme.of(context).colorScheme.surface),
+            // Only before any CV has been shown: afterwards the old CV stays until the new one is ready
+            opacity: _isLoading && _switchingTemplate && !_hasShownPage ? 1 : 0,
+            duration: const Duration(milliseconds: 220),
+            curve: Curves.easeOut,
+            child: Container(
+              color: Theme.of(context).colorScheme.surface,
+              alignment: Alignment.center,
+              child: const AppLoader.inline(),
+            ),
           ),
         ),
         IgnorePointer(
@@ -821,11 +898,30 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         stage.style.overflow = 'hidden';
       }
     })($label, $a4PageHeight);''';
-    for (final delay in const [Duration(milliseconds: 300), Duration(milliseconds: 1500)]) {
-      Future.delayed(delay, () {
-        if (mounted) _webViewController.runJavaScript(script).catchError((_) {});
-      });
-    }
+    // One pass, once the page has settled: fonts and images loaded and two frames drawn. It used to
+    // run at 300ms and again at 1500ms, redrawing the CV in front of the person each time. Whatever
+    // happens (even an error) the page then reports back so the CV is shown.
+    final settled = '''(async function() {
+      try {
+        var wait = function(ms) { return new Promise(function(r) { setTimeout(r, ms); }); };
+        var pending = Array.prototype.slice.call(document.images).map(function(img) {
+          return img.complete ? 0 : new Promise(function(r) {
+            img.addEventListener('load', r);
+            img.addEventListener('error', r);
+          });
+        });
+        if (document.fonts && document.fonts.ready) pending.push(document.fonts.ready);
+        await Promise.race([Promise.all(pending), wait(2500)]);
+        await wait(120);
+        await new Promise(function(r) { requestAnimationFrame(function() { requestAnimationFrame(r); }); });
+        $script
+        await new Promise(function(r) { requestAnimationFrame(function() { requestAnimationFrame(r); }); });
+      } catch (e) {}
+      AjReady.postMessage('ready');
+    })();''';
+    _webViewController.runJavaScript(settled).catchError((_) {
+      _revealCv();
+    });
   }
 
   /// Design mode: every template in a row above the CV. Tapping one redraws the person's own CV in
@@ -887,6 +983,8 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
       button: true,
       selected: selected,
       label: template['name']?.toString(),
+      // The name is also written under the thumbnail: read it once
+      excludeSemantics: true,
       child: GestureDetector(
         onTap: selected ? null : () => _chooseTemplate(template),
         child: SizedBox(
@@ -1486,6 +1584,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
   void dispose() {
     // Leaving with a template still waiting to be saved (back button): save it anyway.
     if (_pendingSave != null) _flushTemplateSave();
+    _revealTimer?.cancel();
     _releaseScreen();
     super.dispose();
   }
