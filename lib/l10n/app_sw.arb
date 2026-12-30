@@ -990,6 +990,7 @@
   "cvaYearStarted": "Mwaka uliyoanza",
   "cvaDesignTitle": "Chagua muundo",
   "cvaDesignHint": "Chagua muundo na rangi ya CV yako. Unaweza kubadilisha baadaye.",
+  "cvaDesignStripHint": "Telezesha kuona miundo, kisha gusa mmoja kuona CV yako ndani yake. Unaweza kubadilisha baadaye.",
   "cvaDesignDone": "Nimemaliza",
   "cvColour": "Rangi",
   "cvThemeSaveFailed": "Hatukuweza kuhifadhi chaguo lako. Tafadhali jaribu tena.",

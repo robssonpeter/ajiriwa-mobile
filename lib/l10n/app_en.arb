@@ -1529,6 +1529,7 @@
   "cvaYearStarted": "Year started",
   "cvaDesignTitle": "Choose a design",
   "cvaDesignHint": "Pick a design and a colour for your CV. You can change them later.",
+  "cvaDesignStripHint": "Swipe through the designs and tap one to see your CV in it. You can change it later.",
   "cvaDesignDone": "Done",
   "cvColour": "Colour",
   "cvThemeSaveFailed": "Couldn't save your choice. Please try again.",

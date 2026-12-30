@@ -5582,6 +5582,12 @@ abstract class AppLocalizations {
   /// **'Pick a design and a colour for your CV. You can change them later.'**
   String get cvaDesignHint;
 
+  /// No description provided for @cvaDesignStripHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe through the designs and tap one to see your CV in it. You can change it later.'**
+  String get cvaDesignStripHint;
+
   /// No description provided for @cvaDesignDone.
   ///
   /// In en, this message translates to:
