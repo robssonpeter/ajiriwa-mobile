@@ -403,16 +403,7 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         ),
         body: Column(
           children: [
-            if (widget.designMode)
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
-                color: Theme.of(context).colorScheme.primaryContainer,
-                child: Text(
-                  context.l10n.cvaDesignHint,
-                  style: TextStyle(color: Theme.of(context).colorScheme.onPrimaryContainer, fontSize: 13),
-                ),
-              ),
+            if (widget.designMode) _buildTemplateStrip(),
             Expanded(child: _buildBody()),
           ],
         ),
@@ -487,12 +478,6 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
   }
 
   Widget _buildBottomActions() {
-    final themeButton = OutlinedButton.icon(
-      onPressed: _showThemeSelectionDialog,
-      icon: const Icon(Icons.dashboard_customize_outlined),
-      label: Text(context.l10n.changeTheme),
-      style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 12)),
-    );
     final colourButton = OutlinedButton.icon(
       onPressed: _showColorSheet,
       icon: const Icon(Icons.color_lens),
@@ -519,7 +504,8 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Row(children: [Expanded(child: themeButton), const SizedBox(width: 12), Expanded(child: colourButton)]),
+                  // Templates are in the strip at the top; the colour is the one thing left to pick here
+                  colourButton,
                   const SizedBox(height: 10),
                   FilledButton(
                     onPressed: () => Navigator.of(context).pop(true),
@@ -823,6 +809,113 @@ class _ResumeViewScreenState extends State<ResumeViewScreen> {
         if (mounted) _webViewController.runJavaScript(script).catchError((_) {});
       });
     }
+  }
+
+  /// Design mode: every template in a row above the CV. Tapping one redraws the person's own CV in
+  /// it right away, so they see the finished CV in each design before deciding (a CV the assistant
+  /// wrote stays locked meanwhile: no screenshots on Android, a watermark from the server on iOS).
+  Widget _buildTemplateStrip() {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      width: double.infinity,
+      color: scheme.primaryContainer,
+      padding: const EdgeInsets.only(top: 10, bottom: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Text(
+              context.l10n.cvaDesignStripHint,
+              style: TextStyle(color: scheme.onPrimaryContainer, fontSize: 13),
+            ),
+          ),
+          const SizedBox(height: 8),
+          SizedBox(
+            height: 122,
+            child: _templates.isEmpty
+                ? const Center(child: AppLoader.inline())
+                : ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    itemCount: _templates.length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 10),
+                    itemBuilder: (context, i) => _templateTile(_templates[i]),
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _templateTile(Map<String, dynamic> template) {
+    final scheme = Theme.of(context).colorScheme;
+    final selected = template['key'] == _currentTemplateKey;
+    final thumb = template['thumbnail']?.toString() ?? '';
+    final owned = template['owned'] as bool? ?? true;
+    return GestureDetector(
+      onTap: selected || _isLoading ? null : () => _chooseTemplate(template),
+      child: SizedBox(
+        width: 72,
+        child: Column(
+          children: [
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 200),
+              width: 72,
+              height: 96,
+              decoration: BoxDecoration(
+                color: scheme.surface,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: selected ? scheme.primary : scheme.outlineVariant, width: selected ? 2.5 : 1),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(selected ? 5.5 : 7),
+                child: Stack(fit: StackFit.expand, children: [
+                  thumb.isNotEmpty
+                      ? Image.network(thumb,
+                          fit: BoxFit.cover,
+                          alignment: Alignment.topCenter,
+                          errorBuilder: (_, __, ___) => _buildThumbPlaceholder(scheme.primary))
+                      : _buildThumbPlaceholder(scheme.primary),
+                  if (!owned)
+                    Positioned(
+                      top: 4,
+                      right: 4,
+                      child: Container(
+                        padding: const EdgeInsets.all(3),
+                        decoration: const BoxDecoration(color: Colors.black54, shape: BoxShape.circle),
+                        child: const Icon(Icons.lock_outline, color: Colors.white, size: 12),
+                      ),
+                    ),
+                  if (selected)
+                    Positioned(
+                      bottom: 4,
+                      right: 4,
+                      child: Container(
+                        padding: const EdgeInsets.all(2),
+                        decoration: BoxDecoration(color: scheme.primary, shape: BoxShape.circle),
+                        child: const Icon(Icons.check, color: Colors.white, size: 12),
+                      ),
+                    ),
+                ]),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              template['name']?.toString() ?? '',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12,
+                color: scheme.onPrimaryContainer,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   /// Customize: change the template or the colours.

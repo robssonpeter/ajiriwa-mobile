@@ -3083,6 +3083,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Pick a design and a colour for your CV. You can change them later.';
 
   @override
+  String get cvaDesignStripHint =>
+      'Swipe through the designs and tap one to see your CV in it. You can change it later.';
+
+  @override
   String get cvaDesignDone => 'Done';
 
   @override

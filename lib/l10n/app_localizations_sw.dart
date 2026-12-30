@@ -3082,6 +3082,10 @@ class AppLocalizationsSw extends AppLocalizations {
       'Chagua muundo na rangi ya CV yako. Unaweza kubadilisha baadaye.';
 
   @override
+  String get cvaDesignStripHint =>
+      'Telezesha kuona miundo, kisha gusa mmoja kuona CV yako ndani yake. Unaweza kubadilisha baadaye.';
+
+  @override
   String get cvaDesignDone => 'Nimemaliza';
 
   @override
