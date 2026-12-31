@@ -2030,5 +2030,10 @@
   "scoreBeforeChanges": "{score}/100 was your score before these changes.",
   "@scoreBeforeChanges": {"placeholders": {"score": {"type": "int"}}},
   "improvedTag": "Improved",
-  "openAnalysis": "Open analysis"
+  "openAnalysis": "Open analysis",
+  "updateAvailableTitle": "A new version is ready",
+  "updateAvailableBody": "Update Ajiriwa to get the latest improvements and fixes.",
+  "updateRequiredTitle": "Please update Ajiriwa",
+  "updateRequiredBody": "This version of Ajiriwa is no longer supported. Update to keep finding and applying for jobs.",
+  "updateNow": "Update"
 }

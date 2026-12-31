@@ -1379,5 +1379,10 @@
   "improvedAnswersValue": "{count, plural, =1{jibu 1} other{majibu {count}}}",
   "scoreBeforeChanges": "Alama {score}/100 ilikuwa kabla ya mabadiliko haya.",
   "improvedTag": "Imeboreshwa",
-  "openAnalysis": "Fungua uchambuzi"
+  "openAnalysis": "Fungua uchambuzi",
+  "updateAvailableTitle": "Toleo jipya liko tayari",
+  "updateAvailableBody": "Sasisha Ajiriwa upate maboresho na marekebisho mapya.",
+  "updateRequiredTitle": "Tafadhali sasisha Ajiriwa",
+  "updateRequiredBody": "Toleo hili la Ajiriwa halitumiki tena. Sasisha ili uendelee kutafuta na kuomba kazi.",
+  "updateNow": "Sasisha"
 }

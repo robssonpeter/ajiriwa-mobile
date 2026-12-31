@@ -61,8 +61,29 @@ class DashboardRepositoryImpl implements DashboardRepository {
     if (await networkInfo.isConnected) {
       try {
         final dashboardModel = await remoteDataSource.getDashboard();
-        // Convert DashboardModel to Dashboard entity
-        final dashboard = Dashboard(
+        return Right(_toEntity(dashboardModel));
+      } on ServerException catch (e) {
+        return Left(ServerFailure(e.message));
+      } catch (e) {
+        return const Left(ServerFailure('An unexpected error occurred'));
+      }
+    } else {
+      return const Left(NetworkFailure('No internet connection'));
+    }
+  }
+
+  @override
+  Future<Dashboard?> getCachedDashboard() async {
+    try {
+      final model = await remoteDataSource.getCachedDashboard();
+      return model == null ? null : _toEntity(model);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Dashboard _toEntity(DashboardModel dashboardModel) {
+        return Dashboard(
           profileCompletion: ProfileCompletion(
             percentage: dashboardModel.profileCompletion.percentage,
             missingSections: dashboardModel.profileCompletion.missingSections,
@@ -98,14 +119,5 @@ class DashboardRepositoryImpl implements DashboardRepository {
           openDraftCount: dashboardModel.openDraftCount,
           unreadNotificationsCount: dashboardModel.unreadNotificationsCount,
         );
-        return Right(dashboard);
-      } on ServerException catch (e) {
-        return Left(ServerFailure(e.message));
-      } catch (e) {
-        return const Left(ServerFailure('An unexpected error occurred'));
-      }
-    } else {
-      return const Left(NetworkFailure('No internet connection'));
-    }
   }
 }

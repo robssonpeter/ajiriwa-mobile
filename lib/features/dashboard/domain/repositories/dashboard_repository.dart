@@ -7,4 +7,7 @@ import '../entities/dashboard.dart';
 abstract class DashboardRepository {
   /// Get dashboard data
   Future<Either<Failure, Dashboard>> getDashboard();
+
+  /// The last dashboard seen on this phone (for this profile), shown while a fresh one loads
+  Future<Dashboard?> getCachedDashboard();
 }

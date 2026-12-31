@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../../../core/l10n/failure_text.dart';
 import 'package:flutter/foundation.dart';
 import '../google_sign_in_setup.dart';
+import '../../../dashboard/data/dashboard_cache.dart';
 import '../../../jobs/data/jobs_cache.dart';
 import 'dart:convert';
 
@@ -266,6 +267,7 @@ class AuthDataSourceImpl implements AuthDataSource {
       await apiClient.secureStorage.delete(key: userDataKey);
       await apiClient.secureStorage.delete(key: ApiClient.candidateIdKey);
       await JobsCache.clear();
+      await DashboardCache.clear();
     } catch (e) {
       throw ServerException('Logout failed');
     }
@@ -283,6 +285,7 @@ class AuthDataSourceImpl implements AuthDataSource {
     await apiClient.secureStorage.delete(key: userDataKey);
     await apiClient.secureStorage.delete(key: ApiClient.candidateIdKey);
     await JobsCache.clear();
+    await DashboardCache.clear();
   }
 
   @override
