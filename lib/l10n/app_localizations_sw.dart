@@ -4206,6 +4206,9 @@ class AppLocalizationsSw extends AppLocalizations {
   String get noChecksLeft => 'Hakuna ukaguzi uliobaki kwa kazi hii';
 
   @override
+  String get buyAnotherCheck => 'Nunua ukaguzi mwingine';
+
+  @override
   String get nothingToFix => 'Hakuna cha kurekebisha kwa kazi hii';
 
   @override

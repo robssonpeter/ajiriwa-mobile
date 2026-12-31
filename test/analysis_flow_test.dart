@@ -172,11 +172,13 @@ void main() {
     expect(fixPreview('Short answer.'), 'Short answer.');
   });
 
-  testWidgets('no checks left: Check again is greyed out and says so', (tester) async {
+  testWidgets('no checks left: offers to buy another check', (tester) async {
     await _open(tester, _analysis([_letter.copyApplied()], rechecksLeft: 0));
 
-    final button = tester.widget<OutlinedButton>(find.widgetWithText(OutlinedButton, 'No checks left for this job'));
-    expect(button.onPressed, isNull);
+    // Not a dead end: buy another check, with the reason under it
+    final button = tester.widget<OutlinedButton>(find.widgetWithText(OutlinedButton, 'Buy another check'));
+    expect(button.onPressed, isNotNull);
+    expect(find.text('No checks left for this job'), findsOneWidget);
   });
 }
 

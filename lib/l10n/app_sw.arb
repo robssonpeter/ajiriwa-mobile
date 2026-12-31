@@ -1364,6 +1364,7 @@
   "backToApplication": "Rudi kwenye maombi",
   "nextFix": "Rekebisho linalofuata",
   "noChecksLeft": "Hakuna ukaguzi uliobaki kwa kazi hii",
+  "buyAnotherCheck": "Nunua ukaguzi mwingine",
   "nothingToFix": "Hakuna cha kurekebisha kwa kazi hii",
   "allFixesAdded": "✓ Marekebisho yote {count} yameongezwa",
   "fixesProgress": "{added} kati ya {total} yameongezwa · Yamebaki {left}",

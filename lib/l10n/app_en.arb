@@ -2009,6 +2009,7 @@
   "backToApplication": "Back to application",
   "nextFix": "Next fix",
   "noChecksLeft": "No checks left for this job",
+  "buyAnotherCheck": "Buy another check",
   "nothingToFix": "Nothing to fix for this job",
   "allFixesAdded": "✓ All {count} fixes added",
   "@allFixesAdded": {"placeholders": {"count": {"type": "int"}}},

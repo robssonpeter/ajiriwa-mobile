@@ -340,20 +340,31 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
             : l10n.backToJob);
     void goBack() => Navigator.of(context).pop();
 
-    final checkAgain = OutlinedButton.icon(
-      onPressed: noChecksLeft
-          ? null
-          : () {
+    // Free checks used up: buy the analysis again (a new check, and new free re-checks), then it
+    // checks straight away; instead of a dead "No checks left".
+    final Widget checkAgain = noChecksLeft
+        ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+            OutlinedButton.icon(
+              onPressed: _unlock,
+              icon: const Icon(Icons.refresh_rounded, size: 18),
+              label: Text(l10n.buyAnotherCheck),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(l10n.noChecksLeft,
+                  textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: scheme.onSurfaceVariant)),
+            ),
+          ])
+        : OutlinedButton.icon(
+            onPressed: () {
               setState(_gains.clear);
               context.read<PreApplyBloc>().add(recheck());
             },
-      icon: const Icon(Icons.refresh_rounded, size: 18),
-      label: Text(noChecksLeft
-          ? l10n.noChecksLeft
-          : !analysis.unlimitedRechecks && analysis.freeRechecksLeft != null
-              ? l10n.checkAgainLeft(analysis.freeRechecksLeft!.clamp(0, 99))
-              : l10n.checkAgain),
-    );
+            icon: const Icon(Icons.refresh_rounded, size: 18),
+            label: Text(!analysis.unlimitedRechecks && analysis.freeRechecksLeft != null
+                ? l10n.checkAgainLeft(analysis.freeRechecksLeft!.clamp(0, 99))
+                : l10n.checkAgain),
+          );
 
     final String? status;
     if (open.isEmpty) {

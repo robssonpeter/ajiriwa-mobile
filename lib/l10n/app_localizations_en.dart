@@ -4194,6 +4194,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noChecksLeft => 'No checks left for this job';
 
   @override
+  String get buyAnotherCheck => 'Buy another check';
+
+  @override
   String get nothingToFix => 'Nothing to fix for this job';
 
   @override
