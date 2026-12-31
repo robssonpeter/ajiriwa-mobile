@@ -4200,7 +4200,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get backToApplication => 'Rudi kwenye maombi';
 
   @override
-  String get nextFix => 'Rekebisho lijalo';
+  String get nextFix => 'Rekebisho linalofuata';
 
   @override
   String get noChecksLeft => 'Hakuna ukaguzi uliobaki kwa kazi hii';
