@@ -124,7 +124,9 @@ class AppConfig extends ChangeNotifier {
       final platform = (!kIsWeb && Platform.isIOS) ? 'ios' : 'android';
       final response = await apiClient.get(
         '/app-config',
-        queryParameters: {'platform': platform},
+        // The server keeps a separate payment setting for the Google Play build (Play billing) and
+        // for direct installs (M-Pesa and card in the app)
+        queryParameters: {'platform': platform, 'distribution': storeBuild ? 'store' : 'direct'},
       );
       final payments = (response as Map)['payments'];
       if (payments is! Map) return;
