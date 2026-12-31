@@ -171,6 +171,9 @@ class _FixCardState extends State<FixCard> {
                     textCapitalization: TextCapitalization.sentences,
                     decoration: InputDecoration(
                       labelText: where,
+                      // Nothing written yet (a missing cover letter): say how to get it
+                      hintText: l10n.fixEmptyHint,
+                      hintMaxLines: 2,
                       border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
                       helperText: _blank.hasMatch(_text.text) ? l10n.fixBlanksHint : null,
                       helperMaxLines: 2,
@@ -189,7 +192,8 @@ class _FixCardState extends State<FixCard> {
                       )
                     else
                       FilledButton(
-                        onPressed: _busy ? null : _use,
+                        // Nothing to use until something is written here (or comes back from Ari)
+                        onPressed: _busy || _text.text.trim().isEmpty ? null : _use,
                         child: _busy
                             ? const AppLoader.inline()
                             : Text(l10n.fixUseThis),

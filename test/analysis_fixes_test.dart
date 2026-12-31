@@ -147,6 +147,26 @@ void main() {
     expect(find.text('Use this'), findsOneWidget);
   });
 
+  testWidgets('an empty fix (nothing written yet) has nothing to use until text is typed', (tester) async {
+    final api = _FakeFixes();
+    const empty = AnalysisFix(id: 'f3', target: 'cover_letter', title: 'Add a cover letter', why: '', action: 'add', before: '', after: '');
+    await tester.pumpWidget(localizedApp(Scaffold(
+      body: SingleChildScrollView(
+        child: FixCard(fix: empty, jobSlug: 'sales-job', jobTitle: 'Sales', api: api, handlers: const AnalysisHandlers()),
+      ),
+    )));
+    final useThis = find.widgetWithText(FilledButton, 'Use this');
+    expect(tester.widget<FilledButton>(useThis).onPressed, isNull);
+    expect(find.text('Write it here, or ask Ari to write it with you.'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'I would love to join your sales team.');
+    await tester.pump();
+    expect(tester.widget<FilledButton>(useThis).onPressed, isNotNull);
+    await tester.tap(useThis);
+    await tester.pump();
+    expect(api.calls.single, ('f3', 'I would love to join your sales team.'));
+  });
+
   testWidgets('a locked fix (free preview) says where to unlock it', (tester) async {
     var unlockAsked = false;
     await tester.pumpWidget(localizedApp(Scaffold(

@@ -1208,6 +1208,7 @@
   "fixesTitle": "Jinsi ya kurekebisha",
   "fixesIntro": "Kila marekebisho yameandikwa kutoka kwenye CV yako. Yahariri ukipenda, kisha bonyeza Tumia hili.",
   "fixUseThis": "Tumia hili",
+  "fixEmptyHint": "Iandike hapa, au muombe Ari akusaidie kuiandika.",
   "fixApplied": "Imeongezwa",
   "fixAskAssistant": "Muulize Ari",
   "fixFillBlanks": "Jaza sehemu zilizo kwenye [mabano] kwanza.",
