@@ -3,9 +3,24 @@ import 'package:ajiriwa/core/network/api_client.dart';
 import 'package:ajiriwa/features/payments/presentation/upgrade_access.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'helpers/localized_app.dart';
 
 class _NoApi implements ApiClient {
+  @override
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();
+}
+
+/// Remembers what the app asked the server for.
+class _RecordingApi implements ApiClient {
+  Map<String, dynamic>? query;
+
+  @override
+  Future<dynamic> get(String path, {Map<String, dynamic>? queryParameters, dynamic options}) async {
+    query = queryParameters;
+    return {'payments': {'mode': 'store'}};
+  }
+
   @override
   dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError();
 }
@@ -23,6 +38,19 @@ Future<void> _pump(WidgetTester tester, AppConfig config) {
 }
 
 void main() {
+  group('the server is told which build this is', () {
+    for (final store in [true, false]) {
+      test(store ? 'Google Play build' : 'direct install', () async {
+        TestWidgetsFlutterBinding.ensureInitialized();
+        SharedPreferences.setMockInitialValues({});
+        final api = _RecordingApi();
+        await AppConfig(apiClient: api, storeBuild: store).refresh();
+        expect(api.query?['distribution'], store ? 'store' : 'direct');
+        expect(api.query?['platform'], isNotNull);
+      });
+    }
+  });
+
   group('effective payment mode', () {
     test('unknown or missing values mean hidden', () {
       expect(PaymentMode.parse(null), PaymentMode.hidden);
