@@ -1,6 +1,8 @@
 import '../../../../core/l10n/locale_controller.dart';
 import 'package:flutter/material.dart';
 
+import 'improved_tag.dart';
+
 /// Shows which CV an application will send, with a way to look at it and, for people with more
 /// than one profile, to switch. When the candidate optimized this profile for the job, it says the
 /// optimized version goes (as on the website) and offers their usual CV instead.
@@ -24,6 +26,9 @@ class ApplyCvCard extends StatelessWidget {
   /// Optimize the CV for this job (again), from the apply screen.
   final VoidCallback? onOptimizeAgain;
 
+  /// The application analysis changed the CV for this job: tagged "Improved".
+  final bool improved;
+
   const ApplyCvCard({
     super.key,
     required this.profileName,
@@ -34,6 +39,7 @@ class ApplyCvCard extends StatelessWidget {
     this.useOptimized = false,
     this.onUseOptimized,
     this.onOptimizeAgain,
+    this.improved = false,
   });
 
   @override
@@ -69,6 +75,7 @@ class ApplyCvCard extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (improved) const ImprovedTag(),
               ],
             ),
             const SizedBox(height: 12),

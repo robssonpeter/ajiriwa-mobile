@@ -4170,4 +4170,113 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get deleteAccountDone => 'Akaunti yako imefutwa.';
+
+  @override
+  String get fixDoneCv => 'Imeongezwa kwenye CV ya kazi hii';
+
+  @override
+  String get fixDoneCoverLetter => 'Imeongezwa kwenye barua yako ya maombi';
+
+  @override
+  String get fixDoneAnswer => 'Jibu limeongezwa';
+
+  @override
+  String get fixInCvNow => 'Maandishi haya yako kwenye CV ya kazi hii sasa';
+
+  @override
+  String get fixInCoverLetterNow =>
+      'Maandishi haya yako kwenye barua yako sasa';
+
+  @override
+  String get fixInAnswerNow => 'Hili ndilo jibu lako sasa';
+
+  @override
+  String get fixEdit => 'Hariri';
+
+  @override
+  String get fixSave => 'Hifadhi';
+
+  @override
+  String get backToApplication => 'Rudi kwenye maombi';
+
+  @override
+  String get nextFix => 'Rekebisho lijalo';
+
+  @override
+  String get noChecksLeft => 'Hakuna ukaguzi uliobaki kwa kazi hii';
+
+  @override
+  String get nothingToFix => 'Hakuna cha kurekebisha kwa kazi hii';
+
+  @override
+  String allFixesAdded(int count) {
+    return '✓ Marekebisho yote $count yameongezwa';
+  }
+
+  @override
+  String fixesProgress(int added, int total, int left) {
+    return '$added kati ya $total yameongezwa · Yamebaki $left';
+  }
+
+  @override
+  String previewLockedLine(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'marekebisho $count yamefungwa',
+      one: 'rekebisho 1 limefungwa',
+    );
+    return 'Toleo la bure · $_temp0';
+  }
+
+  @override
+  String get unlockShort => 'Fungua';
+
+  @override
+  String lockedFixesCard(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Marekebisho $count zaidi kwa kazi hii yamefungwa',
+      one: 'Rekebisho 1 zaidi kwa kazi hii limefungwa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get applicationImproved => 'Maombi yako yameboreshwa';
+
+  @override
+  String get improvedCoverLetter => 'Barua ya maombi';
+
+  @override
+  String get improvedCv => 'CV ya kazi hii';
+
+  @override
+  String get improvedWhat => 'imeboreshwa';
+
+  @override
+  String get improvedAnswersLabel => 'Maswali ya mwajiri';
+
+  @override
+  String improvedAnswersValue(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'majibu $count',
+      one: 'jibu 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scoreBeforeChanges(int score) {
+    return 'Alama $score/100 ilikuwa kabla ya mabadiliko haya.';
+  }
+
+  @override
+  String get improvedTag => 'Imeboreshwa';
+
+  @override
+  String get openAnalysis => 'Fungua uchambuzi';
 }

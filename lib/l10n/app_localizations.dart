@@ -7441,6 +7441,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your account has been deleted.'**
   String get deleteAccountDone;
+
+  /// No description provided for @fixDoneCv.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your CV for this job'**
+  String get fixDoneCv;
+
+  /// No description provided for @fixDoneCoverLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your cover letter'**
+  String get fixDoneCoverLetter;
+
+  /// No description provided for @fixDoneAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer added'**
+  String get fixDoneAnswer;
+
+  /// No description provided for @fixInCvNow.
+  ///
+  /// In en, this message translates to:
+  /// **'This text is in your CV for this job now'**
+  String get fixInCvNow;
+
+  /// No description provided for @fixInCoverLetterNow.
+  ///
+  /// In en, this message translates to:
+  /// **'This text is in your cover letter now'**
+  String get fixInCoverLetterNow;
+
+  /// No description provided for @fixInAnswerNow.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your answer now'**
+  String get fixInAnswerNow;
+
+  /// No description provided for @fixEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get fixEdit;
+
+  /// No description provided for @fixSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get fixSave;
+
+  /// No description provided for @backToApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to application'**
+  String get backToApplication;
+
+  /// No description provided for @nextFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Next fix'**
+  String get nextFix;
+
+  /// No description provided for @noChecksLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'No checks left for this job'**
+  String get noChecksLeft;
+
+  /// No description provided for @nothingToFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to fix for this job'**
+  String get nothingToFix;
+
+  /// No description provided for @allFixesAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'✓ All {count} fixes added'**
+  String allFixesAdded(int count);
+
+  /// No description provided for @fixesProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{added} of {total} added · {left} left'**
+  String fixesProgress(int added, int total, int left);
+
+  /// No description provided for @previewLockedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Free preview · {count, plural, =1{1 more fix is locked} other{{count} more fixes are locked}}'**
+  String previewLockedLine(num count);
+
+  /// No description provided for @unlockShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get unlockShort;
+
+  /// No description provided for @lockedFixesCard.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more fix for this job is locked} other{{count} more fixes for this job are locked}}'**
+  String lockedFixesCard(num count);
+
+  /// No description provided for @applicationImproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your application is improved'**
+  String get applicationImproved;
+
+  /// No description provided for @improvedCoverLetter.
+  ///
+  /// In en, this message translates to:
+  /// **'Cover letter'**
+  String get improvedCoverLetter;
+
+  /// No description provided for @improvedCv.
+  ///
+  /// In en, this message translates to:
+  /// **'CV for this job'**
+  String get improvedCv;
+
+  /// No description provided for @improvedWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'improved'**
+  String get improvedWhat;
+
+  /// No description provided for @improvedAnswersLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer\'s questions'**
+  String get improvedAnswersLabel;
+
+  /// No description provided for @improvedAnswersValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 answer} other{{count} answers}}'**
+  String improvedAnswersValue(num count);
+
+  /// No description provided for @scoreBeforeChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'{score}/100 was your score before these changes.'**
+  String scoreBeforeChanges(int score);
+
+  /// No description provided for @improvedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Improved'**
+  String get improvedTag;
+
+  /// No description provided for @openAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Open analysis'**
+  String get openAnalysis;
 }
 
 class _AppLocalizationsDelegate

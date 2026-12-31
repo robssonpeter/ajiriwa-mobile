@@ -1,0 +1,152 @@
+import 'package:ajiriwa/core/di/injection_container.dart';
+import 'package:ajiriwa/core/network/api_client.dart';
+import 'package:ajiriwa/features/jobs/data/analysis_fixes_api.dart';
+import 'package:ajiriwa/features/jobs/data/models/pre_apply_analysis_model.dart';
+import 'package:ajiriwa/features/jobs/domain/entities/pre_apply_analysis.dart';
+import 'package:ajiriwa/features/jobs/presentation/bloc/pre_apply_bloc.dart';
+import 'package:ajiriwa/features/jobs/presentation/bloc/pre_apply_event.dart';
+import 'package:ajiriwa/features/jobs/presentation/bloc/pre_apply_state.dart';
+import 'package:ajiriwa/features/jobs/presentation/screens/pre_apply_analysis_screen.dart';
+import 'package:bloc/bloc.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'helpers/localized_app.dart';
+
+class _FakeBloc extends Bloc<PreApplyEvent, PreApplyState> implements PreApplyBloc {
+  _FakeBloc(PreApplyAnalysis analysis) : super(PreApplyLoaded(analysis)) {
+    on<RunAnalysisEvent>((event, emit) {});
+    on<LoadExistingAnalysisEvent>((event, emit) {});
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _FakeFixes implements AnalysisFixesApi {
+  final calls = <(String, String?)>[];
+
+  @override
+  Future<FixResult> apply({required String jobSlug, required String fixId, String? text}) async {
+    calls.add((fixId, text));
+    return const FixResult(ok: true);
+  }
+
+  @override
+  Future<FixResult> keyword({required String jobSlug, required String keyword, required String choice}) async =>
+      const FixResult(ok: true);
+
+  @override
+  ApiClient get apiClient => throw UnimplementedError();
+}
+
+PreApplyAnalysis _analysis(List<AnalysisFix> fixes, {int? rechecksLeft = 2}) => PreApplyAnalysis(
+      score: 55,
+      screeningSummary: 'x',
+      matchedKeywords: const [],
+      missingKeywords: const [],
+      rankingScore: 6,
+      shortlistLikelihood: 'Medium',
+      shortlistReasoning: 'x',
+      improvementTips: const [],
+      pros: const [],
+      cons: const [],
+      recommendation: 'Moderate',
+      fixes: fixes,
+      freeRechecksLeft: rechecksLeft,
+    );
+
+const _letter = AnalysisFix(
+    id: 'f1', target: 'cover_letter', title: 'Say why you want to sell', why: '', action: 'add', before: '',
+    after: 'I enjoy meeting targets.');
+const _answer = AnalysisFix(
+    id: 'f2', target: 'screening', title: 'Answer the location question', why: '', action: 'replace', before: '',
+    after: 'Yes, I live in Dar es Salaam.', screeningId: 7);
+const _locked = AnalysisFix(
+    id: 'f3', target: 'cv_summary', title: 'Hidden', why: '', action: 'replace', before: '', after: '', locked: true);
+
+Future<_FakeFixes> _open(WidgetTester tester, PreApplyAnalysis analysis, {AnalysisHandlers? handlers}) async {
+  final api = _FakeFixes();
+  sl.registerFactory<PreApplyBloc>(() => _FakeBloc(analysis));
+  sl.registerSingleton<AnalysisFixesApi>(api);
+  await tester.pumpWidget(localizedApp(PreApplyAnalysisScreen(
+    jobSlug: 'job',
+    jobTitle: 'Job',
+    runNow: true,
+    handlers: handlers ?? AnalysisHandlers(onCoverLetterFix: (_, __) {}, onScreeningFix: (_, __) {}),
+  )));
+  await tester.pumpAndSettle();
+  return api;
+}
+
+void main() {
+  setUp(() async => sl.reset());
+
+  test('an applied fix shows the text that went into the application, not the suggestion', () {
+    final a = PreApplyAnalysisModel.fromJson({
+      'analysis': {
+        'score': 55,
+        'fixes': [
+          {'id': 'f1', 'target': 'cover_letter', 'title': 'Add a letter', 'after': '', 'applied': true,
+            'applied_text': 'Dear Hiring Manager, I am applying...'},
+        ],
+      },
+    });
+    expect(a.fixes.single.shownText, 'Dear Hiring Manager, I am applying...');
+  });
+
+  testWidgets('fixes are counted, locked ones apart, with Next fix while some are left', (tester) async {
+    await _open(tester, _analysis([_letter, _answer, _locked]));
+
+    expect(find.text('0 / 2'), findsOneWidget);
+    expect(find.text('0 of 2 added · 2 left'), findsOneWidget);
+    expect(find.text('Next fix'), findsOneWidget);
+    expect(find.text('Back to application'), findsOneWidget);
+    expect(find.textContaining('1 more fix is locked'), findsOneWidget);
+    expect(find.text('Fix with AI'), findsNothing);
+    expect(find.text('Edit it myself'), findsNothing);
+  });
+
+  testWidgets('Use this adds the fix, shows the used text, and the bar moves on', (tester) async {
+    String? letter;
+    final api = await _open(tester, _analysis([_letter, _answer]),
+        handlers: AnalysisHandlers(onCoverLetterFix: (_, text) => letter = text, onScreeningFix: (_, __) {}));
+
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.5;
+    addTearDown(tester.view.reset);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Use this').first);
+    await tester.tap(find.text('Use this').first);
+    await tester.pumpAndSettle();
+
+    expect(api.calls.single, ('f1', 'I enjoy meeting targets.'));
+    expect(letter, 'I enjoy meeting targets.');
+    expect(find.text('Added to your cover letter'), findsOneWidget);
+    expect(find.text('This text is in your cover letter now'), findsOneWidget);
+    expect(find.text('1 / 2'), findsOneWidget);
+    expect(find.text('1 of 2 added · 1 left'), findsOneWidget);
+  });
+
+  testWidgets('when every fix is added: Back to application leads, with Check again', (tester) async {
+    await _open(tester, _analysis([_letter.copyApplied(), _answer.copyApplied()]));
+
+    expect(find.text('✓ All 2 fixes added'), findsOneWidget);
+    expect(find.text('Next fix'), findsNothing);
+    expect(find.widgetWithText(FilledButton, 'Back to application'), findsOneWidget);
+    expect(find.textContaining('Check again'), findsOneWidget);
+  });
+
+  testWidgets('no checks left: Check again is greyed out and says so', (tester) async {
+    await _open(tester, _analysis([_letter.copyApplied()], rechecksLeft: 0));
+
+    final button = tester.widget<OutlinedButton>(find.widgetWithText(OutlinedButton, 'No checks left for this job'));
+    expect(button.onPressed, isNull);
+  });
+}
+
+extension on AnalysisFix {
+  AnalysisFix copyApplied() => AnalysisFix(
+      id: id, target: target, title: title, why: why, action: action, before: before, after: after,
+      screeningId: screeningId, applied: true, appliedText: after);
+}

@@ -4159,4 +4159,112 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccountDone => 'Your account has been deleted.';
+
+  @override
+  String get fixDoneCv => 'Added to your CV for this job';
+
+  @override
+  String get fixDoneCoverLetter => 'Added to your cover letter';
+
+  @override
+  String get fixDoneAnswer => 'Answer added';
+
+  @override
+  String get fixInCvNow => 'This text is in your CV for this job now';
+
+  @override
+  String get fixInCoverLetterNow => 'This text is in your cover letter now';
+
+  @override
+  String get fixInAnswerNow => 'This is your answer now';
+
+  @override
+  String get fixEdit => 'Edit';
+
+  @override
+  String get fixSave => 'Save';
+
+  @override
+  String get backToApplication => 'Back to application';
+
+  @override
+  String get nextFix => 'Next fix';
+
+  @override
+  String get noChecksLeft => 'No checks left for this job';
+
+  @override
+  String get nothingToFix => 'Nothing to fix for this job';
+
+  @override
+  String allFixesAdded(int count) {
+    return '✓ All $count fixes added';
+  }
+
+  @override
+  String fixesProgress(int added, int total, int left) {
+    return '$added of $total added · $left left';
+  }
+
+  @override
+  String previewLockedLine(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more fixes are locked',
+      one: '1 more fix is locked',
+    );
+    return 'Free preview · $_temp0';
+  }
+
+  @override
+  String get unlockShort => 'Unlock';
+
+  @override
+  String lockedFixesCard(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more fixes for this job are locked',
+      one: '1 more fix for this job is locked',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get applicationImproved => 'Your application is improved';
+
+  @override
+  String get improvedCoverLetter => 'Cover letter';
+
+  @override
+  String get improvedCv => 'CV for this job';
+
+  @override
+  String get improvedWhat => 'improved';
+
+  @override
+  String get improvedAnswersLabel => 'Employer\'s questions';
+
+  @override
+  String improvedAnswersValue(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count answers',
+      one: '1 answer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String scoreBeforeChanges(int score) {
+    return '$score/100 was your score before these changes.';
+  }
+
+  @override
+  String get improvedTag => 'Improved';
+
+  @override
+  String get openAnalysis => 'Open analysis';
 }
