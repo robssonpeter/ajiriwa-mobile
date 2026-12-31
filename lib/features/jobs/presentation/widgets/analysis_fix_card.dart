@@ -13,6 +13,16 @@ import '../../../../core/widgets/app_loader.dart';
 /// Blanks the analysis leaves for facts it does not know ("sold [which products]").
 final _blank = RegExp(r'\[[^\]]*\]');
 
+/// What an added fix shows of its text: a whole letter starts with its date, name and address
+/// lines, so the preview starts at the greeting or the first real sentence instead.
+String fixPreview(String text) {
+  final lines = text.trim().split('\n').map((l) => l.trim()).where((l) => l.isNotEmpty).toList();
+  if (lines.length <= 3) return lines.join('\n');
+  final start = lines.indexWhere((l) =>
+      RegExp(r'^(dear|to whom|hello|mpendwa|ndugu)\b', caseSensitive: false).hasMatch(l) || l.length >= 60);
+  return lines.sublist(start < 0 ? 0 : start).join('\n');
+}
+
 /// One fix from the application analysis: the problem, why it matters, the text already written
 /// from the candidate's CV (editable), and Use this. Ask Mhudumu opens the assistant on this fix,
 /// to talk it through and write it from their real experience.
@@ -216,7 +226,7 @@ class _FixCardState extends State<FixCard> {
               color: scheme.surfaceContainerHighest.withValues(alpha: 0.5),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Text(_usedText.trim(), maxLines: 3, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyMedium),
+            child: Text(fixPreview(_usedText), maxLines: 3, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyMedium),
           ),
         ],
         const SizedBox(height: 4),

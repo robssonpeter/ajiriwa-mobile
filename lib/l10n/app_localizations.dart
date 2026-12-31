@@ -7508,6 +7508,12 @@ abstract class AppLocalizations {
   /// **'No checks left for this job'**
   String get noChecksLeft;
 
+  /// No description provided for @buyAnotherCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy another check'**
+  String get buyAnotherCheck;
+
   /// No description provided for @nothingToFix.
   ///
   /// In en, this message translates to:
