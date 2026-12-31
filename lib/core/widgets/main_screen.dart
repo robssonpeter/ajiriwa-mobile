@@ -1,3 +1,4 @@
+import 'dart:async';
 import '../../features/assistant/presentation/ari_animation.dart';
 import 'package:flutter/rendering.dart';
 import '../../features/assistant/presentation/assistant_screen.dart';
@@ -11,6 +12,7 @@ import 'package:go_router/go_router.dart';
 
 import '../navigation/app_router.dart';
 import '../theme/app_theme.dart';
+import '../update/app_update.dart';
 
 /// Main screen with bottom navigation
 class MainScreen extends StatefulWidget {
@@ -37,6 +39,15 @@ class _MainScreenState extends State<MainScreen> {
   final _assistantVisible = ValueNotifier(true);
 
   String get location => widget.location;
+
+  @override
+  void initState() {
+    super.initState();
+    // Once per launch, after the first frame: a new version (can wait) or a minimum (must update).
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(promptForUpdateIfNeeded(context));
+    });
+  }
 
   @override
   void dispose() {

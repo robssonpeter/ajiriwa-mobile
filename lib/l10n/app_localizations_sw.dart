@@ -4282,4 +4282,21 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get openAnalysis => 'Fungua uchambuzi';
+
+  @override
+  String get updateAvailableTitle => 'Toleo jipya liko tayari';
+
+  @override
+  String get updateAvailableBody =>
+      'Sasisha Ajiriwa upate maboresho na marekebisho mapya.';
+
+  @override
+  String get updateRequiredTitle => 'Tafadhali sasisha Ajiriwa';
+
+  @override
+  String get updateRequiredBody =>
+      'Toleo hili la Ajiriwa halitumiki tena. Sasisha ili uendelee kutafuta na kuomba kazi.';
+
+  @override
+  String get updateNow => 'Sasisha';
 }

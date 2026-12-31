@@ -19,7 +19,18 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
     LoadDashboardEvent event,
     Emitter<DashboardState> emit,
   ) async {
-    emit(DashboardLoading());
+    // Already showing a dashboard (pull to refresh, back from a job): refresh behind it. Otherwise
+    // show the last one this phone saw, if any, so the screen opens at once instead of a skeleton.
+    var showing = state is DashboardLoaded;
+    if (!showing) {
+      final cached = await dashboardRepository.getCachedDashboard();
+      if (cached != null) {
+        emit(DashboardLoaded(cached));
+        showing = true;
+      } else {
+        emit(DashboardLoading());
+      }
+    }
 
     try {
       // Add timeout to prevent indefinite loading
@@ -32,6 +43,8 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
 
       result.fold(
         (failure) {
+          // Offline or a server hiccup: keep what is on screen rather than replace it with an error
+          if (showing) return;
           // Provide more user-friendly error messages
           String errorMessage;
           if (failure.toString().contains('NetworkFailure')) {
@@ -46,6 +59,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
         (dashboard) => emit(DashboardLoaded(dashboard)),
       );
     } catch (e) {
+      if (showing) return;
       // Handle timeout and other unexpected errors
       String errorMessage;
       if (e.toString().contains('timed out')) {

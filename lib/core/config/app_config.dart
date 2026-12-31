@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../network/api_client.dart';
+import '../update/app_update.dart';
 import '../utils/app_logger.dart';
 
 /// How the app lets people pay. See `App\Support\MobilePaymentMode` on the server.
@@ -74,6 +75,8 @@ class AppConfig extends ChangeNotifier {
   PaymentMode _requested = PaymentMode.hidden;
   String _webUrl = _defaultWebUrl;
   Map<String, String> _storeProducts = const {};
+  AppUpdateConfig _update = AppUpdateConfig.none;
+  final _refreshed = Completer<void>();
 
   AppConfig({required this.apiClient, bool? storeBuild, bool? storeBillingSupported})
       : storeBuild = storeBuild ?? isStoreBuild,
@@ -92,6 +95,12 @@ class AppConfig extends ChangeNotifier {
 
   /// Where the website sells plans.
   String get webUrl => _webUrl;
+
+  /// Newest and minimum versions for this install, from the last server answer this launch.
+  AppUpdateConfig get update => _update;
+
+  /// Completes once the first refresh of this launch has finished, answered or not.
+  Future<void> get refreshed => _refreshed.future;
 
   void apply(Map<String, dynamic> payments) {
     _requested = PaymentMode.parse(payments['mode']);
@@ -128,7 +137,9 @@ class AppConfig extends ChangeNotifier {
         // for direct installs (M-Pesa and card in the app)
         queryParameters: {'platform': platform, 'distribution': storeBuild ? 'store' : 'direct'},
       );
-      final payments = (response as Map)['payments'];
+      // Not cached: an update prompt must follow the server of this launch, not of the last one.
+      _update = AppUpdateConfig.fromJson((response as Map)['update']);
+      final payments = response['payments'];
       if (payments is! Map) return;
 
       final map = Map<String, dynamic>.from(payments);
@@ -136,6 +147,8 @@ class AppConfig extends ChangeNotifier {
       await (await SharedPreferences.getInstance()).setString(_cacheKey, jsonEncode(map));
     } catch (e) {
       appLogger.d('App config unavailable, keeping the last known settings: $e');
+    } finally {
+      if (!_refreshed.isCompleted) _refreshed.complete();
     }
   }
 }

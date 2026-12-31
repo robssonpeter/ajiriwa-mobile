@@ -4270,4 +4270,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openAnalysis => 'Open analysis';
+
+  @override
+  String get updateAvailableTitle => 'A new version is ready';
+
+  @override
+  String get updateAvailableBody =>
+      'Update Ajiriwa to get the latest improvements and fixes.';
+
+  @override
+  String get updateRequiredTitle => 'Please update Ajiriwa';
+
+  @override
+  String get updateRequiredBody =>
+      'This version of Ajiriwa is no longer supported. Update to keep finding and applying for jobs.';
+
+  @override
+  String get updateNow => 'Update';
 }
