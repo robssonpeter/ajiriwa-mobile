@@ -320,6 +320,9 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
   /// Fixes left: Back to application + Next fix. All added: Back to application + Check again.
   /// No fixes: Back to application.
   Widget _bottomBar(BuildContext context, PreApplyAnalysis analysis, {bool recheckLocked = false}) {
+    // The bar is built before the page body: read which fixes are added here too, or it showed
+    // "0 of 2 added" (and a Next fix going nowhere) under fixes already added.
+    _syncAdded(analysis);
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
     final open = _openFixes(analysis);

@@ -7,6 +7,7 @@ import 'package:ajiriwa/features/jobs/presentation/bloc/pre_apply_bloc.dart';
 import 'package:ajiriwa/features/jobs/presentation/bloc/pre_apply_event.dart';
 import 'package:ajiriwa/features/jobs/presentation/bloc/pre_apply_state.dart';
 import 'package:ajiriwa/features/jobs/presentation/screens/pre_apply_analysis_screen.dart';
+import 'package:ajiriwa/features/jobs/presentation/widgets/analysis_fix_card.dart';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -135,6 +136,40 @@ void main() {
     expect(find.text('Next fix'), findsNothing);
     expect(find.widgetWithText(FilledButton, 'Back to application'), findsOneWidget);
     expect(find.textContaining('Check again'), findsOneWidget);
+  });
+
+  testWidgets('Next fix brings the next fix into view from the bottom of the page', (tester) async {
+    final long = PreApplyAnalysis(
+      score: 55, screeningSummary: 'x', matchedKeywords: List.generate(30, (i) => 'match $i'),
+      missingKeywords: List.generate(30, (i) => 'missing $i'), rankingScore: 6, shortlistLikelihood: 'Medium',
+      shortlistReasoning: 'x', improvementTips: const [], pros: List.generate(10, (i) => 'Strength number $i'),
+      cons: const [], recommendation: 'Moderate', fixes: const [_letter, _answer], freeRechecksLeft: 2);
+    await _open(tester, long);
+    await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -5000));
+    await tester.pumpAndSettle();
+    expect(find.text('Say why you want to sell').hitTestable(), findsNothing);
+
+    await tester.tap(find.text('Next fix'));
+    await tester.pumpAndSettle();
+    expect(find.text('Say why you want to sell').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('fixes added in an earlier visit count in the bar from the first frame', (tester) async {
+    sl.registerFactory<PreApplyBloc>(() => _FakeBloc(_analysis([_letter.copyApplied(), _answer.copyApplied()])));
+    sl.registerSingleton<AnalysisFixesApi>(_FakeFixes());
+    await tester.pumpWidget(localizedApp(PreApplyAnalysisScreen(
+      jobSlug: 'job', jobTitle: 'Job', runNow: true,
+      handlers: AnalysisHandlers(onCoverLetterFix: (_, __) {}, onScreeningFix: (_, __) {}),
+    )));
+    await tester.pump(); // one frame, no settling: the bar must already be right
+    expect(find.text('✓ All 2 fixes added'), findsOneWidget);
+    expect(find.text('Next fix'), findsNothing);
+  });
+
+  test('a whole letter is previewed from its greeting, not its date and name lines', () {
+    expect(fixPreview('December 31, 2026\nAmina Chipalata\nDar es Salaam\nDear Hiring Manager,\nI am applying for the role.'),
+        'Dear Hiring Manager,\nI am applying for the role.');
+    expect(fixPreview('Short answer.'), 'Short answer.');
   });
 
   testWidgets('no checks left: Check again is greyed out and says so', (tester) async {
