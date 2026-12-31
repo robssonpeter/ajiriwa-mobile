@@ -1833,6 +1833,7 @@
   "fixesTitle": "How to fix it",
   "fixesIntro": "Each fix is written from your CV. Edit it if you like, then tap Use this.",
   "fixUseThis": "Use this",
+  "fixEmptyHint": "Write it here, or ask Ari to write it with you.",
   "fixApplied": "Added",
   "fixAskAssistant": "Ask Ari",
   "fixFillBlanks": "Fill in the parts in [brackets] first.",

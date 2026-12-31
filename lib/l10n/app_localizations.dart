@@ -6578,6 +6578,12 @@ abstract class AppLocalizations {
   /// **'Use this'**
   String get fixUseThis;
 
+  /// No description provided for @fixEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write it here, or ask Ari to write it with you.'**
+  String get fixEmptyHint;
+
   /// No description provided for @fixApplied.
   ///
   /// In en, this message translates to:

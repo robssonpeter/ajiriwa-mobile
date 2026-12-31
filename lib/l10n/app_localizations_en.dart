@@ -3647,6 +3647,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fixUseThis => 'Use this';
 
   @override
+  String get fixEmptyHint => 'Write it here, or ask Ari to write it with you.';
+
+  @override
   String get fixApplied => 'Added';
 
   @override

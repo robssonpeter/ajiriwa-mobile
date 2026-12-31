@@ -3650,6 +3650,9 @@ class AppLocalizationsSw extends AppLocalizations {
   String get fixUseThis => 'Tumia hili';
 
   @override
+  String get fixEmptyHint => 'Iandike hapa, au muombe Ari akusaidie kuiandika.';
+
+  @override
   String get fixApplied => 'Imeongezwa';
 
   @override
