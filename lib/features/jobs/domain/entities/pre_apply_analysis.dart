@@ -95,6 +95,10 @@ class AnalysisFix extends Equatable {
   final String after;
   final int? screeningId;
   final bool applied;
+
+  /// The text that went into the application when the fix was used (it may differ from [after]:
+  /// edited, or written with Ari). Null when not applied, or stored before the server kept it.
+  final String? appliedText;
   final bool locked;
 
   /// The AI's estimate of the points this fix adds to the score, when it gave one.
@@ -110,16 +114,20 @@ class AnalysisFix extends Equatable {
     required this.after,
     this.screeningId,
     this.applied = false,
+    this.appliedText,
     this.locked = false,
     this.impact,
   });
+
+  /// What to show for this fix: the text used once applied, the suggestion before.
+  String get shownText => applied && (appliedText ?? '').trim().isNotEmpty ? appliedText!.trim() : after;
 
   bool get isCv => target == 'cv_experience' || target == 'cv_summary';
   bool get isCoverLetter => target == 'cover_letter';
   bool get isScreening => target == 'screening';
 
   @override
-  List<Object?> get props => [id, applied, after];
+  List<Object?> get props => [id, applied, appliedText, after];
 }
 
 /// A requirement the candidate does not meet, and how to address it honestly.

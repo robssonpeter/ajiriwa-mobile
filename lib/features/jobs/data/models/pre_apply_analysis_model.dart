@@ -58,6 +58,7 @@ class PreApplyAnalysisModel extends PreApplyAnalysis {
               after: '${f['after'] ?? ''}',
               screeningId: f['screening_id'] is num ? (f['screening_id'] as num).toInt() : int.tryParse('${f['screening_id'] ?? ''}'),
               applied: f['applied'] == true,
+              appliedText: (f['applied_text'] ?? '').toString().trim().isEmpty ? null : f['applied_text'].toString(),
               locked: f['locked'] == true,
               impact: f['impact'] is num ? (f['impact'] as num).toInt() : null,
             ),

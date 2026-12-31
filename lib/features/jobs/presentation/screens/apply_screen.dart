@@ -31,6 +31,8 @@ import '../widgets/apply_cv_card.dart';
 import '../../../auth/presentation/widgets/choose_cv_sheet.dart';
 import '../../../applications/presentation/screens/application_details_screen.dart';
 import 'pre_apply_analysis_screen.dart';
+import '../widgets/improved_tag.dart';
+import '../../domain/entities/pre_apply_analysis.dart';
 import '../../../resume/presentation/screens/cv_pdf_preview_screen.dart';
 import '../../../../core/widgets/app_loader.dart';
 import '../../../../core/analytics/activity_tracker.dart';
@@ -76,6 +78,118 @@ class _ApplyScreenState extends State<ApplyScreen> {
 
   /// The job's CV copy a fix from the analysis went into ("Use this" on a CV fix): sent from then on.
   int? _fixedCvId;
+
+  // What the application analysis changed in this application, so it can say so (and the person can
+  // check before sending): the letter, the CV for this job, answers by question id.
+  bool _letterImproved = false;
+  bool _cvImproved = false;
+  final Set<int> _answersImproved = {};
+  int? _scoreBefore;
+  bool _hasAnalysis = false;
+  final _cvKey = GlobalKey();
+  final _letterKey = GlobalKey();
+  final _questionsKey = GlobalKey();
+
+  bool get _anyImproved =>
+      _letterImproved || (_cvImproved && _useOptimized) || _answersImproved.isNotEmpty;
+
+  /// An analysis was shown: remember its score, and what its applied fixes changed here.
+  void _onAnalysisShown(PreApplyAnalysis analysis) {
+    // Told from the analysis screen's build: change this screen once that frame is done.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      setState(() {
+        _hasAnalysis = true;
+        _scoreBefore = analysis.score;
+        for (final fix in analysis.fixes.where((f) => f.applied)) {
+          if (fix.isCoverLetter && (_editorKey.currentState?.getPlainText() ?? '').trim().isNotEmpty) {
+            _letterImproved = true;
+          } else if (fix.isCv && _hasJobCv) {
+            _cvImproved = true;
+          } else if (fix.isScreening && fix.screeningId != null) {
+            _answersImproved.add(fix.screeningId!);
+          }
+        }
+      });
+    });
+  }
+
+  void _scrollTo(GlobalKey key) {
+    final target = key.currentContext;
+    if (target == null) return;
+    Scrollable.ensureVisible(target,
+        alignment: 0.1,
+        duration: MediaQuery.of(context).disableAnimations ? Duration.zero : const Duration(milliseconds: 400),
+        curve: Curves.easeOutCubic);
+  }
+
+  /// "Your application is improved": one row per part the analysis changed; a row goes to it.
+  Widget _buildImprovedCard(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    Widget row(String label, String value, GlobalKey key) => InkWell(
+          onTap: () => _scrollTo(key),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            child: Row(children: [
+              Expanded(
+                child: Text.rich(TextSpan(children: [
+                  TextSpan(text: label, style: const TextStyle(fontWeight: FontWeight.w700)),
+                  TextSpan(text: ' · $value', style: TextStyle(color: scheme.onSurfaceVariant)),
+                ])),
+              ),
+              Icon(Icons.chevron_right_rounded, color: scheme.primary),
+            ]),
+          ),
+        );
+    final rows = <Widget>[
+      if (_letterImproved) row(l10n.improvedCoverLetter, l10n.improvedWhat, _letterKey),
+      if (_cvImproved && _useOptimized) row(l10n.improvedCv, l10n.improvedWhat, _cvKey),
+      if (_answersImproved.isNotEmpty)
+        row(l10n.improvedAnswersLabel, l10n.improvedAnswersValue(_answersImproved.length), _questionsKey),
+    ];
+    return Container(
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.fromLTRB(16, 14, 12, 8),
+      decoration: BoxDecoration(
+        color: scheme.primary.withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: scheme.primary.withValues(alpha: 0.6)),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          CircleAvatar(
+            radius: 13,
+            backgroundColor: scheme.primary,
+            child: Icon(Icons.check_rounded, size: 17, color: scheme.onPrimary),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(l10n.applicationImproved,
+                style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+          ),
+        ]),
+        const SizedBox(height: 4),
+        for (var i = 0; i < rows.length; i++) ...[
+          if (i > 0) Divider(height: 1, color: scheme.primary.withValues(alpha: 0.2)),
+          rows[i],
+        ],
+        if (_scoreBefore != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 4, bottom: 4),
+            child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
+              Text(l10n.scoreBeforeChanges(_scoreBefore!), style: TextStyle(color: scheme.onSurfaceVariant)),
+              TextButton(
+                onPressed: () => _openAnalysis(context),
+                style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 6)),
+                child: Text(l10n.checkAgain),
+              ),
+            ]),
+          ),
+      ]),
+    );
+  }
 
   /// Whether a CV made for this job exists (optimized, or fixed from the analysis).
   bool get _hasJobCv => _optimization != null || _fixedCvId != null;
@@ -467,13 +581,15 @@ class _ApplyScreenState extends State<ApplyScreen> {
             ),
           ),
           ),
+          if (_anyImproved) _buildImprovedCard(context),
           const SizedBox(height: 12),
-          _buildCvCard(context),
+          KeyedSubtree(key: _cvKey, child: _buildCvCard(context)),
           const SizedBox(height: 16),
 
           // Screening questions (if any)
           if (widget.screening != null) ...[
             Text(
+              key: _questionsKey,
               context.l10n.screeningQuestions,
               style: TextStyle(
                 fontSize: 18,
@@ -490,14 +606,20 @@ class _ApplyScreenState extends State<ApplyScreen> {
 
           // Cover letter
           Row(
+            key: _letterKey,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                context.l10n.coverLetterRequired,
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+              Flexible(
+                child: Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                  Text(
+                    context.l10n.coverLetterRequired,
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  if (_letterImproved) const ImprovedTag(),
+                ]),
               ),
               if (state is CoverLetterGenerating)
                 const SizedBox.shrink()
@@ -860,13 +982,18 @@ class _ApplyScreenState extends State<ApplyScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              '${index + 1}. ${question.question}',
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.bold,
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(
+                child: Text(
+                  '${index + 1}. ${question.question}',
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ),
-            ),
+              if (_answersImproved.contains(question.id)) const Padding(padding: EdgeInsets.only(left: 8), child: ImprovedTag()),
+            ]),
             if (question.description != null) ...[
               const SizedBox(height: 4),
               Text(
@@ -1072,7 +1199,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
             child: OutlinedButton.icon(
               onPressed: isSubmitting ? null : () => _openAnalysis(context),
               icon: const Icon(Icons.analytics_outlined, size: 18),
-              label: Text(context.l10n.analyzeMyApplication),
+              label: Text(_hasAnalysis ? context.l10n.openAnalysis : context.l10n.analyzeMyApplication),
               style: OutlinedButton.styleFrom(
                 foregroundColor: Theme.of(context).colorScheme.secondary,
                 side: BorderSide(color: Theme.of(context).colorScheme.secondary),
@@ -1133,12 +1260,20 @@ class _ApplyScreenState extends State<ApplyScreen> {
           // The last analysis of this job opens as it was (no AI call); Check again re-runs it.
           runIfMissing: true,
           handlers: AnalysisHandlers(
-            onCoverLetterFix: _applyCoverLetterFix,
-            onScreeningFix: _applyScreeningFix,
+            onCoverLetterFix: (before, text) {
+              _applyCoverLetterFix(before, text);
+              setState(() => _letterImproved = true);
+            },
+            onScreeningFix: (id, text) {
+              _applyScreeningFix(id, text);
+              setState(() => _answersImproved.add(id));
+            },
             onCvFixed: (id) => setState(() {
               _fixedCvId = id;
               _useOptimized = true;
+              _cvImproved = true;
             }),
+            onAnalysisShown: _onAnalysisShown,
             coverLetter: () => (_editorKey.currentState?.getPlainText() ?? '').isNotEmpty
                 ? _editorKey.currentState?.getHtml()
                 : null,
@@ -1146,6 +1281,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
         ),
       ),
     ).then((action) {
+      if (mounted) setState(() => _hasAnalysis = true);
       // "Write it for me" on a weakness in the analysis comes back here.
       if (action == PreApplyAction.writeCoverLetter && mounted) _generateAiCoverLetter(this.context);
     });
@@ -1323,6 +1459,7 @@ class _ApplyScreenState extends State<ApplyScreen> {
         : [candidate?.firstName, candidate?.lastName].whereType<String>().join(' ');
 
     return ApplyCvCard(
+      improved: _cvImproved && _useOptimized,
       profileName: name.isEmpty ? context.l10n.yourCv : name,
       canChange: profiles.length > 1,
       hasOptimized: _hasJobCv,

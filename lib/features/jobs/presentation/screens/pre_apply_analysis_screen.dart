@@ -30,6 +30,10 @@ class AnalysisHandlers {
   /// A CV fix went into the job's CV copy [optimizationId]: the application sends that CV now.
   final void Function(int optimizationId)? onCvFixed;
 
+  /// Told whenever an analysis is shown (its score, rechecks left and which fixes are applied), so
+  /// the application can say what was improved.
+  final void Function(PreApplyAnalysis analysis)? onAnalysisShown;
+
   /// The application's cover letter and answers as they are now, for "Check again".
   final String? Function()? coverLetter;
   final Map<String, dynamic>? Function()? screeningResponses;
@@ -38,6 +42,7 @@ class AnalysisHandlers {
     this.onCoverLetterFix,
     this.onScreeningFix,
     this.onCvFixed,
+    this.onAnalysisShown,
     this.coverLetter,
     this.screeningResponses,
   });
@@ -141,6 +146,66 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
 
   final _fixesKey = GlobalKey();
 
+  /// Fixes added (in an earlier visit or this one), for the progress and the next one to add.
+  final Set<String> _added = {};
+  String? _addedFor; // the analysis _added was read from
+
+  /// One key per fix, to scroll to the next one; and the one the screen moved to.
+  final Map<String, GlobalKey> _fixKeys = {};
+  String? _highlighted;
+
+  void _syncAdded(PreApplyAnalysis analysis) {
+    final tag = '${analysis.analyzedAt?.millisecondsSinceEpoch}-${analysis.fixes.length}';
+    if (_addedFor == tag) return;
+    _addedFor = tag;
+    _added
+      ..clear()
+      ..addAll(analysis.fixes.where((f) => f.applied).map((f) => f.id));
+    handlers.onAnalysisShown?.call(analysis);
+  }
+
+  List<AnalysisFix> _openFixes(PreApplyAnalysis a) => a.fixes.where((f) => !f.locked).toList();
+
+  /// The next fix still to add: after [after] in the list, else the first one left.
+  AnalysisFix? _nextFix(PreApplyAnalysis a, {String? after}) {
+    final open = _openFixes(a).where((f) => !_added.contains(f.id)).toList();
+    if (open.isEmpty) return null;
+    if (after != null) {
+      final all = _openFixes(a);
+      final from = all.indexWhere((f) => f.id == after);
+      for (final f in all.skip(from + 1)) {
+        if (!_added.contains(f.id)) return f;
+      }
+    }
+    return open.first;
+  }
+
+  /// Brings [fix] into view and outlines it (no movement when the phone asks for less motion).
+  void _goTo(AnalysisFix? fix) {
+    if (fix == null) return;
+    setState(() => _highlighted = fix.id);
+    final target = _fixKeys[fix.id]?.currentContext;
+    if (target == null) return;
+    final still = MediaQuery.of(context).disableAnimations;
+    Scrollable.ensureVisible(target,
+        alignment: 0.08,
+        duration: still ? Duration.zero : const Duration(milliseconds: 450),
+        curve: Curves.easeOutCubic);
+  }
+
+  void _onFixAdded(PreApplyAnalysis analysis, AnalysisFix fix) {
+    setState(() {
+      _added.add(fix.id);
+      _gains[fix.id] = fix.impact ?? 0;
+      if (_highlighted == fix.id) _highlighted = null;
+    });
+    // A moment to see it added, then on to the next one (not while typing in another box)
+    Future.delayed(const Duration(milliseconds: 400), () {
+      if (!mounted || FocusManager.instance.primaryFocus?.context?.widget is EditableText) return;
+      _goTo(_nextFix(analysis, after: fix.id));
+    });
+  }
+
   /// Points the fixes applied in this visit are expected to add (until Check again scores it).
   final Map<String, int> _gains = {};
   int get _expectedGain => _gains.values.fold(0, (a, b) => a + b);
@@ -213,6 +278,11 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
         title: Text(context.l10n.applicationAnalysis),
         centerTitle: false,
       ),
+      bottomNavigationBar: BlocBuilder<PreApplyBloc, PreApplyState>(
+        builder: (context, state) => state is PreApplyLoaded
+            ? _bottomBar(context, state.analysis, recheckLocked: state.recheckLocked)
+            : const SizedBox.shrink(),
+      ),
       body: BlocBuilder<PreApplyBloc, PreApplyState>(
         builder: (context, state) => ContentReveal(
           ready: !(state is PreApplyLoading || state is PreApplyInitial || state is PreApplyAnalyzing),
@@ -242,6 +312,111 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
 
           return const SizedBox.shrink();
         })),
+      ),
+    );
+  }
+
+  /// The fixed bar under the analysis: how far along the fixes are and the one next step.
+  /// Fixes left: Back to application + Next fix. All added: Back to application + Check again.
+  /// No fixes: Back to application.
+  Widget _bottomBar(BuildContext context, PreApplyAnalysis analysis, {bool recheckLocked = false}) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final open = _openFixes(analysis);
+    final added = open.where((f) => _added.contains(f.id)).length;
+    final left = open.length - added;
+    final noChecksLeft = recheckLocked || (!analysis.unlimitedRechecks && (analysis.freeRechecksLeft ?? 1) <= 0);
+    final fromApplication = handlers.onCoverLetterFix != null;
+    // An older analysis has no fixes to add, only things to improve by hand in the application
+    final improveByHand = open.isEmpty &&
+        uniqueLines([...analysis.cons, ...analysis.improvementTips]).isNotEmpty;
+    final back = Text(improveByHand
+        ? l10n.improveMyApplication
+        : fromApplication
+            ? l10n.backToApplication
+            : l10n.backToJob);
+    void goBack() => Navigator.of(context).pop();
+
+    final checkAgain = OutlinedButton.icon(
+      onPressed: noChecksLeft
+          ? null
+          : () {
+              setState(_gains.clear);
+              context.read<PreApplyBloc>().add(recheck());
+            },
+      icon: const Icon(Icons.refresh_rounded, size: 18),
+      label: Text(noChecksLeft
+          ? l10n.noChecksLeft
+          : !analysis.unlimitedRechecks && analysis.freeRechecksLeft != null
+              ? l10n.checkAgainLeft(analysis.freeRechecksLeft!.clamp(0, 99))
+              : l10n.checkAgain),
+    );
+
+    final String? status;
+    if (open.isEmpty) {
+      status = improveByHand ? null : l10n.nothingToFix;
+    } else if (left == 0) {
+      status = l10n.allFixesAdded(open.length);
+    } else {
+      status = l10n.fixesProgress(added, open.length, left);
+    }
+
+    return Material(
+      color: scheme.surface,
+      elevation: 8,
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (status != null)
+                Text(status,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: open.isNotEmpty && left == 0 ? scheme.primary : scheme.onSurface,
+                    )),
+              if (open.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Row(children: [
+                  for (var i = 0; i < open.length; i++) ...[
+                    if (i > 0) const SizedBox(width: 6),
+                    Expanded(
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 300),
+                        height: 5,
+                        decoration: BoxDecoration(
+                          color: i < added ? scheme.primary : scheme.outlineVariant,
+                          borderRadius: BorderRadius.circular(3),
+                        ),
+                      ),
+                    ),
+                  ],
+                ]),
+              ],
+              if (status != null) const SizedBox(height: 12),
+              if (open.isNotEmpty && left > 0)
+                Row(children: [
+                  Expanded(child: OutlinedButton(onPressed: goBack, child: back)),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: () => _goTo(_nextFix(analysis)),
+                      icon: const Icon(Icons.arrow_downward_rounded, size: 18),
+                      label: Text(l10n.nextFix),
+                    ),
+                  ),
+                ])
+              else ...[
+                FilledButton(onPressed: goBack, child: back),
+                const SizedBox(height: 8),
+                checkAgain,
+              ],
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -321,6 +496,11 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
     final summary = analysis.screeningSummary.trim();
     // The server lists each fix both as a weakness and as a tip; show every line once.
     final improvements = uniqueLines([...analysis.cons, ...analysis.improvementTips]);
+    _syncAdded(analysis);
+    final open = _openFixes(analysis);
+    final lockedCount = analysis.fixes.length - open.length;
+    final addedCount = open.where((f) => _added.contains(f.id)).length;
+    final scheme = Theme.of(context).colorScheme;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
@@ -375,24 +555,51 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
             Padding(
               key: _fixesKey,
               padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
-              child: Text(context.l10n.fixesTitle,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+              child: Row(children: [
+                Expanded(
+                  child: Text(context.l10n.fixesTitle,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                ),
+                if (open.isNotEmpty)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(
+                      color: addedCount == open.length ? scheme.primary : scheme.primary.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      addedCount == open.length ? '$addedCount / ${open.length} ✓' : '$addedCount / ${open.length}',
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                        color: addedCount == open.length ? scheme.onPrimary : scheme.primary,
+                      ),
+                    ),
+                  ),
+              ]),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
-              child: Text(context.l10n.fixesIntro,
-                  style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant)),
-            ),
-            if (analysis.locked) _PreviewBanner(onUnlock: _unlock),
-            for (final fix in analysis.fixes)
-              FixCard(
-                onUnlock: _unlock,
-                fix: fix,
-                jobSlug: jobSlug,
-                jobTitle: jobTitle,
-                handlers: handlers,
-                onApplied: (f) => setState(() => _gains[f.id] = f.impact ?? 0),
+            if (lockedCount > 0)
+              _PreviewLine(count: lockedCount, onUnlock: _unlock)
+            else
+              Padding(
+                padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+                child: Text(context.l10n.fixesIntro, style: TextStyle(color: scheme.onSurfaceVariant)),
               ),
+            for (final (i, fix) in open.indexed)
+              KeyedSubtree(
+                key: _fixKeys.putIfAbsent(fix.id, GlobalKey.new),
+                child: FixCard(
+                  onUnlock: _unlock,
+                  fix: fix,
+                  number: i + 1,
+                  highlighted: _highlighted == fix.id && !_added.contains(fix.id),
+                  jobSlug: jobSlug,
+                  jobTitle: jobTitle,
+                  handlers: handlers,
+                  onApplied: (f) => _onFixAdded(analysis, f),
+                ),
+              ),
+            if (lockedCount > 0) _LockedFixesCard(count: lockedCount, onUnlock: _unlock),
             const SizedBox(height: 8),
           ],
 
@@ -454,6 +661,12 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Said before the chips, so it is read before tapping one
+                  Text(
+                    context.l10n.keywordTapHint,
+                    style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                  ),
+                  const SizedBox(height: 10),
                   Wrap(
                     spacing: 8,
                     runSpacing: 4,
@@ -461,57 +674,12 @@ class _PreApplyAnalysisViewState extends State<_PreApplyAnalysisView> {
                         .map((kw) => _MissingKeywordChip(kw, choice: _keywords[kw], onTap: () => _onKeyword(kw)))
                         .toList(),
                   ),
-                  const SizedBox(height: 10),
-                  Text(
-                    context.l10n.keywordTapHint,
-                    style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
-                  ),
                 ],
               ),
             ),
             const SizedBox(height: 16),
           ],
           const SizedBox(height: 8),
-          // Improve with the AI's fixes above, or go back and change things by hand.
-          if (analysis.fixes.isNotEmpty) ...[
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.icon(
-                onPressed: () {
-                  final target = _fixesKey.currentContext;
-                  if (target != null) {
-                    Scrollable.ensureVisible(target,
-                        duration: const Duration(milliseconds: 400), curve: Curves.easeOut);
-                  }
-                },
-                icon: const Icon(Icons.auto_fix_high_rounded),
-                label: Text(context.l10n.fixWithAi),
-              ),
-            ),
-            const SizedBox(height: 8),
-          ],
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(analysis.fixes.isNotEmpty ? context.l10n.editMyself : context.l10n.improveMyApplication),
-            ),
-          ),
-          const SizedBox(height: 4),
-          // See the score move after fixing things
-          SizedBox(
-            width: double.infinity,
-            child: TextButton.icon(
-              onPressed: () {
-                setState(_gains.clear);
-                context.read<PreApplyBloc>().add(recheck());
-              },
-              icon: const Icon(Icons.refresh_rounded),
-              label: Text(!analysis.unlimitedRechecks && analysis.freeRechecksLeft != null
-                  ? context.l10n.checkAgainLeft(analysis.freeRechecksLeft!.clamp(0, 99))
-                  : context.l10n.checkAgain),
-            ),
-          ),
         ],
       ),
     );
@@ -723,36 +891,54 @@ class _RechecksUsedUp extends StatelessWidget {
   }
 }
 
-/// A free preview: one fix is open; the rest unlock with the full analysis.
-class _PreviewBanner extends StatelessWidget {
+/// A free preview, said quietly under the heading: how many fixes are locked, and Unlock.
+class _PreviewLine extends StatelessWidget {
+  final int count;
   final VoidCallback onUnlock;
 
-  const _PreviewBanner({required this.onUnlock});
+  const _PreviewLine({required this.count, required this.onUnlock});
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final l10n = context.l10n;
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      color: scheme.secondaryContainer,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(children: [
-              Icon(Icons.lock_open_rounded, color: scheme.onSecondaryContainer),
-              const SizedBox(width: 10),
-              Expanded(child: Text(l10n.analysisPreviewBanner, style: TextStyle(color: scheme.onSecondaryContainer))),
-            ]),
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(onPressed: onUnlock, child: Text(l10n.unlockAnalysis)),
-            ),
-          ],
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 0, 0, 6),
+      child: Row(children: [
+        Icon(Icons.lock_outline, size: 16, color: scheme.onSurfaceVariant),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(context.l10n.previewLockedLine(count),
+              style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 13)),
         ),
+        TextButton(onPressed: onUnlock, child: Text(context.l10n.unlockShort)),
+      ]),
+    );
+  }
+}
+
+/// At the end of the list: the fixes the full analysis would open. Not counted in the progress.
+class _LockedFixesCard extends StatelessWidget {
+  final int count;
+  final VoidCallback onUnlock;
+
+  const _LockedFixesCard({required this.count, required this.onUnlock});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: scheme.outlineVariant, width: 1.2),
       ),
+      child: Row(children: [
+        Icon(Icons.lock_outline, color: scheme.onSurfaceVariant),
+        const SizedBox(width: 12),
+        Expanded(child: Text(context.l10n.lockedFixesCard(count))),
+        TextButton(onPressed: onUnlock, child: Text(context.l10n.unlockShort)),
+      ]),
     );
   }
 }
