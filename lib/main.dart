@@ -34,6 +34,7 @@ import 'features/auth/presentation/bloc/bloc.dart';
 import 'features/dashboard/presentation/bloc/bloc.dart';
 import 'features/jobs/presentation/bloc/bloc.dart';
 import 'features/cv_optimization/presentation/bloc/cv_optimization_bloc.dart';
+import 'core/network/app_identity.dart';
 
 void main() {
   // To make zone errors fatal (as suggested in the error message)
@@ -95,6 +96,8 @@ void main() {
     final language = di.sl<LocaleController>();
     FailureText.languageCode = language.value.languageCode;
     language.addListener(() => FailureText.languageCode = language.value.languageCode);
+    // Read once, before the first request, so app-config already carries the install headers
+    await AppIdentity.headers();
     await di.sl<AppConfig>().load();
     // Store payments: deliver any Google Play purchase that was paid but not yet confirmed
     // (app closed mid-payment, no network). Also started on the first purchase.

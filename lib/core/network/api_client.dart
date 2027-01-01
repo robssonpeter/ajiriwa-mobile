@@ -7,6 +7,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../error/exceptions.dart';
 import '../utils/app_logger.dart';
+import 'app_identity.dart';
 
 /// API client for making HTTP requests
 class ApiClient {
@@ -64,6 +65,9 @@ class ApiClient {
           if (token != null) {
             options.headers['Authorization'] = 'Bearer $token';
           }
+
+          // Counting daily app users on the server (anonymous install id, platform, version)
+          options.headers.addAll(AppIdentity.current);
 
           final language = languageCode?.call();
           if (language != null && language.isNotEmpty) {
