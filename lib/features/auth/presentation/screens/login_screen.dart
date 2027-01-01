@@ -33,12 +33,6 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
-  // add a constructor
-  _LoginScreenState() {
-    // initialize the AuthBloc
-    _emailController.text = "peterrobsson@gmail.com";
-    _passwordController.text = "07570237Robsson";
-  }
 
   @override
   Widget build(BuildContext context) {
